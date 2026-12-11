@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karl Hermann Kenfack — Creative Strategist · Product Marketing</title>
+<meta name="description" content="Portfolio and interactive resume of Karl Hermann Kenfack, junior Creative Strategist and Product Marketing profile based in Paris, open to relocation.">
+<meta property="og:title" content="Karl Hermann Kenfack — Creative Strategist · Product Marketing">
+<meta property="og:image" content="media/pv-016.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--ink:#0B1126;--ink2:#121a38;--line:#24305e;--cream:#F4F1EA;--mute:#AEB6D6;--red:#E0402E;--coral:#FF8A73}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--coral)}a:hover{color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,17,38,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
+.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--cream);text-decoration:none}.logo b{color:var(--red)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.links a{color:var(--mute);text-decoration:none}.links a:hover{color:#fff}
+.hero{position:relative;overflow:hidden;padding:72px 0 64px}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 52px,rgba(224,64,46,.07) 52px 54px);animation:lines 22s linear infinite;pointer-events:none}
+@keyframes lines{to{background-position:500px 0}}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;position:relative}
+.k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--coral);margin:0 0 14px}
+h1{font-family:'Space Grotesk';font-size:clamp(40px,6.4vw,82px);line-height:.98;margin:0 0 20px}
+h1 em{font-family:'Instrument Serif';font-weight:400;font-style:italic;color:var(--coral)}
+.lead{font-size:clamp(16px,1.7vw,20px);color:#D5D9EC;max-width:600px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:12px;font-weight:600;text-decoration:none;min-height:44px}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:#c73424;color:#fff}.btn.s{border:1px solid var(--line);color:var(--cream)}.btn.s:hover{border-color:var(--coral)}
+.portrait{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.12)}}
+.portrait .tag{position:absolute;left:14px;bottom:14px;background:rgba(11,17,38,.85);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:56px 0 0}
+.kpi{border:1px solid var(--line);background:var(--ink2);border-radius:16px;padding:18px}
+.kpi b{display:block;font-family:'Space Grotesk';font-size:36px;color:var(--red);line-height:1}.kpi span{font-size:13px;color:var(--mute)}
+section{padding:84px 0;border-top:1px solid var(--line)}
+h2{font-family:'Space Grotesk';font-size:clamp(30px,4vw,50px);line-height:1.05;margin:0 0 14px}h2 em{font-family:'Instrument Serif';font-weight:400;color:var(--coral)}
+.sub{color:var(--mute);max-width:640px;margin:0 0 36px}
+.cases{display:grid;gap:26px}
+.case{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;border:1px solid var(--line);background:var(--ink2);border-radius:22px;padding:22px}
+.case:nth-child(even){grid-template-columns:1fr 1.1fr}.case:nth-child(even) .shot{order:2}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line)}.shot img{display:block;width:100%;height:auto;transition:transform .6s}.case:hover .shot img{transform:scale(1.03)}
+.case h3{font-family:'Space Grotesk';font-size:26px;margin:6px 0 10px}.case p{color:#D5D9EC;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.chips li{font-size:12px;border:1px solid var(--line);padding:5px 10px;border-radius:20px;color:var(--mute)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.thumbs img{width:100%;border-radius:8px;display:block}
+.gallery{columns:3 240px;column-gap:14px}.gallery img{width:100%;margin:0 0 14px;border-radius:14px;display:block;border:1px solid var(--line)}
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.job{border-left:2px solid var(--line);padding:0 0 22px 18px;position:relative}.job:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.job h3{margin:0;font-size:17px}.job .m{color:var(--coral);font-size:14px;font-weight:600;margin:2px 0 6px}.job ul{margin:0;padding-left:18px;color:#D5D9EC;font-size:14px}
+.bar{margin:0 0 14px}.bar div:first-child{display:flex;justify-content:space-between;font-size:14px}.track{height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--red),var(--coral));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.contact{text-align:center}.contact .btns{justify-content:center}
+footer{padding:28px 0;color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){.hero .wrap,.case,.case:nth-child(even),.cv{grid-template-columns:1fr}.case:nth-child(even) .shot{order:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.fill{width:var(--w)!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">KARL <b>KENFACK</b></a><div class="links"><a href="#work">Work</a><a href="#visuals">Visuals</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<p class="k">Creative Strategist · Product Marketing · Paris</p>
+<h1>Customer insight, turned into <em>ideas that ship.</em></h1>
+<p class="lead">I spent 3 years inside B2B SaaS products, listening to customers every day. Now I turn what they say into messaging, campaigns and content — and I build my own tools with AI to prove it.</p>
+<div class="btns"><a class="btn p" href="#work">See my work →</a><a class="btn s" href="#resume">Interactive resume</a><a class="btn s" href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></div>
+</div>
+<div class="portrait rv"><img src="media/pv-016.jpg" alt="Portrait of Karl Hermann Kenfack in a white half-zip sweater"><span class="tag">Open to relocation · New York · Canada · ANZ</span></div>
+</div>
+<div class="wrap"><div class="kpis">
+<div class="kpi rv"><b data-n="3">0</b><span>years in B2B SaaS</span></div>
+<div class="kpi rv"><b data-n="24">0</b><span>dashboards designed in Everhome</span></div>
+<div class="kpi rv"><b data-n="16">0</b><span>portfolio formats built</span></div>
+<div class="kpi rv"><b>FR · EN</b><span>bilingual</span></div>
+</div></div>
+</header>
+
+<section id="work"><div class="wrap">
+<h2 class="rv">Selected <em>work</em></h2>
+<p class="sub rv">Real projects, built and run by me — from a personal product to a live-music brand and a video podcast.</p>
+<div class="cases">
+<article class="case rv"><div class="shot"><img src="media/everhome-home.jpg" alt="Everhome home screen with a 3D globe and Career World section" loading="lazy"></div>
+<div><p class="k">Product · Design · AI</p><h3>Everhome — my personal operating system</h3>
+<p>A product I imagined and built end to end with AI: job-search pipeline with scored offers, CV studio per country, portfolio atlas, habit dashboards and a playable 2D/3D island that turns routines into quests.</p>
+<ul class="chips"><li>24 dashboards</li><li>Three.js 3D world</li><li>Gamification</li><li>Prompt engineering</li></ul>
+<div class="thumbs"><img src="media/everhome-atlas.jpg" alt="Everhome portfolio atlas screen" loading="lazy"><img src="media/kira-mark.jpg" alt="KIRA assistant logo" loading="lazy"></div></div></article>
+
+<article class="case rv"><div class="shot"><img src="media/offstages-nostalgia.jpg" alt="Nostalgia.16 immersive listening event page by Offstages" loading="lazy"></div>
+<div><p class="k">Digital & Content Manager · 2026</p><h3>Offstages — immersive listening experiences</h3>
+<p>I run the website (Squarespace, SEO, UX), the Shotgun ticketing, the Mailchimp newsletter and the social campaigns of a Paris live-music brand, including the launch of Nostalgia.16.</p>
+<ul class="chips"><li>Squarespace</li><li>Mailchimp</li><li>Canva · CapCut</li><li>Event launches</li></ul>
+<div class="thumbs"><img src="media/offstages-home.jpg" alt="Offstages website homepage" loading="lazy"></div></div></article>
+
+<article class="case rv"><div class="shot"><img src="media/ypls-3PvwvOUFJMk.jpg" alt="Your Private Little Spot podcast episode thumbnail Story Time" loading="lazy"></div>
+<div><p class="k">Creator · Host</p><h3>Your Private Little Spot — video podcast</h3>
+<p>My own show: concepts, hooks, thumbnails and editorial calendar. A playground to test what makes people click, watch and come back.</p>
+<ul class="chips"><li>Hooks & thumbnails</li><li>YouTube</li><li>Editorial calendar</li></ul>
+<div class="thumbs"><img src="media/ypls-80jbUTUrZl0.jpg" alt="Podcast thumbnail What if you loved yourself more" loading="lazy"><img src="media/ypls-agwMKAcca2I.jpg" alt="Podcast thumbnail Not knowing the answer is completely okay" loading="lazy"><img src="media/ypls-jjfkGCbmPu0.jpg" alt="Podcast thumbnail This isn't really a podcast anymore" loading="lazy"></div></div></article>
+</div></div></section>
+
+<section id="visuals"><div class="wrap">
+<h2 class="rv">Visuals & <em>art direction</em></h2>
+<p class="sub rv">Personal shoots I direct and style — the same eye I bring to UGC and brand content.</p>
+<div class="gallery">
+<img class="rv" src="media/pv-017.jpg" alt="Karl walking under the Louvre arcades" loading="lazy">
+<img class="rv" src="media/pv-026.jpg" alt="Karl leaning against a red wooden door" loading="lazy">
+<img class="rv" src="media/pv-027.jpg" alt="Karl next to an abstract painting" loading="lazy">
+<img class="rv" src="media/pv-051.jpg" alt="Karl in a green cardigan against a dark wall" loading="lazy">
+<img class="rv" src="media/pv-014.jpg" alt="Karl in a leather jacket on a Paris street" loading="lazy">
+<img class="rv" src="media/pv-024.jpg" alt="Karl smiling on a Paris street" loading="lazy">
+</div></div></section>
+
+<section id="resume"><div class="wrap">
+<h2 class="rv">Interactive <em>resume</em></h2>
+<p class="sub rv">Customer success roots, creative instincts, AI fluency.</p>
+<div class="cv">
+<div>
+<div class="job rv"><h3>Digital & Content Manager</h3><p class="m">Offstages · Paris · Feb 2026 – Now</p><ul><li>Website, SEO, UX and user flows (Squarespace)</li><li>Ticketing (Shotgun) and event launch campaigns</li><li>Social + newsletter campaigns (Mailchimp, Canva, CapCut)</li></ul></div>
+<div class="job rv"><h3>Customer Success Manager</h3><p class="m">OnOff Business · Paris · 2025 – 2026</p><ul><li>B2B portfolio: onboarding, training, adoption</li><li>API and HubSpot integrations</li><li>Re-engagement and upsell campaigns</li></ul></div>
+<div class="job rv"><h3>Key Account / Customer Success Manager</h3><p class="m">Ringover · Paris · 2023 – 2025</p><ul><li>Enterprise B2B accounts, including AXA</li><li>Product training and demos</li><li>Salesforce/CRM rollouts with IT and security</li></ul></div>
+<div class="job rv"><h3>Education</h3><p class="m">INSEEC MSc · IAE Caen · Erasmus Oulu (FI) · ESLSCA BBA</p></div>
+</div>
+<div>
+<div class="bar rv"><div><span>AI & prompt engineering</span><b>90%</b></div><div class="track"><div class="fill" style="--w:90%"></div></div></div>
+<div class="bar rv"><div><span>Customer insight</span><b>90%</b></div><div class="track"><div class="fill" style="--w:90%"></div></div></div>
+<div class="bar rv"><div><span>Zendesk & support tools</span><b>90%</b></div><div class="track"><div class="fill" style="--w:90%"></div></div></div>
+<div class="bar rv"><div><span>Social content (Canva, CapCut)</span><b>90%</b></div><div class="track"><div class="fill" style="--w:90%"></div></div></div>
+<div class="bar rv"><div><span>Onboarding & enablement</span><b>90%</b></div><div class="track"><div class="fill" style="--w:90%"></div></div></div>
+<div class="bar rv"><div><span>Creative strategy</span><b>85%</b></div><div class="track"><div class="fill" style="--w:85%"></div></div></div>
+<div class="bar rv"><div><span>Google Workspace · HubSpot · Salesforce</span><b>85%</b></div><div class="track"><div class="fill" style="--w:85%"></div></div></div>
+<p class="rv" style="margin-top:22px;color:var(--mute)">Languages — French (native) · English (bilingual) · Spanish (A2)</p>
+</div>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2 class="rv">Let's build <em>something good.</em></h2>
+<p class="sub rv" style="margin-left:auto;margin-right:auto">Open to junior Creative Strategist, Product Marketing and Product Enablement roles — remote or with relocation.</p>
+<div class="btns rv"><a class="btn p" href="mailto:kenfackkarl@gmail.com">Email me</a><a class="btn s" href="tel:+33760734716">+33 7 60 73 47 16</a><a class="btn s" id="li" href="https://www.linkedin.com/search/results/people/?keywords=Karl%20Hermann%20Kenfack">LinkedIn</a></div>
+</div></section>
+<footer>© 2026 Karl Hermann Kenfack · Paris</footer>
+<script>
+(function(){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');
+el.querySelectorAll&&el.querySelectorAll('.fill').forEach(function(f){f.style.width=getComputedStyle(f).getPropertyValue('--w')});
+var b=el.querySelector&&el.querySelector('b[data-n]');if(b){var n=+b.dataset.n,i=0,t=setInterval(function(){i++;b.textContent=Math.round(n*i/30);if(i>=30)clearInterval(t)},35)}
+io.unobserve(el)})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
