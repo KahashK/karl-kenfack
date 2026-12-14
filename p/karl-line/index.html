@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE KARL LINE — Network Map · Karl Hermann Kenfack</title>
+<meta name="description" content="Karl Hermann Kenfack, Creative Strategist and Product Marketing, drawn as a metro map: every station is a step, three lines (Career, Creator, Builder), a departure board of spec ads and a terminus called your team.">
+<meta name="theme-color" content="#f3efe6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efe6;--paper2:#e9e3d6;--card:#fffdf8;--ink:#15130f;--ink2:#4a453c;--mute:#7a7366;
+  --K:#ff5f1f;--C:#8a63ff;--B:#00a58c;--river:#cfe2ec;--board:#121212;--amber:#ffb21a;
+  --disp:'Archivo',system-ui,sans-serif;--mono:'Martian Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--disp);font-size:17px;line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--K);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+
+/* ---------- bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:rgba(243,239,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.bar-in{display:flex;align-items:center;gap:12px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;font-weight:800;font-stretch:115%;letter-spacing:.02em}
+.tile{width:44px;height:44px;border-radius:11px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:21px;position:relative;flex:none}
+.tile::after{content:"";position:absolute;right:6px;bottom:6px;width:8px;height:8px;border-radius:50%;background:var(--K)}
+.nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;padding:0 12px;min-width:44px;justify-content:center;min-height:44px;display:flex;align-items:center;border-radius:10px}
+.nav a:hover{background:var(--paper2)}
+.nav a.hire{background:var(--ink);color:var(--paper);margin-left:6px}
+.nav a.hire:hover{background:var(--K)}
+.clock{font-family:var(--mono);font-size:12px;color:var(--ink2);white-space:nowrap}
+@media (max-width:899px){.clock,.nav .dk{display:none}}
+@media (max-width:520px){.logo span{display:none}.nav a{padding:0 10px;font-size:16px}.nav a.hire{margin-left:2px}}
+
+/* ---------- hero / ticket ---------- */
+.hero{padding:44px 0 30px}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:var(--card)}
+h1{font-size:clamp(44px,7.2vw,104px);line-height:.9;font-weight:900;font-stretch:75%;letter-spacing:-.01em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--K)}
+.role{font-size:clamp(20px,2.2vw,27px);font-weight:600;margin:16px 0 6px;font-stretch:100%}
+.lead{color:var(--ink2);max-width:560px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px;max-width:600px}
+.fact{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px}
+.fact b{display:block;font-size:22px;font-weight:900;font-stretch:80%;line-height:1.1}
+.fact span{font-size:14px;color:var(--ink2)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);font-weight:700;text-decoration:none;background:var(--card);transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn.pri:hover{background:var(--K);border-color:var(--K)}
+
+.ticket{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:22px;display:grid;grid-template-columns:150px 1fr;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(-1.5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.ticket.ok{transform:rotate(0deg) translateY(-6px)}
+.ticket .ph{position:relative;background:var(--ink)}
+.ticket .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.ticket .ph::after{content:"";position:absolute;right:-9px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 12px,var(--paper) 6px,transparent 7px) 0 0/18px 24px}
+.tk-b{padding:20px 22px 18px 26px;display:grid;gap:10px}
+.tk-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tk-top b{font-weight:900;font-stretch:120%;font-size:17px;letter-spacing:.04em}
+.fld small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.fld div{font-weight:700;font-size:17px;line-height:1.3}
+.bars{height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 9px,var(--ink) 9px 12px,transparent 12px 14px);opacity:.85;border-radius:3px}
+.stamp{position:absolute;right:18px;top:46%;transform:rotate(-14deg) scale(1.2);opacity:0;border:3px solid var(--K);color:var(--K);padding:6px 12px;border-radius:10px;font-family:var(--mono);font-weight:600;font-size:13px;text-align:center;pointer-events:none;background:rgba(255,253,248,.85);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.ticket.ok .stamp{opacity:1;transform:rotate(-14deg) scale(1)}
+.tap{margin-top:16px;width:100%;min-height:56px;border-radius:16px;background:var(--K);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:12px;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.tap:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.tap .nfc{width:22px;height:22px;border:3px solid #fff;border-radius:50%;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(45deg)}
+.tap.done{background:var(--B)}
+
+/* ---------- sections ---------- */
+section{padding:56px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(34px,4.6vw,60px);line-height:.95;font-weight:900;font-stretch:78%;text-transform:uppercase}
+.sh p{color:var(--ink2);max-width:520px}
+.lbl{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lbl .tile{width:30px;height:30px;font-size:15px;border-radius:8px}
+.lbl .tile::after{width:6px;height:6px;right:4px;bottom:4px}
+
+/* ---------- controls ---------- */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.lt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font-weight:700;font-size:15px}
+.lt:not(.ride)[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.lt .dot{width:14px;height:14px}
+.ride{background:var(--ink);color:var(--paper)}
+.ride[aria-pressed="true"]{background:var(--K);border-color:var(--K)}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:10px 12px;margin-bottom:14px}
+.route .q{font-weight:800;margin-right:4px}
+.rt{min-height:44px;padding:0 14px;border-radius:12px;background:var(--paper2);font-weight:600;font-size:15px}
+.rt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.itin{flex-basis:100%;font-size:15px;color:var(--ink2);min-height:0}
+.itin:empty{display:none}
+.itin b{color:var(--ink)}
+
+/* ---------- desktop map ---------- */
+.mapbox{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:24px;overflow:hidden}
+#map{display:block;width:100%;height:auto}
+#map .ln{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;transition:opacity .3s}
+#map .stn{cursor:pointer;transition:opacity .3s}
+#map .stn .hit{fill:transparent}
+#map .stn text{font-family:var(--disp);fill:var(--ink)}
+#map .stn .nm{font-weight:800;font-size:18px}
+#map .stn .sb{font-family:var(--mono);font-size:11px;fill:var(--mute);letter-spacing:.04em}
+#map .stn .mk{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+#map .stn:hover .mk,#map .stn.on .mk{transform:scale(1.3)}
+#map .stn.on .nm{fill:var(--K)}
+#map .stn:focus{outline:none}
+#map .stn:focus-visible .hit{stroke:var(--K);stroke-width:3;stroke-dasharray:4 3}
+#map .dim{opacity:.13}
+#map .off{opacity:0;pointer-events:none}
+.pulse{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.legend{position:absolute;left:18px;top:16px;display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;background:rgba(255,253,248,.9);padding:8px 12px;border-radius:12px;border:1.5px solid var(--paper2)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px}
+
+.panel{margin-top:14px;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:22px 24px;display:grid;grid-template-columns:1fr 280px;gap:24px;min-height:240px}
+.panel.noimg{grid-template-columns:1fr}
+.p-lines{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;color:#fff;font-weight:600}
+.p-name{font-size:clamp(28px,3vw,40px);font-weight:900;font-stretch:80%;line-height:1;text-transform:uppercase}
+.p-when{font-family:var(--mono);font-size:13px;color:var(--ink2);margin:8px 0 10px}
+.p-lead{font-size:18px;font-weight:600;margin-bottom:8px}
+.p-list{list-style:none;display:grid;gap:6px}
+.p-list li{padding-left:22px;position:relative}
+.p-list li::before{content:"";position:absolute;left:3px;top:.55em;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--K)}
+.p-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.p-act .btn{min-height:44px;font-size:15px;padding:0 16px}
+.p-img{border-radius:16px;overflow:hidden;border:2px solid var(--ink);align-self:start;aspect-ratio:4/5;background:var(--paper2)}
+.p-img img{width:100%;height:100%;object-fit:cover}
+.pnav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.pnav button{min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;background:var(--paper2)}
+
+/* ---------- strip map (tablet / mobile) ---------- */
+.strip{display:none;list-style:none;background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:10px 0;overflow:hidden}
+.st{position:relative;padding-left:104px}
+.st .seg{position:absolute;width:8px;border-radius:4px;top:0;bottom:0;margin-left:-4px;transition:opacity .3s}
+.st .seg.s{top:34px}.st .seg.e{bottom:auto;height:34px}
+.st .mk{position:absolute;top:34px;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--ink);z-index:2;transition:transform .2s}
+.st .mk.x{height:22px;border-radius:12px;border-color:var(--ink);transform:translate(0,-50%)}
+.st .hd{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:68px;text-align:left;padding:8px 16px 8px 0}
+.st .hd b{font-size:19px;font-weight:800;line-height:1.15}
+.st .hd small{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:3px}
+.st.on .hd b{color:var(--K)}
+.st.on .mk{transform:translate(-50%,-50%) scale(1.25)}
+.st.on .mk.x{transform:translate(0,-50%) scale(1.08)}
+.st .det{display:none;padding:2px 16px 20px 0}
+.st.on .det{display:block}
+.st .det .p-img{aspect-ratio:16/10;margin-top:12px;max-width:420px}
+.st.dim .hd,.st.dim .mk{opacity:.25}
+.st.off{display:none}
+.st .det .p-name{display:none}
+
+@media (max-width:899px){
+  .mapwrap,.panel{display:none}
+  .strip{display:block}
+}
+
+/* ---------- interchanges (projects) ---------- */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pj{background:var(--card);border:2px solid var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pj:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--ink)}
+.pj .im{aspect-ratio:16/10;overflow:hidden;border-bottom:2px solid var(--ink);position:relative;background:var(--paper2)}
+.pj .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pj:hover .im img{transform:scale(1.05)}
+.pj .badge{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+.pj .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pj h3{font-size:28px;font-weight:900;font-stretch:80%;line-height:1;text-transform:uppercase}
+.pj p{color:var(--ink2);font-size:16px}
+.pj .meta{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.pj .go{margin-top:auto;align-self:flex-start;min-height:44px}
+
+/* ---------- departures board ---------- */
+.dep{background:var(--board);color:#f5f1e6}
+.dep .sh h2{color:#fff}
+.dep .sh p{color:#bdb5a6}
+.board{border-radius:20px;border:3px solid #2b2b2b;background:#0b0b0b;padding:8px;box-shadow:inset 0 0 0 1px #000}
+.brow{display:grid;grid-template-columns:84px 190px 1fr 100px;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 14px;border-bottom:1px dashed #2c2c2c;min-height:60px}
+.brow:last-child{border-bottom:0}
+.bh{font-family:var(--mono);font-size:11px;color:#8d877a;text-transform:uppercase;letter-spacing:.1em;padding:6px 14px 10px;display:grid;grid-template-columns:84px 190px 1fr 100px;gap:14px}
+button.brow:hover{background:#171717}
+.fl{font-family:var(--mono);color:var(--amber);font-size:15px;letter-spacing:.04em;display:inline-flex;flex-wrap:wrap;gap:2px}
+.fl i{font-style:normal;display:inline-block;min-width:.72em;text-align:center;background:#1c1c1c;border-radius:3px;padding:1px 1px;box-shadow:inset 0 -1px 0 #000, inset 0 1px 0 #2a2a2a}
+.fl i.sp{background:transparent;box-shadow:none}
+.msg{font-size:18px;font-weight:600;color:#fff;line-height:1.3}
+.stt{font-family:var(--mono);font-size:12px;color:#0b0b0b;background:var(--amber);border-radius:6px;padding:4px 8px;justify-self:start}
+.bx{grid-column:2 / -1;display:none;color:#cfc8b9;font-size:16px;border-left:3px solid var(--amber);padding-left:12px}
+.brow[aria-expanded="true"] .bx{display:block}
+.brow[aria-expanded="true"]{background:#141414}
+.note{font-family:var(--mono);font-size:12px;color:#8d877a;margin-top:12px}
+@media (max-width:760px){
+  .bh{display:none}
+  .brow{grid-template-columns:1fr auto;gap:8px 12px}
+  .brow .tm{grid-column:1}
+  .brow .stt{grid-column:2;grid-row:1;justify-self:end}
+  .brow .dst{grid-column:1 / -1}
+  .brow .msg{grid-column:1 / -1}
+  .bx{grid-column:1 / -1}
+}
+
+/* ---------- videos ---------- */
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vd{text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vd .th{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.vd .th img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform .5s,opacity .3s}
+.vd:hover .th img{transform:scale(1.05);opacity:1}
+.vd .pb{position:absolute;inset:auto auto 10px 10px;width:44px;height:44px;border-radius:50%;background:var(--K);display:grid;place-items:center;border:2px solid var(--ink)}
+.vd .pb::after{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.vd .scr{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:11px;background:var(--ink);color:var(--amber);padding:3px 7px;border-radius:5px}
+.vd b{display:block;padding:12px 14px 14px;font-size:16px;line-height:1.3}
+.vd.feat{grid-column:span 2;grid-row:span 2}
+.vd.feat b{font-size:20px}
+@media (min-width:1061px){.vd:nth-child(7){grid-column:span 2}}
+
+/* ---------- passenger info ---------- */
+.info{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
+.ib{background:var(--card);border:2px solid var(--ink);border-radius:22px;padding:20px}
+.ib h3{font-size:22px;font-weight:900;font-stretch:85%;text-transform:uppercase;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:7px 12px;border-radius:10px;background:var(--paper2);font-size:15px;font-weight:600}
+.ib ul{list-style:none;display:grid;gap:8px}
+.ib li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--paper2);padding-bottom:6px}
+.ib li span:last-child{color:var(--ink2);text-align:right}
+.quote{font-size:21px;font-weight:700;line-height:1.3}
+.quote em{font-style:normal;background:linear-gradient(transparent 60%,rgba(255,95,31,.35) 60%)}
+
+/* ---------- terminus ---------- */
+.term{background:var(--K);color:#fff;border-top:2px solid var(--ink)}
+.term-g{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.term h2{font-size:clamp(46px,7vw,100px);font-weight:900;font-stretch:72%;line-height:.88;text-transform:uppercase}
+.term p{font-size:19px;max-width:520px;margin-top:14px}
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cities span{border:2px solid #fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px}
+.cbox{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:24px;padding:22px;display:grid;gap:10px;box-shadow:10px 10px 0 var(--ink)}
+.cbox a,.cbox button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:0 16px;border-radius:14px;background:var(--paper);font-weight:700;text-decoration:none;font-size:17px;text-align:left;word-break:break-word}
+.cbox a:hover,.cbox button:hover{background:var(--paper2)}
+.cbox .big{background:var(--ink);color:#fff}
+.cbox .big:hover{background:#2a2620}
+.cbox small{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+.cbox .big small{color:#bbb}
+footer{padding:26px 0 40px;font-size:15px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.86);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{width:min(980px,100%);background:#000;border:2px solid #333;border-radius:18px;overflow:hidden}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 16px;color:#fff;background:#151515}
+.mtop b{font-size:16px}
+.mx{width:44px;height:44px;border-radius:12px;background:#2a2a2a;color:#fff;font-size:22px;flex:none}
+.mframe{aspect-ratio:16/9;background:#000}
+.mframe iframe{width:100%;height:100%;border:0;display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:90;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1060px){
+  .hero-g{grid-template-columns:1fr;gap:36px}
+  .ticket{max-width:620px}
+  .proj{grid-template-columns:1fr 1fr}
+  .proj .pj:last-child{grid-column:span 2}
+  .vids{grid-template-columns:repeat(3,1fr)}
+  .vd.feat{grid-column:span 3;grid-row:auto}
+  .info{grid-template-columns:1fr 1fr}
+  .info .ib:first-child{grid-column:span 2}
+  .term-g{grid-template-columns:1fr}
+}
+@media (max-width:899px){
+  .mono,.fld small,.pl,.stt,.vd .scr,.note,.cbox small,.st .hd small,.p-when,.bh,.chip,.pj .meta{font-size:14px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding:28px 0 14px}
+  .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .facts{grid-template-columns:1fr}
+  .fact{padding:10px 14px;display:flex;align-items:baseline;gap:12px}
+  .fact b{font-size:20px;flex:none;min-width:96px}
+  .ticket{grid-template-columns:96px 1fr;box-shadow:6px 6px 0 var(--ink)}
+  .tk-b{padding:16px 16px 14px 20px}
+  .stamp{right:10px;top:40%}
+  .proj{grid-template-columns:1fr}
+  .proj .pj:last-child{grid-column:auto}
+  .vids{grid-template-columns:1fr 1fr}
+  .vd.feat{grid-column:span 2}
+  .info{grid-template-columns:1fr}
+  .info .ib:first-child{grid-column:auto}
+  .route .q{flex-basis:100%}
+  .fact span,.tag,.lt,.rt,.itin,.pj p,.vd b,.bx,.fl{font-size:16px}
+  section{padding:44px 0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="logo" href="#top" aria-label="The Karl Line, back to top"><i class="tile" aria-hidden="true">K</i><span>THE KARL LINE</span></a>
+    <span class="clock" id="clock" aria-label="Time in Paris">Paris</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#map-s">Map</a>
+      <a class="dk" href="#projects">Projects</a>
+      <a class="dk" href="#departures">Ads</a>
+      <a href="#videos">Videos</a>
+      <a href="../../cv.html?v=creative">CV</a>
+      <a class="hire" href="#terminus">Hire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <div class="kicker"><span class="chip"><i class="dot" style="background:var(--K)"></i>Network map · Dec 2026</span><span class="chip">Paris ⇄ the world</span></div>
+      <h1>Karl Hermann <em>Kenfack</em></h1>
+      <p class="role">Creative Strategist &amp; Product Marketing</p>
+      <p class="lead">Three years in B2B SaaS, now running digital &amp; content for a Parisian music brand, plus a video podcast and an AI product I build on the side. Every step is a station. Pick one, or ride the whole line.</p>
+      <div class="facts">
+        <div class="fact"><b>3 yrs</b><span>B2B SaaS: key accounts &amp; customer success</span></div>
+        <div class="fact"><b>Offstages</b><span>Digital &amp; Content Manager since Feb 2026</span></div>
+        <div class="fact"><b>~3.9K</b><span>on Instagram (Nov 2026) + a video podcast</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn pri" href="#map-s">See the map</a>
+        <a class="btn" href="../../cv.html?v=creative">Interactive CV</a>
+        <a class="btn" href="mailto:kenfackkarl@gmail.com">Email Karl</a>
+      </div>
+    </div>
+    <div>
+      <div class="ticket" id="ticket">
+        <div class="ph"><img src="../../media/pv-016.jpg" alt="Portrait of Karl Hermann Kenfack"></div>
+        <div class="tk-b">
+          <div class="tk-top"><b>KARL LINE · PASS</b><span class="mono">No. 2027-01</span></div>
+          <div class="fld"><small>Passenger</small><div>Karl Hermann Kenfack</div></div>
+          <div class="fld"><small>Route</small><div>Creative Strategy · Product Marketing</div></div>
+          <div class="fld"><small>Zones</small><div>Paris → New York · Canada · London · Australia · New Zealand</div></div>
+          <div class="fld"><small>Valid from</small><div>January 2027</div></div>
+          <div class="bars" aria-hidden="true"></div>
+        </div>
+        <div class="stamp" id="stamp" aria-hidden="true">VALIDATED<br><span id="stampd">—</span></div>
+      </div>
+      <button class="tap" id="tap" type="button"><i class="nfc" aria-hidden="true"></i><span id="taptx">Tap to validate &amp; board</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<section id="map-s" style="padding-top:30px">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="lbl"><i class="tile" aria-hidden="true">K</i><span class="mono">Network map</span></div><h2>Three lines,<br>one terminus.</h2></div>
+      <p>The Career Line is the job history. The Creator Line is the content I make. The Builder Line is what I build. They all end at the same station.</p>
+    </div>
+
+    <div class="ctrl" role="group" aria-label="Show or hide lines">
+      <button class="lt" data-line="K" aria-pressed="true"><i class="dot" style="background:var(--K)"></i>Career</button>
+      <button class="lt" data-line="C" aria-pressed="true"><i class="dot" style="background:var(--C)"></i>Creator</button>
+      <button class="lt" data-line="B" aria-pressed="true"><i class="dot" style="background:var(--B)"></i>Builder</button>
+      <button class="lt ride" id="ride" aria-pressed="false">▶ Ride the Career Line</button>
+    </div>
+
+    <div class="route" role="group" aria-label="Plan your route">
+      <span class="q">Plan your route: I need someone to…</span>
+      <button class="rt" data-r="launch" aria-pressed="false">launch a product</button>
+      <button class="rt" data-r="audience" aria-pressed="false">grow an audience</button>
+      <button class="rt" data-r="accounts" aria-pressed="false">keep key accounts happy</button>
+      <button class="rt" data-r="angle" aria-pressed="false">find a new angle</button>
+      <p class="itin" id="itin" aria-live="polite"></p>
+    </div>
+
+    <div class="mapwrap">
+      <div class="mapbox">
+        <svg id="map" viewBox="0 0 1200 610" role="group" aria-label="Metro map of Karl's career. Select a station for details."></svg>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--K)"></i>Career Line</span>
+          <span><i style="background:var(--C)"></i>Creator Line</span>
+          <span><i style="background:var(--B)"></i>Builder Line</span>
+        </div>
+      </div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+    <ul class="strip" id="strip" aria-label="Stations, in order"></ul>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="lbl"><i class="tile" aria-hidden="true">K</i><span class="mono">Major interchanges</span></div><h2>Three projects<br>worth the change.</h2></div>
+      <p>Where the lines cross: the work I would walk a recruiter through first.</p>
+    </div>
+    <div class="proj">
+      <article class="pj rv">
+        <div class="im"><img src="../../media/offstages-home.jpg" alt="Offstages website home page" loading="lazy"><div class="badge"><span class="pl" style="background:var(--K)">Career</span><span class="pl" style="background:var(--C)">Creator</span></div></div>
+        <div class="bd">
+          <span class="meta">Since Feb 2026 · Digital &amp; Content Manager</span>
+          <h3>Offstages</h3>
+          <p>A Parisian brand of immersive music listening sessions. I run the Squarespace site (SEO, UX), Shotgun ticketing, the newsletter and social, coordinate vendors and press, and worked on the launch of Nostalgia.16.</p>
+          <button class="btn go" data-goto="k6">See the station</button>
+        </div>
+      </article>
+      <article class="pj rv">
+        <div class="im"><img src="../../media/ypls-05-Dse9sMrk.jpg" alt="Your Private Little Spot episode thumbnail" loading="lazy"><div class="badge"><span class="pl" style="background:var(--C)">Creator</span></div></div>
+        <div class="bd">
+          <span class="meta">Video podcast · English · filmed on Osmo</span>
+          <h3>Your Private Little Spot</h3>
+          <p>A talk-format video podcast I make end to end: concepts, hooks, thumbnails and motion. It is where I test which opening line makes someone stay.</p>
+          <button class="btn go" data-goto="c3">See the station</button>
+        </div>
+      </article>
+      <article class="pj rv">
+        <div class="im"><img src="../../media/everhome-home.jpg" alt="Everhome dashboard home screen" loading="lazy"><div class="badge"><span class="pl" style="background:var(--B)">Builder</span></div></div>
+        <div class="bd">
+          <span class="meta">Personal product · built with Claude</span>
+          <h3>Everhome &amp; KIRA</h3>
+          <p>Everhome is my own product: 24 dashboards, a Career World and a 3D island. KIRA, an AI assistant, is the next build, in progress.</p>
+          <button class="btn go" data-goto="b1">See the station</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPARTURES ============ -->
+<section id="departures" class="dep">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="lbl"><i class="tile" aria-hidden="true" style="background:var(--amber);color:#111">K</i><span class="mono" style="color:#bdb5a6">Departures · spec ads</span></div><h2>Next ideas<br>leaving now.</h2></div>
+      <p>Ad lines I wrote to show how I think. Tap a departure to read the angle behind it.</p>
+    </div>
+    <div class="board" id="board">
+      <div class="bh" aria-hidden="true"><span>Time</span><span>Destination</span><span>Headline</span><span>Status</span></div>
+    </div>
+    <p class="note">Spec work: examples written by Karl, not client campaigns.</p>
+  </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section id="videos">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="lbl"><i class="tile" aria-hidden="true" style="background:var(--C)">K</i><span class="mono">Platform screens</span></div><h2>Now showing<br>on the platform.</h2></div>
+      <p>Episodes of Your Private Little Spot. Press play, the video opens right here.</p>
+    </div>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<!-- ============ PASSENGER INFO ============ -->
+<section id="info" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sh">
+      <div><div class="lbl"><i class="tile" aria-hidden="true" style="background:var(--B)">K</i><span class="mono">Passenger information</span></div><h2>How I travel.</h2></div>
+    </div>
+    <div class="info">
+      <div class="ib rv">
+        <h3>On board</h3>
+        <p class="quote">I generate a lot of ideas, I look for <em>the angle nobody has tried</em>, and I like to challenge a brief. I'm happy to hand the final polish to someone who loves it.</p>
+        <div class="tags" style="margin-top:16px">
+          <span class="tag">Creative concepts &amp; hooks</span><span class="tag">Product messaging</span><span class="tag">Onboarding &amp; training</span><span class="tag">Demos</span><span class="tag">Salesforce · HubSpot · API integrations</span><span class="tag">Upsell &amp; reactivation campaigns</span><span class="tag">SEO · Squarespace · UX</span><span class="tag">Shotgun ticketing</span><span class="tag">Newsletter</span><span class="tag">Canva · CapCut</span>
+        </div>
+      </div>
+      <div class="ib rv">
+        <h3>Languages</h3>
+        <ul><li><span>French</span><span>Native</span></li><li><span>English</span><span>Bilingual</span></li><li><span>Spanish</span><span>A2</span></li></ul>
+        <h3 style="margin-top:18px">Education</h3>
+        <ul><li><span>MSc · INSEEC Paris</span><span>2022</span></li><li><span>M1 · IAE Caen + Erasmus, Oulu (FI)</span><span>2021</span></li><li><span>BBA · ESLSCA</span><span>2020</span></li></ul>
+      </div>
+      <div class="ib rv">
+        <h3>Off-peak</h3>
+        <div class="tags"><span class="tag">🎧 Music</span><span class="tag">📺 Anime</span><span class="tag">🍳 Cooking</span><span class="tag">🏋️ Sport</span><span class="tag">✈️ Travel</span><span class="tag">💄 Makeup</span></div>
+        <h3 style="margin-top:18px">Status</h3>
+        <ul><li><span>Based in</span><span>Paris</span></li><li><span>Available</span><span>January 2027</span></li><li><span>Relocation</span><span>Open</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERMINUS ============ -->
+<section id="terminus" class="term">
+  <div class="wrap term-g">
+    <div>
+      <span class="mono">Terminus · all lines</span>
+      <h2>Next stop:<br>your team.</h2>
+      <p>Available from January 2027 for Creative Strategist and Product Marketing roles. Based in Paris, open to relocation.</p>
+      <div class="cities"><span>✈ New York</span><span>✈ Canada</span><span>✈ London</span><span>✈ Australia</span><span>✈ New Zealand</span></div>
+    </div>
+    <div class="cbox">
+      <button class="big" id="copy" type="button"><span>kenfackkarl@gmail.com<br><small>Tap to copy the email</small></span><span aria-hidden="true">⧉</span></button>
+      <a href="mailto:kenfackkarl@gmail.com?subject=Hello%20Karl"><span>Write an email</span><span aria-hidden="true">→</span></a>
+      <a href="tel:+33760734716"><span>+33 7 60 73 47 16</span><span aria-hidden="true">→</span></a>
+      <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+      <a href="../../cv.html?v=creative"><span>Interactive CV</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>THE KARL LINE · an original map, designed for Karl Hermann Kenfack · 2026</span>
+    <span><a href="../../">Main portfolio</a> · <a href="../../#mps">Other portfolios</a></span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox">
+    <div class="mtop"><b id="mtitle">Episode</b><button class="mx" id="mx" aria-label="Close video">×</button></div>
+    <div class="mframe" id="mframe"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COL = { K: 'var(--K)', C: 'var(--C)', B: 'var(--B)' };
+  const LNAME = { K: 'Career', C: 'Creator', B: 'Builder' };
+  const CV = '../../cv.html?v=creative';
+
+  /* ---------- data ---------- */
+  // x,y = desktop map; lp = label position (t/b), la = anchor
+  const S = [
+    { id:'k1', l:['K'], nm:'ESLSCA', sb:'BBA · 2020', x:80, y:430, lp:'b', la:'start',
+      when:'2020', lead:'Bachelor of Business Administration.', list:['BBA at ESLSCA, the first stop on the line.'] },
+    { id:'k2', l:['K'], nm:'Caen ⇄ Oulu', sb:'M1 · 2021', x:225, y:430, lp:'b',
+      when:'2021', lead:'Master 1 at IAE Caen, with an Erasmus exchange in Oulu, Finland.', list:['M1 at IAE Caen.','Erasmus in Oulu, Finland: first international connection.'] },
+    { id:'k3', l:['K'], nm:'INSEEC', sb:'MSc · 2022', x:365, y:430, lp:'b',
+      when:'2022 · Paris', lead:'MSc at INSEEC Paris.', list:['Master of Science, INSEEC Paris.'] },
+    { id:'k4', l:['K'], nm:'Ringover', sb:'2023–2025 · AXA account', x:545, y:300, lp:'b',
+      when:'May 2023 – Mar 2025 · B2B SaaS', lead:'Key Account / Customer Success, including the AXA account.',
+      list:['Onboarding, training sessions and product demos.','Integrations with Salesforce, HubSpot and APIs.','Reactivation and upsell campaigns.','Weekly feature requests sent back to the product team.'] },
+    { id:'k5', l:['K'], nm:'OnOff Business', sb:'2025–2026', x:705, y:300, lp:'b',
+      when:'2025 – 2026 · B2B SaaS', lead:'Customer Success.',
+      list:['Onboarding, training and demos for business customers.','Integrations and setup support.','Reactivation and upsell campaigns.','Weekly feature-request reporting to product.'] },
+    { id:'k6', l:['K','C'], nm:'Offstages', sb:'since Feb 2026', x:865, y:294, lp:'b', x6:true, img:'offstages-home.jpg',
+      when:'Since Feb 2026 · Digital & Content Manager', lead:'Digital and content for a Parisian brand of immersive music listening sessions.',
+      list:['Squarespace website: SEO and UX.','Shotgun ticketing.','Launch of Nostalgia.16.','Newsletter and social media (Canva, CapCut).','Coordinating vendors and press.'] },
+    { id:'k7', l:['K','C','B'], nm:'Next stop: your team', sb:'from Jan 2027', x:1085, y:300, lp:'t', term:true,
+      when:'From January 2027 · Paris or relocation', lead:'Creative Strategist or Product Marketing. Connections to New York, Canada, London, Australia and New Zealand.',
+      list:['Ideas first: I bring lots of angles and challenge the brief.','B2B SaaS background: I know what customers ask for, because I collected it every week.','Content hands: I write, film and edit my own formats.'],
+      act:[['Email Karl','mailto:kenfackkarl@gmail.com'],['Interactive CV',CV]] },
+    { id:'c1', l:['C'], nm:'@ka_ashk', sb:'~3.9K · Nov 2026', x:250, y:130, lp:'t', img:'pv-014.jpg',
+      when:'Instagram', lead:'My Instagram, around 3.9K followers (Nov 2026, the number moves).', list:['2 to 3 Reels a week.','Concept, filming and editing done by me.'],
+      act:[['Instagram','https://www.instagram.com/ka_ashk/']] },
+    { id:'c2', l:['C'], nm:'Celsius × Club', sb:'brand collab', x:440, y:130, lp:'t', img:'pv-024.jpg',
+      when:'Brand collaboration · France', lead:'A collaboration with Celsius in France through the Club app.', list:['Content made for a brand, with a brief to respect and a feed to keep mine.'] },
+    { id:'c3', l:['C'], nm:'Your Private Little Spot', sb:'video podcast', x:640, y:130, lp:'t', img:'ypls-80jbUTUrZl0.jpg',
+      when:'Video podcast · English', lead:'A talk-format podcast, filmed on Osmo.', list:['Concepts and episode angles.','Hooks: the first line decides who stays.','Thumbnails and motion.'],
+      act:[['Watch episodes','#videos']] },
+    { id:'b1', l:['B'], nm:'Everhome', sb:'built with Claude', x:660, y:520, lp:'b', img:'everhome-atlas.jpg',
+      when:'Personal product', lead:'My own product, built with Claude.', list:['24 dashboards.','A Career World.','A 3D island to explore.'] },
+    { id:'b2', l:['B'], nm:'KIRA', sb:'AI assistant · in progress', x:850, y:520, lp:'b', img:'kira-mark.jpg',
+      when:'In progress', lead:'An AI assistant I am building.', list:['The next stop on the Builder Line. Work in progress.'] }
+  ];
+  const byId = Object.fromEntries(S.map(s => [s.id, s]));
+  const ORDER = ['k1','k2','k3','k4','c1','c2','k5','c3','k6','b1','b2','k7'];
+  const KRIDE = ['k1','k2','k3','k4','k5','k6','k7'];
+  const PATHS = {
+    K: 'M80,430 H365 L495,300 H1085',
+    C: 'M250,130 H745 L853,238 V288 H1085',
+    B: 'M660,520 H985 L1085,420 V312'
+  };
+  const ROUTES = {
+    launch:   { st:['k4','k6','b1','k7'], t:'<b>4 stops, 2 changes.</b> Feature requests collected every week at Ringover → the Nostalgia.16 launch at Offstages → building and shipping Everhome → your launch.' },
+    audience: { st:['c1','c2','c3','k6','k7'], t:'<b>5 stops on the Creator Line.</b> Instagram Reels every week → a Celsius collab → a podcast built on hooks → Offstages newsletter and social → your audience.' },
+    accounts: { st:['k4','k5','k7'], t:'<b>3 stops, direct.</b> Key accounts including AXA at Ringover → customer success at OnOff Business → your customers.' },
+    angle:    { st:['c3','k6','b1','b2','k7'], t:'<b>5 stops, then the departures board.</b> Podcast hooks → Offstages campaigns → Everhome and KIRA as personal experiments → your brief. See the spec ads below.' }
+  };
+  const ADS = [
+    ['07:16','OFFSTAGES','Remember the song you had on repeat at 16? We\'ll play it back. Loud.','Angle: sell the memory, not the event. Everyone has a song from that age; the ad hands it back and makes the night feel personal.'],
+    ['12:47','B2B SAAS','That call you missed at 12:47? It was your biggest client.','Angle: turn a feature (call routing) into a fear of loss. The lunch-break gap is a moment every sales team recognises.'],
+    ['06:30','FITNESS','I almost didn\'t come today. Here\'s what got me out of bed.','Angle: a confession hook in creator voice. It feels like a Reel, not an ad, so people stay for the answer.'],
+    ['08:41','HEADPHONES','Your commute is 38 minutes. That\'s an album.','Angle: reframe dead time as a full listening session. Works on a metro platform screen, where the audience already has the time.'],
+    ['23:10','LANGUAGE APP','Your Erasmus friends still text in English. Reply in Spanish.','Angle: a real-life trigger instead of a promise of fluency. A small, social reason to open the app tonight.']
+  ];
+  const VIDS = [
+    ['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],
+    ['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],
+    ['80jbUTUrZl0','What If You Loved Yourself More?'],
+    ['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],
+    ['8wGVkqUk44I','The Dating Life and the Ghosting'],
+    ['jjfkGCbmPu0','This Isn\'t Really a Podcast Anymore'],
+    ['3PvwvOUFJMk','Storytime']
+  ];
+
+  /* ---------- clock ---------- */
+  const clock = $('#clock');
+  const fmtT = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Paris', hour:'2-digit', minute:'2-digit' });
+  const tick = () => { clock.textContent = 'PARIS ' + fmtT.format(new Date()); };
+  tick(); setInterval(tick, 15000);
+
+  /* ---------- ticket ---------- */
+  const ticket = $('#ticket'), tap = $('#tap');
+  tap.addEventListener('click', () => {
+    const d = new Date();
+    $('#stampd').textContent = new Intl.DateTimeFormat('en-GB', { day:'2-digit', month:'short', year:'numeric' }).format(d).toUpperCase();
+    ticket.classList.add('ok'); tap.classList.add('done');
+    $('#taptx').textContent = 'Validated. Doors opening…';
+    setTimeout(() => {
+      $('#map-s').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+      $('#taptx').textContent = 'Validated ✓ Enjoy the ride';
+    }, RM ? 0 : 650);
+  });
+
+  /* ---------- details renderer ---------- */
+  const detailHTML = (s, inStrip) => {
+    const lines = s.l.map(k => `<span class="pl" style="background:${COL[k]}">${LNAME[k]} Line</span>`).join('');
+    const acts = (s.act || []).map(([t, h]) => `<a class="btn" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`).join('');
+    const img = s.img ? `<div class="p-img"><img src="../../media/${s.img}" alt="" loading="lazy"></div>` : '';
+    const body = `<div><div class="p-lines">${lines}</div><div class="p-name">${s.nm}</div><div class="p-when">${s.when}</div><p class="p-lead">${s.lead}</p><ul class="p-list">${s.list.map(x => `<li>${x}</li>`).join('')}</ul>${acts ? `<div class="p-act">${acts}</div>` : ''}${inStrip ? img : ''}</div>`;
+    return inStrip ? body : body + img;
+  };
+
+  /* ---------- desktop SVG ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = $('#map');
+  const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+  // background
+  const defs = el('defs', {}, svg);
+  const pat = el('pattern', { id:'g', width:30, height:30, patternUnits:'userSpaceOnUse' }, defs);
+  el('circle', { cx:2, cy:2, r:1.3, fill:'#e3dccd' }, pat);
+  el('rect', { width:1200, height:610, fill:'url(#g)' }, svg);
+  el('path', { d:'M-10,250 C180,215 300,370 520,385 S830,470 1010,430 S1150,375 1210,395', fill:'none', stroke:'var(--river)', 'stroke-width':34, 'stroke-linecap':'round' }, svg);
+  const rt = el('text', { x:150, y:262, fill:'#8fb5c8', 'font-size':14, 'font-style':'italic', 'font-family':'Archivo', transform:'rotate(-8 150 262)' }, svg); rt.textContent = 'la Seine';
+  const lineEls = {};
+  ['B','C','K'].forEach(k => {
+    lineEls[k] = el('path', { d:PATHS[k], class:'ln', stroke:COL[k], 'data-line':k }, svg);
+  });
+  // international connections from terminus
+  const conn = el('g', { 'data-line':'K', class:'conn' }, svg);
+  el('path', { d:'M1108,300 C1150,300 1160,340 1190,360', fill:'none', stroke:'var(--ink)', 'stroke-width':2, 'stroke-dasharray':'3 6' }, conn);
+  el('path', { d:'M1108,300 C1150,300 1160,380 1190,410', fill:'none', stroke:'var(--ink)', 'stroke-width':2, 'stroke-dasharray':'3 6' }, conn);
+  const ct = el('text', { x:1190, y:440, 'text-anchor':'end', 'font-family':'Martian Mono', 'font-size':11, fill:'var(--mute)' }, conn); ct.textContent = '✈ NYC · CA · LDN';
+  const ct2 = el('text', { x:1190, y:460, 'text-anchor':'end', 'font-family':'Martian Mono', 'font-size':11, fill:'var(--mute)' }, conn); ct2.textContent = '✈ AU · NZ';
+  // train
+  const train = el('g', { id:'train', style:'display:none' }, svg);
+  el('rect', { x:-20, y:-10, width:40, height:20, rx:10, fill:'var(--ink)' }, train);
+  el('rect', { x:4, y:-5, width:10, height:10, rx:3, fill:'var(--amber)' }, train);
+  el('rect', { x:-12, y:-5, width:10, height:10, rx:3, fill:'#fff', opacity:.8 }, train);
+
+  const stEls = {};
+  const placeTrainLayer = () => svg.appendChild(train);
+  S.forEach(s => {
+    const g = el('g', { class:'stn', tabindex:0, role:'button', 'aria-label':`${s.nm}, ${s.sb}. ${s.l.map(k => LNAME[k]).join(' and ')} line`, 'data-id':s.id, 'data-lines':s.l.join('') }, svg);
+    el('circle', { class:'hit', cx:s.x, cy:s.y, r:26 }, g);
+    if (s.term) {
+      el('circle', { class:'pulse', cx:s.x, cy:s.y, r:24, fill:'none', stroke:'var(--K)', 'stroke-width':3 }, g);
+      el('rect', { class:'mk', x:s.x - 18, y:s.y - 30, width:36, height:56, rx:18, fill:'#fff', stroke:'var(--ink)', 'stroke-width':5 }, g);
+    } else if (s.x6) {
+      el('rect', { class:'mk', x:s.x - 13, y:s.y - 22, width:26, height:44, rx:13, fill:'#fff', stroke:'var(--ink)', 'stroke-width':5 }, g);
+    } else {
+      el('circle', { class:'mk', cx:s.x, cy:s.y, r:10, fill:'#fff', stroke:COL[s.l[0]], 'stroke-width':6 }, g);
+    }
+    const anc = s.la || 'middle', lx = s.la === 'start' ? s.x - 16 : s.x;
+    const ny = s.lp === 't' ? s.y - (s.term ? 58 : 40) : s.y + (s.x6 ? 52 : 40);
+    const sy = s.lp === 't' ? ny - 22 : ny + 19;
+    const n = el('text', { class:'nm', x:lx, y:s.lp === 't' ? ny + 0 : ny, 'text-anchor':anc }, g); n.textContent = s.nm;
+    const b = el('text', { class:'sb', x:lx, y:s.lp === 't' ? ny + 19 : sy, 'text-anchor':anc }, g); b.textContent = s.sb.toUpperCase();
+    if (s.lp === 't') { n.setAttribute('y', ny - 18); b.setAttribute('y', ny + 2); }
+    g.addEventListener('click', () => select(s.id, true));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(s.id, true); } });
+    stEls[s.id] = g;
+  });
+
+  placeTrainLayer();
+  /* ---------- strip (tablet / mobile) ---------- */
+  const strip = $('#strip');
+  const TX = { K:30, C:56, B:82 };
+  const span = {};
+  ['K','C','B'].forEach(k => { const idx = ORDER.map((id, i) => byId[id].l.includes(k) ? i : -1).filter(i => i >= 0); span[k] = [Math.min(...idx), Math.max(...idx)]; });
+  const rowEls = {};
+  ORDER.forEach((id, i) => {
+    const s = byId[id];
+    const li = document.createElement('li');
+    li.className = 'st'; li.dataset.id = id; li.dataset.lines = s.l.join('');
+    let segs = '';
+    ['K','C','B'].forEach(k => {
+      const [a, z] = span[k]; if (i < a || i > z) return;
+      const cls = i === a ? ' s' : i === z ? ' e' : '';
+      segs += `<i class="seg${cls}" data-line="${k}" style="left:${TX[k]}px;background:${COL[k]}"></i>`;
+    });
+    let mk;
+    if (s.l.length > 1) {
+      const xs = s.l.map(k => TX[k]); const lo = Math.min(...xs) - 13, w = Math.max(...xs) - Math.min(...xs) + 26;
+      mk = `<i class="mk x" style="left:${lo}px;width:${w}px"></i>`;
+    } else mk = `<i class="mk" style="left:${TX[s.l[0]]}px;border-color:${COL[s.l[0]]}"></i>`;
+    li.innerHTML = `${segs}${mk}<button class="hd" aria-expanded="false"><b>${s.nm}</b><small>${s.sb.toUpperCase()}</small></button><div class="det">${detailHTML(s, true)}</div>`;
+    li.querySelector('.hd').addEventListener('click', () => { li.classList.contains('on') ? select(null) : select(id, true); });
+    strip.appendChild(li); rowEls[id] = li;
+  });
+  // fix absolute offsets: segments are relative to li (padding-left 104)
+  strip.querySelectorAll('.seg,.mk').forEach(e => { e.style.position = 'absolute'; });
+
+  /* ---------- selection ---------- */
+  const panel = $('#panel');
+  let cur = null;
+  const isStrip = () => innerWidth < 900;
+  function select(id, user) {
+    cur = id;
+    S.forEach(s => {
+      stEls[s.id].classList.toggle('on', s.id === id);
+      const r = rowEls[s.id]; r.classList.toggle('on', s.id === id); r.querySelector('.hd').setAttribute('aria-expanded', s.id === id);
+    });
+    if (!id) return;
+    const s = byId[id];
+    panel.classList.toggle('noimg', !s.img);
+    panel.innerHTML = detailHTML(s, false) + `<div class="pnav" style="grid-column:1/-1"><button data-step="-1">← Previous station</button><button data-step="1">Next station →</button></div>`;
+    if (user && isStrip()) {
+      const r = rowEls[id];
+      requestAnimationFrame(() => {
+        const top = r.getBoundingClientRect().top + scrollY - 76;
+        if (Math.abs(r.getBoundingClientRect().top - 76) > 40) scrollTo({ top, behavior: RM ? 'auto' : 'smooth' });
+      });
+    }
+  }
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('[data-step]'); if (!b) return;
+    const vis = ORDER.filter(id => !rowEls[id].classList.contains('off'));
+    let i = vis.indexOf(cur); i = (i + (+b.dataset.step) + vis.length) % vis.length; select(vis[i]);
+  });
+  select('k6');
+
+  /* ---------- line toggles ---------- */
+  const shown = { K:true, C:true, B:true };
+  function applyVis() {
+    ['K','C','B'].forEach(k => {
+      lineEls[k].classList.toggle('off', !shown[k]);
+      $$(`.seg[data-line="${k}"]`).forEach(e => e.style.opacity = shown[k] ? 1 : .08);
+    });
+    conn.classList.toggle('off', !shown.K);
+    S.forEach(s => {
+      const vis = s.l.some(k => shown[k]);
+      stEls[s.id].classList.toggle('off', !vis);
+      rowEls[s.id].classList.toggle('off', !vis);
+    });
+  }
+  $$('.lt[data-line]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.line;
+    if (shown[k] && Object.values(shown).filter(Boolean).length === 1) return toast('Keep at least one line on the map');
+    shown[k] = !shown[k]; b.setAttribute('aria-pressed', shown[k]); clearRoute(); applyVis();
+  }));
+
+  /* ---------- route planner ---------- */
+  const itin = $('#itin');
+  function clearRoute() {
+    $$('.rt').forEach(x => x.setAttribute('aria-pressed', 'false')); itin.innerHTML = '';
+    S.forEach(s => { stEls[s.id].classList.remove('dim'); rowEls[s.id].classList.remove('dim'); });
+    Object.values(lineEls).forEach(l => l.classList.remove('dim'));
+  }
+  $$('.rt').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    clearRoute(); if (on) return;
+    if (!shown.K || !shown.C || !shown.B) { ['K','C','B'].forEach(k => shown[k] = true); $$('.lt[data-line]').forEach(x => x.setAttribute('aria-pressed', 'true')); applyVis(); }
+    const r = ROUTES[b.dataset.r]; b.setAttribute('aria-pressed', 'true'); itin.innerHTML = r.t;
+    const used = new Set(r.st.flatMap(id => byId[id].l));
+    S.forEach(s => { const d = !r.st.includes(s.id); stEls[s.id].classList.toggle('dim', d); rowEls[s.id].classList.toggle('dim', d); });
+    Object.entries(lineEls).forEach(([k, l]) => l.classList.toggle('dim', !used.has(k)));
+    select(r.st[0]);
+  }));
+
+  /* ---------- ride the line ---------- */
+  const rideBtn = $('#ride');
+  const kPath = lineEls.K, kLen = kPath.getTotalLength();
+  const stopLen = {};
+  KRIDE.forEach(id => {
+    const s = byId[id]; let best = 0, bd = 1e9;
+    for (let L = 0; L <= kLen; L += 2) { const p = kPath.getPointAtLength(L); const d = (p.x - s.x) ** 2 + (p.y - s.y) ** 2; if (d < bd) { bd = d; best = L; } }
+    stopLen[id] = best;
+  });
+  let riding = false, rideTimer = null, raf = null;
+  const placeTrain = L => {
+    const p = kPath.getPointAtLength(L), q = kPath.getPointAtLength(Math.min(kLen, L + 1));
+    const a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+    train.setAttribute('transform', `translate(${p.x},${p.y - 0}) rotate(${a})`);
+  };
+  function stopRide() {
+    riding = false; clearTimeout(rideTimer); cancelAnimationFrame(raf);
+    rideBtn.setAttribute('aria-pressed', 'false'); rideBtn.textContent = '▶ Ride the Career Line';
+  }
+  function rideTo(i) {
+    if (!riding) return;
+    if (i >= KRIDE.length) { stopRide(); toast('Terminus: your team. All change!'); return; }
+    const id = KRIDE[i];
+    const from = i === 0 ? stopLen[id] : stopLen[KRIDE[i - 1]], to = stopLen[id];
+    const dur = RM || i === 0 ? 0 : 1100, t0 = performance.now();
+    const step = now => {
+      if (!riding) return;
+      const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      placeTrain(from + (to - from) * e);
+      if (k < 1) raf = requestAnimationFrame(step);
+      else { select(id, isStrip()); rideTimer = setTimeout(() => rideTo(i + 1), 2300); }
+    };
+    raf = requestAnimationFrame(step);
+  }
+  rideBtn.addEventListener('click', () => {
+    if (riding) return stopRide();
+    clearRoute();
+    if (!shown.K) { shown.K = true; $('.lt[data-line="K"]').setAttribute('aria-pressed', 'true'); applyVis(); }
+    riding = true; rideBtn.setAttribute('aria-pressed', 'true'); rideBtn.textContent = '■ Stop the train';
+    train.style.display = ''; rideTo(0);
+  });
+
+  /* ---------- project buttons ---------- */
+  $$('[data-goto]').forEach(b => b.addEventListener('click', () => {
+    stopRide(); clearRoute();
+    const id = b.dataset.goto;
+    const s = byId[id]; if (!s.l.some(k => shown[k])) { ['K','C','B'].forEach(k => shown[k] = true); $$('.lt[data-line]').forEach(x => x.setAttribute('aria-pressed', 'true')); applyVis(); }
+    select(id);
+    const target = isStrip() ? rowEls[id] : $('#map-s');
+    scrollTo({ top: target.getBoundingClientRect().top + scrollY - 76, behavior: RM ? 'auto' : 'smooth' });
+  }));
+
+  /* ---------- departures board ---------- */
+  const board = $('#board');
+  const flapHTML = (txt) => [...txt].map(c => c === ' ' ? '<i class="sp"> </i>' : `<i>${c}</i>`).join('');
+  ADS.forEach(([tm, dst, msg, why], i) => {
+    const b = document.createElement('button');
+    b.className = 'brow'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = `<span class="fl tm" data-t="${tm}">${flapHTML(tm)}</span><span class="fl dst" data-t="${dst}">${flapHTML(dst)}</span><span class="msg">“${msg}”</span><span class="stt">SPEC</span><span class="bx">${why}</span>`;
+    b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', !o); });
+    board.appendChild(b);
+  });
+  const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:';
+  function flapIn() {
+    if (RM) return;
+    $$('.fl', board).forEach((f, fi) => {
+      [...f.children].forEach((c, ci) => {
+        const real = c.textContent; if (real === ' ') return;
+        let n = 6 + ci + (fi % 3) * 2;
+        const iv = setInterval(() => { if (--n <= 0) { c.textContent = real; clearInterval(iv); } else c.textContent = CH[(Math.random() * CH.length) | 0]; }, 55);
+      });
+    });
+  }
+  let flapped = false;
+
+  /* ---------- videos ---------- */
+  const vids = $('#vids');
+  VIDS.forEach(([id, t], i) => {
+    const b = document.createElement('button');
+    b.className = 'vd rv' + (i === 0 ? ' feat' : '');
+    b.innerHTML = `<span class="th"><img src="../../media/ypls-${id}.jpg" alt="" loading="lazy"><span class="pb" aria-hidden="true"></span><span class="scr">SCREEN ${String(i + 1).padStart(2, '0')}</span></span><b>${t}</b>`;
+    b.setAttribute('aria-label', 'Play: ' + t);
+    b.addEventListener('click', () => openVid(id, t, b));
+    vids.appendChild(b);
+  });
+  const modal = $('#modal'), mframe = $('#mframe');
+  let lastFocus = null;
+  function openVid(id, t, from) {
+    stopRide(); lastFocus = from;
+    $('#mtitle').textContent = t;
+    mframe.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${t.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    modal.classList.add('open'); $('#mx').focus();
+  }
+  function closeVid() { modal.classList.remove('open'); mframe.innerHTML = ''; if (lastFocus) lastFocus.focus(); }
+  $('#mx').addEventListener('click', closeVid);
+  modal.addEventListener('click', e => { if (e.target === modal) closeVid(); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeVid();
+    if (modal.classList.contains('open') || isStrip()) return;
+    if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    const r = $('#map-s').getBoundingClientRect();
+    if (r.top > innerHeight * .6 || r.bottom < innerHeight * .3) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const vis = ORDER.filter(id => !rowEls[id].classList.contains('off'));
+      let i = vis.indexOf(cur); i = (i + (e.key === 'ArrowRight' ? 1 : -1) + vis.length) % vis.length; select(vis[i]);
+    }
+  });
+
+  /* ---------- copy email ---------- */
+  const toastEl = $('#toast'); let tt;
+  function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2200); }
+  $('#copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('kenfackkarl@gmail.com'); toast('Email copied ✓'); }
+    catch (e) { location.href = 'mailto:kenfackkarl@gmail.com'; }
+  });
+
+  /* ---------- reveal ---------- */
+  if ('IntersectionObserver' in window && !RM) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      if (en.target === board) { if (!flapped) { flapped = true; flapIn(); } }
+      else en.target.classList.add('in');
+      io.unobserve(en.target);
+    }), { threshold: .12 });
+    $$('.rv').forEach(e => io.observe(e)); io.observe(board);
+  } else $$('.rv').forEach(e => e.classList.add('in'));
+
+  addEventListener('resize', () => { if (riding && isStrip()) stopRide(); });
+})();
+</script>
+</body>
+</html>
