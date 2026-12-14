@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KARL SUPPLY — Drop 01</title>
+<meta name="description" content="Karl Hermann Kenfack — Creative Strategist / Product Marketing. A parody concept store: every project is a product, the podcast is the campaign, spec ads are gift cards and checkout is an interview request. Paris, open to relocation, available from January.">
+<meta property="og:title" content="KARL SUPPLY — Drop 01">
+<meta property="og:description" content="Add Karl to cart. A parody concept store for a Creative Strategist / Product Marketer — Paris → anywhere, available from January.">
+<meta property="og:image" content="../../media/pv-051.jpg">
+<meta name="theme-color" content="#f2efe8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2efe8;--paper2:#e8e4da;--card:#fbfaf6;--ink:#141414;--mute:#4d4a44;--dim:#77736a;--line:#d6d1c5;
+  --red:#d8321f;--red2:#b4220f;--hi:#ffe14d;
+  --sans:'Archivo',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --hdr:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 60px);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:12px 16px;z-index:200}
+.skip:focus{top:12px}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+.mono{font-family:var(--mono)}
+.kick{font:600 13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.kick b{color:var(--red);font-weight:600}
+h2{font:900 clamp(40px,7vw,96px)/.9 var(--sans);font-stretch:68%;text-transform:uppercase;letter-spacing:-.01em;margin:10px 0 14px}
+h2 em,h1 em{font:italic 400 1.02em/1 var(--serif);text-transform:none;letter-spacing:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:1.5px solid var(--ink);background:transparent;font:700 15px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s,transform .15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:scale(.98)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2);border-color:var(--red2)}
+section{padding:clamp(64px,9vw,120px) 0;border-top:1.5px solid var(--ink)}
+
+/* announcement */
+.ann{background:var(--ink);color:var(--paper);font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;overflow:hidden;height:36px;display:flex;align-items:center;position:relative;z-index:61}
+.ann .tr{display:flex;gap:48px;white-space:nowrap;animation:mq 38s linear infinite;padding-left:20px}
+.ann .tr span::before{content:"✦";color:var(--hi);margin-right:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* header */
+header.hdr{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid var(--ink)}
+.hrow{height:var(--hdr);display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;min-height:44px;font:900 26px/1 var(--sans);font-stretch:125%;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo sup{font:600 11px var(--mono);letter-spacing:.1em;margin-left:4px;vertical-align:super}
+.hnav{display:flex;gap:4px;margin-left:auto}
+.hnav a{font:600 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center}
+.hnav a:hover{color:var(--red)}
+.hact{display:flex;gap:8px;align-items:center}
+.hact .lk{font:600 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border:1.5px solid var(--ink)}
+.hact .lk:hover{background:var(--ink);color:var(--paper)}
+.cartb{position:relative;min-width:48px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;background:var(--ink);color:var(--paper);font:700 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.cartb .n{background:var(--hi);color:var(--ink);min-width:24px;height:24px;border-radius:12px;display:grid;place-items:center;font:700 13px var(--mono);padding:0 6px}
+.cartb.bump .n{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.5) rotate(-8deg)}}
+.cats{display:none}
+
+/* hero */
+.hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px);border-top:0}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"m t" "m r" "m .";grid-template-rows:auto auto 1fr;column-gap:clamp(24px,4vw,60px);align-items:start}
+.hmedia{grid-area:m;position:sticky;top:calc(var(--hdr) + 20px)}.htitle{grid-area:t}.hrest{grid-area:r}
+.pdp-img{position:relative;background:var(--paper2);aspect-ratio:4/5;overflow:hidden}
+.pdp-img img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.pdp-img .tag{position:absolute;left:16px;top:16px;background:var(--red);color:#fff;font:700 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px}
+.pdp-img .stk{position:absolute;right:16px;bottom:16px;width:122px;height:122px;border-radius:50%;background:var(--hi);display:grid;place-items:center;text-align:center;font:800 15px/1.05 var(--sans);font-stretch:75%;text-transform:uppercase;transform:rotate(-12deg);box-shadow:0 6px 0 var(--ink);border:1.5px solid var(--ink);padding:10px}
+.pdp-img .stk b{display:block;font:900 30px/1 var(--sans);font-stretch:62%}
+.thumbs{display:flex;gap:8px;margin-top:10px}
+.thumbs button{width:64px;height:80px;border:1.5px solid transparent;padding:0;overflow:hidden;background:var(--paper2)}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.crumbs{font:500 13px var(--mono);color:var(--dim);letter-spacing:.04em;margin-bottom:14px}
+h1{font:900 clamp(48px,7.4vw,112px)/.86 var(--sans);font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
+.sub{margin-top:14px;font-size:clamp(18px,1.6vw,21px);color:var(--mute)}
+.sub strong{color:var(--ink)}
+.price{display:flex;align-items:baseline;gap:14px;margin:22px 0 4px;flex-wrap:wrap}
+.price b{font:800 28px/1 var(--sans);font-stretch:80%}
+.price s{color:var(--dim);font-size:17px}
+.price small{font:600 13px var(--mono);color:var(--red);letter-spacing:.06em;text-transform:uppercase}
+.opt{margin-top:22px}
+.opt .ol{font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.opt .ol span{color:var(--ink)}
+.fits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fits button{min-height:52px;border:1.5px solid var(--line);background:var(--card);font:700 15px/1.15 var(--sans);padding:8px 10px;transition:border-color .2s,background .2s}
+.fits button:hover{border-color:var(--ink)}
+.fits button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.ships{display:flex;flex-wrap:wrap;gap:8px}
+.ships button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:var(--card);font:600 15px var(--sans)}
+.ships button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.why{margin-top:18px;background:var(--card);border:1.5px solid var(--line);padding:16px 18px}
+.why h4{font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.why ul{list-style:none;display:grid;gap:6px}
+.why li{padding-left:22px;position:relative}
+.why li::before{content:"→";position:absolute;left:0;color:var(--red)}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.ctas .btn{width:100%}
+.stock{margin-top:14px;font:500 14px var(--mono);color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stock i{width:10px;height:10px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 4px #1f9d5530;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #1f9d5510}}
+.acc{margin-top:20px;border-top:1.5px solid var(--ink)}
+.acc details{border-bottom:1.5px solid var(--line)}
+.acc summary{list-style:none;min-height:54px;display:flex;align-items:center;justify-content:space-between;font:700 15px var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:400 26px var(--sans);transition:transform .25s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc .ab{padding:0 0 18px;color:var(--mute)}
+.acc .ab dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.acc .ab dt{font:600 13px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+
+/* receipt (30-second read) */
+.rcpt-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.rcpt{background:#fff;font:15px/1.5 var(--mono);padding:26px 24px 30px;max-width:420px;width:100%;margin:0 auto 14px;box-shadow:0 18px 40px #0002;position:relative;transform:rotate(-1.2deg)}
+.rcpt::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/16px 12px repeat-x,linear-gradient(225deg,#fff 50%,transparent 50%) 8px 0/16px 12px repeat-x}
+.rcpt h3{text-align:center;font:900 26px/1 var(--sans);font-stretch:125%;letter-spacing:-.02em}
+.rcpt .c{text-align:center;color:var(--dim);font-size:13px;margin:6px 0 14px}
+.rcpt hr{border:0;border-top:1.5px dashed #999;margin:12px 0}
+.rcpt .ln{display:flex;justify-content:space-between;gap:12px}
+.rcpt .ln span:last-child{text-align:right}
+.rcpt .tot{font-weight:600;font-size:17px}
+.rcpt .bc{height:46px;margin-top:16px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 7px,#fff 7px 8px,#111 8px 9px,#fff 9px 12px)}
+.rcpt a{text-decoration:underline;display:inline-block;padding:11px 0;margin:-11px 0}
+
+/* shop grid */
+.shead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+.filt button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);font:700 14px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
+.prod{background:transparent;text-align:left;display:flex;flex-direction:column;gap:10px;transition:opacity .3s}
+.prod.dim{opacity:.32}
+.prod .im{position:relative;aspect-ratio:4/5;background:var(--paper2);overflow:hidden;border:1.5px solid transparent}
+.prod .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s,transform .6s}
+.prod .im img.b{opacity:0}
+.prod:hover .im img.b,.prod:focus-visible .im img.b{opacity:1}
+.prod:hover .im img{transform:scale(1.03)}
+.prod .im img.contain{object-fit:contain;padding:12%;background:#0d0d1a}
+.prod .im img.wide{object-fit:cover;object-position:left top}
+.prod .badge{position:absolute;left:10px;top:10px;z-index:2;background:var(--ink);color:var(--paper);font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px}
+.prod .badge.r{background:var(--red)}
+.prod .badge.y{background:var(--hi);color:var(--ink)}
+.prod .qv{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:var(--paper);border:1.5px solid var(--ink);min-height:44px;display:flex;align-items:center;justify-content:center;font:700 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;transform:translateY(130%);transition:transform .3s}
+.prod:hover .qv,.prod:focus-visible .qv{transform:none}
+.prod .pn{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prod .pn b{font:800 19px/1.15 var(--sans);font-stretch:85%}
+.prod .pn span{font:600 14px var(--mono);white-space:nowrap}
+.prod .pd{color:var(--mute);font-size:16px;line-height:1.4}
+.prod .sw{display:flex;gap:6px}
+.prod .sw i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:#14141466;z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--paper);z-index:100;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;border-left:1.5px solid var(--ink)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 22px;border-bottom:1.5px solid var(--ink);min-height:64px;gap:12px}
+.dh .kick{color:var(--ink)}
+.x{width:48px;height:48px;display:grid;place-items:center;font-size:28px;line-height:1}
+.x:hover{color:var(--red)}
+.db{overflow-y:auto;padding:22px;flex:1;overscroll-behavior:contain}
+.df{padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1.5px solid var(--ink);display:grid;gap:10px;background:var(--paper)}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px 18px;padding:0 22px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{scroll-snap-align:start;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper2)}
+.gal img.tall{aspect-ratio:4/5}
+.gal img.contain{object-fit:contain;background:#0d0d1a;padding:14%}
+.db h3{font:900 clamp(34px,5vw,46px)/.92 var(--sans);font-stretch:66%;text-transform:uppercase}
+.db .meta{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:10px 0 12px}
+.db p{color:var(--mute);margin-bottom:14px}
+.db h5{font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin:18px 0 8px}
+.db ul{list-style:none;display:grid;gap:7px}
+.db li{padding-left:22px;position:relative;color:var(--mute)}
+.db li::before{content:"✓";position:absolute;left:0;color:var(--ink);font-weight:700}
+.db .note{font:500 14px/1.5 var(--mono);background:var(--card);border:1.5px dashed var(--line);padding:12px 14px;margin-top:16px;color:var(--mute)}
+.db .lnk{display:inline-flex;min-height:44px;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* cart */
+.ci{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--line)}
+.ci img{width:72px;height:88px;object-fit:cover;background:var(--paper2)}
+.ci b{display:block;font:800 17px/1.2 var(--sans);font-stretch:85%}
+.ci small{color:var(--dim);font:500 13px var(--mono)}
+.ci .rm{min-width:44px;min-height:44px;font:600 13px var(--mono);text-decoration:underline}
+.empty{padding:30px 0;color:var(--mute)}
+.form{display:grid;gap:12px;margin-top:18px}
+.form label{display:grid;gap:6px;font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.form input,.form select{min-height:50px;border:1.5px solid var(--ink);background:#fff;padding:0 14px;font:16px var(--sans);text-transform:none;letter-spacing:0;border-radius:0}
+.sum{display:flex;justify-content:space-between;font:700 16px var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.toast{position:fixed;left:50%;top:calc(var(--hdr) + 46px);transform:translate(-50%,-20px);background:var(--ink);color:var(--paper);padding:14px 18px;font:600 15px var(--sans);z-index:120;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.drawer.on~.toast{top:76px}
+
+/* lookbook */
+.lb{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,31%,400px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.look{scroll-snap-align:start;position:relative;aspect-ratio:3/4;background:var(--paper2);overflow:hidden}
+.look img{width:100%;height:100%;object-fit:cover}
+.look figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,#000a);color:#fff;font:600 14px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.hs{position:absolute;width:44px;height:44px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2}
+.hs::before{content:"";width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--red);box-shadow:0 0 0 0 #fff8;animation:hs 2.2s infinite}
+@keyframes hs{60%{box-shadow:0 0 0 12px #fff0}}
+.hs .tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%) scale(.9);background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);padding:9px 11px;font:600 14px/1.35 var(--sans);width:max-content;max-width:210px;text-align:left;opacity:0;pointer-events:none;transition:.2s}
+.hs.r .tip{left:auto;right:-10px;transform:scale(.9)}
+.hs.l .tip{left:-10px;transform:scale(.9)}
+.hs[aria-expanded=true] .tip{opacity:1;transform:translateX(-50%) scale(1)}
+.hs.r[aria-expanded=true] .tip,.hs.l[aria-expanded=true] .tip{transform:scale(1)}
+.lbnav{display:flex;gap:8px}
+.lbnav button{width:52px;height:52px;border:1.5px solid var(--ink);font-size:22px}
+.lbnav button:hover{background:var(--ink);color:var(--paper)}
+
+/* campaign */
+.camp{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(16px,3vw,32px);align-items:start}
+.screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.screen img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.play span{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:30px;padding-left:6px;transition:transform .2s}
+.play:hover span{transform:scale(1.08)}
+.screen .on-air{position:absolute;left:14px;top:14px;background:var(--paper);color:var(--ink);font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;pointer-events:none}
+.ctitle{margin-top:14px;font:800 clamp(22px,2.4vw,30px)/1.1 var(--sans);font-stretch:85%}
+.eps{display:grid;gap:8px;max-height:520px;overflow-y:auto;padding-right:4px}
+.ep{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;text-align:left;padding:6px;border:1.5px solid transparent;min-height:68px}
+.ep:hover{border-color:var(--line);background:var(--card)}
+.ep[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.ep img{width:110px;aspect-ratio:16/9;object-fit:cover}
+.ep b{font:700 16px/1.25 var(--sans)}
+.ep small{display:block;font:500 12px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.role{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.role div{border-top:1.5px solid var(--ink);padding-top:10px}
+.role b{display:block;font:800 17px var(--sans);font-stretch:85%}
+.role span{color:var(--mute);font-size:15px}
+
+/* gift cards (spec ads) */
+.gc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px;margin-top:10px}
+.gift{perspective:1200px;aspect-ratio:1.5;text-align:left;width:100%}
+.gift .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.gift[aria-pressed=true] .in{transform:rotateY(180deg)}
+.gift .f,.gift .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.gift .f{background:var(--c,#141414);color:#fff}
+.gift .f::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:26px solid #ffffff1c}
+.gift .f .cat{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.gift .f b{font:900 30px/.95 var(--sans);font-stretch:70%;text-transform:uppercase;max-width:80%}
+.gift .f small{font:600 13px var(--mono);display:flex;justify-content:space-between;opacity:.9}
+.gift .bk{background:var(--card);border:1.5px solid var(--ink);transform:rotateY(180deg)}
+.gift .bk q{font:italic 400 clamp(21px,1.9vw,25px)/1.15 var(--serif);quotes:"“" "”"}
+.gift .bk small{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.spec-note{margin-top:18px;font:500 14px var(--mono);color:var(--dim)}
+
+/* size guide / care label */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:left;padding:12px 10px;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tbl th{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;width:34%}
+.care{background:#fff;border:1.5px solid var(--ink);padding:24px;font:15px/1.6 var(--mono);position:relative}
+.care::before{content:"";position:absolute;left:50%;top:-14px;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);transform:translateX(-50%)}
+.care h4{font:900 22px var(--sans);font-stretch:110%;text-align:center;margin:6px 0 4px}
+.care .ic{display:flex;justify-content:center;gap:16px;font-size:22px;margin:10px 0 14px}
+.care ul{list-style:none;display:grid;gap:8px}
+.care li::before{content:"▸ ";color:var(--red)}
+.finder{margin-top:26px;border:1.5px solid var(--ink);background:var(--card);padding:20px}
+.finder h4{font:800 20px var(--sans);font-stretch:85%;margin-bottom:12px}
+.qs{display:grid;gap:12px}
+.qs fieldset{border:0}
+.qs legend{font-weight:600;margin-bottom:8px}
+.qs .ch{display:flex;flex-wrap:wrap;gap:8px}
+.qs button{min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:#fff;font:600 15px var(--sans)}
+.qs button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.fres{margin-top:14px;padding:14px;background:var(--hi);font-weight:600;display:none}
+.fres.on{display:block;animation:pop .4s}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+
+/* checkout / footer */
+.co{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.contact{display:grid;gap:10px}
+.contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;border-bottom:1.5px solid var(--ink);text-decoration:none;font:800 clamp(19px,2.2vw,26px)/1.2 var(--sans);font-stretch:85%;word-break:break-word}
+.contact a span{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.contact a:hover{color:var(--red)}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+footer{background:var(--ink);color:var(--paper);padding:40px 0 calc(110px + env(safe-area-inset-bottom))}
+footer .big{font:900 clamp(56px,15vw,220px)/.8 var(--sans);font-stretch:125%;letter-spacing:-.04em;overflow:hidden;white-space:nowrap}
+footer .fr{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;margin-top:26px;font:500 14px var(--mono);color:#c9c5bb}
+footer a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* sticky buy bar */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);border-top:1.5px solid var(--ink);padding:10px 20px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .35s}
+.buybar.on{transform:none}
+.buybar img{width:44px;height:54px;object-fit:cover}
+.buybar .bt{flex:1;min-width:0}
+.buybar .bt b{display:block;font:800 16px/1.2 var(--sans);font-stretch:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybar .bt small{display:block;font:500 13px var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybar .ba{display:flex;gap:8px}
+.buybar .btn{min-height:48px;padding:0 16px;font-size:14px}
+
+@media (max-width:980px){
+  .hnav{display:none}
+  .cats{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cats a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1.5px solid var(--ink);font:600 14px var(--sans);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--card)}
+  .rcpt-wrap,.camp,.sg,.co{grid-template-columns:1fr}
+  .hgrid{grid-template-columns:1fr;grid-template-areas:"t" "m" "r";grid-template-rows:auto;row-gap:20px}
+  .hmedia{position:static}
+  .pdp-img{aspect-ratio:1/1}.pdp-img img{object-position:50% 25%}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hact .lk.hide-s{display:none}
+  .eps{max-height:none}
+}
+@media (max-width:620px){
+  :root{--hdr:58px}
+  body{font-size:17px}
+  .wrap{width:calc(100% - 32px)}
+  .cats{padding:0 16px 10px}
+  .logo{font-size:21px}
+  .logo sup{display:none}
+  .hact .lk{padding:0 10px}
+  .cartb .t{display:none}
+  .fits{grid-template-columns:1fr}
+  .ctas{grid-template-columns:1fr}
+  .grid{gap:12px 10px}
+  .prod .pn{flex-direction:column;gap:2px}
+  .prod .pn b{font-size:18px}
+  .prod .pd{font-size:16px}
+  .prod .qv{transform:none;font-size:13px;min-height:44px}
+  .role{grid-template-columns:1fr 1fr}
+  .ep{grid-template-columns:96px 1fr}
+  .ep img{width:96px}
+  .pdp-img .stk{width:100px;height:100px;font-size:13px}
+  .pdp-img .stk b{font-size:24px}
+  .buybar{padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:10px}
+  .buybar img{display:none}
+  .buybar .bt b{font-size:15px}
+  .buybar .btn{padding:0 12px;font-size:13px;letter-spacing:.03em}
+  .lb{grid-auto-columns:78%}
+  .tbl th{width:38%}
+  .db{padding:18px 16px}.gal{margin:0 -16px 18px;padding:0 16px}
+  .dh{padding-left:16px}.df{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .ann .tr{flex-wrap:wrap;white-space:normal}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ann" aria-label="Announcements"><div class="tr" id="annTr">
+  <span>Now shipping from Paris</span><span>Free relocation to New York · Canada · Australia · New Zealand · London</span><span id="annCount">Available from January</span><span>Parody store — nothing is for sale, Karl is for hire</span>
+</div></div>
+
+<header class="hdr">
+  <div class="wrap hrow">
+    <a class="logo" href="#top" aria-label="Karl Supply, back to top">KARL SUPPLY<sup>DROP 01</sup></a>
+    <nav class="hnav" aria-label="Store">
+      <a href="#shop">Shop</a><a href="#campaign">Campaign</a><a href="#lookbook">Lookbook</a><a href="#gift">Gift cards</a><a href="#size">Size guide</a>
+    </nav>
+    <div class="hact">
+      <a class="lk hide-s" href="../../cv.html?v=creative">CV</a>
+      <a class="lk" href="#checkout">Contact</a>
+      <button class="cartb" id="cartBtn" aria-label="Open cart, 0 items"><span class="t">Cart</span><span class="n" id="cartN">0</span></button>
+    </div>
+  </div>
+  <nav class="cats" aria-label="Store sections (mobile)">
+    <a href="#shop">Shop</a><a href="#campaign">Campaign</a><a href="#lookbook">Lookbook</a><a href="#gift">Gift cards</a><a href="#size">Size guide</a><a href="../../cv.html?v=creative">CV</a><a href="#checkout">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- PRODUCT PAGE HERO -->
+<section class="hero" id="top">
+  <div class="wrap hgrid">
+    <div class="hmedia">
+      <div class="pdp-img">
+        <img id="heroImg" src="../../media/pv-051.jpg" alt="Karl Hermann Kenfack in a dark green cardigan against a graffiti wall" width="1050" height="1400">
+        <span class="tag">New season</span>
+        <div class="stk" aria-hidden="true"><div><b>1 OF 1</b>Available from Jan.</div></div>
+      </div>
+      <div class="thumbs" role="group" aria-label="Product photos">
+        <button aria-pressed="true" data-src="../../media/pv-051.jpg" data-alt="Karl in a dark green cardigan against a graffiti wall"><img src="../../media/pv-051.jpg" alt="" loading="lazy"></button>
+        <button aria-pressed="false" data-src="../../media/pv-017.jpg" data-alt="Karl walking through a Paris arcade"><img src="../../media/pv-017.jpg" alt="" loading="lazy"></button>
+        <button aria-pressed="false" data-src="../../media/pv-027.jpg" data-alt="Karl in a striped jumper next to a painting"><img src="../../media/pv-027.jpg" alt="" loading="lazy"></button>
+        <button aria-pressed="false" data-src="../../media/pv-024.jpg" data-alt="Karl smiling on a Paris street"><img src="../../media/pv-024.jpg" alt="" loading="lazy"></button>
+      </div>
+    </div>
+    <div class="htitle">
+      <p class="crumbs">Home / Talent / Strategy &amp; Marketing / <span id="crumbFit">Creative Strategist</span></p>
+      <h1>Karl Hermann <em>Kenfack</em></h1>
+      <p class="sub" id="heroSub"><strong>Creative Strategist</strong> who finds the angle nobody has tried yet — then challenges the brief until it earns it. Paris-based, open to relocation.</p>
+    </div>
+    <div class="hrest">
+      <div class="price"><b>Price: one good brief</b><s>Business as usual</s><small>Ships from January</small></div>
+
+      <div class="opt">
+        <div class="ol">Choose your fit <span id="fitLbl">Creative Strategist</span></div>
+        <div class="fits" role="group" aria-label="Choose a role">
+          <button aria-pressed="true" data-fit="creative">Creative Strategist</button>
+          <button aria-pressed="false" data-fit="product">Product Marketing</button>
+          <button aria-pressed="false" data-fit="creator">Creator / Content</button>
+        </div>
+      </div>
+      <div class="why" aria-live="polite"><h4 id="whyH">Why this fit</h4><ul id="whyList"></ul></div>
+
+      <div class="opt">
+        <div class="ol">Ship to <span id="shipLbl">Paris</span></div>
+        <div class="ships" role="group" aria-label="Choose a city">
+          <button aria-pressed="true" data-ship="Paris">Paris</button><button aria-pressed="false" data-ship="New York">New York</button><button aria-pressed="false" data-ship="Canada">Canada</button><button aria-pressed="false" data-ship="London">London</button><button aria-pressed="false" data-ship="Australia">Australia</button><button aria-pressed="false" data-ship="New Zealand">New Zealand</button>
+        </div>
+      </div>
+
+      <div class="ctas">
+        <button class="btn red" id="addKarl">Add Karl to cart</button>
+        <a class="btn" href="../../cv.html?v=creative">View interactive CV</a>
+      </div>
+      <p class="stock"><i aria-hidden="true"></i><span id="stockTxt">In stock in Paris · free relocation · from January</span></p>
+
+      <div class="acc">
+        <details open><summary>Details</summary><div class="ab"><dl>
+          <dt>Experience</dt><dd>3 years in B2B SaaS (Ringover, OnOff Business) + Digital &amp; Content Manager at Offstages since Feb 2026</dd>
+          <dt>Made in</dt><dd>Paris · MSc INSEEC 2022 · M1 IAE Caen 2021 (Erasmus in Oulu, Finland) · BBA ESLSCA 2020</dd>
+          <dt>Languages</dt><dd>French (native) · English (bilingual) · Spanish (A2)</dd>
+        </dl></div></details>
+        <details><summary>Fabric &amp; feel</summary><div class="ab">Generates a lot of ideas. Loves finding the angle nobody has tried and pushing back on a brief. Happy to hand the final polish to someone who loves polishing.</div></details>
+        <details><summary>Delivery &amp; returns</summary><div class="ab">Available from January. Based in Paris; open to relocating to New York, Canada, Australia, New Zealand or London. No returns needed — start with a conversation.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEIPT -->
+<section id="receipt" aria-labelledby="rH">
+  <div class="wrap rcpt-wrap">
+    <div>
+      <p class="kick"><b>●</b> Short on time?</p>
+      <h2 id="rH">The 30-second <em>receipt</em></h2>
+      <p class="lead">Everything a recruiter needs, itemised. The rest of the store is the long version — browse it, or skip straight to checkout.</p>
+      <div class="more"><a class="btn solid" href="#checkout">Go to checkout</a><a class="btn" href="#shop">Browse the drop</a></div>
+    </div>
+    <div class="rcpt" role="group" aria-label="Summary receipt">
+      <h3>KARL SUPPLY</h3>
+      <p class="c">Paris · Drop 01 · receipt no. 0001</p>
+      <div class="ln"><span>Name</span><span>Karl Hermann Kenfack</span></div>
+      <div class="ln"><span>Role</span><span>Creative Strategist / Product Marketing</span></div>
+      <div class="ln"><span>Based</span><span>Paris → NY · CA · AU · NZ · London</span></div>
+      <hr>
+      <div class="ln"><span>01 Offstages</span><span>Digital &amp; Content</span></div>
+      <div class="ln"><span>02 Your Private Little Spot</span><span>Video podcast</span></div>
+      <div class="ln"><span>03 Everhome</span><span>Product, built w/ Claude</span></div>
+      <div class="ln"><span>+ B2B SaaS</span><span>3 yrs · AXA account</span></div>
+      <hr>
+      <div class="ln tot"><span>TOTAL</span><span>1 conversation</span></div>
+      <div class="ln"><span>Available</span><span>From January</span></div>
+      <hr>
+      <div class="ln"><span>Email</span><span><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></span></div>
+      <div class="ln"><span>CV</span><span><a href="../../cv.html?v=creative">interactive CV →</a></span></div>
+      <div class="bc" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" aria-labelledby="sH">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="kick"><b>●</b> The collection · 6 pieces</p><h2 id="sH">Shop the <em>work</em></h2></div>
+      <div class="filt" role="group" aria-label="Filter the collection">
+        <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="creative">Creative</button><button aria-pressed="false" data-f="product">Product</button><button aria-pressed="false" data-f="creator">Creator</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- CAMPAIGN -->
+<section id="campaign" aria-labelledby="cH">
+  <div class="wrap">
+    <p class="kick"><b>●</b> The campaign film · Your Private Little Spot</p>
+    <h2 id="cH">Now <em>playing</em></h2>
+    <p class="lead" style="margin-bottom:28px">The campaign for this drop is Karl's own video podcast: a talk format in English, filmed on Osmo. He writes the concepts and hooks, makes the thumbnails and animates them. Pick an episode.</p>
+    <div class="camp">
+      <div>
+        <div class="screen" id="screen"></div>
+        <p class="ctitle" id="ctitle"></p>
+      </div>
+      <div class="eps" id="eps" role="group" aria-label="Episodes"></div>
+    </div>
+    <div class="role">
+      <div><b>Concept</b><span>Topic &amp; angle for every episode</span></div>
+      <div><b>Hooks</b><span>The first line that stops the scroll</span></div>
+      <div><b>Thumbnails</b><span>Designed and animated</span></div>
+      <div><b>On camera</b><span>Talk format, in English</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section id="lookbook" aria-labelledby="lH">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="kick"><b>●</b> Lookbook · tap the dots</p><h2 id="lH">Off <em>duty</em></h2></div>
+      <div class="lbnav"><button id="lbPrev" aria-label="Previous look">←</button><button id="lbNext" aria-label="Next look">→</button></div>
+    </div>
+    <div class="lb" id="lb"></div>
+  </div>
+</section>
+
+<!-- GIFT CARDS -->
+<section id="gift" aria-labelledby="gH">
+  <div class="wrap">
+    <p class="kick"><b>●</b> Gift cards · tap to flip</p>
+    <h2 id="gH">Spec <em>ideas</em>, gift-wrapped</h2>
+    <p class="lead">Ad lines Karl writes for fun, to show how he thinks. Each card is a spec example — not a client campaign.</p>
+    <div class="gc" id="gc"></div>
+    <p class="spec-note">All lines are spec work by Karl, written as examples. No brand commissioned or approved them.</p>
+  </div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section id="size" aria-labelledby="zH">
+  <div class="wrap">
+    <p class="kick"><b>●</b> Size guide &amp; care label</p>
+    <h2 id="zH">Will he <em>fit</em> your team?</h2>
+    <div class="sg">
+      <div>
+        <table class="tbl">
+          <caption class="sr">Measurements</caption>
+          <tr><th scope="row">Customer side</th><td>Key Account / Customer Success at Ringover (May 2023 – Mar 2025), including the AXA account · Customer Success at OnOff Business (2025–2026)</td></tr>
+          <tr><th scope="row">Product side</th><td>Onboarding, trainings, demos · Salesforce / HubSpot / API integrations · weekly feature-request reports to product</td></tr>
+          <tr><th scope="row">Growth side</th><td>Follow-up and upsell campaigns · newsletter · SEO · ticketing on Shotgun</td></tr>
+          <tr><th scope="row">Content side</th><td>Video podcast · Instagram @ka_ashk (~3.9K followers, Nov 2026) · 2–3 Reels a week · Celsius collab in France via the Club app</td></tr>
+          <tr><th scope="row">Builder side</th><td>Everhome (24 dashboards, Career World, 3D island) and KIRA, an AI assistant in progress — both built with Claude</td></tr>
+          <tr><th scope="row">Tools</th><td>Squarespace · Canva · CapCut · Osmo · Salesforce · HubSpot · Claude</td></tr>
+        </table>
+        <div class="finder" id="finder">
+          <h4>Fit finder — 2 questions</h4>
+          <div class="qs">
+            <fieldset><legend>What does the role need most?</legend><div class="ch" data-q="need">
+              <button aria-pressed="false" data-v="angle">New angles &amp; ideas</button><button aria-pressed="false" data-v="launch">Launches &amp; messaging</button><button aria-pressed="false" data-v="content">Content that ships weekly</button>
+            </div></fieldset>
+            <fieldset><legend>Where's the team?</legend><div class="ch" data-q="where">
+              <button aria-pressed="false" data-v="Paris">Paris</button><button aria-pressed="false" data-v="abroad">NY · CA · AU · NZ · London</button><button aria-pressed="false" data-v="remote">Remote</button>
+            </div></fieldset>
+          </div>
+          <p class="fres" id="fres" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="care" role="group" aria-label="Care label">
+        <h4>CARE INSTRUCTIONS</h4>
+        <p style="text-align:center;color:var(--dim)">Karl · one size · made in Paris</p>
+        <div class="ic" aria-hidden="true">✎ ◎ ✦ ⟳</div>
+        <ul>
+          <li>Hand him a brief — he'll ask why before he asks how.</li>
+          <li>Expect many ideas. Pick the best one together.</li>
+          <li>Pair with someone who loves the final polish.</li>
+          <li>Works in French, English and some Spanish.</li>
+          <li>Recharges on music, anime, cooking, sport, travel and makeup.</li>
+          <li>Do not store in a brief that's already been done.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" aria-labelledby="koH">
+  <div class="wrap co">
+    <div>
+      <p class="kick"><b>●</b> Checkout</p>
+      <h2 id="koH">Place your <em>order</em></h2>
+      <p class="lead">Checkout here is just an interview request. Open your cart to send one with everything you picked, or write directly.</p>
+      <div class="more"><button class="btn red" id="openCart2">Open cart &amp; checkout</button><a class="btn" href="../../cv.html?v=creative">Interactive CV</a><a class="btn" href="../../">Main portfolio</a></div>
+    </div>
+    <div class="contact">
+      <a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com <span>Email</span></a>
+      <a href="tel:+33760734716">+33 7 60 73 47 16 <span>Phone</span></a>
+      <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">Karl Hermann Kenfack <span>LinkedIn ↗</span></a>
+      <a href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">@ka_ashk <span>Instagram ↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big" aria-hidden="true">KARL SUPPLY</div>
+    <div class="fr">
+      <span>Parody store. Nothing here is for sale — Karl is for hire, from January.</span>
+      <span><a href="../../">kahashk.github.io/karl-kenfack</a> · <a href="../../cv.html?v=creative">CV</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar" aria-label="Quick actions">
+  <img src="../../media/pv-051.jpg" alt="">
+  <div class="bt"><b>Karl — <span id="bbFit">Creative Strategist</span></b><small>Paris → anywhere · from Jan.</small></div>
+  <div class="ba"><a class="btn" href="../../cv.html?v=creative">CV</a><button class="btn red" id="addKarl2">Add to cart</button></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvT" aria-hidden="true">
+  <div class="dh"><span class="kick">Quick view</span><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="db" id="qvB"></div>
+  <div class="df"><button class="btn red" id="qvAdd">Add to cart</button></div>
+</aside>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT" aria-hidden="true">
+  <div class="dh"><span class="kick" id="cartT">Your cart</span><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <div id="cartList"></div>
+    <div class="form">
+      <label>Your name (optional)<input id="fName" autocomplete="name"></label>
+      <label>Company (optional)<input id="fCo" autocomplete="organization"></label>
+      <label>Role<select id="fRole"><option>Creative Strategist</option><option>Product Marketing</option><option>Creator / Content</option></select></label>
+      <label>Ship to<select id="fShip"><option>Paris</option><option>New York</option><option>Canada</option><option>London</option><option>Australia</option><option>New Zealand</option><option>Remote</option></select></label>
+    </div>
+  </div>
+  <div class="df">
+    <div class="sum"><span>Total</span><span>1 conversation</span></div>
+    <a class="btn red" id="checkoutBtn" href="mailto:kenfackkarl@gmail.com">Place order — send email</a>
+    <button class="btn" id="copyMail">Copy email address</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const M='../../media/';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- availability countdown ---- */
+(()=>{const now=new Date(),jan=new Date(2027,0,1);const d=Math.ceil((jan-now)/864e5);
+ const t=d>0?`Available from January — ${d} day${d>1?'s':''} to go`:'Available now';$('#annCount').textContent=t;})();
+/* duplicate marquee for loop */
+const tr=$('#annTr');if(!RM)tr.innerHTML+=tr.innerHTML.replace(/id="annCount"/,'');
+
+/* ---- fits ---- */
+const FITS={
+ creative:{name:'Creative Strategist',sub:'<strong>Creative Strategist</strong> who finds the angle nobody has tried yet — then challenges the brief until it earns it. Paris-based, open to relocation.',
+  why:['Writes concepts and hooks for his own video podcast, every episode','Launched Nostalgia.16 for Offstages, a Paris brand of immersive listening sessions','Generates lots of ideas and loves pushing back on a brief','Spec ad lines below show how he thinks']},
+ product:{name:'Product Marketing',sub:'<strong>Product Marketer</strong> with 3 years on the customer side of B2B SaaS — he knows how a feature sounds to the person paying for it. Paris-based, open to relocation.',
+  why:['Ran onboarding, trainings and demos at Ringover (incl. the AXA account) and OnOff Business','Set up Salesforce, HubSpot and API integrations with clients','Ran follow-up and upsell campaigns','Sent product a weekly report of feature requests from the field']},
+ creator:{name:'Creator / Content',sub:'<strong>Creator</strong> who plans, films and edits — a video podcast, 2–3 Reels a week, and the socials of a Paris music brand. Paris-based, open to relocation.',
+  why:['Your Private Little Spot: talk-format video podcast in English, filmed on Osmo','Instagram @ka_ashk, ~3.9K followers (Nov 2026)','Celsius collaboration in France via the Club app','Runs Offstages socials and newsletter with Canva and CapCut']}
+};
+let fit='creative',ship='Paris';
+function setFit(f){fit=f;const F=FITS[f];
+ $$('.fits button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fit===f));
+ $('#fitLbl').textContent=F.name;$('#crumbFit').textContent=F.name;$('#bbFit').textContent=F.name;$('#heroSub').innerHTML=F.sub;
+ $('#whyH').textContent='Why the '+F.name+' fit';$('#whyList').innerHTML=F.why.map(w=>`<li>${w}</li>`).join('');
+ $('#fRole').value=F.name;filter(f);}
+$$('.fits button').forEach(b=>b.onclick=()=>{setFit(b.dataset.fit);toast('Fit: '+FITS[b.dataset.fit].name+' — matching pieces highlighted in the shop')});
+$$('.ships button').forEach(b=>b.onclick=()=>{ship=b.dataset.ship;$$('.ships button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#shipLbl').textContent=ship;$('#fShip').value=ship;
+ $('#stockTxt').textContent=ship==='Paris'?'In stock in Paris · free relocation · from January':`Ships to ${ship} · open to relocation · from January`;});
+$$('.thumbs button').forEach(b=>b.onclick=()=>{const i=$('#heroImg');i.style.opacity=0;setTimeout(()=>{i.src=b.dataset.src;i.alt='Karl Hermann Kenfack: '+b.dataset.alt;i.style.opacity=1},RM?0:180);$$('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+
+/* ---- products ---- */
+const P=[
+ {id:'offstages',name:'The Nostalgia.16 Edition',brand:'Offstages',price:'Since Feb 2026',tags:['creative','creator'],badge:['New in','r'],img:'offstages-nostalgia.jpg',img2:'offstages-home.jpg',imgCls:'wide',sw:['#1a1a1a','#c9a46a'],
+  short:'Digital & Content Manager for a Paris brand of immersive music listening sessions.',
+  meta:'Digital & Content Manager · Offstages, Paris · since February 2026',
+  body:'Offstages hosts immersive listening sessions in Paris. Karl runs its digital side end to end — from the website to the launch of a new edition.',
+  list:['Squarespace website, SEO and UX','Ticketing on Shotgun','Launch of Nostalgia.16','Newsletter and social media (Canva, CapCut)','Coordination with vendors and press'],
+  gal:[['offstages-nostalgia.jpg','Offstages website: the Nostalgia.16 page'],['offstages-home.jpg','Offstages website: home page']]},
+ {id:'ypls',name:'Your Private Little Spot',brand:'Video podcast',price:'7 episodes',tags:['creative','creator'],badge:['Bestseller','y'],img:'ypls-05-Dse9sMrk.jpg',img2:'ypls-c9xmSR-78gQ.jpg',sw:['#e8d9c4','#7b4a2e','#141414'],
+  short:'A talk-format video podcast in English — concept, hooks, thumbnails, animation.',
+  meta:'Creator & host · filmed on Osmo · in English',
+  body:'Karl\'s own show. Every episode starts with a question people actually ask themselves — then a hook built to stop the scroll.',
+  list:['Episode concepts and angles','Hooks and titles','Thumbnails and animation','On-camera hosting, in English'],
+  gal:[['ypls-05-Dse9sMrk.jpg','Episode thumbnail: What If Losing Your Spark Is The Point?'],['ypls-80jbUTUrZl0.jpg','Episode thumbnail: What If You Loved Yourself More?'],['ypls-c9xmSR-78gQ.jpg','Episode thumbnail: Life Fatigue']],
+  link:['#campaign','Watch the episodes']},
+ {id:'everhome',name:'Everhome',brand:'Personal product',price:'Built with Claude',tags:['product','creative'],badge:['Limited','' ],img:'everhome-atlas.jpg',img2:'everhome-home.jpg',imgCls:'wide',sw:['#0f1530','#6d7bff'],
+  short:'A personal product with 24 dashboards, a Career World and a 3D island.',
+  meta:'Product, designed and built by Karl with Claude',
+  body:'Everhome started as one place to run his own life and career. It grew into a product: Karl decided what it should do, wrote the briefs and shipped it with Claude.',
+  list:['24 dashboards','Career World','A 3D island to explore'],
+  gal:[['everhome-atlas.jpg','Everhome: Career World screen'],['everhome-home.jpg','Everhome: home screen']]},
+ {id:'saas',name:'The Retention Edition',brand:'B2B SaaS · 3 years',price:'2023 – 2026',tags:['product'],badge:['Essential',''],img:'pv-016.jpg',img2:'pv-017.jpg',sw:['#ffffff','#141414'],
+  short:'Key Account & Customer Success at Ringover (incl. AXA) and OnOff Business.',
+  meta:'Ringover, May 2023 – Mar 2025 · OnOff Business, 2025 – 2026',
+  body:'Three years on the customer side of software: the people who sign, the people who use it, and the product team who needs to hear from both.',
+  list:['Key Account / Customer Success at Ringover, including the AXA account','Customer Success at OnOff Business','Onboarding, trainings and demos','Salesforce, HubSpot and API integrations','Follow-up and upsell campaigns','Weekly report of feature requests to product'],
+  gal:[['pv-016.jpg','Karl in a white sweater at a Paris café'],['pv-017.jpg','Karl walking through a Paris arcade']]},
+ {id:'kira',name:'KIRA',brand:'AI assistant',price:'Pre-order',tags:['product'],badge:['Coming soon','r'],img:'kira-mark.jpg',img2:'kira-mark.jpg',imgCls:'contain',sw:['#0d0d1a','#e8dccb','#8a1f2b'],
+  short:'An AI assistant Karl is building now. Work in progress.',
+  meta:'In progress · built with Claude',
+  body:'KIRA is the next thing on Karl\'s workbench: an AI assistant he is designing and building. It\'s early — this is a pre-order, not a launch.',
+  list:['Concept and identity','In development'],
+  gal:[['kira-mark.jpg','KIRA logo mark']]},
+ {id:'insta',name:'@ka_ashk',brand:'Instagram',price:'~3.9K · Nov 2026',tags:['creator'],badge:['Restocked weekly',''],img:'pv-024.jpg',img2:'pv-026.jpg',sw:['#f2efe8','#141414','#d8321f'],
+  short:'2–3 Reels a week, and a Celsius collaboration in France via the Club app.',
+  meta:'Creator account · ~3.9K followers (Nov 2026, it moves)',
+  body:'Where Karl tests formats in public: fashion, gym, lifestyle — filmed, edited and posted himself.',
+  list:['2–3 Reels a week','Collaboration with Celsius in France via the Club app','Shot and edited by Karl (CapCut)'],
+  gal:[['pv-024.jpg','Karl smiling on a Paris street'],['pv-026.jpg','Karl in a black shirt by a red door'],['pv-014.jpg','Karl leaning on a post in a Paris street']],
+  link:['https://www.instagram.com/ka_ashk/','Open @ka_ashk ↗']}
+];
+const grid=$('#grid');
+grid.innerHTML=P.map(p=>`<button class="prod" data-id="${p.id}" aria-label="Quick view: ${p.name}, ${p.brand}">
+ <div class="im">${p.badge[0]?`<span class="badge ${p.badge[1]}">${p.badge[0]}</span>`:''}<img class="${p.imgCls||''}" src="${M+p.img}" alt="" loading="lazy"><img class="b ${p.imgCls||''}" src="${M+p.img2}" alt="" loading="lazy"><span class="qv">Quick view</span></div>
+ <div class="pn"><b>${p.name}</b><span>${p.price}</span></div>
+ <div class="pd">${p.brand} — ${p.short}</div>
+ <div class="sw" aria-hidden="true">${p.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</div></button>`).join('');
+function filter(f){$$('.filt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ $$('.prod').forEach(el=>{const p=P.find(x=>x.id===el.dataset.id);el.classList.toggle('dim',f!=='all'&&!p.tags.includes(f));});}
+$$('.filt button').forEach(b=>b.onclick=()=>filter(b.dataset.f));
+$$('.prod').forEach(el=>el.onclick=()=>openQV(el.dataset.id));
+
+/* ---- drawers ---- */
+let lastFocus=null,curP=null;
+function openD(id){lastFocus=document.activeElement;$$('.drawer').forEach(d=>{d.classList.remove('on');d.setAttribute('aria-hidden','true')});
+ const d=$('#'+id);d.classList.add('on');d.setAttribute('aria-hidden','false');$('#scrim').classList.add('on');document.body.style.overflow='hidden';
+ setTimeout(()=>d.querySelector('.x').focus(),RM?0:60);}
+function closeD(){$$('.drawer').forEach(d=>{d.classList.remove('on');d.setAttribute('aria-hidden','true')});$('#scrim').classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+$$('[data-close]').forEach(b=>b.onclick=closeD);$('#scrim').onclick=closeD;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD();
+ if(e.key==='Tab'){const d=$('.drawer.on');if(!d)return;const f=[...d.querySelectorAll('button,a,input,select')].filter(x=>x.offsetParent);if(!f.length)return;
+  if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+function openQV(id){const p=P.find(x=>x.id===id);curP=p;
+ $('#qvB').innerHTML=`<div class="gal">${p.gal.map(g=>`<img class="${p.imgCls==='contain'?'contain':''} ${/^pv-/.test(g[0])?'tall':''}" src="${M+g[0]}" alt="${g[1]}">`).join('')}</div>
+ <p class="kick">${p.brand}</p><h3 id="qvT">${p.name}</h3><p class="meta">${p.meta}</p><p>${p.body}</p>
+ <h5>What's in the box</h5><ul>${p.list.map(l=>`<li>${l}</li>`).join('')}</ul>
+ ${p.link?`<a class="lnk" href="${p.link[0]}" ${p.link[0][0]==='h'?'target="_blank" rel="noopener"':''} data-qvlink>${p.link[1]}</a>`:''}
+ ${p.gal.length>1?'<p class="note">Swipe the photos →</p>':''}`;
+ const ql=$('#qvB [data-qvlink]');if(ql&&ql.getAttribute('href')[0]==='#')ql.onclick=closeD;
+ $('#qvAdd').textContent=cart.has(p.id)?'In your cart ✓':'Add to cart';openD('qv');}
+$('#qvAdd').onclick=()=>{if(curP){add(curP.id);$('#qvAdd').textContent='In your cart ✓';}};
+
+/* ---- cart ---- */
+const cart=new Map();
+const KARL={id:'karl',name:'Karl Hermann Kenfack',brand:'Full-time · from January',img:'pv-051.jpg'};
+function add(id){const item=id==='karl'?KARL:P.find(x=>x.id===id);const isNew=!cart.has(id);cart.set(id,item);renderCart();
+ const b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
+ toast(isNew?`Added: ${item.name}`:`${item.name} is already in your cart`);}
+function renderCart(){const n=cart.size;$('#cartN').textContent=n;$('#cartBtn').setAttribute('aria-label',`Open cart, ${n} item${n===1?'':'s'}`);
+ $('#cartList').innerHTML=n?[...cart.values()].map(i=>`<div class="ci"><img src="${M+i.img}" alt=""><div><b>${i.name}</b><small>${i.id==='karl'?i.brand:i.brand+' · interested'}</small></div><button class="rm" data-rm="${i.id}" aria-label="Remove ${i.name}">Remove</button></div>`).join('')
+ :`<p class="empty">Your cart is empty. Start with the main item:</p><button class="btn red" id="emptyAdd" style="width:100%">Add Karl to cart</button>`;
+ $$('[data-rm]').forEach(b=>b.onclick=()=>{cart.delete(b.dataset.rm);renderCart()});const ea=$('#emptyAdd');if(ea)ea.onclick=()=>add('karl');
+ updateMail();}
+function updateMail(){const role=$('#fRole').value,sh=$('#fShip').value,nm=$('#fName').value.trim(),co=$('#fCo').value.trim();
+ const items=[...cart.values()].map(i=>'- '+i.name+(i.id==='karl'?'':' ('+i.brand+')')).join('\n')||'- Karl Hermann Kenfack';
+ const subj=`Interview request — ${role}${co?' at '+co:''}`;
+ const body=`Hi Karl,\n\nI found KARL SUPPLY and would like to talk about a ${role} role${co?' at '+co:''} (location: ${sh}).\n\nWhat caught my eye:\n${items}\n\n${nm?'Best,\n'+nm:'Best,'}`;
+ $('#checkoutBtn').href=`mailto:kenfackkarl@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;}
+['fRole','fShip','fName','fCo'].forEach(i=>$('#'+i).addEventListener('input',updateMail));
+$('#cartBtn').onclick=()=>openD('cart');$('#openCart2').onclick=()=>{if(!cart.size)cart.set('karl',KARL);renderCart();openD('cart')};
+$('#addKarl').onclick=()=>add('karl');$('#addKarl2').onclick=()=>add('karl');
+$('#copyMail').onclick=async()=>{try{await navigator.clipboard.writeText('kenfackkarl@gmail.com');toast('Email copied: kenfackkarl@gmail.com')}catch(e){toast('kenfackkarl@gmail.com')}};
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200);}
+renderCart();
+
+/* ---- campaign ---- */
+const EPS=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn\'t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+$('#eps').innerHTML=EPS.map((e,i)=>`<button class="ep" data-i="${i}" aria-pressed="${i===0}"><img src="${M}ypls-${e[0]}.jpg" alt="" loading="lazy"><span><b>${e[1]}</b><small>Episode film · YouTube</small></span></button>`).join('');
+let epI=0;
+function cue(i,play){epI=i;const e=EPS[i];$$('.ep').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));$('#ctitle').textContent=e[1];
+ $('#screen').innerHTML=play?`<iframe src="https://www.youtube-nocookie.com/embed/${e[0]}?autoplay=1&rel=0" title="${e[1].replace(/"/g,'')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+ :`<img src="${M}ypls-${e[0]}.jpg" alt="Thumbnail: ${e[1].replace(/"/g,'')}"><span class="on-air">Campaign film ${i+1}/7</span><button class="play" aria-label="Play: ${e[1].replace(/"/g,'')}"><span>▶</span></button>`;
+ const pb=$('#screen .play');if(pb)pb.onclick=()=>cue(epI,true);}
+$$('.ep').forEach(b=>b.onclick=()=>cue(+b.dataset.i,true));cue(0,false);
+
+/* ---- lookbook ---- */
+const LOOKS=[
+ ['pv-051.jpg','Look 01 · Paris, graffiti wall',[[52,42,'Idea generator — there is always another angle.'],[40,78,'Music: by day job and by heart (Offstages).','l']]],
+ ['pv-027.jpg','Look 02 · Stripes, gallery wall',[[50,40,'Challenges the brief before writing a line.'],[70,22,'Anime fan, among many other things.','r']]],
+ ['pv-017.jpg','Look 03 · The arcade walk',[[55,36,'Travel: Erasmus in Oulu, Finland.'],[46,70,'Open to New York, Canada, Australia, New Zealand, London.']]],
+ ['pv-014.jpg','Look 04 · Street, white cap',[[46,18,'Cooking — a favourite way to switch off.','l'],[52,62,'Makeup — one of his interests.']]],
+ ['pv-057.jpg','Look 05 · Gym fit',[[50,36,'Sport — and gym Reels on @ka_ashk.'],[50,78,'Celsius collab, France, via the Club app.']]],
+ ['pv-026.jpg','Look 06 · Red door',[[52,40,'Prefers to hand the final polish to someone who loves it.'],[30,80,'3 years in B2B SaaS before content.','l']]]
+];
+$('#lb').innerHTML=LOOKS.map((l,i)=>`<figure class="look"><img src="${M+l[0]}" alt="${l[1]}" loading="lazy">${l[2].map((h,j)=>`<button class="hs ${h[3]||''}" style="left:${h[0]}%;top:${h[1]}%" aria-expanded="false" aria-label="Detail ${j+1} on look ${i+1}"><span class="tip">${h[2]}</span></button>`).join('')}<figcaption>${l[1]}</figcaption></figure>`).join('');
+$$('.hs').forEach(h=>h.onclick=e=>{e.stopPropagation();const o=h.getAttribute('aria-expanded')==='true';$$('.hs').forEach(x=>x.setAttribute('aria-expanded','false'));h.setAttribute('aria-expanded',!o);});
+document.addEventListener('click',()=>$$('.hs').forEach(x=>x.setAttribute('aria-expanded','false')));
+const lb=$('#lb');const step=()=>lb.querySelector('.look').getBoundingClientRect().width+16;
+$('#lbPrev').onclick=()=>lb.scrollBy({left:-step(),behavior:RM?'auto':'smooth'});$('#lbNext').onclick=()=>lb.scrollBy({left:step(),behavior:RM?'auto':'smooth'});
+
+/* ---- gift cards ---- */
+const GC=[
+ ['Music experiences','For Offstages','#141414','Remember the song you had on repeat at 16? We\'ll play it back. Loud.'],
+ ['B2B SaaS · telephony','For a calling app','#d8321f','That call you missed at 12:47? It was your biggest client.'],
+ ['Fitness','For a gym','#2b4a3a','I almost didn\'t come today. Here\'s what got me out of bed.'],
+ ['Career tools','For Everhome','#24306b','Your job search has 24 tabs open. We made them one home.'],
+ ['SaaS onboarding','For any product team','#6b4a24','Day 1 felt like a demo. Day 30 felt like a habit.'],
+ ['Live music','For a listening session','#3a2b55','Phones in pockets. Ears wide open. One night, one album, start to finish.']
+];
+$('#gc').innerHTML=GC.map((g,i)=>`<button class="gift" aria-pressed="false" aria-label="Spec gift card ${i+1}: ${g[0]}. Tap to flip."><div class="in">
+ <div class="f" style="--c:${g[2]}"><span class="cat">${g[0]}</span><b>Gift card<br>№ ${String(i+1).padStart(2,'0')}</b><small><span>${g[1]}</span><span>SPEC</span></small></div>
+ <div class="bk"><small>Spec idea — not a client campaign</small><q>${g[3]}</q><small style="color:var(--dim)">${g[1]} · by Karl</small></div></div></button>`).join('');
+$$('.gift').forEach(g=>g.onclick=()=>g.setAttribute('aria-pressed',g.getAttribute('aria-pressed')!=='true'));
+
+/* ---- fit finder ---- */
+const ans={};
+$$('.qs .ch').forEach(ch=>ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{ans[ch.dataset.q]=b.dataset.v;ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(ans.need&&ans.where){const r={angle:['Creative Strategist','Start with the gift cards and the podcast.','creative'],launch:['Product Marketing','Start with The Retention Edition and Everhome.','product'],content:['Creator / Content','Start with Offstages and @ka_ashk.','creator']}[ans.need];
+  const w={Paris:'He\'s already in Paris.',abroad:'He\'s open to relocating there.',remote:'Remote? Ask him — he\'s open to the conversation.'}[ans.where];
+  const el=$('#fres');el.innerHTML=`Your size: <b>${r[0]}</b>. ${w} ${r[1]} <button class="lnk" style="text-decoration:underline;font-weight:700;min-height:44px" id="applyFit">Apply this fit ↑</button>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+  $('#applyFit').onclick=()=>{setFit(r[2]);$('#top').scrollIntoView({behavior:RM?'auto':'smooth'});toast('Fit applied: '+r[0])};}}));
+
+/* ---- sticky buy bar ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>$('#buybar').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)),{threshold:0});
+io.observe($('.ctas'));
+
+setFit('creative');filter('all');
+})();
+</script>
+</body>
+</html>
