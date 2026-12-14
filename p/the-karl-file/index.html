@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Karl File — Case 26-K</title>
+<meta name="description" content="Karl Hermann Kenfack — Creative Strategist / Product Marketing. A declassified case file: evidence board, surveillance tapes, intercepted ad ideas and a verdict.">
+<meta property="og:title" content="The Karl File — Case 26-K">
+<meta property="og:description" content="A declassified case file on Karl Hermann Kenfack, Creative Strategist / Product Marketing. Paris, open to relocation.">
+<meta property="og:image" content="../../media/pv-051.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#2b2420;--desk2:#3a302a;
+  --manila:#d8b673;--manila-d:#b8944f;
+  --paper:#ebe7da;--paper2:#f3f0e6;
+  --ink:#201c19;--ink-soft:#4a433c;
+  --red:#b3261e;--carbon:#2b3f73;
+  --cork:#a77c4f;
+  --type:'Courier Prime',ui-monospace,monospace;
+  --typed:'Special Elite','Courier Prime',monospace;
+  --stencil:'Big Shoulders Stencil Display',Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--desk);color:var(--paper);font:17px/1.6 var(--type);overflow-x:clip;
+  background-image:
+   repeating-linear-gradient(92deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px),
+   repeating-linear-gradient(88deg,rgba(0,0,0,.07) 0 1px,transparent 1px 23px),
+   radial-gradient(ellipse at 30% 10%,#4a3c32 0,transparent 60%),
+   radial-gradient(ellipse at 80% 70%,#3b2f28 0,transparent 55%);
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:12px;padding:8px max(16px,env(safe-area-inset-left));
+  background:rgba(32,28,25,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(216,182,115,.25)}
+.bar .who{font-family:var(--typed);line-height:1.2;margin-right:auto;text-decoration:none;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.bar .who b{display:block;font-weight:400;font-size:17px;color:var(--paper2)}
+.bar .who small{font-size:13px;color:var(--manila)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{padding:10px 10px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-size:15px;color:#d8d2c2}
+.bar nav a:hover{color:#fff;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:3px;border:2px solid var(--manila);
+  background:transparent;color:var(--manila);text-decoration:none;font-family:var(--type);font-weight:700;font-size:15px;white-space:nowrap}
+.btn:hover{background:var(--manila);color:var(--ink)}
+.btn.fill{background:var(--red);border-color:var(--red);color:#fff}
+.btn.fill:hover{background:#8f1d17;border-color:#8f1d17}
+.btn.ink{border-color:var(--ink);color:var(--ink)}
+.btn.ink:hover{background:var(--ink);color:var(--paper)}
+
+main{padding-top:64px}
+section{padding:72px 16px;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-family:var(--stencil);font-weight:900;font-size:clamp(40px,6vw,76px);line-height:.95;margin:0 0 10px;color:var(--paper2);letter-spacing:.01em}
+.lede{max-width:62ch;color:#cfc8b6;margin:0 0 34px}
+.tag{font-family:var(--typed);color:var(--manila);font-size:16px;margin:0 0 6px}
+
+/* hero */
+.hero{min-height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:48px;align-items:center;max-width:1180px;margin:0 auto;padding:40px 16px 56px}
+.folder{position:relative;aspect-ratio:1.32;perspective:1800px;max-width:640px;width:100%;justify-self:center}
+.folder .back{position:absolute;inset:0;background:var(--manila-d);border-radius:4px 10px 6px 6px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.folder .back::before{content:"";position:absolute;top:-26px;left:8%;width:34%;height:30px;background:var(--manila-d);border-radius:8px 8px 0 0}
+.inside{position:absolute;inset:14px 14px 12px 14px;background:var(--paper);color:var(--ink);border-radius:2px;padding:22px 24px;display:grid;grid-template-columns:38% 1fr;gap:20px;
+  box-shadow:0 1px 0 #fff inset;transform:rotate(-.6deg)}
+.inside .mug{position:relative;align-self:start}
+.inside .mug img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.55) contrast(1.05) sepia(.15);border:6px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.clip{position:absolute;top:-14px;left:22px;width:20px;height:54px;border:3px solid #8b8f96;border-radius:10px;z-index:2}
+.inside dl{margin:0;font-size:15px;line-height:1.45}
+.inside dt{font-family:var(--typed);color:var(--ink-soft);font-size:14px}
+.inside dd{margin:0 0 8px;font-weight:700}
+.inside h1{font-family:var(--stencil);font-size:clamp(30px,3.6vw,46px);line-height:.95;margin:0 0 12px;font-weight:900}
+.inside .go{margin-top:6px}
+.cover{position:absolute;inset:0;z-index:5;background:var(--manila);border-radius:4px 10px 6px 6px;transform-origin:left center;transition:transform 1.1s cubic-bezier(.6,.05,.25,1),opacity .2s 1s;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;color:var(--ink);padding:28px 30px;display:flex;flex-direction:column;
+  background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 20% 0,#e6c98d,transparent 60%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cover::before{content:"";position:absolute;top:-26px;left:8%;width:34%;height:30px;background:var(--manila);border-radius:8px 8px 0 0}
+.cover .label{position:absolute;top:-20px;left:calc(8% + 14px);font-family:var(--typed);font-size:14px}
+.cover .dept{font-family:var(--typed);font-size:16px;line-height:1.35;max-width:30ch}
+.cover .case{font-family:var(--stencil);font-size:clamp(56px,9vw,118px);font-weight:900;line-height:.85;margin:auto 0 0;color:var(--ink)}
+.stamp{font-family:var(--stencil);font-weight:900;color:var(--red);border:4px solid var(--red);padding:4px 12px;display:inline-block;letter-spacing:.06em;
+  transform:rotate(-8deg);opacity:.88;mix-blend-mode:multiply;line-height:1}
+.cover .stamp{position:absolute;right:26px;top:30px;font-size:clamp(20px,2.8vw,32px)}
+.seal{position:absolute;right:24px;bottom:22px;width:96px;height:96px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#d4473d,#8f1d17 70%);
+  color:#fbe9e7;font-family:var(--typed);font-size:14px;line-height:1.1;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -4px 8px rgba(0,0,0,.3);display:grid;place-items:center;text-align:center;padding:10px}
+.seal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(255,255,255,.35)}
+.seal:hover{transform:scale(1.04)}
+.folder.open .cover{transform:rotateY(-178deg);opacity:0;pointer-events:none}
+.folder.gone .cover{display:none}
+
+.brief{background:var(--paper2);color:var(--ink);padding:26px 24px 22px;transform:rotate(1.2deg);box-shadow:0 20px 40px rgba(0,0,0,.45);position:relative;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(43,63,115,.13) 31px 32px)}
+.brief::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(240,230,190,.7);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.brief h3{font-family:var(--typed);font-weight:400;font-size:20px;margin:0 0 10px;color:var(--carbon)}
+.brief ul{margin:0 0 16px;padding:0;list-style:none}
+.brief li{padding:4px 0 4px 26px;position:relative;font-size:16px;line-height:1.45}
+.brief li::before{content:"✓";position:absolute;left:2px;color:var(--carbon);font-weight:700}
+.brief li a{color:var(--carbon)}
+.brief .row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* profile */
+.dossier{background:var(--paper);color:var(--ink);max-width:980px;margin:0 auto;padding:40px clamp(18px,4vw,48px);box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-.4deg);position:relative}
+.dossier h2{color:var(--ink)}
+.dossier .lede{color:var(--ink-soft)}
+.dossier .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+.field{border-bottom:1px dashed rgba(32,28,25,.35);padding:8px 0}
+.field span{display:block;font-family:var(--typed);font-size:14px;color:var(--ink-soft)}
+.field b{font-size:17px}
+.behav{margin-top:30px}
+.behav h3,.dossier h3{font-family:var(--typed);font-weight:400;font-size:21px;margin:0 0 6px;color:var(--carbon)}
+.behav p.hint{margin:0 0 14px;color:var(--ink-soft);font-size:15px}
+.redact{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0;min-height:44px;font-size:17px;color:var(--ink);font-family:var(--type)}
+.redact .t{background:var(--ink);color:transparent;border-radius:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 4px;transition:background .5s,color .5s}
+.redact:hover .t{background:#3d3630}
+.redact.on .t{background:rgba(179,38,30,.12);color:var(--ink)}
+.redact .n{font-family:var(--typed);color:var(--red);margin-right:8px}
+.count{font-family:var(--typed);color:var(--red);font-size:16px;margin-top:8px}
+
+/* evidence board */
+.board{position:relative;background:var(--cork);border:14px solid #5a4030;border-radius:4px;padding:34px clamp(14px,3vw,40px);
+  background-image:radial-gradient(rgba(0,0,0,.16) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 24px 50px rgba(0,0,0,.4)}
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 44px;position:relative;z-index:2}
+.strings{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
+.ev{align-self:start;position:relative;background:var(--paper2);color:var(--ink);border:0;padding:12px 12px 14px;text-align:left;box-shadow:0 10px 18px rgba(0,0,0,.35);transition:transform .25s;display:block;width:100%}
+.ev:nth-child(1){transform:rotate(-2.5deg)}.ev:nth-child(3){transform:rotate(2deg)}.ev:nth-child(4){transform:rotate(1.5deg)}.ev:nth-child(5){transform:rotate(-1.8deg)}.ev:nth-child(6){transform:rotate(2.6deg)}
+.ev:hover{transform:rotate(0) scale(1.03);z-index:3}
+.ev::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ef6a5f,#9c1f18);box-shadow:0 3px 4px rgba(0,0,0,.45);z-index:2}
+.ev img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(.3) sepia(.12)}
+.ev .ex{font-family:var(--stencil);font-weight:900;font-size:26px;color:var(--red);line-height:1;margin:10px 0 4px}
+.ev b{display:block;font-size:18px;line-height:1.25}
+.ev small{display:block;font-size:15px;color:var(--ink-soft);margin-top:4px;line-height:1.4}
+.ev.subject{background:#fff;padding:10px 10px 12px;text-align:center}
+.ev.subject img{aspect-ratio:4/5;filter:grayscale(.65)}
+.ev.subject b{font-family:var(--typed);font-weight:400;margin-top:8px}
+.ev.idx{background:#f6f1df;background-image:repeating-linear-gradient(180deg,transparent 0 27px,rgba(43,63,115,.18) 27px 28px);padding-top:36px}
+.ev.idx::after{content:"";position:absolute;top:24px;left:0;right:0;height:2px;background:rgba(179,38,30,.5)}
+.ev .typed{font-family:var(--typed);font-size:17px;line-height:28px;margin:0}
+.boardnote{margin:18px 0 0;color:#cfc8b6;font-size:15px}
+
+dialog{border:0;padding:0;max-width:min(860px,calc(100vw - 24px));width:100%;max-height:calc(100svh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6);border-radius:2px}
+dialog::backdrop{background:rgba(20,16,14,.75)}
+.dlg{padding:30px clamp(18px,4vw,40px) 34px;position:relative}
+.dlg .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:2px solid var(--ink);background:none;border-radius:50%;font-size:22px;line-height:1}
+.dlg .ex{font-family:var(--stencil);color:var(--red);font-size:22px;margin:0}
+.dlg h3{font-family:var(--stencil);font-size:clamp(34px,5vw,54px);line-height:.95;margin:4px 50px 6px 0}
+.dlg .meta{font-family:var(--typed);color:var(--carbon);margin:0 0 18px}
+.dlg h4{font-family:var(--typed);font-weight:400;color:var(--ink-soft);font-size:16px;margin:18px 0 4px}
+.dlg ul{margin:0;padding-left:20px}
+.dlg li{margin:3px 0}
+.dlg .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.dlg .shots img{width:100%;border:5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);aspect-ratio:16/10;object-fit:cover;object-position:top}
+.dlg .why{margin-top:20px;padding:14px 16px;border-left:4px solid var(--red);background:rgba(179,38,30,.06)}
+
+/* whereabouts */
+.log{list-style:none;margin:0;padding:0;border-left:2px dashed rgba(216,182,115,.5);max-width:820px}
+.log li{position:relative;padding:0 0 26px 28px}
+.log li::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--desk);border:3px solid var(--manila)}
+.log .when{font-family:var(--typed);color:var(--manila);font-size:15px}
+.log b{display:block;font-size:19px;color:var(--paper2)}
+.log span{color:#cfc8b6;font-size:16px}
+.log .pin{display:inline-block;font-family:var(--typed);font-size:14px;color:var(--ink);background:var(--manila);padding:0 6px;margin-left:6px;vertical-align:2px}
+
+/* tapes */
+.tapes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.monitor{background:#191614;border-radius:18px;padding:16px;box-shadow:inset 0 0 0 2px #463b33,0 24px 50px rgba(0,0,0,.5)}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.screen iframe,.screen img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.screen .ovl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;background:linear-gradient(transparent 40%,rgba(0,0,0,.8));font-family:var(--typed);pointer-events:none}
+.screen .rec{position:absolute;top:12px;left:14px;font-family:var(--typed);color:#ff5a4f;font-size:15px}
+.screen .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:3px solid #fff;background:rgba(179,38,30,.85);font-size:30px;color:#fff;pointer-events:auto}
+.mon-cap a{min-height:44px;display:inline-flex;align-items:center;color:var(--manila)}
+.mon-cap{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;font-family:var(--typed);color:#cfc8b6;font-size:15px}
+.shelf{display:grid;gap:10px}
+.tape{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;text-align:left;width:100%;min-height:58px;padding:8px 12px 8px 8px;border:0;border-radius:4px;background:#2f2a26;color:var(--paper);
+  box-shadow:inset 0 0 0 1px #4c423a}
+.tape .reel{height:42px;border-radius:3px;background:#141210;display:flex;align-items:center;justify-content:space-around}
+.tape .reel i{width:16px;height:16px;border-radius:50%;border:3px dotted #8b8075}
+.tape .lab{background:var(--paper2);color:var(--ink);padding:4px 8px;font-size:15px;line-height:1.3;font-family:var(--typed)}
+.tape .lab small{display:block;color:var(--red);font-size:13px}
+.tape:hover{box-shadow:inset 0 0 0 2px var(--manila)}
+.tape[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--red)}
+.tape[aria-pressed=true] .reel i{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* transmissions */
+.tx{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.msg{background:#e2dccb;color:var(--ink);padding:20px 20px 18px;position:relative;box-shadow:0 14px 28px rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.035) 0 2px,transparent 2px 5px)}
+.msg .hd{display:flex;justify-content:space-between;font-family:var(--typed);font-size:14px;color:var(--ink-soft);border-bottom:1px dashed rgba(0,0,0,.3);padding-bottom:6px;margin-bottom:12px}
+.msg .code{font-family:var(--typed);font-size:21px;line-height:1.35;min-height:4.2em;margin:0 0 14px;word-break:break-word}
+.msg.done .code{color:var(--carbon)}
+.msg .who{font-size:15px;color:var(--ink-soft);margin:0 0 12px}
+.msg .spec{position:absolute;right:14px;bottom:56px;font-size:15px;padding:2px 8px;border-width:3px;transform:rotate(6deg)}
+.msg:not(.done) .spec{display:none}
+.disclaim{margin:22px 0 0;color:#cfc8b6;font-size:15px;max-width:70ch}
+
+/* fingerprint */
+.lab2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.scanner{display:flex;flex-direction:column;align-items:center;gap:14px}
+.fp{position:relative;width:min(260px,70vw);aspect-ratio:1;border-radius:24px;border:0;background:#191614;box-shadow:inset 0 0 0 3px #4c423a,0 20px 40px rgba(0,0,0,.4);
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.fp svg{width:70%;height:70%;margin:15%;display:block}
+.fp svg path{fill:none;stroke:#6d625a;stroke-width:2.2;stroke-linecap:round}
+.fp .fill{position:absolute;inset:auto 0 0;height:0;background:linear-gradient(transparent,rgba(242,201,76,.28));border-top:2px solid #f2c94c}
+.fp.ok{box-shadow:inset 0 0 0 3px #f2c94c,0 20px 40px rgba(0,0,0,.4)}
+.fp.ok svg path{stroke:#f2c94c}
+.scanmsg{font-family:var(--typed);color:var(--manila);min-height:1.6em;text-align:center}
+.report{background:var(--paper);color:var(--ink);padding:26px clamp(18px,3vw,32px);box-shadow:0 20px 40px rgba(0,0,0,.4);position:relative}
+.report h3{font-family:var(--typed);font-weight:400;color:var(--carbon);margin:0 0 12px;font-size:21px}
+.report .locked{font-family:var(--typed);color:var(--ink-soft)}
+.trait{display:grid;grid-template-columns:minmax(0,13ch) 1fr;gap:4px 16px;padding:9px 0;border-bottom:1px dashed rgba(0,0,0,.25);font-size:16px;line-height:1.45}
+.trait b{color:var(--ink)}
+.report:not(.on) .trait{filter:blur(5px);opacity:.5;user-select:none}
+.report.on .trait{animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}}
+
+/* verdict */
+.verdict{background:var(--paper);color:var(--ink);max-width:900px;margin:0 auto;padding:40px clamp(18px,4vw,48px);box-shadow:0 24px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.verdict h2{color:var(--ink)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer;font-size:17px;border-bottom:1px dashed rgba(0,0,0,.25)}
+.chk input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;border:2px solid var(--ink);margin:1px 0 0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.chk input:checked::after{content:"✕";color:var(--red);font-weight:700;font-size:20px;line-height:1}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.result{margin-top:24px;min-height:0}
+.bigstamp{font-size:clamp(28px,5.5vw,58px);padding:8px 18px;border-width:6px;transform:rotate(-7deg) scale(1);display:inline-block}
+.result.show .bigstamp{animation:thump .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thump{from{transform:rotate(-7deg) scale(2.6);opacity:0}}
+.result p{font-size:17px;max-width:60ch}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:20px}
+.contact a,.contact button{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;border:2px solid var(--ink);background:#fff;text-decoration:none;text-align:left;color:var(--ink);font-family:var(--type);font-size:16px;word-break:break-word}
+.contact a:hover,.contact button:hover{background:var(--ink);color:var(--paper)}
+.contact small{font-family:var(--typed);font-size:14px;opacity:.75}
+footer{padding:40px 16px 60px;text-align:center;color:#a99f8c;font-size:15px}
+footer a{color:var(--manila)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border:2px solid var(--manila);font-family:var(--typed);z-index:80;transition:transform .3s,visibility .3s;visibility:hidden}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.dossier .tag,.verdict .tag{color:var(--red)}
+
+@media (max-width:1000px){
+  .bar nav{display:none}
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:44px}
+  .brief{transform:none;max-width:640px;width:100%;justify-self:center}
+  .pins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tapes,.lab2{grid-template-columns:1fr}
+}
+@media (max-width:1000px){
+  .inside dl,.inside dt,.field span,.dossier .lede,.behav p.hint,.ev small,.boardnote,.log .when,.log span,.tape .lab,.tape .lab small,.msg .hd,.msg .who,.disclaim,.contact small,.mon-cap,footer,.log .pin,.dlg h4,.btn,.bar nav a,.report .locked,.msg .spec,.bar .who small,.cover .label,.cover .dept{font-size:16px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .bar .who small{display:none}
+  .bar .btn{padding:8px 12px}
+  .folder{aspect-ratio:auto;min-height:0}
+  .folder .back{display:none}
+  .inside{position:relative;inset:auto;grid-template-columns:1fr;transform:none;padding:20px 18px}
+  .inside .mug img{aspect-ratio:4/3;object-position:50% 25%}
+  .cover{position:absolute;padding:22px 18px}
+  .cover .label{display:none}
+  .cover::before{display:none}
+  .cover .case{margin:auto 0;font-size:clamp(64px,20vw,84px)}
+  .cover .stamp{position:static;align-self:flex-start;margin:0 0 118px 6px;font-size:24px}
+  .seal{width:92px;height:92px;right:16px;bottom:16px}
+  .inside dl,.inside dt,.field span,.dossier .lede,.behav p.hint,.ev small,.boardnote,.log .when,.log span,.tape .lab,.tape .lab small,.msg .hd,.msg .who,.disclaim,.contact small,.mon-cap,footer,.log .pin,.dlg h4,.btn,.bar nav a,.report .locked,.msg .spec{font-size:16px}
+  .dossier .grid{grid-template-columns:1fr}
+  .pins{grid-template-columns:1fr;gap:30px}
+  .strings{display:none}
+  .trait{grid-template-columns:1fr}
+  .dossier,.ev{transform:none!important}
+  section{padding:56px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="who" href="#top"><b>Karl Hermann Kenfack</b><small>Creative Strategist / Product Marketing</small></a>
+  <nav aria-label="Sections"><a href="#profile">Profile</a><a href="#evidence">Evidence</a><a href="#tapes">Tapes</a><a href="#intercepts">Ad ideas</a><a href="#verdict">Verdict</a></nav>
+  <a class="btn" href="../../cv.html?v=creative">CV</a>
+  <a class="btn fill" href="#verdict">Contact</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="folder" id="folder">
+    <div class="back" aria-hidden="true"></div>
+    <article class="inside" aria-label="Subject summary">
+      <div class="mug"><span class="clip" aria-hidden="true"></span><img src="../../media/pv-051.jpg" alt="Portrait of Karl Hermann Kenfack in a green cardigan"></div>
+      <div>
+        <h1>Karl Hermann Kenfack</h1>
+        <dl>
+          <dt>Wanted for</dt><dd>Creative Strategist / Product Marketing</dd>
+          <dt>Last seen</dt><dd>Paris. Open to relocation: New York, Canada, Australia, New Zealand, London</dd>
+          <dt>Available</dt><dd>From January 2027</dd>
+          <dt>Record</dt><dd>3 years in B2B SaaS, a brand in Paris, a podcast, a product built with AI</dd>
+        </dl>
+        <a class="btn ink go" href="#evidence">Inspect the evidence</a>
+      </div>
+    </article>
+    <div class="cover" id="cover">
+      <span class="label">Subject: Kenfack, K. H.</span>
+      <p class="dept">Department of Uncommon Angles<br>Open case file. Handle with curiosity.</p>
+      <span class="stamp">For hiring eyes only</span>
+      <p class="case">The Karl File<br>26-K</p>
+      <button class="seal" id="seal" type="button" aria-controls="cover">Break the seal</button>
+    </div>
+  </div>
+
+  <aside class="brief" aria-labelledby="brief-h">
+    <h3 id="brief-h">The 30-second briefing</h3>
+    <ul>
+      <li><b>Karl Hermann Kenfack</b>, Paris. Creative Strategist / Product Marketing.</li>
+      <li>Open to New York, Canada, Australia, New Zealand, London. Free from January.</li>
+      <li>Case files: <a href="#evidence" data-open="offstages">Offstages</a>, <a href="#evidence" data-open="saas">3 years of B2B SaaS</a>, <a href="#evidence" data-open="everhome">Everhome &amp; KIRA</a>.</li>
+      <li>Videos: <a href="#tapes">7 podcast episodes</a> you can play here.</li>
+      <li>French native, English bilingual, Spanish A2.</li>
+    </ul>
+    <div class="row"><a class="btn fill" href="mailto:kenfackkarl@gmail.com">Email Karl</a><a class="btn ink" href="../../cv.html?v=creative">Open the interactive CV</a></div>
+  </aside>
+</div>
+
+<section id="profile">
+  <div class="dossier">
+    <p class="tag">Exhibit sheet 1</p>
+    <h2>Subject profile</h2>
+    <p class="lede">Facts confirmed by documents. Behaviour notes were redacted by the previous investigator: tap each black bar to declassify it.</p>
+    <div class="grid">
+      <div class="field"><span>Full name</span><b>Karl Hermann Kenfack</b></div>
+      <div class="field"><span>Known alias</span><b>@ka_ashk</b></div>
+      <div class="field"><span>Current post</span><b>Digital &amp; Content Manager, Offstages</b></div>
+      <div class="field"><span>Previous posts</span><b>Customer Success, OnOff Business · Key Account / Customer Success, Ringover</b></div>
+      <div class="field"><span>Education</span><b>MSc INSEEC Paris (2022) · M1 IAE Caen (2021), Erasmus in Oulu, Finland · BBA ESLSCA (2020)</b></div>
+      <div class="field"><span>Languages</span><b>French (native) · English (bilingual) · Spanish (A2)</b></div>
+      <div class="field"><span>Off-duty activity</span><b>Music, anime, cooking, sport, travel, make-up</b></div>
+      <div class="field"><span>Tools found on the subject</span><b>Canva, CapCut, Squarespace, Shotgun, Salesforce, HubSpot, Claude</b></div>
+    </div>
+    <div class="behav">
+      <h3>Behaviour notes</h3>
+      <p class="hint">Redacted. Tap to read.</p>
+      <div id="redactions">
+        <button class="redact" type="button" aria-pressed="false"><span class="n">1.</span><span class="t">Produces an unreasonable number of ideas per brief. Keeps the good ones.</span></button>
+        <button class="redact" type="button" aria-pressed="false"><span class="n">2.</span><span class="t">Always looks for the angle nobody has tried yet.</span></button>
+        <button class="redact" type="button" aria-pressed="false"><span class="n">3.</span><span class="t">Challenges the brief, politely, before answering it.</span></button>
+        <button class="redact" type="button" aria-pressed="false"><span class="n">4.</span><span class="t">Spent three years listening to customers for a living, and still takes notes.</span></button>
+        <button class="redact" type="button" aria-pressed="false"><span class="n">5.</span><span class="t">Happy to hand the final polish to someone who loves polishing.</span></button>
+      </div>
+      <p class="count" id="count" aria-live="polite">0 of 5 declassified</p>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <p class="tag">Evidence board</p>
+    <h2>Three exhibits, one pattern</h2>
+    <p class="lede">Every pin leads back to the same habit: find what people actually feel, then say it in a way they remember. Open an exhibit to read the file.</p>
+    <div class="board" id="board">
+      <svg class="strings" id="strings" aria-hidden="true"></svg>
+      <div class="pins">
+        <button class="ev" type="button" data-open="offstages"><img src="../../media/offstages-home.jpg" alt="" loading="lazy"><p class="ex">Exhibit A</p><b>Offstages</b><small>Digital &amp; content for an immersive music-listening brand in Paris</small></button>
+        <button class="ev subject" type="button" data-open="profile"><img src="../../media/pv-024.jpg" alt="" loading="lazy"><b>The subject</b><small>Karl, Paris</small></button>
+        <button class="ev idx" type="button" data-open="saas"><p class="ex">Exhibit B</p><b>Three years of B2B SaaS</b><small>Ringover (incl. the AXA account) and OnOff Business</small><p class="typed">Onboarding. Demos. Upsell. Feature requests.</p></button>
+        <button class="ev" type="button" data-open="everhome"><img src="../../media/everhome-home.jpg" alt="" loading="lazy"><p class="ex">Exhibit C</p><b>Everhome &amp; KIRA</b><small>A personal product built with Claude, and an AI assistant in progress</small></button>
+        <button class="ev" type="button" data-open="ypls"><img src="../../media/ypls-80jbUTUrZl0.jpg" alt="" loading="lazy"><p class="ex">Supporting</p><b>Your Private Little Spot</b><small>A video podcast in English</small></button>
+        <button class="ev" type="button" data-open="insta"><img src="../../media/pv-057.jpg" alt="" loading="lazy" style="object-position:50% 20%"><p class="ex">Supporting</p><b>@ka_ashk</b><small>Instagram, Reels 2–3 times a week</small></button>
+      </div>
+    </div>
+    <p class="boardnote">The red string is optional. The pattern is not.</p>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlg-h"><div class="dlg" id="dlg-body"></div></dialog>
+
+<section id="whereabouts">
+  <div class="wrap">
+    <p class="tag">Known whereabouts</p>
+    <h2>The trail</h2>
+    <p class="lede">Reconstructed in date order, from oldest to newest.</p>
+    <ol class="log">
+      <li><span class="when">2020</span><b>BBA, ESLSCA</b><span>Business foundations.</span></li>
+      <li><span class="when">2021</span><b>M1, IAE Caen <span class="pin">Oulu, Finland</span></b><span>Includes an Erasmus semester in Oulu.</span></li>
+      <li><span class="when">2022</span><b>MSc, INSEEC Paris</b><span>Master's degree.</span></li>
+      <li><span class="when">May 2023 – Mar 2025</span><b>Key Account / Customer Success, Ringover <span class="pin">Paris</span></b><span>Accounts including AXA. Onboarding, training, demos, Salesforce / HubSpot / API integrations.</span></li>
+      <li><span class="when">2025 – 2026</span><b>Customer Success, OnOff Business</b><span>Re-engagement and upsell campaigns, weekly feature requests sent up to product.</span></li>
+      <li><span class="when">Feb 2026 – now</span><b>Digital &amp; Content Manager, Offstages</b><span>Website, SEO, ticketing, the Nostalgia.16 launch, newsletter, social.</span></li>
+      <li><span class="when">Ongoing</span><b>Your Private Little Spot · @ka_ashk · Everhome · KIRA</b><span>The after-hours work.</span></li>
+      <li><span class="when">January 2027</span><b>Next sighting: your team?</b><span>Paris, or New York, Canada, Australia, New Zealand, London.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="tapes">
+  <div class="wrap">
+    <p class="tag">Surveillance tapes</p>
+    <h2>Seven recordings</h2>
+    <p class="lede">Your Private Little Spot, Karl's talk-format video podcast in English. He writes the concepts and hooks, films on Osmo, designs the thumbnails and animates. Pick a tape.</p>
+    <div class="tapes">
+      <div class="monitor">
+        <div class="screen" id="screen">
+          <img id="still" src="../../media/ypls-05-Dse9sMrk.jpg" alt="">
+          <div class="ovl" id="ovl"><span id="ovlt">What If Losing Your Spark Is The Point?</span></div>
+          <span class="rec" aria-hidden="true">● REC</span>
+          <button class="play" id="play" type="button" aria-label="Play this episode">▶</button>
+        </div>
+        <div class="mon-cap"><span id="capt">Tape 1 of 7</span><a href="https://www.youtube.com/watch?v=05-Dse9sMrk" id="ytl" target="_blank" rel="noopener">Watch on YouTube</a></div>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </div>
+</section>
+
+<section id="intercepts">
+  <div class="wrap">
+    <p class="tag">Intercepted transmissions</p>
+    <h2>Ideas in code</h2>
+    <p class="lede">Found in the subject's notebook: ad lines, still encrypted. Decode them.</p>
+    <div class="tx" id="tx"></div>
+    <p class="disclaim">These are spec ideas written by Karl as examples of his thinking. They are not client campaigns and were not commissioned by any brand.</p>
+  </div>
+</section>
+
+<section id="prints">
+  <div class="wrap lab2">
+    <div class="scanner">
+      <p class="tag">Forensics</p>
+      <button class="fp" id="fp" type="button" aria-describedby="scanmsg" aria-label="Fingerprint scanner. Press and hold, or press Enter, to run the skill analysis.">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 12c-21 0-38 17-38 38"/><path d="M50 20c-17 0-30 13-30 30v10"/><path d="M50 28c-12 0-22 10-22 22v18"/><path d="M50 36c-8 0-14 6-14 14v26"/>
+          <path d="M50 44c-3 0-6 3-6 6v34"/><path d="M50 50v38"/><path d="M56 50c0-3-3-6-6-6"/><path d="M56 50v30"/><path d="M64 50c0-8-6-14-14-14"/><path d="M64 50v24"/>
+          <path d="M72 50c0-12-10-22-22-22"/><path d="M72 50v14"/><path d="M80 50c0-17-13-30-30-30"/><path d="M88 50c0-21-17-38-38-38"/><path d="M80 58v6"/>
+        </svg>
+        <span class="fill" id="fill"></span>
+      </button>
+      <p class="scanmsg" id="scanmsg" aria-live="polite">Press and hold to scan</p>
+    </div>
+    <div class="report" id="report">
+      <h3>Skill analysis</h3>
+      <p class="locked" id="locked">Result locked until the print is scanned.</p>
+      <div class="trait"><b>Creative strategy</b><span>Concepts, hooks and angles: see the decoded ad lines and every podcast episode.</span></div>
+      <div class="trait"><b>Content</b><span>Reels 2–3 times a week, a video podcast, newsletter, Canva and CapCut.</span></div>
+      <div class="trait"><b>Product marketing</b><span>Launched Nostalgia.16 for Offstages; ran onboarding, training and demos in SaaS.</span></div>
+      <div class="trait"><b>Customer insight</b><span>Three years in B2B SaaS, feature requests reported to product every week.</span></div>
+      <div class="trait"><b>Web &amp; growth</b><span>Squarespace site, SEO, UX, Shotgun ticketing, upsell and re-engagement campaigns.</span></div>
+      <div class="trait"><b>Building</b><span>Everhome, made with Claude: 24 dashboards, a Career World, a 3D island. KIRA in progress.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="verdict">
+  <div class="verdict">
+    <p class="tag">Final sheet</p>
+    <h2>Your verdict</h2>
+    <p class="lede" style="color:var(--ink-soft)">Tick what your team needs, then close the case.</p>
+    <form id="vform">
+      <label class="chk"><input type="checkbox" name="n" value="angle"> Someone who finds the angle nobody tried</label>
+      <label class="chk"><input type="checkbox" name="n" value="customer"> A strategist who has sat with real customers</label>
+      <label class="chk"><input type="checkbox" name="n" value="content"> Content shipped every week, not someday</label>
+      <label class="chk"><input type="checkbox" name="n" value="launch"> Someone who can launch a product and explain it</label>
+      <label class="chk"><input type="checkbox" name="n" value="city"> A hire in Paris, New York, Canada, Australia, New Zealand or London</label>
+      <div class="actions"><button class="btn fill" type="submit">Close the case</button><a class="btn ink" href="../../cv.html?v=creative">Open the interactive CV</a></div>
+    </form>
+    <div class="result" id="result" aria-live="polite"></div>
+    <div class="contact">
+      <a href="mailto:kenfackkarl@gmail.com"><small>Email</small>kenfackkarl@gmail.com</a>
+      <a href="tel:+33760734716"><small>Phone</small>+33 7 60 73 47 16</a>
+      <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><small>LinkedIn</small>Karl Hermann Kenfack</a>
+      <button type="button" id="copy"><small>Clipboard</small>Copy email address</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>The Karl File is a portfolio by Karl Hermann Kenfack, Paris. The department is fictional; everything in the file is true.</p>
+  <p><a href="../../">Main portfolio</a> · <a href="../../cv.html?v=creative">Interactive CV</a> · <a href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">Instagram</a></p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+
+/* 1. seal */
+const folder=$('#folder');
+$('#seal').addEventListener('click',()=>{folder.classList.add('open');setTimeout(()=>{folder.classList.add('gone');const h=$('.inside h1');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})},RM?0:1150)});
+
+/* 2. redactions */
+const reds=$$('.redact');
+reds.forEach(b=>b.addEventListener('click',()=>{const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+  const n=reds.filter(x=>x.classList.contains('on')).length;$('#count').textContent=n===5?'5 of 5 declassified. File complete.':n+' of 5 declassified'}));
+
+/* 3. exhibits */
+const EX={
+ offstages:{ex:'Exhibit A',h:'Offstages',meta:'Digital & Content Manager · since February 2026 · Paris',
+  ctx:'Offstages is a Parisian brand of immersive music-listening sessions. Karl runs its digital presence and content.',
+  did:['Built and runs the Squarespace website: SEO and UX','Set up ticketing on Shotgun','Launched Nostalgia.16','Writes the newsletter','Runs social media, designed in Canva and edited in CapCut','Coordinates vendors and press'],
+  shots:['offstages-home.jpg','offstages-nostalgia.jpg'],
+  why:'He has shipped a launch end to end for a real brand: the page, the tickets, the posts and the press.'},
+ saas:{ex:'Exhibit B',h:'Three years of B2B SaaS',meta:'Ringover · Key Account / Customer Success · May 2023 – March 2025 — OnOff Business · Customer Success · 2025 – 2026',
+  ctx:'Before content, there were customers. Key accounts at Ringover, including AXA, then Customer Success at OnOff Business.',
+  did:['Onboarding and training for new customers','Product demos','Salesforce, HubSpot and API integrations','Re-engagement and upsell campaigns','A weekly report of feature requests for the product team'],
+  shots:[],
+  why:'Positioning starts with what customers really say. He has three years of notes on it.'},
+ everhome:{ex:'Exhibit C',h:'Everhome & KIRA',meta:'Personal products · built with Claude',
+  ctx:'Everhome is a personal product Karl built with Claude. KIRA is an AI assistant he is building now.',
+  did:['Everhome: 24 dashboards, a Career World and a 3D island','Product thinking from idea to working tool','KIRA: an AI assistant, in progress'],
+  shots:['everhome-home.jpg','everhome-atlas.jpg','kira-mark.jpg'],
+  why:'He does not only market products. He builds them, which makes the marketing sharper.'},
+ ypls:{ex:'Supporting evidence',h:'Your Private Little Spot',meta:'Video podcast · talk format in English',
+  ctx:'A talk-format podcast in English, filmed on Osmo.',
+  did:['Episode concepts and hooks','Thumbnails','Animation','On camera, in English'],
+  shots:['ypls-05-Dse9sMrk.jpg','ypls-8wGVkqUk44I.jpg'],
+  why:'Seven episodes are playable on this page, under surveillance tapes.',tapes:1},
+ insta:{ex:'Supporting evidence',h:'@ka_ashk',meta:'Instagram · ~3.9K followers (November 2026)',
+  ctx:'Karl\'s own channel: lifestyle, style and sport.',
+  did:['Reels 2 to 3 times a week','A collaboration with Celsius in France, through the Club app','Shooting, editing and captions himself'],
+  shots:['pv-014.jpg','pv-061.jpg','pv-026.jpg'],
+  why:'Proof of a weekly publishing rhythm, kept up alongside a full-time job.',insta:1}
+};
+const dlg=$('#dlg');
+function openEx(k){
+  if(k==='profile'){document.getElementById('profile').scrollIntoView({behavior:RM?'auto':'smooth'});return}
+  const e=EX[k];if(!e)return;
+  const port=e.h==='@ka_ashk';
+  $('#dlg-body').innerHTML=`<button class="x" type="button" aria-label="Close file">×</button><p class="ex">${e.ex}</p><h3 id="dlg-h">${e.h}</h3><p class="meta">${e.meta}</p><p>${e.ctx}</p><h4>What the subject did</h4><ul>${e.did.map(d=>`<li>${d}</li>`).join('')}</ul>${e.shots.length?`<div class="shots">${e.shots.map(s=>`<img src="../../media/${s}" alt="" loading="lazy" ${port?'style="aspect-ratio:3/4;object-position:50% 25%"':''}>`).join('')}</div>`:''}<p class="why"><b>Why it matters for you:</b> ${e.why}</p>${e.tapes?'<p><a class="btn ink" href="#tapes" data-close>Go to the tapes</a></p>':''}${e.insta?'<p><a class="btn ink" href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">Open Instagram</a></p>':''}`;
+  dlg.showModal();
+}
+$$('[data-open]').forEach(b=>b.addEventListener('click',ev=>{const k=b.dataset.open;if(b.tagName==='A'){ev.preventDefault()}openEx(k)}));
+dlg.addEventListener('click',ev=>{if(ev.target===dlg||ev.target.closest('.x')||ev.target.closest('[data-close]'))dlg.close()});
+
+/* strings */
+const svg=$('#strings'),board=$('#board');
+function strings(){
+  if(getComputedStyle(svg).display==='none')return;
+  const r=board.getBoundingClientRect(),c=board.querySelector('.subject').getBoundingClientRect();
+  const cx=c.left+c.width/2-r.left,cy=c.top-r.top;
+  svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+  const hb=c.bottom-r.top-10;let out='';
+  $$('.ev:not(.subject)').forEach(e=>{const b=e.getBoundingClientRect(),x=b.left+b.width/2-r.left,y=b.top-r.top;
+    const ty=Math.abs(b.top-c.top)<120?cy:hb;const sag=Math.min(60,Math.abs(x-cx)*.15)+20;
+    out+=`<path d="M${x} ${y} Q${(x+cx)/2} ${Math.max(y,ty)+sag} ${cx} ${ty}" fill="none" stroke="#b3261e" stroke-width="2" stroke-linecap="round" opacity=".9"/>`});
+  out+=`<circle cx="${cx}" cy="${hb}" r="8" fill="#c8372d" stroke="#7a1712" stroke-width="2"/>`;
+  svg.innerHTML=out;
+}
+addEventListener('resize',strings);addEventListener('load',strings);setTimeout(strings,300);
+
+/* 4. tapes */
+const EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn\'t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+let cur=0;
+$('#shelf').innerHTML=EP.map((e,i)=>`<button class="tape" type="button" data-i="${i}" aria-pressed="${i===0}"><span class="reel" aria-hidden="true"><i></i><i></i></span><span class="lab"><small>Tape ${i+1}</small>${e[1]}</span></button>`).join('');
+function load(i,play){
+  cur=i;const [id,t]=EP[i],scr=$('#screen');
+  $$('.tape').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  $('#capt').textContent=`Tape ${i+1} of 7`;$('#ytl').href='https://www.youtube.com/watch?v='+id;
+  const old=scr.querySelector('iframe');if(old)old.remove();
+  $('#still').src='../../media/ypls-'+id+'.jpg';$('#ovlt').textContent=t;
+  $('#still').hidden=false;$('#ovl').hidden=false;$('#play').hidden=false;
+  if(play){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;f.title=t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;scr.appendChild(f);
+    $('#still').hidden=true;$('#ovl').hidden=true;$('#play').hidden=true;}
+}
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.tape');if(b){load(+b.dataset.i,true);if(innerWidth<1000)$('#screen').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}});
+$('#play').addEventListener('click',()=>load(cur,true));
+
+/* 5. transmissions */
+const ADS=[['Offstages','A music-listening night','Remember the song you had on repeat at 16? We\'ll play it back. Loud.'],
+ ['SaaS phone system','A business telephony product','That call you missed at 12:47? It was your biggest client.'],
+ ['Gym','A fitness brand','I almost didn\'t come today. Here\'s what got me out of bed.'],
+ ['Language app','A language-learning app','You rehearsed that sentence nine times in the shower. Say it once in the meeting.'],
+ ['Podcast app','A podcast platform','You\'ve listened to strangers for 400 hours this year. Maybe start talking back.']];
+const G='▓▒░#%&@$*+=?/<>';
+$('#tx').innerHTML=ADS.map((a,i)=>`<article class="msg" data-i="${i}"><div class="hd"><span>Intercept ${String(i+1).padStart(2,'0')}</span><span>For: ${a[0]}</span></div><p class="code" aria-live="polite">${scr(a[2])}</p><p class="who">Spec idea for ${a[1].toLowerCase()}</p><span class="stamp spec">Spec · not a client</span><button class="btn ink" type="button">Decode</button></article>`).join('');
+function scr(t){return t.replace(/[^\s]/g,()=>G[Math.random()*G.length|0])}
+$$('.msg').forEach(m=>{const b=m.querySelector('button'),c=m.querySelector('.code'),t=ADS[+m.dataset.i][2];
+  b.addEventListener('click',()=>{
+    if(m.classList.contains('done')){m.classList.remove('done');c.textContent=scr(t);b.textContent='Decode';return}
+    b.disabled=true;
+    const fin=()=>{c.textContent=t;m.classList.add('done');b.textContent='Encrypt again';b.disabled=false};
+    if(RM)return fin();
+    let k=0;const iv=setInterval(()=>{k+=Math.ceil(t.length/22);c.textContent=t.slice(0,k)+scr(t.slice(k));if(k>=t.length){clearInterval(iv);fin()}},45);
+  })});
+
+/* 6. fingerprint */
+const fp=$('#fp'),fill=$('#fill'),msg=$('#scanmsg'),rep=$('#report');let st=0,raf=0,done=false;
+function finish(){done=true;fill.style.height='100%';fp.classList.add('ok');rep.classList.add('on');$('#locked').textContent='Match confirmed: Karl Hermann Kenfack.';msg.textContent='Match found. Report unlocked.';}
+function step(t){if(!st)st=t;const p=Math.min(1,(t-st)/1300);fill.style.height=(p*100)+'%';if(p<1)raf=requestAnimationFrame(step);else finish()}
+function start(e){if(done)return;e&&e.preventDefault();st=0;msg.textContent='Scanning…';if(RM)return finish();raf=requestAnimationFrame(step)}
+function stop(){if(done)return;cancelAnimationFrame(raf);fill.style.height='0';msg.textContent='Keep holding until the scan completes';}
+fp.addEventListener('pointerdown',e=>{fp.setPointerCapture&&fp.setPointerCapture(e.pointerId);start(e)});
+fp.addEventListener('pointerup',stop);fp.addEventListener('pointercancel',stop);
+fp.addEventListener('contextmenu',e=>e.preventDefault());
+fp.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!done){e.preventDefault();finish()}});
+
+/* 7. verdict */
+$('#vform').addEventListener('submit',e=>{e.preventDefault();
+  const n=$$('#vform input:checked').length,r=$('#result');
+  r.classList.remove('show');void r.offsetWidth;
+  r.innerHTML=n?`<span class="stamp bigstamp">Recommended: interview</span><p>${n} of 5 needs match the evidence in this file. Next step: a call with the subject. He is free from January.</p>`
+    :`<span class="stamp bigstamp">Inconclusive</span><p>No needs ticked yet. Questions are welcome: call the subject in for an interview.</p>`;
+  r.classList.add('show');
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('kenfackkarl@gmail.com');toast('Email address copied')}catch(e){toast('kenfackkarl@gmail.com')}});
+})();
+</script>
+</body>
+</html>
