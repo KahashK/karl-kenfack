@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KARL FM — Ideas on Heavy Rotation</title>
+<meta name="description" content="Karl Hermann Kenfack — Creative Strategist / Product Marketing. A late-night radio station you tune: news bulletin, talk show, ad break, the chart and a request line. Paris, open to relocation, available from January.">
+<meta property="og:title" content="KARL FM — Ideas on Heavy Rotation">
+<meta property="og:description" content="Tune the dial: the work is the news, the podcast is the talk show, spec ads are the ad break. Creative Strategist / Product Marketing, Paris → anywhere.">
+<meta property="og:image" content="../../media/pv-057.jpg">
+<meta name="theme-color" content="#120c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120c0a;--bg2:#1b1310;--panel:#241915;--panel2:#2e211b;--line:#3f2e25;
+  --ink:#f6ead6;--mute:#cdb9a0;--dim:#9a8571;
+  --amber:#ffb547;--amber2:#ff8a3d;--red:#ff4433;--teal:#7fd6c2;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Instrument Sans',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;
+  --bar:62px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 10px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+.mono{font-family:var(--mono)}
+.kick{font:700 13px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kick i{font-style:normal;color:var(--dim)}
+h2{font:800 clamp(38px,6.4vw,84px)/.95 var(--disp);font-variation-settings:'wdth' 82;letter-spacing:-.02em;margin:14px 0 16px}
+h3{font:700 clamp(22px,2.4vw,30px)/1.15 var(--disp);font-variation-settings:'wdth' 90}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:680px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,border-color .2s;text-align:center}
+.btn:hover{background:#ffffff14;border-color:#ffffff40}
+.btn.p{background:var(--amber);color:#1a0f08;border-color:var(--amber)}
+.btn.p:hover{transform:translateY(-1px);background:#ffc56b}
+.onair{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:6px;border:1px solid #ff443355;font:700 12px var(--mono);letter-spacing:.14em;color:#ff8f84;background:#ff44330f}
+.onair::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+section{position:relative;padding:110px 0;border-top:1px solid #ffffff0a}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:50;display:flex;align-items:center;gap:14px;padding:0 max(16px,env(safe-area-inset-left));background:#120c0ad9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ffffff10}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;min-width:0}
+.logo b{font:800 20px var(--disp);font-variation-settings:'wdth' 78;letter-spacing:.02em;white-space:nowrap}
+.logo small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd{font:700 15px var(--mono);color:var(--amber);background:#000;border:1px solid #3a2a20;border-radius:6px;padding:6px 10px;white-space:nowrap;text-shadow:0 0 8px #ffb54788}
+.presets{display:flex;gap:2px;margin-left:auto}
+.presets a{white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--mute)}
+.presets a span{font:700 12px var(--mono);color:var(--dim)}
+.presets a:hover,.presets a.on{color:var(--ink);background:#ffffff0d}
+.presets a.on span{color:var(--amber)}
+.bar .cta{display:flex;gap:6px}
+.bar .cta .btn{min-height:44px;padding:0 16px;font-size:15px}
+.tprog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--amber),var(--red))}
+
+/* ---------- hero / receiver ---------- */
+.hero{padding:calc(var(--bar) + 40px) 0 70px;border-top:0;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 30%,#ff8a3d26,transparent 70%),radial-gradient(40% 40% at 85% 80%,#7fd6c214,transparent 70%)}
+.hero .wrap{position:relative}
+.htop{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;margin-bottom:30px}
+.hero h1{font:800 clamp(58px,11vw,156px)/.84 var(--disp);font-variation-settings:'wdth' 75;letter-spacing:-.03em;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.tag{font:600 clamp(19px,2vw,25px)/1.3 var(--disp);max-width:620px}
+.tag b{color:var(--amber)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{font-size:15px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.idcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.idcard .kick{margin-bottom:10px}
+.idcard ul{list-style:none;display:grid;gap:8px}
+.idcard li{display:flex;gap:10px;font-size:16px;color:var(--mute)}
+.idcard li b{color:var(--ink);font-weight:600}
+.idcard li::before{content:"▸";color:var(--amber)}
+.idcard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.idcard .row .btn{min-height:44px;padding:0 16px;font-size:15px}
+
+.radio{position:relative;border-radius:28px;padding:22px;background:linear-gradient(180deg,#3a2419,#26170f);border:1px solid #5a3a28;box-shadow:0 40px 90px -30px #000,inset 0 1px 0 #ffffff1c,inset 0 -6px 0 #0005}
+.radio::after{content:"";position:absolute;inset:8px;border-radius:22px;border:1px solid #ffffff0d;pointer-events:none}
+.rgrid{display:grid;grid-template-columns:220px 1fr 150px;gap:22px;align-items:stretch}
+.grille{position:relative;border-radius:18px;overflow:hidden;background:#0d0806;min-height:230px}
+.grille img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:sepia(.35) saturate(.9) brightness(.8)}
+.grille::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0d0806 1.6px,transparent 2.2px) 0 0/9px 9px;opacity:.85;transition:opacity .6s}
+.grille.lit::after{opacity:.35}
+.grille .cap{position:absolute;left:10px;bottom:10px;z-index:2;font:700 12px var(--mono);letter-spacing:.1em;background:#000c;padding:4px 8px;border-radius:4px;color:var(--amber)}
+.center{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dial{position:relative;height:132px;border-radius:14px;background:linear-gradient(180deg,#f3e2bf,#e6cf9f);box-shadow:inset 0 0 0 3px #0006,inset 0 10px 30px #7a4a1a55;overflow:hidden;touch-action:none;cursor:ew-resize;color:#2a170b}
+.dial::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 50% 100%,#ffb54766,transparent 70%);opacity:var(--glow,.4);transition:opacity .3s}
+.scale{position:absolute;left:8%;right:8%;top:12px;height:40px}
+.tick{position:absolute;top:0;width:1px;height:10px;background:#2a170b88}
+.tick.big{height:18px;background:#2a170b}
+.num{position:absolute;top:20px;transform:translateX(-50%);font:700 13px var(--mono)}
+.sta{position:absolute;bottom:12px;transform:translateX(-50%);font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:3px 6px;border-radius:4px;color:#5a3a1f;transition:background .2s,color .2s}
+.sta.hit{background:#2a170b;color:#ffcf7a}
+.needle{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:var(--red);box-shadow:0 0 12px #ff4433aa;border-radius:2px;left:50%}
+.needle::before{content:"";position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:50%;background:var(--red)}
+#static{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.3;pointer-events:none}
+.screen{display:flex;gap:14px;align-items:center;background:#070403;border:1px solid #3a2a20;border-radius:12px;padding:12px 14px;min-height:96px}
+.freq{font:700 clamp(30px,3.6vw,44px)/1 var(--mono);color:var(--amber);text-shadow:0 0 14px #ffb54799;min-width:4.4ch}
+.freq small{font-size:.38em;margin-left:4px;color:#b07a2d}
+.now{flex:1;min-width:0}
+.now b{display:block;font:700 18px var(--disp);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now span{display:block;font-size:15px;color:var(--mute);line-height:1.35}
+.sig{display:flex;gap:3px;align-items:flex-end;height:26px}
+.sig i{width:5px;background:#3a2a20;border-radius:1px}
+.sig i.on{background:var(--teal);box-shadow:0 0 6px var(--teal)}
+.right{display:flex;flex-direction:column;align-items:center;gap:12px;justify-content:space-between}
+.knob{width:128px;height:128px;border-radius:50%;position:relative;touch-action:none;cursor:grab;background:conic-gradient(from 0deg,#5a3a28,#2a1a12,#5a3a28,#2a1a12,#5a3a28);box-shadow:0 12px 24px #000a,inset 0 2px 0 #ffffff22}
+.knob:active{cursor:grabbing}
+.knob .cap2{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a5038,#2e1d14 70%);box-shadow:inset 0 -3px 8px #0008}
+.knob .mark{position:absolute;left:50%;top:10px;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.knob .rot{position:absolute;inset:0}
+.klbl{font:700 12px var(--mono);letter-spacing:.14em;color:var(--dim);text-align:center}
+.pbtns{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pbtn{min-height:52px;border-radius:10px;background:linear-gradient(180deg,#3a271d,#24170f);border:1px solid #5a3a28;box-shadow:0 4px 0 #120a06;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:transform .1s,box-shadow .1s}
+.pbtn b{font:700 13px var(--mono);color:var(--amber)}
+.pbtn span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.pbtn:active,.pbtn.on{transform:translateY(3px);box-shadow:0 1px 0 #120a06}
+.pbtn.on{border-color:var(--amber)}
+.rfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.rfoot .hint{font-size:15px;color:var(--dim)}
+.toggle{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:700 13px var(--mono);letter-spacing:.08em;color:var(--mute)}
+.toggle[aria-pressed="true"]{color:#1a0f08;background:var(--teal);border-color:var(--teal)}
+.listen{min-height:44px}
+
+/* ---------- station ID ---------- */
+.idgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.script{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.script ol{list-style:none;display:grid;gap:12px;margin-top:12px}
+.script li{display:grid;grid-template-columns:62px 1fr;gap:12px;font-size:18px;line-height:1.4;color:var(--mute);transition:color .3s}
+.script li .t{font:700 13px var(--mono);color:var(--dim);padding-top:4px}
+.script li.cur{color:var(--ink)}
+.script li.cur .t{color:var(--red)}
+.script li b{color:var(--ink)}
+.pbar{height:4px;background:#ffffff14;border-radius:2px;overflow:hidden;margin-top:16px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--red))}
+.studio{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:620px}
+.studio img{width:100%;height:100%;object-fit:cover;filter:sepia(.15)}
+.studio .lbl2{position:absolute;left:14px;top:14px;background:#120c0acc}
+.studio .wx{position:absolute;left:12px;right:12px;bottom:12px;background:#120c0ae6;border:1px solid var(--line);border-radius:14px;padding:14px}
+.wx .kick{margin-bottom:8px}
+.cities{display:flex;flex-wrap:wrap;gap:6px}
+.city{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:15px;color:var(--mute)}
+.city[aria-pressed="true"]{border-color:var(--teal);color:var(--ink);background:#7fd6c214}
+.wxout{margin-top:8px;font-size:15px;color:var(--mute);min-height:2.6em}
+
+/* ---------- news ---------- */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:#000;margin:26px 0 30px;white-space:nowrap}
+.ticker .tk{display:inline-flex;gap:46px;padding:12px 0;animation:crawl 46s linear infinite;font:700 15px var(--mono);color:var(--amber)}
+.ticker .tk span::before{content:"● ";color:var(--red)}
+@keyframes crawl{to{transform:translateX(-50%)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);font-weight:600;color:var(--mute);display:flex;align-items:center;gap:10px;text-align:left}
+.tab small{font:700 12px var(--mono);color:var(--dim)}
+.tab[aria-selected="true"]{background:var(--amber);color:#1a0f08;border-color:var(--amber)}
+.tab[aria-selected="true"] small{color:#5a3412}
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+.story[hidden]{display:none}
+.story .media{border-radius:14px;overflow:hidden;background:#000;align-self:start;position:relative}
+.story .media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.story .media .kira{position:absolute;right:10px;bottom:10px;width:64px;height:64px;border-radius:14px;border:2px solid #000}
+.story .dateline{font:700 13px var(--mono);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.story h3{margin:8px 0 12px}
+.story p{color:var(--mute);margin-bottom:12px}
+.story ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.story ul li{font-size:15px;padding:5px 10px;border-radius:8px;background:#ffffff0a;color:var(--ink)}
+.story .why{border-left:3px solid var(--amber);padding:6px 0 6px 14px;color:var(--ink);font-size:16px}
+
+/* ---------- talk ---------- */
+.talk{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start;margin-top:28px}
+.monitor{border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);position:relative;aspect-ratio:16/9}
+.monitor img,.monitor iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.monitor .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#000a,transparent 60%)}
+.monitor .play span{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:999px;background:var(--amber);color:#1a0f08;font-weight:700}
+.monitor .ttl{position:absolute;left:16px;bottom:14px;right:16px;font:700 18px var(--disp);text-align:left;pointer-events:none}
+.sched{list-style:none;display:grid;gap:6px}
+.ep{width:100%;display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;min-height:56px;padding:8px 12px;border-radius:12px;border:1px solid transparent;text-align:left}
+.ep:hover{background:#ffffff08}
+.ep[aria-current="true"]{border-color:var(--amber);background:#ffb54712}
+.ep .slot{font:700 13px var(--mono);color:var(--dim)}
+.ep[aria-current="true"] .slot{color:var(--red)}
+.ep b{font-weight:600;font-size:16px;line-height:1.3}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.note .kick{margin-bottom:8px;font-size:12px}
+.note p{color:var(--mute);font-size:16px}
+.note a{color:var(--amber)}
+
+/* ---------- ad break ---------- */
+.carts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:30px}
+.cart{background:linear-gradient(180deg,#2c201a,#211712);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.cart .label{display:flex;justify-content:space-between;gap:10px;align-items:center;font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cart .spec{color:#1a0f08;background:var(--teal);padding:3px 7px;border-radius:4px}
+.cart h3{font-size:22px}
+.reels{display:flex;gap:16px;align-items:center;justify-content:center;background:#0d0806;border-radius:12px;padding:12px;height:74px}
+.reel{width:48px;height:48px;border-radius:50%;border:6px dotted #6a4a35;position:relative}
+.reel::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#6a4a35}
+.cart.on .reel{animation:spin 1.6s linear infinite;border-color:var(--amber)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tape{flex:1;height:2px;background:#6a4a35}
+.lines{list-style:none;display:grid;gap:8px;min-height:120px}
+.lines li{font-size:16px;color:var(--mute);line-height:1.4;transition:color .3s,opacity .3s}
+.lines li i{font-style:normal;font:700 12px var(--mono);color:var(--dim);margin-right:6px}
+.cart.on .lines li{opacity:.35}
+.cart.on .lines li.said{opacity:1;color:var(--ink)}
+.cart .brief{font-size:15px;color:var(--dim);border-top:1px dashed var(--line);padding-top:10px}
+.cart .brief b{color:var(--mute)}
+.cart .playb{align-self:flex-start}
+.disclaim{margin-top:16px;font-size:15px;color:var(--dim)}
+
+/* ---------- chart ---------- */
+.chartwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+.chart{list-style:none;display:grid;gap:8px}
+.entry{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:opacity .5s,transform .5s,background .3s}
+.entry.hide{opacity:.3;transform:translateX(16px)}
+.entry.hide .ttl2,.entry.hide .proof{filter:blur(6px)}
+.entry .pos{font:800 34px/1 var(--disp);color:var(--amber)}
+.entry .ttl2{font-weight:600;font-size:17px;transition:filter .4s}
+.entry .proof{font-size:15px;color:var(--mute);transition:filter .4s}
+.entry .mv{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.entry.top{background:linear-gradient(90deg,#ffb54726,var(--panel));border-color:var(--amber)}
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* mixing desk */
+.desk{margin-top:70px;background:linear-gradient(180deg,#2c201a,#1b1310);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.faders{display:grid;gap:20px;margin-top:16px}
+.fader label{display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin-bottom:6px}
+.fader label span{font:700 14px var(--mono);color:var(--amber)}
+input[type=range]{width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--amber) var(--v,50%),#3a2a20 var(--v,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#3a2a20}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--amber)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:8px;background:linear-gradient(180deg,#f3e2bf,#bfa27a);border:2px solid #1a0f08;box-shadow:0 3px 8px #000a}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:8px;background:#e6cf9f;border:2px solid #1a0f08}
+.vu{display:flex;gap:4px;align-items:flex-end;height:60px;margin-top:8px}
+.vu i{flex:1;background:#3a2a20;border-radius:2px;transition:height .15s,background .15s}
+.mixout{background:#070403;border:1px solid #3a2a20;border-radius:16px;padding:20px}
+.mixout h3{color:var(--amber);margin:8px 0 10px}
+.mixout p{color:var(--mute);margin-bottom:12px}
+.mixout ul{list-style:none;display:grid;gap:8px}
+.mixout li{display:flex;gap:10px;font-size:16px}
+.mixout li::before{content:"♪";color:var(--teal)}
+
+/* ---------- programme guide ---------- */
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:28px}
+.slotc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.slotc .when{font:700 13px var(--mono);color:var(--amber)}
+.slotc b{font-size:17px}
+.slotc span{font-size:15px;color:var(--mute)}
+.slotc.next{border-style:dashed;border-color:var(--teal);background:#7fd6c20d}
+.slotc.next .when{color:var(--teal)}
+.offair{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.offair .kick{margin-right:6px}
+.offair span{font-size:15px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+
+/* ---------- request line ---------- */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;margin-top:30px}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.phone .opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.opt{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;color:var(--mute)}
+.opt[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a0f08;font-weight:600}
+.phone label{display:block;font-size:15px;color:var(--mute);margin:10px 0 6px}
+.phone input,.phone textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0d0806;padding:12px 14px;font-size:16px}
+.phone textarea{min-height:110px;resize:vertical}
+.phone .send{margin-top:16px;width:100%}
+.direct{display:grid;gap:10px}
+.dl{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:#ffffff06;text-decoration:none;transition:background .2s,border-color .2s}
+.dl:hover{background:#ffffff10;border-color:var(--amber)}
+.dl .ic{font:700 13px var(--mono);color:var(--amber);min-width:62px}
+.dl b{font-weight:600;font-size:17px;word-break:break-word}
+.dl small{display:block;color:var(--dim);font-size:14px}
+.signoff{margin-top:80px;text-align:center;color:var(--dim);font-size:15px;padding-bottom:40px}
+.signoff b{display:block;font:800 clamp(34px,7vw,90px)/.95 var(--disp);font-variation-settings:'wdth' 75;color:var(--ink);margin-bottom:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1320px){
+  .presets{display:none}
+  .bar .lcd{margin-left:auto}
+}
+@media (max-width:960px){
+  .htop,.idgrid,.story,.talk,.chartwrap,.desk,.req{grid-template-columns:1fr}
+  .rgrid{grid-template-columns:1fr 140px}
+  .grille{display:none}
+  .studio{aspect-ratio:4/3}
+  .notes{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--bar:58px}
+  body{font-size:17px}
+  section{padding:80px 0}
+  .wrap{width:calc(100% - 32px)}
+  .logo small{display:none}
+  .bar{gap:8px;padding:0 12px}
+  .bar .lcd{font-size:14px;padding:5px 8px}
+  .bar .cta .btn{padding:0 12px}
+  .bar .cta .hide-s{display:none}
+  .radio{padding:14px;border-radius:22px}
+  .rgrid{grid-template-columns:1fr;gap:14px}
+  .right{flex-direction:row;justify-content:center;gap:18px}
+  .knob{width:100px;height:100px}
+  .dial{height:120px}
+  .num{font-size:12px}
+  .num.odd{display:none}
+  .sta{font-size:11px;padding:2px 4px}
+  .sta.alt{bottom:38px}
+  .pbtns{grid-template-columns:repeat(3,1fr)}
+  .screen{flex-wrap:wrap}
+  .sig{display:none}
+  .carts{grid-template-columns:1fr}
+  .cart h3{font-size:21px}
+  .entry{grid-template-columns:44px 1fr;padding:12px}
+  .entry .mv{grid-column:2}
+  .entry .pos{font-size:28px}
+  .script li{grid-template-columns:50px 1fr;font-size:17px}
+  .story{padding:16px}
+  .desk{padding:18px}
+  .tab{flex:1 1 100%}
+  .facts span,.btn,.hint,.story ul li,.dl small,.slotc span,.offair span,.note p,.city,.opt,.wxout,.proof,.entry .proof,.lead,.story p,.story .why,.cart .brief,.lines li,.phone label,.disclaim,.signoff,.idcard li,.now span,.ticker .tk{font-size:16px}
+  .kick{font-size:14px}
+  .idcard .row .btn,.rfoot .hint,.dateline{font-size:16px}
+  .note a{display:inline-block;min-height:44px;line-height:44px}
+  .bar .cta .btn{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="Karl FM, back to the top">
+    <span class="onair">ON AIR</span>
+    <span><b>KARL FM</b><small>Karl Hermann Kenfack · Creative Strategist / Product Marketing</small></span>
+  </a>
+  <nav class="presets" aria-label="Stations">
+    <a href="#news" data-f="88.1"><span>88.1</span>News</a>
+    <a href="#id" data-f="91.7"><span>91.7</span>Station ID</a>
+    <a href="#talk" data-f="95.3"><span>95.3</span>Talk</a>
+    <a href="#ads" data-f="99.9"><span>99.9</span>Ad break</a>
+    <a href="#chart" data-f="103.6"><span>103.6</span>Chart</a>
+    <a href="#request" data-f="107.9"><span>107.9</span>Request</a>
+  </nav>
+  <span class="lcd" id="barFreq" aria-hidden="true">97.0 FM</span>
+  <div class="cta">
+    <a class="btn hide-s" href="../../cv.html?v=creative">CV</a>
+    <a class="btn p" href="#request">Contact</a>
+  </div>
+  <i class="tprog" id="tprog"></i>
+</header>
+
+<main id="top">
+<!-- ================= HERO / RECEIVER ================= -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <p class="kick">Broadcasting from Paris <i>·</i> 88–108 MHz <i>·</i> 24/7</p>
+        <h1 id="h1">KARL <em>FM</em></h1>
+        <p class="tag">I'm <b>Karl Hermann Kenfack</b> — a <b>Creative Strategist / Product Marketing</b> profile with three years inside B2B SaaS, a video podcast and a Paris music brand on air. Ideas on heavy rotation.</p>
+        <div class="facts"><span>Paris → open to relocation</span><span>Available from January</span><span>FR · EN · ES A2</span></div>
+      </div>
+      <aside class="idcard" aria-label="The 30-second version">
+        <p class="kick">The 30-second version</p>
+        <ul>
+          <li><span><b>Role:</b> Creative Strategist · Product Marketing</span></li>
+          <li><span><b>Work:</b> Offstages (digital & content) · 3 yrs B2B SaaS (Ringover, OnOff) · Everhome & KIRA</span></li>
+          <li><span><b>Creator:</b> podcast <i>Your Private Little Spot</i> · @ka_ashk</span></li>
+          <li><span><b>Move:</b> New York · Canada · London · Australia · New Zealand</span></li>
+        </ul>
+        <div class="row"><a class="btn p" href="../../cv.html?v=creative">Interactive CV</a><a class="btn" href="#talk">Watch the podcast</a></div>
+      </aside>
+    </div>
+
+    <div class="radio" id="radio">
+      <div class="rgrid">
+        <div class="grille" id="grille"><img src="../../media/pv-057.jpg" alt="Karl, the host, in a black tank top against a warm wall"><span class="cap">YOUR HOST</span></div>
+        <div class="center">
+          <div class="dial" id="dial" aria-hidden="true">
+            <canvas id="static" width="200" height="60"></canvas>
+            <div class="scale" id="scale"></div>
+            <div class="needle" id="needle"></div>
+          </div>
+          <div class="screen" role="status" aria-live="polite">
+            <div class="freq" id="freq">97.0<small>MHz</small></div>
+            <div class="now"><b id="nowT">Static…</b><span id="nowD">Turn the knob, drag the dial or press a preset.</span></div>
+            <div class="sig" id="sig" aria-hidden="true"><i style="height:6px"></i><i style="height:11px"></i><i style="height:16px"></i><i style="height:21px"></i><i style="height:26px"></i></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Tuning knob" aria-valuemin="88" aria-valuemax="108" aria-valuenow="97" aria-valuetext="97.0 megahertz"><div class="rot" id="rot"><div class="cap2"></div><div class="mark"></div></div></div>
+          <p class="klbl">TUNING<br>drag · scroll · ← →</p>
+        </div>
+      </div>
+      <div class="pbtns" id="pbtns" style="margin-top:16px"></div>
+      <div class="rfoot">
+        <span class="hint">Stations lock in when you get close. Between them: static.</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="toggle" id="sound" aria-pressed="false">SOUND: OFF</button>
+          <a class="btn p listen" id="listen" href="#talk">Listen →</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 88.1 NEWS ================= -->
+<section id="news" data-f="88.1" aria-labelledby="newsT">
+  <div class="wrap">
+    <p class="kick rv">88.1 · KFM News <i>· the bulletin</i></p>
+    <h2 class="rv" id="newsT">Tonight's top stories.</h2>
+    <p class="lead rv">Three projects, read like a news bulletin: the lede, what I did, and why it matters to your team.</p>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Stories">
+      <button class="tab" role="tab" id="t-off" aria-controls="s-off" aria-selected="true"><small>01</small>Music & culture</button>
+      <button class="tab" role="tab" id="t-saas" aria-controls="s-saas" aria-selected="false" tabindex="-1"><small>02</small>Business · SaaS</button>
+      <button class="tab" role="tab" id="t-eh" aria-controls="s-eh" aria-selected="false" tabindex="-1"><small>03</small>Tech · Builder</button>
+    </div>
+
+    <article class="story" id="s-off" role="tabpanel" aria-labelledby="t-off">
+      <div class="media"><img src="../../media/offstages-home.jpg" alt="The Offstages website home page" loading="lazy"></div>
+      <div>
+        <p class="dateline">Paris · since February 2026 · Digital & Content Manager</p>
+        <h3>Paris listening brand Offstages gets a voice online.</h3>
+        <p>Offstages runs immersive music listening sessions in Paris. I run its digital side end to end: the Squarespace site, SEO and UX, Shotgun ticketing, the launch of <b>Nostalgia.16</b>, the newsletter and the social channels — and I coordinate vendors and press.</p>
+        <ul><li>Squarespace</li><li>SEO · UX</li><li>Shotgun ticketing</li><li>Newsletter</li><li>Canva · CapCut</li><li>Press & vendors</li></ul>
+        <p class="why">Why it matters to you: I've launched a cultural product with a small team — strategy, copy, site and socials in one pair of hands.</p>
+      </div>
+    </article>
+
+    <article class="story" id="s-saas" role="tabpanel" aria-labelledby="t-saas" hidden>
+      <div class="media"><img src="../../media/pv-016.jpg" alt="Karl seated at a table in a bright café" loading="lazy" style="object-position:50% 30%"></div>
+      <div>
+        <p class="dateline">2023 – 2026 · Ringover → OnOff Business</p>
+        <h3>Three years inside B2B SaaS, listening to customers.</h3>
+        <p>At <b>Ringover</b> (May 2023 – March 2025) I was Key Account / Customer Success, including the <b>AXA</b> account. At <b>OnOff Business</b> (2025 – 2026) I ran Customer Success. Onboarding, trainings, demos, Salesforce / HubSpot / API integrations, re-engagement and upsell campaigns — and a weekly report of feature requests back to product.</p>
+        <ul><li>Key accounts · AXA</li><li>Onboarding & training</li><li>Demos</li><li>Salesforce · HubSpot · API</li><li>Upsell campaigns</li><li>Weekly feature requests</li></ul>
+        <p class="why">Why it matters to you: I know how users actually talk about a product — the raw material of positioning and good creative.</p>
+      </div>
+    </article>
+
+    <article class="story" id="s-eh" role="tabpanel" aria-labelledby="t-eh" hidden>
+      <div class="media"><img src="../../media/everhome-home.jpg" alt="Everhome home screen" loading="lazy"><img class="kira" src="../../media/kira-mark.jpg" alt="KIRA logo"></div>
+      <div>
+        <p class="dateline">Personal product · built with Claude</p>
+        <h3>Builder ships his own operating system for life and career.</h3>
+        <p><b>Everhome</b> is a personal product I built with Claude: 24 dashboards, a <i>Career World</i> and a 3D island to move around in. <b>KIRA</b>, an AI assistant, is in progress.</p>
+        <ul><li>24 dashboards</li><li>Career World</li><li>3D island</li><li>KIRA · AI assistant (WIP)</li></ul>
+        <p class="why">Why it matters to you: I don't just brief tools — I build with them, and I think in product, not only in campaigns.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 91.7 STATION ID ================= -->
+<section id="id" data-f="91.7" aria-labelledby="idT">
+  <div class="wrap idgrid">
+    <div>
+      <p class="kick rv">91.7 · Station ID <i>· who's on the mic</i></p>
+      <h2 class="rv" id="idT">You're listening to Karl.</h2>
+      <div class="script rv" id="script">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="onair">LIVE READ · 0:30</span>
+          <button class="btn p" id="readBtn" aria-pressed="false">▶ Play the station ID</button>
+        </div>
+        <ol id="lines">
+          <li><span class="t">0:00</span><span>Good evening. This is <b>Karl Hermann Kenfack</b>, coming to you from Paris.</span></li>
+          <li><span class="t">0:05</span><span>I generate <b>a lot of ideas</b> — and I love finding the angle nobody has tried yet.</span></li>
+          <li><span class="t">0:10</span><span>I'll <b>challenge a brief</b> before I answer it. Then I hand the polish to people who love polishing.</span></li>
+          <li><span class="t">0:15</span><span>Three years of <b>B2B SaaS</b> taught me how customers really talk.</span></li>
+          <li><span class="t">0:20</span><span>A podcast, a music brand and a product I built taught me how to make them <b>listen</b>.</span></li>
+          <li><span class="t">0:25</span><span>Available from <b>January</b>. Paris, New York, Canada, London, Australia or New Zealand. Stay tuned.</span></li>
+        </ol>
+        <div class="pbar"><i id="readBar"></i></div>
+      </div>
+    </div>
+    <div class="studio rv">
+      <img src="../../media/pv-051.jpg" alt="Karl in a green cardigan against a graffiti wall" loading="lazy" style="object-position:50% 25%">
+      <span class="onair lbl2">STUDIO CAM</span>
+      <div class="wx">
+        <p class="kick">The relocation forecast</p>
+        <div class="cities" id="cities">
+          <button class="city" aria-pressed="true" data-c="Paris">Paris</button>
+          <button class="city" aria-pressed="false" data-c="New York">New York</button>
+          <button class="city" aria-pressed="false" data-c="Canada">Canada</button>
+          <button class="city" aria-pressed="false" data-c="London">London</button>
+          <button class="city" aria-pressed="false" data-c="Australia">Australia</button>
+          <button class="city" aria-pressed="false" data-c="New Zealand">New Zealand</button>
+        </div>
+        <p class="wxout" id="wxout" aria-live="polite">Paris: home base. Clear skies for an interview, available from January.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 95.3 TALK ================= -->
+<section id="talk" data-f="95.3" aria-labelledby="talkT">
+  <div class="wrap">
+    <p class="kick rv">95.3 · Talk <i>· late-night programming</i></p>
+    <h2 class="rv" id="talkT">Your Private Little Spot.</h2>
+    <p class="lead rv">My video podcast: an English talk format, filmed on an Osmo. I write the concepts and hooks, design the thumbnails and animate. Pick a slot in tonight's schedule.</p>
+    <div class="talk">
+      <div>
+        <div class="monitor" id="monitor"></div>
+      </div>
+      <ol class="sched" id="sched" aria-label="Episode schedule"></ol>
+    </div>
+    <div class="notes">
+      <div class="note rv"><p class="kick">Producer's notes</p><p>Concepts, hooks, thumbnails and animation are mine. Titles are written as questions people already ask themselves at 1 a.m.</p></div>
+      <div class="note rv"><p class="kick">Instagram · @ka_ashk</p><p>~3.9K followers (Nov 2026) · 2–3 Reels a week · a Celsius collaboration in France via the Club app. <a href="https://www.instagram.com/ka_ashk/" rel="noopener" target="_blank">See the feed →</a></p></div>
+      <div class="note rv"><p class="kick">For your brand</p><p>The same muscles a creative strategist uses: a hook in the first second, a thumbnail that earns the click, a story that earns the minute.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 99.9 AD BREAK ================= -->
+<section id="ads" data-f="99.9" aria-labelledby="adsT">
+  <div class="wrap">
+    <p class="kick rv">99.9 · Ad break <i>· spec spots</i></p>
+    <h2 class="rv" id="adsT">And now, a word from… nobody (yet).</h2>
+    <p class="lead rv">Five 15-second radio spots on cart tapes. Press play and the script airs line by line. These are <b>spec examples</b> written to show how I think — not client campaigns.</p>
+    <div class="carts" id="carts"></div>
+    <p class="disclaim">All spots are speculative work by Karl. Brands and categories are named only to frame the exercise.</p>
+  </div>
+</section>
+
+<!-- ================= 103.6 CHART ================= -->
+<section id="chart" data-f="103.6" aria-labelledby="chartT">
+  <div class="wrap">
+    <div class="chartwrap">
+      <div>
+        <p class="kick rv">103.6 · The chart <i>· this week's top 10</i></p>
+        <h2 class="rv" id="chartT">The Karl Top 10.</h2>
+        <p class="lead rv">My skills, counted down from ten to one, each with the place it was earned. Press count down — the number one is the reason to hire me.</p>
+        <div class="ctrls rv"><button class="btn p" id="countBtn">▼ Count it down</button><button class="btn" id="allBtn">Reveal all</button></div>
+      </div>
+      <ol class="chart" id="chartList" aria-live="polite"></ol>
+    </div>
+
+    <div class="desk rv" id="desk">
+      <div>
+        <p class="kick">The mixing desk</p>
+        <h3 style="margin-top:8px">Mix Karl for your role.</h3>
+        <p class="lead" style="font-size:16px;margin-top:6px">Push the faders toward what your team needs. The loudest channel decides the pitch.</p>
+        <div class="faders">
+          <div class="fader"><label for="fCS">Creative strategy <span id="vCS">70</span></label><input type="range" id="fCS" min="0" max="100" value="70"></div>
+          <div class="fader"><label for="fPM">Product marketing <span id="vPM">55</span></label><input type="range" id="fPM" min="0" max="100" value="55"></div>
+          <div class="fader"><label for="fCR">Creator & content <span id="vCR">40</span></label><input type="range" id="fCR" min="0" max="100" value="40"></div>
+        </div>
+        <div class="vu" id="vu" aria-hidden="true"></div>
+      </div>
+      <div class="mixout" aria-live="polite">
+        <p class="kick" id="mixK">Channel 1 · loudest</p>
+        <h3 id="mixH"></h3>
+        <p id="mixP"></p>
+        <ul id="mixL"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMME GUIDE ================= -->
+<section id="guide" data-f="105.0" aria-labelledby="guideT">
+  <div class="wrap">
+    <p class="kick rv">Programme guide <i>· how we got on air</i></p>
+    <h2 class="rv" id="guideT">The schedule so far.</h2>
+    <div class="guide">
+      <div class="slotc rv"><span class="when">2020</span><b>BBA · ESLSCA</b><span>Business foundations.</span></div>
+      <div class="slotc rv"><span class="when">2021</span><b>M1 · IAE Caen</b><span>With an Erasmus semester in Oulu, Finland.</span></div>
+      <div class="slotc rv"><span class="when">2022</span><b>MSc · INSEEC Paris</b><span>Master's degree.</span></div>
+      <div class="slotc rv"><span class="when">May 2023 – Mar 2025</span><b>Ringover</b><span>Key Account / Customer Success, incl. the AXA account.</span></div>
+      <div class="slotc rv"><span class="when">2025 – 2026</span><b>OnOff Business</b><span>Customer Success: onboarding, demos, upsell, feature requests.</span></div>
+      <div class="slotc rv"><span class="when">Feb 2026 – now</span><b>Offstages</b><span>Digital & Content Manager.</span></div>
+      <div class="slotc rv"><span class="when">On air, ongoing</span><b>YPLS · @ka_ashk · Everhome</b><span>Podcast, Reels, and a product built with Claude.</span></div>
+      <div class="slotc next rv"><span class="when">From January</span><b>Your team</b><span>Creative Strategist / Product Marketing. Paris or relocating.</span></div>
+    </div>
+    <div class="offair rv"><span class="kick">Off air</span><span>Music</span><span>Anime</span><span>Cooking</span><span>Sport</span><span>Travel</span><span>Makeup</span></div>
+    <div class="offair rv"><span class="kick">Languages</span><span>French · native</span><span>English · bilingual</span><span>Spanish · A2</span></div>
+  </div>
+</section>
+
+<!-- ================= 107.9 REQUEST LINE ================= -->
+<section id="request" data-f="107.9" aria-labelledby="reqT">
+  <div class="wrap">
+    <p class="kick rv">107.9 · Request line <i>· lines are open</i></p>
+    <h2 class="rv" id="reqT">Call in. I'll play your request.</h2>
+    <div class="req">
+      <form class="phone rv" id="reqForm">
+        <p class="kick">What's your request?</p>
+        <div class="opts" id="opts">
+          <button type="button" class="opt" aria-pressed="true">An interview</button>
+          <button type="button" class="opt" aria-pressed="false">A Creative Strategist role</button>
+          <button type="button" class="opt" aria-pressed="false">A Product Marketing role</button>
+          <button type="button" class="opt" aria-pressed="false">A coffee chat</button>
+        </div>
+        <label for="rName">Your name</label><input id="rName" autocomplete="name" placeholder="e.g. Sam">
+        <label for="rCo">Company</label><input id="rCo" autocomplete="organization" placeholder="e.g. your team">
+        <label for="rMsg">Dedication (optional)</label><textarea id="rMsg" placeholder="Tell me about the brief…"></textarea>
+        <button class="btn p send" type="submit">☎ Send the request</button>
+      </form>
+      <div class="direct rv">
+        <a class="dl" href="mailto:kenfackkarl@gmail.com"><span class="ic">EMAIL</span><span><b>kenfackkarl@gmail.com</b><small>Fastest way in</small></span></a>
+        <a class="dl" href="tel:+33760734716"><span class="ic">PHONE</span><span><b>+33 7 60 73 47 16</b><small>Paris time</small></span></a>
+        <a class="dl" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span class="ic">LINKEDIN</span><span><b>Karl Hermann Kenfack</b><small>Full profile</small></span></a>
+        <a class="dl" href="../../cv.html?v=creative"><span class="ic">CV</span><span><b>Interactive CV</b><small>The full track listing</small></span></a>
+        <a class="dl" href="../../"><span class="ic">MORE</span><span><b>Main portfolio & other formats</b><small>Signal, case studies, more stations</small></span></a>
+      </div>
+    </div>
+    <div class="signoff"><b>That's all from KARL FM.</b>Karl Hermann Kenfack · Paris → anywhere · Available from January · Spec ads are examples, not client work.</div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const MIN = 88, MAX = 108;
+const ST = [
+  { f: 88.1, k: 'NEWS', n: 'KFM News', d: 'Three projects read as tonight\'s top stories.', h: '#news', alt: 0 },
+  { f: 91.7, k: 'ID', n: 'Station ID', d: 'Who\'s on the mic, in 30 seconds.', h: '#id', alt: 1 },
+  { f: 95.3, k: 'TALK', n: 'Talk · Your Private Little Spot', d: '7 podcast episodes you can play right here.', h: '#talk', alt: 0 },
+  { f: 99.9, k: 'ADS', n: 'Ad break · spec spots', d: '5 radio spots that play line by line.', h: '#ads', alt: 1 },
+  { f: 103.6, k: 'CHART', n: 'The Karl Top 10', d: 'Skills counted down + a mixing desk for your role.', h: '#chart', alt: 0 },
+  { f: 107.9, k: 'REQUEST', n: 'Request line', d: 'Contact, phone, LinkedIn and the interactive CV.', h: '#request', alt: 1 }
+];
+/* ---------- build dial ---------- */
+const scale = $('#scale');
+const pct = f => (f - MIN) / (MAX - MIN) * 100;
+let sh = '';
+for (let f = 88; f <= 108; f += 1) {
+  sh += `<i class="tick${f % 2 === 0 ? ' big' : ''}" style="left:${pct(f)}%"></i>`;
+  if (f % 2 === 0) sh += `<span class="num${f % 4 ? ' odd' : ''}" style="left:${pct(f)}%">${f}</span>`;
+}
+scale.innerHTML = sh;
+const dial = $('#dial');
+ST.forEach(s => { const e = document.createElement('span'); e.className = 'sta' + (s.alt ? ' alt' : ''); e.style.left = (8 + pct(s.f) * .84) + '%'; e.textContent = s.k; dial.appendChild(e); s.el = e; });
+const pb = $('#pbtns');
+ST.forEach((s, i) => { const b = document.createElement('button'); b.className = 'pbtn'; b.innerHTML = `<b>${s.f.toFixed(1)}</b><span>${s.k}</span>`; b.setAttribute('aria-label', `Preset ${i + 1}: ${s.f} ${s.n}`); b.onclick = () => tuneTo(s.f, true); pb.appendChild(b); s.btn = b; });
+
+/* ---------- tuning state ---------- */
+let freq = 97.0, anim = null, locked = null;
+const needle = $('#needle'), fEl = $('#freq'), nT = $('#nowT'), nD = $('#nowD'), sig = $$('#sig i'), knob = $('#knob'), rot = $('#rot'), listen = $('#listen'), grille = $('#grille'), barF = $('#barFreq');
+function nearest(f) { let best = ST[0], d = 99; ST.forEach(s => { const x = Math.abs(s.f - f); if (x < d) { d = x; best = s; } }); return [best, d]; }
+let staticLvl = 1;
+function render() {
+  needle.style.left = (8 + pct(freq) * .84) + '%';
+  fEl.firstChild.nodeValue = freq.toFixed(1);
+  barF.textContent = freq.toFixed(1) + ' FM';
+  rot.style.transform = `rotate(${(freq - MIN) * 36}deg)`;
+  knob.setAttribute('aria-valuenow', freq.toFixed(1));
+  const [s, d] = nearest(freq);
+  const strength = Math.max(0, 1 - d / 1.2);
+  staticLvl = 1 - strength;
+  sig.forEach((b, i) => b.classList.toggle('on', strength > i / 5));
+  dial.style.setProperty('--glow', .25 + strength * .75);
+  ST.forEach(x => { x.el.classList.toggle('hit', x === s && d < .35); x.btn.classList.toggle('on', x === s && d < .35); });
+  const nowLocked = d < .35 ? s : null;
+  if (nowLocked !== locked) {
+    locked = nowLocked;
+    if (locked) { nT.textContent = locked.n; nD.textContent = locked.d; listen.href = locked.h; listen.textContent = 'Listen →'; knob.setAttribute('aria-valuetext', `${freq.toFixed(1)} megahertz, ${locked.n}`); }
+    else { nT.textContent = 'Static…'; nD.textContent = d < 1.2 ? `Something faint near ${s.f}… keep turning.` : 'Turn the knob, drag the dial or press a preset.'; listen.href = s.h; listen.textContent = `Nearest: ${s.k} →`; knob.setAttribute('aria-valuetext', `${freq.toFixed(1)} megahertz, static`); }
+    grille.classList.toggle('lit', !!locked);
+    tone();
+  }
+  if (audio) noiseGain.gain.setTargetAtTime(soundOn ? staticLvl * .06 : 0, audio.currentTime, .05);
+}
+function setF(f) { freq = Math.min(MAX, Math.max(MIN, Math.round(f * 10) / 10)); render(); }
+function tuneTo(t, go) {
+  cancelAnimationFrame(anim);
+  if (RM) { setF(t); return; }
+  const a = freq, t0 = performance.now(), dur = 520;
+  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); freq = a + (t - a) * e; render(); if (p < 1) anim = requestAnimationFrame(step); else setF(t); };
+  anim = requestAnimationFrame(step);
+}
+function snap() { const [s, d] = nearest(freq); if (d < .7) tuneTo(s.f); }
+/* knob drag */
+let kd = null;
+knob.addEventListener('pointerdown', e => { knob.setPointerCapture(e.pointerId); const r = knob.getBoundingClientRect(); kd = { cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; kd.a = Math.atan2(e.clientY - kd.cy, e.clientX - kd.cx); cancelAnimationFrame(anim); });
+knob.addEventListener('pointermove', e => { if (!kd) return; const a = Math.atan2(e.clientY - kd.cy, e.clientX - kd.cx); let da = a - kd.a; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; kd.a = a; freq = Math.min(MAX, Math.max(MIN, freq + da / (2 * Math.PI) * 10)); render(); });
+const kup = () => { if (kd) { kd = null; snap(); } };
+knob.addEventListener('pointerup', kup); knob.addEventListener('pointercancel', kup);
+knob.addEventListener('keydown', e => {
+  const m = { ArrowRight: .1, ArrowUp: .1, ArrowLeft: -.1, ArrowDown: -.1, PageUp: 1, PageDown: -1 };
+  if (e.key in m) { e.preventDefault(); setF(freq + m[e.key]); }
+  if (e.key === 'Home') { e.preventDefault(); tuneTo(ST[0].f); }
+  if (e.key === 'End') { e.preventDefault(); tuneTo(ST[5].f); }
+  if (e.key === 'Enter' && locked) location.hash = locked.h;
+});
+knob.addEventListener('wheel', e => { e.preventDefault(); setF(freq + (e.deltaY > 0 ? -.2 : .2)); clearTimeout(knob._t); knob._t = setTimeout(snap, 260); }, { passive: false });
+/* dial drag */
+let dd = false;
+const dialF = e => { const r = dial.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width; return MIN + ((x * 100 - 8) / .84) / 100 * (MAX - MIN); };
+dial.addEventListener('pointerdown', e => { dd = true; dial.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); setF(dialF(e)); });
+dial.addEventListener('pointermove', e => { if (dd) setF(dialF(e)); });
+const dup = () => { if (dd) { dd = false; snap(); } };
+dial.addEventListener('pointerup', dup); dial.addEventListener('pointercancel', dup);
+
+/* static canvas */
+const cv = $('#static'), cx = cv.getContext('2d'); const img = cx.createImageData(cv.width, cv.height);
+let heroVis = true, lastS = 0;
+new IntersectionObserver(es => { heroVis = es[0].isIntersecting; }).observe(dial);
+function drawStatic(now) {
+  if (heroVis && now - lastS > 60) {
+    lastS = now; const d = img.data;
+    for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    cx.putImageData(img, 0, 0); cv.style.opacity = (.06 + staticLvl * .4).toFixed(2);
+  }
+  requestAnimationFrame(drawStatic);
+}
+if (RM) { cv.style.opacity = 0; } else requestAnimationFrame(drawStatic);
+
+/* sound (off by default) */
+let audio = null, noiseGain, toneGain, soundOn = false;
+function initAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  audio = new AC();
+  const buf = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  const src = audio.createBufferSource(); src.buffer = buf; src.loop = true;
+  const bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = .6;
+  noiseGain = audio.createGain(); noiseGain.gain.value = 0;
+  src.connect(bp).connect(noiseGain).connect(audio.destination); src.start();
+  toneGain = audio.createGain(); toneGain.gain.value = 0; toneGain.connect(audio.destination);
+  [220, 277.2, 329.6].forEach(fr => { const o = audio.createOscillator(); o.type = 'sine'; o.frequency.value = fr; const g = audio.createGain(); g.gain.value = .33; o.connect(g).connect(toneGain); o.start(); });
+}
+function tone() { if (!audio) return; toneGain.gain.setTargetAtTime(soundOn && locked ? .035 : 0, audio.currentTime, .12); }
+$('#sound').onclick = e => {
+  soundOn = !soundOn; const b = e.currentTarget; b.setAttribute('aria-pressed', soundOn); b.textContent = soundOn ? 'SOUND: ON' : 'SOUND: OFF';
+  if (soundOn && !audio) initAudio(); if (audio && audio.state === 'suspended') audio.resume();
+  locked = undefined; render();
+};
+
+/* scroll → needle follows the station you're on */
+const bar = $('#bar'), tprog = $('#tprog'), plinks = $$('.presets a');
+const secs = $$('section[data-f]');
+const so = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const f = +en.target.dataset.f; plinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); if (!kd && !dd) tuneTo(f); } }), { rootMargin: '-45% 0px -50% 0px' });
+secs.forEach(s => so.observe(s));
+addEventListener('scroll', () => { const h = document.documentElement; tprog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, { passive: true });
+
+/* reveal on scroll */
+const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } }), { threshold: .12 });
+$$('.rv').forEach(e => RM ? e.classList.add('in') : ro.observe(e));
+
+/* ---------- news ticker + tabs ---------- */
+const heads = ['Offstages launches Nostalgia.16 in Paris', 'Three years of B2B SaaS: Ringover & OnOff Business', 'Key account experience incl. AXA', 'Weekly feature requests reached product, every week', 'Everhome: 24 dashboards built with Claude', 'KIRA, an AI assistant, in progress', 'YPLS: 7 episodes on YouTube', '@ka_ashk ~3.9K (Nov 2026)', 'Available from January · open to relocation'];
+const tk = $('#tk'); const tkH = heads.map(h => `<span>${h}</span>`).join(''); tk.innerHTML = tkH + tkH;
+const tabs = $$('.tab');
+function selTab(t) { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); }
+tabs.forEach((t, i) => { t.onclick = () => selTab(t); t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; selTab(n); n.focus(); } }; });
+
+/* ---------- station ID live read ---------- */
+const lines = $$('#lines li'), readBtn = $('#readBtn'), readBar = $('#readBar');
+let rt = null;
+function stopRead() { clearInterval(rt); rt = null; readBtn.textContent = '▶ Play the station ID'; readBtn.setAttribute('aria-pressed', 'false'); }
+readBtn.onclick = () => {
+  if (rt) { stopRead(); return; }
+  const t0 = Date.now(), dur = RM ? 6000 : 30000;
+  readBtn.textContent = '■ Stop'; readBtn.setAttribute('aria-pressed', 'true');
+  rt = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / dur), idx = Math.min(5, Math.floor(p * 6)); lines.forEach((l, i) => l.classList.toggle('cur', i === idx)); readBar.style.width = p * 100 + '%'; if (p >= 1) { stopRead(); lines.forEach(l => l.classList.remove('cur')); } }, 100);
+};
+const WX = { 'Paris': 'Paris: home base. Clear skies for an interview, available from January.', 'New York': 'New York: high pressure, fast briefs. Bilingual English, ready to relocate.', 'Canada': 'Canada: cold outside, warm pitches inside. Open to relocating.', 'London': 'London: light drizzle of ideas, heavy chance of a strong hook. Open to relocating.', 'Australia': 'Australia: sunny, with a good chance of an off-brief angle. Open to relocating.', 'New Zealand': 'New Zealand: fresh air, fresh concepts. Open to relocating.' };
+$$('.city').forEach(c => c.onclick = () => { $$('.city').forEach(x => x.setAttribute('aria-pressed', x === c)); $('#wxout').textContent = WX[c.dataset.c]; });
+
+/* ---------- talk ---------- */
+const EPS = [
+  ['05-Dse9sMrk', 'What If Losing Your Spark Is The Point?'],
+  ['c9xmSR-78gQ', 'Life Fatigue: Overstimulated, Bored & Lowkey Over It'],
+  ['80jbUTUrZl0', 'What If You Loved Yourself More?'],
+  ['agwMKAcca2I', 'Not Knowing The Answer Is Completely Okay'],
+  ['8wGVkqUk44I', 'The Dating Life and the Ghosting'],
+  ['jjfkGCbmPu0', 'This Isn\'t Really a Podcast Anymore'],
+  ['3PvwvOUFJMk', 'Storytime']
+];
+const mon = $('#monitor'), sched = $('#sched');
+let cur = 0;
+function showEp(i, play) {
+  cur = i; const [id, t] = EPS[i];
+  $$('.ep').forEach((b, j) => b.setAttribute('aria-current', j === i));
+  if (play) mon.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  else { mon.innerHTML = `<img src="../../media/ypls-${id}.jpg" alt="" loading="lazy"><button class="play" aria-label="Play episode: ${t}"><span>▶ Play on air</span></button><span class="ttl">${t}</span>`; mon.querySelector('.play').onclick = () => showEp(i, true); }
+}
+EPS.forEach(([id, t], i) => { const li = document.createElement('li'); li.innerHTML = `<button class="ep"><span class="slot">${['23:00','23:30','00:00','00:30','01:00','01:30','02:00'][i]}</span><b>${t}</b></button>`; li.firstChild.onclick = () => showEp(i, true); sched.appendChild(li); });
+showEp(0, false);
+
+/* ---------- ad break ---------- */
+const SPOTS = [
+  { cat: 'Offstages · listening sessions', t: 'Repeat at 16', l: [['SFX', 'A cassette clicks into a car stereo.'], ['VO', 'Remember the song you had on repeat at 16?'], ['VO', 'We\'ll play it back.'], ['SFX', 'The chorus kicks in — big room, full volume.'], ['VO', 'Loud. Offstages. Nostalgia, played back properly.']], b: 'Insight: nostalgia is a place you want to go back to, not a mood.' },
+  { cat: 'B2B SaaS · business phone', t: '12:47', l: [['SFX', 'A phone rings into an empty office. Stops.'], ['VO', 'That call you missed at 12:47?'], ['VO', 'It was your biggest client.'], ['SFX', 'Silence. A clock ticks.'], ['VO', 'Route every call to someone who can pick up.']], b: 'Insight from 3 years of SaaS: buyers don\'t buy features, they buy the disaster that doesn\'t happen.' },
+  { cat: 'Fitness · gym', t: 'Almost didn\'t', l: [['SFX', 'Alarm. A long, honest groan.'], ['VO', 'I almost didn\'t come today.'], ['VO', 'Here\'s what got me out of bed.'], ['SFX', 'Doors slide open. The first plate hits the rack.'], ['VO', 'Your people are already here. Come say hi.']], b: 'Insight: motivation is social, not heroic.' },
+  { cat: 'Language app', t: 'Sorry, I don\'t speak…', l: [['SFX', 'Busy market, a vendor asking a question.'], ['VO', '"Sorry, I don\'t speak…" — you\'ve said it all week.'], ['VO', 'Next trip, say the second sentence.'], ['SFX', 'The vendor laughs. A deal is made.'], ['VO', 'Ten minutes a day. One more sentence each time.']], b: 'Insight: the goal isn\'t fluency, it\'s the moment after the first word.' },
+  { cat: 'Recipe app', t: 'Three eggs and a lemon', l: [['SFX', 'A fridge door opens. A hum. Not much in there.'], ['VO', 'Three eggs, a lemon and half an onion.'], ['VO', 'That\'s not "nothing in the fridge". That\'s dinner.'], ['SFX', 'Butter sizzles in a pan.'], ['VO', 'Tell us what you have. We\'ll tell you what it is.']], b: 'Insight: the problem isn\'t the recipe, it\'s believing you have enough.' }
+];
+const carts = $('#carts');
+SPOTS.forEach((s, i) => {
+  const c = document.createElement('article'); c.className = 'cart rv in';
+  c.innerHTML = `<div class="label"><span>Cart ${String(i + 1).padStart(2, '0')} · :15 · ${s.cat}</span><span class="spec">SPEC</span></div><h3>“${s.t}”</h3><div class="reels" aria-hidden="true"><i class="reel"></i><i class="tape"></i><i class="reel"></i></div><ol class="lines">${s.l.map(x => `<li><i>${x[0]}</i>${x[1]}</li>`).join('')}</ol><p class="brief"><b>Brief behind it —</b> ${s.b}</p><button class="btn p playb" aria-pressed="false">▶ Play spot</button>`;
+  carts.appendChild(c);
+  const btn = c.querySelector('.playb'), ls = [...c.querySelectorAll('.lines li')];
+  let tm = [];
+  const stop = () => { tm.forEach(clearTimeout); tm = []; c.classList.remove('on'); ls.forEach(l => l.classList.remove('said')); btn.textContent = '▶ Play spot'; btn.setAttribute('aria-pressed', 'false'); };
+  btn.onclick = () => {
+    if (c.classList.contains('on')) { stop(); return; }
+    $$('.cart.on .playb').forEach(b => b.click());
+    c.classList.add('on'); btn.textContent = '■ Stop'; btn.setAttribute('aria-pressed', 'true');
+    const gap = RM ? 300 : 1700;
+    ls.forEach((l, j) => tm.push(setTimeout(() => l.classList.add('said'), j * gap)));
+    tm.push(setTimeout(() => { c.classList.remove('on'); btn.textContent = '↺ Replay'; btn.setAttribute('aria-pressed', 'false'); ls.forEach(l => l.classList.remove('said')); }, ls.length * gap + 1600));
+  };
+});
+
+/* ---------- chart ---------- */
+const CH = [
+  [10, 'Spanish, A2', 'Still learning — and saying so.', 'New entry'],
+  [9, 'Canva & CapCut', 'Socials for Offstages, Reels for @ka_ashk.', 'Steady'],
+  [8, 'SEO & site UX', 'Offstages\' Squarespace site.', 'Climbing'],
+  [7, 'Salesforce · HubSpot · API', 'Integrations at Ringover & OnOff.', 'Steady'],
+  [6, 'Onboarding & training', 'Customer Success, 3 years.', 'Steady'],
+  [5, 'Demos that sell the why', 'B2B SaaS, incl. key accounts like AXA.', 'Steady'],
+  [4, 'Hooks, thumbnails, concepts', 'Your Private Little Spot.', 'Climbing'],
+  [3, 'Storytelling in FR & EN', 'Native French, bilingual English.', 'Steady'],
+  [2, 'Hearing what customers mean', 'Weekly feature-request reports to product.', 'Climbing'],
+  [1, 'Ideas — and the angle nobody tried', 'I challenge the brief, then let others polish.', 'No. 1']
+];
+const cl = $('#chartList');
+CH.forEach(([p, t, pr, mv]) => { const li = document.createElement('li'); li.className = 'entry hide' + (p === 1 ? ' top' : ''); li.innerHTML = `<span class="pos">${p}</span><span><span class="ttl2">${t}</span><br><span class="proof">${pr}</span></span><span class="mv">${mv}</span>`; cl.appendChild(li); });
+const ents = [...cl.children]; let shown = 0;
+const countBtn = $('#countBtn');
+function revealNext() { if (shown < ents.length) { ents[shown].classList.remove('hide'); shown++; } countBtn.textContent = shown >= ents.length ? '↺ Run it again' : `▼ Next: No. ${10 - shown}`; }
+countBtn.onclick = () => { if (shown >= ents.length) { ents.forEach(e => e.classList.add('hide')); shown = 0; countBtn.textContent = '▼ Count it down'; return; } revealNext(); };
+$('#allBtn').onclick = () => { ents.forEach(e => e.classList.remove('hide')); shown = ents.length; countBtn.textContent = '↺ Run it again'; };
+if (RM) { /* still interactive, but nothing hidden behind motion */ }
+
+/* ---------- mixing desk ---------- */
+const MIX = {
+  CS: { k: 'Creative strategy', h: 'The idea person who reads the room.', p: 'Lots of ideas, a nose for the untried angle, and the habit of challenging the brief — grounded in three years of hearing what customers actually say.', l: ['Spec ads in this station\'s ad break', 'Hooks & thumbnails for Your Private Little Spot', 'Nostalgia.16 launch at Offstages'] },
+  PM: { k: 'Product marketing', h: 'The marketer who sat next to the users.', p: 'Three years in B2B SaaS: onboarding, demos, integrations, upsell campaigns and a weekly line from customers to product. Plus a product I built myself.', l: ['Key Account / CS at Ringover, incl. AXA', 'Customer Success at OnOff Business', 'Everhome: 24 dashboards built with Claude'] },
+  CR: { k: 'Creator & content', h: 'The host who makes the thing himself.', p: 'A video podcast I concept, write, film on Osmo and animate; an Instagram I post to 2–3 times a week; a brand collaboration done in France.', l: ['Your Private Little Spot · 7 episodes', '@ka_ashk · ~3.9K (Nov 2026)', 'Celsius collaboration via the Club app'] }
+};
+const vu = $('#vu'); vu.innerHTML = '<i></i>'.repeat(18); const vus = [...vu.children];
+function mix() {
+  const v = { CS: +$('#fCS').value, PM: +$('#fPM').value, CR: +$('#fCR').value };
+  ['CS', 'PM', 'CR'].forEach(k => { $('#v' + k).textContent = v[k]; $('#f' + k).style.setProperty('--v', v[k] + '%'); });
+  const top = Object.keys(v).sort((a, b) => v[b] - v[a])[0], m = MIX[top];
+  $('#mixK').textContent = `Loudest channel · ${m.k}`; $('#mixH').textContent = m.h; $('#mixP').textContent = m.p;
+  $('#mixL').innerHTML = m.l.map(x => `<li>${x}</li>`).join('');
+  const lvl = (v.CS + v.PM + v.CR) / 300;
+  vus.forEach((b, i) => { const h = Math.max(6, Math.min(60, (lvl * 60) * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7 + lvl * 9))))); b.style.height = h + 'px'; b.style.background = i > 13 ? 'var(--red)' : i > 9 ? 'var(--amber)' : 'var(--teal)'; });
+}
+['fCS', 'fPM', 'fCR'].forEach(id => $('#' + id).addEventListener('input', mix)); mix();
+
+/* ---------- request line ---------- */
+const opts = $$('.opt'); let req = opts[0].textContent;
+opts.forEach(o => o.onclick = () => { opts.forEach(x => x.setAttribute('aria-pressed', x === o)); req = o.textContent; });
+$('#reqForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#rName').value.trim(), co = $('#rCo').value.trim(), m = $('#rMsg').value.trim();
+  const sub = `Request on KARL FM: ${req}${co ? ' — ' + co : ''}`;
+  const body = `Hi Karl,\n\nI'm calling in from ${co || 'my team'} with a request: ${req.toLowerCase()}.\n\n${m ? m + '\n\n' : ''}${n || ''}`;
+  location.href = `mailto:kenfackkarl@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+});
+
+render();
+})();
+</script>
+</body>
+</html>
