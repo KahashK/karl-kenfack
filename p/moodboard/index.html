@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karl Kenfack — Moodboard</title>
+<meta name="description" content="Interactive moodboard of Karl Hermann Kenfack: photos, palette, type and references behind his creative direction.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap">
+<style>
+:root{--cork:#C9A57A;--paper:#FBF7EF;--ink:#1E1A16}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cork);overflow:hidden;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:9px 9px,13px 13px;background-position:0 0,4px 6px}
+.bar{position:fixed;top:12px;left:12px;right:12px;z-index:1000;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
+.bar>*{pointer-events:auto}
+.title{background:var(--paper);padding:10px 16px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.title b{font-family:'DM Serif Display';font-size:22px;display:block;line-height:1}.title span{font-size:12px;color:#6b6155}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button,.tools a{font:600 14px Inter;min-height:44px;padding:10px 14px;border-radius:12px;border:0;background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tools button.s,.tools a.s{background:var(--paper);color:var(--ink)}
+#board{position:absolute;inset:0}
+.it{position:absolute;touch-action:none;user-select:none;cursor:grab;transition:box-shadow .2s}
+.it:active{cursor:grabbing}
+.it.lift{box-shadow:0 30px 60px rgba(0,0,0,.35)!important;z-index:999!important}
+.ph{background:#fff;padding:10px 10px 34px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ph figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:Caveat;font-size:20px}
+.pin{position:absolute;top:-8px;left:50%;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);box-shadow:0 3px 4px rgba(0,0,0,.4);background:radial-gradient(circle at 35% 35%,#ff8a73,#c2410c)}
+.tape{position:absolute;top:-12px;left:50%;width:90px;height:26px;transform:translateX(-50%) rotate(-4deg);background:rgba(255,240,200,.75)}
+.note{background:#FFE98A;padding:16px;font-family:Caveat;font-size:24px;line-height:1.15;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.note.pk{background:#FFC2D4}.note.bl{background:#BDE3FF}
+.sw{background:var(--paper);padding:12px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.sw div{display:flex}.sw i{width:52px;height:70px}.sw small{display:block;font-size:11px;margin-top:8px;color:#6b6155}
+.type{background:var(--paper);padding:18px;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.type b{font-family:'DM Serif Display';font-size:46px;line-height:1;display:block}.type em{font-family:'DM Serif Display';font-size:28px}.type small{display:block;font-size:12px;color:#6b6155;margin-top:6px}
+.tk{background:var(--ink);color:var(--paper);padding:16px 18px;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.tk b{font-family:'DM Serif Display';font-size:24px;display:block}.tk a{color:#FFC2D4}
+.hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(30,26,22,.85);color:var(--paper);padding:8px 14px;border-radius:999px;font-size:13px;z-index:1000}
+@media (prefers-reduced-motion:reduce){.it{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="title"><b>Moodboard · Karl Kenfack</b><span>Creative direction · Paris · 2026</span></div>
+<div class="tools"><button id="shuffle">🔀 Shuffle</button><button id="tidy" class="s">▦ Tidy up</button><a class="s" href="../../">Portfolio</a><a class="s" href="../../cv.html?v=creative">CV</a></div></div>
+<div id="board"></div>
+<div class="hint" id="hint">Drag anything · double-click a photo to zoom</div>
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches,M='../../media/';
+var ITEMS=[
+{t:'ph',src:'pv-016.jpg',cap:'warm light, real places',w:220,h:270},
+{t:'ph',src:'pv-017.jpg',cap:'Paris architecture',w:200,h:250,tape:1},
+{t:'note',txt:'Customer insight first.<br>Clever second.',w:200},
+{t:'ph',src:'pv-026.jpg',cap:'one bold colour',w:190,h:240},
+{t:'sw',w:300},
+{t:'ph',src:'pv-027.jpg',cap:'art + attitude',w:210,h:250,tape:1},
+{t:'type',w:280},
+{t:'note',c:'pk',txt:'Hook in 2 seconds.<br>Face + emotion + few words.',w:210},
+{t:'ph',src:'pv-051.jpg',cap:'quiet confidence',w:180,h:230},
+{t:'ph',src:'offstages-nostalgia.jpg',cap:'Nostalgia.16 · Offstages',w:280,h:170},
+{t:'ph',src:'pv-014.jpg',cap:'street, textures',w:190,h:240,tape:1},
+{t:'note',c:'bl',txt:'Raw > polished.<br>People trust real.',w:190},
+{t:'ph',src:'ypls-80jbUTUrZl0.jpg',cap:'my podcast thumbnails',w:250,h:150},
+{t:'ph',src:'pv-024.jpg',cap:'smile, always',w:190,h:240},
+{t:'tk',w:260},
+{t:'ph',src:'everhome-home.jpg',cap:'Everhome, built with AI',w:260,h:160}
+];
+var B=document.getElementById('board'),els=[],z=10;
+function mk(o){var d=document.createElement('div');d.className='it';d.style.width=o.w+'px';
+if(o.t==='ph'){d.className+=' ph';d.innerHTML='<img src="'+M+o.src+'" alt="'+o.cap+'" style="height:'+o.h+'px"><figcaption>'+o.cap+'</figcaption>'+(o.tape?'<span class="tape"></span>':'<span class="pin"></span>');d.ondblclick=function(){zoom(M+o.src)}}
+else if(o.t==='note'){d.className+=' note '+(o.c||'');d.innerHTML='<span class="pin"></span>'+o.txt}
+else if(o.t==='sw'){d.className+=' sw';d.innerHTML='<span class="tape"></span><div><i style="background:#0D0B0A"></i><i style="background:#FF5A1F"></i><i style="background:#FFB38A"></i><i style="background:#F4F1EA"></i><i style="background:#C7A6FF"></i></div><small>palette · warm black, tangerine, peach, cream, lilac</small>'}
+else if(o.t==='type'){d.className+=' type';d.innerHTML='<span class="pin"></span><b>Aa Gg</b><em>Editorial serif, <i>italic accents</i></em><small>Serif display + clean grotesk for body. Calm, confident, a little cinematic.</small>'}
+else if(o.t==='tk'){d.className+=' tk';d.innerHTML='<span class="pin"></span><b>Karl Hermann Kenfack</b>Junior Creative Strategist · Paris · open to relocation<br><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>'}
+B.appendChild(d);return d}
+ITEMS.forEach(function(o){els.push(mk(o))});
+function place(rand){var W=innerWidth,H=innerHeight,cols=Math.max(2,Math.floor(W/260)),cw=(W-30)/cols,colY=[];for(var c0=0;c0<cols;c0++)colY.push(W<700?140:100);
+els.forEach(function(d,k){var x,y,r,sc=1;if(rand){x=Math.random()*(W-d.offsetWidth-20)+10;y=80+Math.random()*(H-d.offsetHeight-120);r=(Math.random()-.5)*14}else{var c=colY.indexOf(Math.min.apply(null,colY));sc=Math.min(1,(cw-24)/d.offsetWidth);x=15+c*cw+(cw-d.offsetWidth*sc)/2;y=colY[c];colY[c]+=d.offsetHeight*sc+34;r=(k%3-1)*2}
+d.style.transition=R?'none':'left .7s cubic-bezier(.2,.8,.2,1),top .7s cubic-bezier(.2,.8,.2,1),transform .7s';d.style.transformOrigin='0 0';d.style.left=x+'px';d.style.top=y+'px';d.style.transform='scale('+sc+') rotate('+r+'deg)';d.dataset.r=r});
+document.body.style.overflow=rand?'hidden':'auto';B.style.height=rand?'100%':(Math.max.apply(null,colY)+60)+'px';B.style.position=rand?'absolute':'relative'}
+place(innerWidth>700);
+document.getElementById('shuffle').onclick=function(){place(true)};document.getElementById('tidy').onclick=function(){place(false)};
+var drag=null,ox,oy;els.forEach(function(d){d.addEventListener('pointerdown',function(e){drag=d;d.style.transition='none';d.style.zIndex=++z;d.classList.add('lift');ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;d.setPointerCapture(e.pointerId);d.style.transform='rotate(0deg) scale(1.04)';document.getElementById('hint').style.opacity=0});
+d.addEventListener('pointermove',function(e){if(drag!==d)return;d.style.left=(e.clientX-ox)+'px';d.style.top=(e.clientY-oy)+'px'});
+d.addEventListener('pointerup',function(){if(drag!==d)return;d.classList.remove('lift');d.style.transition='transform .3s';d.style.transform='rotate('+((Math.random()-.5)*8)+'deg)';drag=null})});
+function zoom(src){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:2000;background:rgba(20,16,12,.92);display:grid;place-items:center;cursor:zoom-out';o.innerHTML='<img src="'+src+'" style="max-width:92vw;max-height:88vh;border:10px solid #fff">';o.onclick=function(){o.remove()};document.body.appendChild(o)}
+addEventListener('resize',function(){if(document.body.style.overflow!=='hidden')place(false)});
+})();
+</script>
+</body>
+</html>

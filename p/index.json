@@ -1,0 +1,32 @@
+[
+ {
+  "slug": "universe",
+  "title": "Karl's Universe",
+  "concept": "Explore my work as a small solar system: every planet is a project.",
+  "date": "2026-12-14"
+ },
+ {
+  "slug": "launch-room",
+  "title": "The Launch Room",
+  "concept": "Product marketing portfolio: launch board, feature \u2192 message translator, onboarding journey.",
+  "date": "2026-12-14"
+ },
+ {
+  "slug": "podcast",
+  "title": "Your Private Little Spot",
+  "concept": "My video podcast: episodes, my role, and the anatomy of my hooks.",
+  "date": "2026-12-14"
+ },
+ {
+  "slug": "media-kit",
+  "title": "Media Kit 2026",
+  "concept": "Creator kit for brands: pillars, formats, collaborations.",
+  "date": "2026-12-14"
+ },
+ {
+  "slug": "moodboard",
+  "title": "Moodboard",
+  "concept": "A cork board you can rearrange: photos, palette, type, principles.",
+  "date": "2026-12-14"
+ }
+]

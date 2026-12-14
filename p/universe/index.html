@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karl's Universe — explore the portfolio</title>
+<meta name="description" content="Explore the work of Karl Hermann Kenfack as a small universe: every planet is a project.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#05040C;color:#F3F0FF;font-family:Inter,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.hud{position:fixed;left:20px;top:18px;z-index:5;max-width:min(520px,80vw);pointer-events:none}
+.hud h1{font-family:Unbounded;font-size:clamp(26px,4.4vw,54px);line-height:1;margin:0 0 10px}
+.hud h1 span{color:#FF8A5B}.hud p{margin:0;color:#BDB6DE;font-size:15px}
+.links{position:fixed;right:18px;top:18px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.links a{font:600 14px Inter;min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;border-radius:999px;text-decoration:none;color:#F3F0FF;border:1px solid rgba(255,255,255,.2);background:rgba(10,8,24,.6);backdrop-filter:blur(8px)}
+.links a.p{background:#FF8A5B;border-color:#FF8A5B;color:#1a0c05}
+.legend{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:94vw}
+.legend button{font:500 13px Inter;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,8,24,.6);color:#F3F0FF;cursor:pointer;backdrop-filter:blur(8px)}
+.legend button.on{background:#F3F0FF;color:#05040C}
+.panel{position:fixed;right:18px;top:80px;bottom:76px;width:min(380px,calc(100vw - 36px));z-index:6;background:rgba(14,11,32,.9);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;overflow:auto;transform:translateX(120%);transition:transform .5s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(14px)}
+.panel.on{transform:none}
+.panel img{width:100%;border-radius:14px;display:block;margin-bottom:14px}
+.panel .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#FF8A5B}
+.panel h2{font-family:Unbounded;font-size:24px;margin:6px 0 10px}.panel p{color:#D9D3F5;line-height:1.6}
+.panel ul{padding-left:18px;color:#D9D3F5}.panel .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+.panel .go{display:inline-flex;min-height:44px;align-items:center;padding:10px 16px;border-radius:12px;background:#FF8A5B;color:#1a0c05;text-decoration:none;font-weight:600;margin-top:6px}
+.tip{position:fixed;left:20px;bottom:76px;z-index:5;color:#8f88b4;font-size:13px}
+@media (max-width:700px){.links{top:auto;bottom:112px;right:10px;left:10px;justify-content:center}.tip{display:none}.panel{top:auto;bottom:0;right:0;left:0;width:auto;height:70vh;border-radius:22px 22px 0 0;transform:translateY(110%)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><h1>Karl's <span>Universe</span></h1><p>Junior Creative Strategist · Paris, open to relocation. Every planet is a piece of my work. Drag to orbit, click a planet to land.</p></div>
+<div class="links"><a class="p" href="mailto:kenfackkarl@gmail.com">Contact</a><a href="../../cv.html?v=creative">CV</a><a href="../../">Portfolio</a></div>
+<div class="tip">drag · scroll to zoom · click a planet</div>
+<div class="legend" id="lg"></div>
+<aside class="panel" id="pn" aria-live="polite"></aside>
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches,M='../../media/';
+var P=[
+{n:'Offstages',c:'#FF8A5B',r:150,s:24,sp:.22,img:'offstages-nostalgia.jpg',tag:'Digital & Content Manager · 2026',t:'Immersive listening events in Paris.',b:['Website, SEO and user journeys on Squarespace','Shotgun ticketing and the Nostalgia.16 launch','Newsletter and social campaigns (Canva, CapCut)','Vendors, press and media coordination']},
+{n:'Everhome',c:'#7CC4FF',r:230,s:30,sp:.15,img:'everhome-home.jpg',tag:'Product · built with Claude',t:'My personal operating system, imagined and built with AI.',b:['24 dashboards, Career World with scored offers','CV studio per country, portfolio atlas','A playable 3D island']},
+{n:'Podcast',c:'#FFD166',r:310,s:22,sp:.11,img:'ypls-05-Dse9sMrk.jpg',tag:'Creator · host',t:'Your Private Little Spot, my English talk podcast.',b:['Concepts and hooks','Thumbnails','Hosting on camera, 7 episodes'],go:['Watch on YouTube','https://www.youtube.com/watch?v=05-Dse9sMrk']},
+{n:'SaaS years',c:'#B69CFF',r:390,s:34,sp:.08,img:'pv-016.jpg',tag:'Customer Success · Key Accounts · 2023–2026',t:'Ringover and OnOff Business: where I learned why people buy.',b:['Onboarding, trainings and demos','Enterprise accounts incl. AXA','Salesforce, HubSpot and API rollouts','Weekly feature requests to product']},
+{n:'KIRA',c:'#6BF0C4',r:190,s:14,sp:.3,img:'kira-mark.jpg',tag:'AI assistant · in progress',t:'A personal AI assistant app: talk, memory, music, routines.',b:['Product thinking from scratch','Built with AI as a partner']},
+{n:'Visuals',c:'#FF6FA8',r:460,s:20,sp:.06,img:'pv-027.jpg',tag:'Art direction',t:'Shoots I style and direct: the eye I bring to UGC and brand content.',b:['Portraits in Paris','Styling and colour']}
+];
+var C=document.getElementById('c'),x=C.getContext('2d'),W,H,DPR=Math.min(2,devicePixelRatio||1),stars=[],rotY=.6,rotX=.42,zoom=1,t=0,sel=-1,hover=-1,pos=[];
+function rs(){W=innerWidth;H=innerHeight;C.width=W*DPR;C.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}rs();addEventListener('resize',rs);
+for(var i=0;i<700;i++){var u=Math.random()*2-1,a=Math.random()*6.283,r=1200+Math.random()*1500;stars.push([Math.sqrt(1-u*u)*Math.cos(a)*r,u*r,Math.sqrt(1-u*u)*Math.sin(a)*r,Math.random()])}
+P.forEach(function(p,i){p.a=i*1.1});
+function proj(px,py,pz){var cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);var X=px*cy-pz*sy,Z=px*sy+pz*cy;var Y=py*cx-Z*sx;Z=py*sx+Z*cx;var d=900/zoom,f=d/(d+Z);return[W/2+X*f*Math.min(1.25,W/1100+.3),H/2+Y*f*Math.min(1.25,W/1100+.3),f,Z]}
+function frame(){t+=R?0:1/60;x.clearRect(0,0,W,H);
+var g=x.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,Math.max(W,H)*.7);g.addColorStop(0,'#1a1240');g.addColorStop(.5,'#0b0820');g.addColorStop(1,'#05040C');x.fillStyle=g;x.fillRect(0,0,W,H);
+stars.forEach(function(s){var q=proj(s[0],s[1],s[2]);if(q[2]<=0)return;x.fillStyle='rgba(255,255,255,'+(.3+.5*Math.abs(Math.sin(t*2+s[3]*10)))+')';x.fillRect(q[0],q[1],1.3,1.3)});
+// orbits
+P.forEach(function(p){x.beginPath();for(var k=0;k<=64;k++){var a=k/64*6.283,q=proj(Math.cos(a)*p.r,0,Math.sin(a)*p.r);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.strokeStyle='rgba(180,170,255,.13)';x.stroke()});
+// sun
+var sq=proj(0,0,0),sr=46*sq[2];var sg=x.createRadialGradient(sq[0],sq[1],0,sq[0],sq[1],sr*3);sg.addColorStop(0,'rgba(255,200,140,.9)');sg.addColorStop(.3,'rgba(255,138,91,.35)');sg.addColorStop(1,'rgba(255,138,91,0)');x.fillStyle=sg;x.beginPath();x.arc(sq[0],sq[1],sr*3,0,6.283);x.fill();
+x.fillStyle='#FFE3C6';x.beginPath();x.arc(sq[0],sq[1],sr,0,6.283);x.fill();x.fillStyle='#1a0c05';x.font='700 '+Math.max(11,14*sq[2])+'px Unbounded';x.textAlign='center';x.fillText('KARL',sq[0],sq[1]+5);
+pos=P.map(function(p,i){if(sel!==i)p.a+=p.sp/60*(R?0:1);var q=proj(Math.cos(p.a)*p.r,Math.sin(p.a*2)*12,Math.sin(p.a)*p.r);return{i:i,q:q,p:p}}).sort(function(a,b){return b.q[3]-a.q[3]});
+pos.forEach(function(o){var p=o.p,q=o.q,r=p.s*q[2]*(hover===o.i||sel===o.i?1.25:1);var gg=x.createRadialGradient(q[0]-r*.35,q[1]-r*.35,r*.1,q[0],q[1],r);gg.addColorStop(0,'#fff');gg.addColorStop(.25,p.c);gg.addColorStop(1,'#120c2a');
+x.shadowColor=p.c;x.shadowBlur=24;x.fillStyle=gg;x.beginPath();x.arc(q[0],q[1],r,0,6.283);x.fill();x.shadowBlur=0;
+if(o.i===3){x.strokeStyle='rgba(182,156,255,.6)';x.lineWidth=2;x.beginPath();x.ellipse(q[0],q[1],r*1.8,r*.5,-.3,0,6.283);x.stroke();x.lineWidth=1}
+x.fillStyle='#F3F0FF';x.font='600 '+Math.max(12,13*q[2])+'px Inter';x.fillText(p.n,q[0],q[1]+r+18)});
+requestAnimationFrame(frame)}frame();
+function hit(mx,my){for(var k=pos.length-1;k>=0;k--){var o=pos[k],r=o.p.s*o.q[2]+10;if(Math.hypot(mx-o.q[0],my-o.q[1])<r)return o.i}return -1}
+var down=null,moved=0;C.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];moved=0;C.setPointerCapture(e.pointerId)});
+C.addEventListener('pointermove',function(e){if(down){var dx=e.clientX-down[0],dy=e.clientY-down[1];moved+=Math.abs(dx)+Math.abs(dy);rotY+=dx*.005;rotX=Math.max(.05,Math.min(1.3,rotX+dy*.004));down=[e.clientX,e.clientY]}else{hover=hit(e.clientX,e.clientY);C.style.cursor=hover>-1?'pointer':'grab'}});
+C.addEventListener('pointerup',function(e){if(moved<6){var h=hit(e.clientX,e.clientY);if(h>-1)open(h)}down=null});
+C.addEventListener('wheel',function(e){e.preventDefault();zoom=Math.max(.6,Math.min(1.8,zoom-e.deltaY*.001))},{passive:false});
+var pn=document.getElementById('pn'),lg=document.getElementById('lg');
+P.forEach(function(p,i){var b=document.createElement('button');b.textContent=p.n;b.style.borderColor=p.c;b.onclick=function(){open(i)};lg.appendChild(b)});
+function open(i){sel=i;var p=P[i];[].forEach.call(lg.children,function(b,j){b.classList.toggle('on',i===j)});
+pn.innerHTML='<button class="x" aria-label="Close">✕</button><img src="'+M+p.img+'" alt=""><span class="tag">'+p.tag+'</span><h2>'+p.n+'</h2><p>'+p.t+'</p><ul>'+p.b.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'+(p.go?'<a class="go" href="'+p.go[1]+'" target="_blank" rel="noopener">'+p.go[0]+' ↗</a>':'<a class="go" href="mailto:kenfackkarl@gmail.com">Talk to Karl</a>');
+pn.classList.add('on');pn.querySelector('.x').onclick=function(){pn.classList.remove('on');sel=-1;[].forEach.call(lg.children,function(b){b.classList.remove('on')})};
+var target=-P[i].a-Math.PI/2;if(!R){var st=rotY,k=0,iv=setInterval(function(){k++;rotY=st+(((target-st)%6.283+9.42)%6.283-3.14)*(k/30);if(k>=30)clearInterval(iv)},16)}}
+addEventListener('keydown',function(e){if(e.key==='Escape'&&pn.classList.contains('on'))pn.querySelector('.x').click()});
+})();
+</script>
+</body>
+</html>

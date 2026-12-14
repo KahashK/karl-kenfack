@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Private Little Spot — Karl Kenfack, host & creator</title>
+<meta name="description" content="Podcast portfolio of Karl Hermann Kenfack: concepts, hooks, thumbnails and hosting of the video podcast Your Private Little Spot.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,300..600&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{--bg:#1A120E;--bg2:#241913;--line:#3D2C22;--cream:#F6EBDD;--mute:#C7B3A0;--amber:#FFB25B;--rose:#F07C6B}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--amber)}
+.lamp{position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 500px at var(--x,70%) var(--y,20%),rgba(255,178,91,.16),transparent 65%);z-index:0;transition:background .2s}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:g 1s steps(4) infinite}
+@keyframes g{to{transform:translate(4%,3%)}}
+main{position:relative;z-index:2}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.k{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin:0 0 12px}
+header{min-height:100vh;display:grid;align-items:center;padding:60px 0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+h1{font-family:Fraunces;font-size:clamp(48px,8vw,108px);line-height:.9;margin:0 0 20px;letter-spacing:-.02em;font-weight:700}
+h1 em{font-weight:300;font-style:italic;color:var(--amber)}
+.lead{font-size:clamp(17px,1.8vw,21px);color:#EADBC8;max-width:560px}
+.onair{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:'JetBrains Mono';font-size:12px;margin-bottom:22px}
+.onair i{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 12px var(--rose);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 18px;border-radius:999px;font:600 15px Inter;text-decoration:none;border:1px solid var(--line);color:var(--cream);background:transparent;cursor:pointer}
+.btn.p{background:var(--amber);color:#2A1A0C;border-color:var(--amber)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.mic{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a2a20,#1a120e 70%);display:grid;place-items:center;border:1px solid var(--line)}
+.mic .ring{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(255,178,91,.25);animation:r 3s ease-out infinite}
+.mic .ring:nth-child(2){animation-delay:1s}.mic .ring:nth-child(3){animation-delay:2s}
+@keyframes r{from{transform:scale(.6);opacity:1}to{transform:scale(1.15);opacity:0}}
+.mic img{width:62%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--amber);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.wave{display:flex;gap:4px;align-items:center;height:60px;margin-top:22px}
+.wave b{flex:1;max-width:6px;border-radius:3px;background:var(--amber);height:20%;transition:height .12s}
+section{padding:90px 0;border-top:1px solid var(--line)}
+h2{font-family:Fraunces;font-size:clamp(34px,5vw,62px);line-height:1;margin:0 0 14px;font-weight:600}
+h2 em{font-weight:300;font-style:italic;color:var(--amber)}
+.sub{color:var(--mute);max-width:640px;font-size:17px;margin:0 0 34px}
+.studio{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen button{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--amber);color:#2A1A0C;font-size:28px;cursor:pointer}
+.eps{display:grid;gap:8px;max-height:430px;overflow:auto}
+.ep{all:unset;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2)}
+.ep:hover,.ep.on{border-color:var(--amber)}.ep span{font-family:'JetBrains Mono';color:var(--amber);font-size:13px}.ep b{font-size:15px;font-weight:600;line-height:1.3}
+.anat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--bg2);border-radius:18px;padding:22px}
+.card h3{font-family:Fraunces;font-size:22px;margin:0 0 8px}.card p{color:#EADBC8;margin:0}
+.hooks{display:grid;gap:10px}
+.hk{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg2);display:block}
+.hk q{font-family:Fraunces;font-style:italic;font-size:21px;quotes:"“" "”"}
+.hk div{max-height:0;overflow:hidden;color:var(--mute);transition:max-height .45s ease,margin .3s}
+.hk.on{border-color:var(--amber)}.hk.on div{max-height:200px;margin-top:10px}
+.role{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.role div{border-top:3px solid var(--amber);padding-top:12px}.role b{font-family:Fraunces;font-size:20px;display:block}.role span{color:var(--mute);font-size:14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:26px}
+.thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);transition:transform .3s}.thumbs img:hover{transform:scale(1.04) rotate(-1deg)}
+footer{padding:70px 0;text-align:center;border-top:1px solid var(--line)}
+footer h2{margin-bottom:20px}footer .btns{justify-content:center}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){.hero,.studio,.anat{grid-template-columns:1fr}.role{grid-template-columns:repeat(2,1fr)}.mic{max-width:320px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="lamp" id="lamp"></div><div class="grain"></div>
+<main>
+<header><div class="wrap hero">
+<div>
+<div class="onair rv"><i></i>ON AIR · Your Private Little Spot</div>
+<h1 class="rv">Your Private <em>Little Spot.</em></h1>
+<p class="lead rv">"Hi everyone and welcome back to Your Private Little Spot." My video podcast: a talk format in English about the things people feel but rarely say. I come up with the concepts, write the hooks, design the thumbnails and host every episode.</p>
+<div class="btns rv"><a class="btn p" href="#studio">▶ Listen now</a><a class="btn" href="#hooks">How I write hooks</a><a class="btn" href="../../cv.html?v=creative">Interactive CV</a></div>
+</div>
+<div class="rv"><div class="mic"><span class="ring"></span><span class="ring"></span><span class="ring"></span><img src="../../media/pv-024.jpg" alt="Karl, host of the podcast"></div>
+<div class="wave" id="wave" aria-hidden="true"></div></div>
+</div></header>
+
+<section id="studio"><div class="wrap">
+<p class="k rv">// the studio</p>
+<h2 class="rv">Pick an episode, <em>press play.</em></h2>
+<p class="sub rv">Filmed on my sofa with an Osmo. Real conversations, no script read out loud.</p>
+<div class="studio rv">
+<div class="screen" id="screen"><img id="poster" src="../../media/ypls-05-Dse9sMrk.jpg" alt=""><button id="play" aria-label="Play episode">▶</button></div>
+<div class="eps" id="eps"></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<p class="k rv">// my role</p>
+<h2 class="rv">One person, <em>the whole show.</em></h2>
+<div class="role rv"><div><b>Concept</b><span>Each episode starts from a feeling my audience already has.</span></div><div><b>Hooks</b><span>Titles written as questions people ask themselves.</span></div><div><b>Thumbnails</b><span>Face, emotion, three to five words.</span></div><div><b>Hosting</b><span>On camera, in English, every episode.</span></div></div>
+<div class="thumbs rv">
+<img src="../../media/ypls-3PvwvOUFJMk.jpg" alt="Storytime thumbnail"><img src="../../media/ypls-80jbUTUrZl0.jpg" alt="What if you loved yourself more thumbnail"><img src="../../media/ypls-agwMKAcca2I.jpg" alt="Not knowing the answer thumbnail"><img src="../../media/ypls-8wGVkqUk44I.jpg" alt="Dating and ghosting thumbnail"><img src="../../media/ypls-c9xmSR-78gQ.jpg" alt="Life fatigue thumbnail"><img src="../../media/ypls-jjfkGCbmPu0.jpg" alt="This isn't really a podcast thumbnail">
+</div>
+</div></section>
+
+<section id="hooks"><div class="wrap">
+<p class="k rv">// hook anatomy</p>
+<h2 class="rv">Why these titles <em>get clicked.</em></h2>
+<p class="sub rv">Tap a title to see the thinking behind it. The same muscle I'd use on ad hooks.</p>
+<div class="hooks">
+<button class="hk rv"><q>What If Losing Your Spark Is The Point?</q><div>Reframe. It takes a fear ("I've lost my spark") and flips it into curiosity. The viewer clicks to find out if their worst feeling could be good news.</div></button>
+<button class="hk rv"><q>Life Fatigue: Overstimulated, Bored & Lowkey Over It</q><div>Naming. Gives a name to a feeling people can't describe. The casual "lowkey" sounds like how the audience talks, not like a brand.</div></button>
+<button class="hk rv"><q>Not Knowing The Answer Is Completely Okay</q><div>Permission. A reassuring promise, written as the sentence people wish someone would tell them.</div></button>
+<button class="hk rv"><q>This Isn't Really a Podcast Anymore</q><div>Pattern break. It contradicts the format the viewer expects, so loyal viewers need to know what changed.</div></button>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<p class="k rv">// what it teaches me</p>
+<h2 class="rv">Lessons I bring <em>to brands.</em></h2>
+<div class="anat">
+<div class="card rv"><h3>People watch themselves</h3><p>Content works when the viewer recognises their own life in it. Insight first, clever second.</p></div>
+<div class="card rv"><h3>The first seconds decide</h3><p>Title, thumbnail and opening line are one system. If one breaks, the click is lost.</p></div>
+<div class="card rv"><h3>Consistency builds trust</h3><p>Same intro, same sofa, same tone: a format people can come back to.</p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p class="k">// off air</p>
+<h2>Let's make content <em>people finish.</em></h2>
+<p style="color:var(--mute)">Karl Hermann Kenfack · junior Creative Strategist · Paris, open to relocation · available from January.</p>
+<div class="btns"><a class="btn p" href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn ↗</a><a class="btn" href="../../">Main portfolio</a></div>
+</div></footer>
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']],cur=0;
+var eps=document.getElementById('eps'),scr=document.getElementById('screen');
+EP.forEach(function(e,i){var b=document.createElement('button');b.className='ep'+(i?'':' on');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><b>'+e[1]+'</b>';b.onclick=function(){cur=i;[].forEach.call(eps.children,function(c,j){c.classList.toggle('on',i===j)});play()};eps.appendChild(b)});
+function play(){var f=scr.querySelector('iframe');if(f)f.remove();f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+EP[cur][0]+'?autoplay=1&rel=0';f.title=EP[cur][1];f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;scr.appendChild(f);document.getElementById('play').style.display='none'}
+document.getElementById('play').onclick=play;
+document.querySelectorAll('.hk').forEach(function(h){h.onclick=function(){h.classList.toggle('on')}});
+var wv=document.getElementById('wave');for(var i=0;i<40;i++)wv.appendChild(document.createElement('b'));
+if(!R)setInterval(function(){[].forEach.call(wv.children,function(b,i){b.style.height=(15+Math.abs(Math.sin(Date.now()/300+i*.5))*60*Math.random()+10)+'%'})},140);
+var lamp=document.getElementById('lamp');addEventListener('pointermove',function(e){lamp.style.setProperty('--x',e.clientX+'px');lamp.style.setProperty('--y',e.clientY+'px')},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
+</body>
+</html>

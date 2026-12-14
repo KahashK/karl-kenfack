@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karl Kenfack — Creator Media Kit</title>
+<meta name="description" content="Creator media kit of Karl Hermann Kenfack (@ka_ashk): audience, content pillars, formats, brand collaborations and contact.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{--bg:#0E0E10;--card:#17171B;--line:#2A2A31;--cream:#F4F1EA;--mute:#A6A4AE;--pink:#FF4FA3;--lime:#D7FF3F;--sky:#6CC6FF}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:var(--lime)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.k{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin:0 0 12px}
+.blob{position:fixed;width:60vw;height:60vw;border-radius:50%;filter:blur(90px);opacity:.25;z-index:0;pointer-events:none;animation:fl 18s ease-in-out infinite alternate}
+.b1{background:var(--pink);left:-20vw;top:-20vw}.b2{background:var(--sky);right:-25vw;top:30vh;animation-delay:-8s}
+@keyframes fl{to{transform:translate(8vw,6vh) scale(1.1)}}
+main{position:relative;z-index:1}
+header{padding:70px 0 40px}
+.top{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+h1{font-family:Syne;font-weight:800;font-size:clamp(52px,9vw,132px);line-height:.86;margin:0 0 18px;letter-spacing:-.03em;text-transform:uppercase}
+h1 span{-webkit-text-stroke:2px var(--cream);color:transparent}
+.handle{display:inline-flex;gap:10px;align-items:center;font-family:'JetBrains Mono';font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:16px}
+.handle i{width:10px;height:10px;border-radius:50%;background:var(--lime)}
+.lead{font-size:clamp(17px,1.8vw,20px);color:#DAD7E0;max-width:560px}
+.phone{position:relative;width:min(300px,80vw);aspect-ratio:9/19;border-radius:40px;border:10px solid #000;background:#000;margin:0 auto;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #333;transform:rotate(4deg)}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.phone img.on{opacity:1}
+.phone .ui{position:absolute;left:12px;right:12px;bottom:16px;font-size:12px;text-shadow:0 1px 4px #000}
+.phone .ui b{display:block;font-size:14px}
+.phone .side{position:absolute;right:10px;bottom:90px;display:grid;gap:14px;font-size:20px;text-align:center}
+.phone .side span{display:block;font-size:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:Syne;font-size:40px;line-height:1;color:var(--lime)}.stat span{font-size:13px;color:var(--mute)}
+section{padding:80px 0}
+h2{font-family:Syne;font-weight:800;font-size:clamp(34px,5vw,64px);line-height:.95;margin:0 0 14px;text-transform:uppercase;letter-spacing:-.02em}
+.sub{color:var(--mute);max-width:640px;font-size:17px;margin:0 0 30px}
+.pillars{display:flex;flex-wrap:wrap;gap:12px}
+.pill{all:unset;cursor:pointer;font-family:Syne;font-weight:600;font-size:clamp(20px,2.6vw,30px);padding:14px 22px;border-radius:999px;border:1.5px solid var(--line);transition:all .25s}
+.pill:hover,.pill.on{background:var(--cream);color:var(--bg);transform:rotate(-2deg)}
+.pd{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:84px;font-size:17px}
+.fmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fmt{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.fmt h3{font-family:Syne;font-size:24px;margin:0 0 6px}.fmt p{color:#D3D0DA;margin:0}.fmt em{font-style:normal;font-family:'JetBrains Mono';font-size:11px;color:var(--pink)}
+.fmt .n{position:absolute;right:16px;top:8px;font-family:Syne;font-weight:800;font-size:70px;color:rgba(255,255,255,.05)}
+.collab{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.brand{background:linear-gradient(135deg,#1d2a10,#17171B);border:1px solid var(--line);border-radius:22px;padding:26px}
+.brand b{font-family:Syne;font-size:30px;display:block}
+.ideas{display:grid;gap:10px}
+.idea{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:block}
+.idea q{font-size:17px;quotes:"“" "”"}.idea div{max-height:0;overflow:hidden;color:var(--mute);font-size:14px;transition:max-height .4s,margin .3s}.idea.on{border-color:var(--pink)}.idea.on div{max-height:140px;margin-top:8px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.eps a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--cream);background:var(--card)}
+.eps img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.eps span{display:block;padding:8px 10px;font-size:13px}
+footer{padding:80px 0;text-align:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:999px;font:600 15px Inter;text-decoration:none;border:1.5px solid var(--cream);color:var(--cream);margin:4px}
+.btn.p{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){.top,.collab{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.fmts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<header><div class="wrap">
+<div class="top">
+<div>
+<div class="handle rv"><i></i>@ka_ashk · Paris · FR/EN</div>
+<h1 class="rv">Media <span>kit</span> 2026</h1>
+<p class="lead rv">I'm Karl: creator, video podcast host and junior Creative Strategist. Gym, lifestyle, music, anime, food and travel, filmed in Paris, made to feel real. Three years in B2B customer success taught me why people buy, so my content is built to make people care, not just scroll.</p>
+</div>
+<div class="rv"><div class="phone" id="ph"><img class="on" src="../../media/pv-014.jpg" alt=""><img src="../../media/pv-051.jpg" alt=""><img src="../../media/pv-026.jpg" alt=""><img src="../../media/pv-017.jpg" alt="">
+<div class="side"><div>♡<span>like</span></div><div>💬<span>reply</span></div><div>↗<span>share</span></div></div>
+<div class="ui"><b>@ka_ashk</b>Paris · new Reel tonight 20:30</div></div></div>
+</div>
+<div class="stats">
+<div class="stat rv"><b>~3.9K</b><span>Instagram followers (Nov 2026)</span></div>
+<div class="stat rv"><b>2–3</b><span>Reels per week</span></div>
+<div class="stat rv"><b>20:30</b><span>weekday posting slot</span></div>
+<div class="stat rv"><b>7</b><span>podcast episodes on YouTube</span></div>
+</div>
+<p class="note rv">Reach, engagement and audience details shared on request, straight from Instagram Insights.</p>
+</div></header>
+
+<section><div class="wrap">
+<p class="k rv">// content pillars</p>
+<h2 class="rv">What I create</h2>
+<p class="sub rv">Tap a pillar.</p>
+<div class="pillars rv" id="pl"></div>
+<div class="pd rv" id="pd" aria-live="polite"></div>
+</div></section>
+
+<section><div class="wrap">
+<p class="k rv">// formats</p>
+<h2 class="rv">Ways to work together</h2>
+<div class="fmts">
+<div class="fmt rv"><span class="n">01</span><em>INSTAGRAM</em><h3>Reels</h3><p>Vertical, hook in the first seconds, posted in the evening slot. Gym, routine, product in real life.</p></div>
+<div class="fmt rv"><span class="n">02</span><em>UGC</em><h3>Brand-ready UGC</h3><p>Raw, relatable videos your team can run as ads, with several hooks per concept to test.</p></div>
+<div class="fmt rv"><span class="n">03</span><em>PODCAST</em><h3>Talk integration</h3><p>A natural mention inside Your Private Little Spot, my English talk podcast.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap collab">
+<div class="brand rv"><p class="k">// collaborations</p><b>Celsius</b><p>Content collaboration in France through the Club app.</p><p style="color:var(--mute);margin-top:14px">I also pitch brands directly, especially the ones that love working with smaller creators.</p></div>
+<div>
+<p class="k rv">// ideas for your brand</p>
+<div class="ideas">
+<button class="idea rv"><q>I almost didn't come today. Here's what got me out of bed.</q><div>Gym & energy brands. Honest morning routine, product as the small push. Test vs. "3 things in my gym bag".</div></button>
+<button class="idea rv"><q>Things I only do when nobody's watching.</q><div>Lifestyle & self-care brands. Cosy evening at home, product in a private moment.</div></button>
+<button class="idea rv"><q>Rating every snack in my bag, honestly.</q><div>Food & drink brands. Playful review format with a clear winner.</div></button>
+</div><p class="note">Spec ideas written for this kit.</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<p class="k rv">// on camera</p>
+<h2 class="rv">Your Private Little Spot</h2>
+<div class="eps rv" id="eps"></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<h2>Let's collab</h2>
+<a class="btn p" href="mailto:kenfackkarl@gmail.com?subject=Collaboration">kenfackkarl@gmail.com</a><a class="btn" href="https://www.instagram.com/ka_ashk/">Instagram ↗</a><a class="btn" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn ↗</a><a class="btn" href="../../">Main portfolio</a>
+</div></footer>
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var P=[['🏋️ Gym','Training days, honest effort, the small wins. Short Reels that feel like a friend, not an ad.'],['🌙 Lifestyle','Routines, Paris, evenings at home. Calm, real, relatable.'],['🎧 Music','Live music and immersive listening, the world I work in at Offstages.'],['🍜 Food','Cooking and eating, shot simply, with personality.'],['✈️ Travel','New cities through my eyes, light and spontaneous.'],['🎙 Talk','Your Private Little Spot: feelings people rarely say out loud.'],['🌸 Anime','The universe my references come from.'],['💄 Makeup','Grooming and self-care, without taking it too seriously.']];
+var pl=document.getElementById('pl'),pd=document.getElementById('pd');P.forEach(function(p,i){var b=document.createElement('button');b.className='pill'+(i?'':' on');b.textContent=p[0];b.onclick=function(){[].forEach.call(pl.children,function(c){c.classList.toggle('on',c===b)});pd.textContent=p[1]};pl.appendChild(b)});pd.textContent=P[0][1];
+document.querySelectorAll('.idea').forEach(function(i){i.onclick=function(){i.classList.toggle('on')}});
+var E=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Okay']];
+var eps=document.getElementById('eps');E.forEach(function(e){var a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+e[0];a.target='_blank';a.rel='noopener';a.innerHTML='<img src="../../media/ypls-'+e[0]+'.jpg" alt=""><span>▶ '+e[1]+'</span>';eps.appendChild(a)});
+var im=document.querySelectorAll('#ph img'),k=0;if(!R)setInterval(function(){im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on')},2600);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+})();
+</script>
+</body>
+</html>

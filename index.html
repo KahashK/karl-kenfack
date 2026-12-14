@@ -148,6 +148,12 @@ section{padding:96px 0;border-top:1px solid var(--line);position:relative}
 .vtabs button{font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
 .vtabs button.on{background:var(--red);border-color:var(--red);color:#fff}
 .win iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background:#080706}
+.mps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.mp{display:flex;flex-direction:column;text-decoration:none;color:var(--cream);background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s}
+.mp:hover{transform:translateY(-6px);border-color:var(--red);color:var(--cream)}
+.mp img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.mp .mpk{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);padding:12px 14px 0}
+.mp b{font-family:'Space Grotesk';font-size:19px;padding:4px 14px 0}.mp small{color:var(--mute);font-size:13px;padding:4px 14px 14px;line-height:1.45}
 /* CONTACT */
 .contact{text-align:center}.contact .btns{justify-content:center}
 .big-cta{font-family:'Space Grotesk';font-size:clamp(40px,8vw,110px);line-height:.95;margin:0 0 26px;letter-spacing:-.02em}
@@ -171,7 +177,7 @@ footer{padding:28px 0;color:var(--mute);font-size:13px;text-align:center;border-
 <div class="progress" id="prog"></div>
 <div class="spot" id="spot" aria-hidden="true"></div>
 <nav><div class="wrap"><a class="logo" href="#top">KARL <b>KENFACK</b></a>
-<div class="links"><a href="#about">About</a><a href="#watch">Watch</a><a href="#work">Work</a><a href="#lab">Creative lab</a><a href="#process">Process</a><a href="#cv">Interactive CV</a><a class="cta" href="#contact">Contact</a></div></div></nav>
+<div class="links"><a href="#about">About</a><a href="#watch">Watch</a><a href="#work">Work</a><a href="#lab">Creative lab</a><a href="#process">Process</a><a href="#cv">Interactive CV</a><a href="#more">More</a><a class="cta" href="#contact">Contact</a></div></div></nav>
 <main>
 <header class="hero" id="top"><div class="wrap">
 <div class="grid">
@@ -344,6 +350,13 @@ footer{padding:28px 0;color:var(--mute);font-size:13px;text-align:center;border-
 <a class="btn" id="cvfull" href="cv.html?v=creative" style="min-height:34px;padding:6px 12px;font-size:13px">Full screen ↗</a></div>
 <iframe id="cvframe" src="cv.html?v=creative&embed=1" title="Interactive resume of Karl Hermann Kenfack" loading="lazy"></iframe>
 </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+<p class="k rv">// more portfolios</p>
+<h2 class="rv">Same Karl, <em>other worlds.</em></h2>
+<p class="sub rv">Each portfolio tells my story in a different format. Pick one.</p>
+<div class="mps" id="mps"><a class="mp rv" href="p/universe/"><img src="media/pv-027.jpg" alt="" loading="lazy"><span class="mpk">3D · explore</span><b>Karl's Universe</b><small>Explore my work as a small solar system: every planet is a project.</small></a><a class="mp rv" href="p/launch-room/"><img src="media/everhome-home.jpg" alt="" loading="lazy"><span class="mpk">Product Marketing</span><b>The Launch Room</b><small>Product marketing portfolio: launch board, feature → message translator, onboarding journey.</small></a><a class="mp rv" href="p/podcast/"><img src="media/ypls-05-Dse9sMrk.jpg" alt="" loading="lazy"><span class="mpk">Podcast</span><b>Your Private Little Spot</b><small>My video podcast: episodes, my role, and the anatomy of my hooks.</small></a><a class="mp rv" href="p/media-kit/"><img src="media/pv-014.jpg" alt="" loading="lazy"><span class="mpk">Creator · UGC</span><b>Media Kit 2026</b><small>Creator kit for brands: pillars, formats, collaborations.</small></a><a class="mp rv" href="p/moodboard/"><img src="media/pv-026.jpg" alt="" loading="lazy"><span class="mpk">Creative direction</span><b>Moodboard</b><small>A cork board you can rearrange: photos, palette, type, principles.</small></a></div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
