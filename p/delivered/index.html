@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DELIVERED — Messages with Karl</title>
+<meta name="description" content="Karl Hermann Kenfack — Creative Strategist / Product Marketing. A portfolio you read as a messaging app: every chat is a project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efe9dd;--panel:#f8f4ec;--panel2:#fffdf8;--ink:#151311;--mute:#6b645a;--line:#ddd4c4;
+  --me:#151311;--meink:#f8f4ec;--you:#ff5b2e;--youink:#fff;--acc:#ff5b2e;--acc2:#2f5bff;--chip:#fffdf8;
+  --shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -18px rgba(40,30,10,.35);
+  --r:22px;
+}
+:root[data-theme="dark"]{
+  --bg:#0f0e0d;--panel:#171513;--panel2:#1f1c19;--ink:#f3ede2;--mute:#a49b8d;--line:#2f2b26;
+  --me:#2a2622;--meink:#f3ede2;--you:#ff6a3d;--youink:#140c08;--chip:#221f1b;--shadow:0 10px 30px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Space Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.logo{width:34px;height:34px;border-radius:11px 11px 11px 3px;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;transform:rotate(-6deg)}
+.brand b{font-weight:700;letter-spacing:.14em;font-size:14px}
+.who{flex:1;min-width:0;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who strong{color:var(--ink);font-weight:600}
+.tb{display:flex;gap:8px;flex:0 0 auto}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+
+/* app grid */
+.app{height:calc(100dvh - 60px);display:grid;grid-template-columns:340px minmax(0,1fr) 340px}
+.list,.info{background:var(--panel);overflow-y:auto;overscroll-behavior:contain}
+.list{border-right:1px solid var(--line)}
+.info{border-left:1px solid var(--line)}
+.lh{position:sticky;top:0;background:var(--panel);z-index:2;padding:18px 18px 12px}
+.lh h1{font-size:34px;line-height:1;margin-bottom:12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:0 12px;min-height:44px}
+.search input{border:0;background:none;outline:0;flex:1;min-width:0;font-size:16px;min-height:42px}
+.search svg{width:18px;height:18px;opacity:.6}
+.hint{font-size:14px;color:var(--mute);padding:8px 2px 0}
+.threads{list-style:none;padding:4px 10px 20px}
+.th{width:100%;display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;text-align:left;min-height:68px;position:relative}
+.th:hover{background:var(--panel2)}
+.th[aria-current="true"]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--acc)}
+.av{width:48px;height:48px;border-radius:50%;flex:0 0 auto;overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:var(--ink)}
+.av img{width:100%;height:100%;object-fit:cover}
+.tmeta{flex:1;min-width:0}
+.tmeta b{display:flex;justify-content:space-between;gap:6px;font-weight:600;font-size:16px}
+.tmeta b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmeta b i{font-style:normal;font-weight:400;font-size:13px;color:var(--mute);flex:0 0 auto}
+.tmeta small{display:block;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{position:absolute;right:12px;bottom:12px;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.pin{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.th.hide{display:none}
+
+/* thread */
+.chat{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);position:relative}
+.chat::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:22px 22px}
+.ch{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(10px);min-height:72px}
+.iconbtn.back{display:none}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.iconbtn:hover{background:var(--panel2)}
+.iconbtn svg{width:22px;height:22px}
+.chn{flex:1;min-width:0;text-align:left;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.chn b{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chn small{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.online{display:inline-block;width:8px;height:8px;border-radius:50%;background:#20b26b;margin-right:6px;vertical-align:1px}
+.msgs{position:relative;z-index:1;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px clamp(14px,4vw,56px) 12px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.day{align-self:center;font-size:13px;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:8px 0}
+.sys{align-self:center;max-width:560px;text-align:center;font-size:14px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:8px 14px;margin:6px 0}
+.row{display:flex;flex-direction:column;align-items:flex-start;max-width:min(620px,86%);animation:pop .35s cubic-bezier(.2,.9,.3,1.3) both}
+.row.r{align-self:flex-end;align-items:flex-end}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.b{position:relative;background:var(--me);color:var(--meink);padding:10px 14px;border-radius:var(--r) var(--r) var(--r) 6px;box-shadow:var(--shadow);font-size:16px;user-select:text}
+.r .b{background:var(--you);color:var(--youink);border-radius:var(--r) var(--r) 6px var(--r)}
+.b a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+.b strong{font-weight:600}
+.b.big{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1.08;padding:14px 18px}
+.b.big em{color:var(--acc)}
+.r .b.big em{color:inherit}
+.t{font-size:12px;color:var(--mute);margin:3px 6px 6px}
+.r .t::after{content:" ✓✓";color:var(--acc2)}
+.rx{position:absolute;bottom:-12px;right:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:14px;line-height:22px;color:var(--ink);animation:pop .3s both}
+.r .rx{right:auto;left:8px}
+.card{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:16px 18px;box-shadow:var(--shadow);width:min(520px,100%)}
+.card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;line-height:1.05;margin-bottom:8px}
+.card ul{list-style:none;display:grid;gap:7px;margin:10px 0 12px}
+.card li{padding-left:22px;position:relative}
+.card li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.pic{border-radius:20px 20px 20px 6px;overflow:hidden;box-shadow:var(--shadow);background:var(--panel2);width:min(440px,100%);border:1px solid var(--line)}
+.pic button{display:block;width:100%}
+.pic img{width:100%;height:auto;aspect-ratio:auto}
+.pic p{padding:9px 14px;font-size:15px;color:var(--mute)}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:20px 20px 20px 6px;overflow:hidden;width:min(440px,100%);box-shadow:var(--shadow)}
+.album button{aspect-ratio:3/4;overflow:hidden;min-height:44px}
+.album img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.album button:hover img{transform:scale(1.06)}
+.vid{width:min(440px,100%);border-radius:20px 20px 20px 6px;overflow:hidden;background:#000;box-shadow:var(--shadow);border:1px solid var(--line)}
+.vid .vb{position:relative;display:block;width:100%;aspect-ratio:16/9}
+.vid .vb img{width:100%;height:100%;object-fit:cover}
+.vid .vb::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(255,91,46,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/28px no-repeat;transition:transform .2s}
+.vid .vb:hover::after{transform:scale(1.1)}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.vid p{background:var(--panel2);color:var(--ink);padding:9px 14px;font-size:15px}
+.vid p small{display:block;color:var(--mute);font-size:13px}
+.links{display:flex;flex-direction:column;gap:6px;width:min(440px,100%)}
+.lk{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);text-align:left;min-height:60px;box-shadow:var(--shadow);transition:transform .15s}
+.lk:hover{transform:translateX(4px)}
+.lk .av{width:40px;height:40px}
+.lk>span:not(.av){flex:1;min-width:0}
+.lk b{display:block;font-weight:600}
+.lk small{display:block;color:var(--mute);font-size:14px}
+.ad{perspective:1000px;width:min(400px,100%);min-height:230px}
+.ad>button{position:relative;display:block;width:100%;min-height:230px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.4,1);text-align:left}
+.ad.on>button{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px 20px 20px 6px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.face.f{background:var(--ink);color:var(--bg)}
+.face.f q{font-family:"Instrument Serif",Georgia,serif;font-size:29px;line-height:1.05;quotes:"“" "”"}
+.face.k{background:var(--acc);color:#fff;transform:rotateY(180deg)}
+.face .kicker{color:inherit;opacity:.75}
+.face small{font-size:13px;opacity:.8}
+.face p{font-size:16px}
+.typing{align-self:flex-start;background:var(--me);border-radius:var(--r) var(--r) var(--r) 6px;padding:14px 16px;display:flex;gap:5px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--meink);opacity:.4;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:1;transform:translateY(-3px)}}
+.qr{position:relative;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}
+.qr::-webkit-scrollbar{display:none}
+.chipq{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--acc);color:var(--ink);background:var(--chip);font-weight:500;font-size:15px;transition:background .15s,color .15s}
+@media (hover:hover){.chipq:hover{background:var(--acc);color:#fff}}
+.chipq.used{border-color:var(--line);color:var(--mute)}
+.comp{position:relative;z-index:2;display:flex;gap:8px;align-items:flex-end;padding:8px 16px calc(12px + env(safe-area-inset-bottom));background:transparent}
+.comp textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);background:var(--panel2);border-radius:22px;padding:11px 16px;font-size:16px;min-height:46px;max-height:120px;outline:0}
+.comp textarea:focus{border-color:var(--acc)}
+.send{width:46px;height:46px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.send svg{width:20px;height:20px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;pointer-events:none;transition:.3s;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* info */
+.ip{padding:26px 22px 30px;display:flex;flex-direction:column;gap:18px}
+.bigav{width:132px;height:132px;border-radius:50%;overflow:hidden;margin:0 auto;border:4px solid var(--panel2);box-shadow:0 0 0 2px var(--acc)}
+.bigav img{width:100%;height:100%;object-fit:cover}
+.ip h2{font-size:34px;line-height:1;text-align:center}
+.role{text-align:center;color:var(--mute);font-size:15px}
+.avail{align-self:center;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;background:color-mix(in srgb,#20b26b 16%,transparent);color:#138a50;padding:5px 12px;border-radius:999px}
+:root[data-theme="dark"] .avail{color:#4fd496}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ib{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:600;min-height:64px;text-decoration:none;justify-content:center}
+.ib svg{width:20px;height:20px;color:var(--acc)}
+.sec h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;font-weight:700}
+.sec p,.sec li{font-size:15px}
+.sec ul{list-style:none;display:grid;gap:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--panel2)}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:14px;overflow:hidden}
+.media button{aspect-ratio:1;overflow:hidden;min-height:44px}
+.media img{width:100%;height:100%;object-fit:cover}
+.closeinfo{display:none}
+.scrim{display:none}
+@media (max-width:1180px){.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39;opacity:0;pointer-events:none;transition:opacity .3s}.scrim.on{opacity:1;pointer-events:auto}}
+.theme{position:relative}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,8,6,.92);z-index:60;display:none;align-items:center;justify-content:center;padding:60px 16px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:min(92vw,900px);border-radius:18px;object-fit:contain}
+.lb .iconbtn{position:absolute;color:#fff;background:rgba(255,255,255,.12)}
+.lb .x{top:14px;right:14px}.lb .p{left:10px;top:50%;transform:translateY(-50%)}.lb .n{right:10px;top:50%;transform:translateY(-50%)}
+.lb p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#eee;font-size:15px}
+
+/* tablet */
+@media (max-width:1180px){
+  .app{grid-template-columns:300px minmax(0,1fr)}
+  .info{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);z-index:40;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+  .info.on{transform:none}
+  .closeinfo{display:grid;position:absolute;top:10px;right:10px}
+  
+}
+.pm2{display:none}
+@media (max-width:900px){.who .long{display:none}}
+/* phone */
+@media (max-width:700px){
+  .top{padding:0 10px;gap:8px;height:58px}
+  .app{height:calc(100dvh - 58px);grid-template-columns:100%;position:relative;overflow:hidden}
+  .brand{display:none}
+  .top{padding-left:14px}
+  .who{font-size:16px;line-height:1.2}
+  .who span.r2{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}
+  .pm{display:none}.pm2{display:inline}
+  .btn{padding:0 12px;font-size:16px}
+  .btn .lbl{display:none}
+  .list,.chat{grid-area:1/1}
+  .list{transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:3}
+  .chat{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  body.inchat .list{transform:translateX(-100%)}
+  body:not(.inchat) .chat{transform:translateX(100%)}
+  .iconbtn.back{display:grid}
+  .t{display:none}
+  .day,.sys,.tmeta small,.pic p,.vid p,.lk small,.card,.chipq,.sec p,.sec li,.tags span,.role,.hint,.chn small,.face p{font-size:16px}
+  .tmeta b i,.badge,.kicker,.face small,.ib,.sec h4,.vid p small,.avail,.rx{font-size:16px}
+  .row{max-width:92%}
+  .b.big{font-size:27px}
+  .face.f q{font-size:26px}
+  .ad,.ad>button{min-height:250px}
+  .msgs{padding:16px 12px 10px}
+  .ch{padding:8px 8px}
+  .igrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">D</div><b>DELIVERED</b></div>
+  <p class="who"><strong>Karl Hermann Kenfack</strong> <span class="r2">Creative Strategist<span class="pm"> · Product Marketing</span><span class="pm2"> / PMM</span><span class="long"> — Paris, open to relocation</span></span></p>
+  <nav class="tb" aria-label="Quick links">
+    <a class="btn" href="../../cv.html?v=creative" aria-label="Interactive CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span class="lbl">CV</span></a>
+    <a class="btn hot" href="mailto:kenfackkarl@gmail.com?subject=Hello%20Karl%20%E2%80%94%20from%20your%20DELIVERED%20portfolio" aria-label="Email Karl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="lbl">Email</span></a>
+  </nav>
+</header>
+<main class="app">
+  <aside class="list" aria-label="Chats">
+    <div class="lh">
+      <h1 class="serif">Chats</h1>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search all messages</span><input id="q" type="search" placeholder="Search messages (try “AXA”)" autocomplete="off"></label>
+      <p class="hint" id="hint">Every chat is a project. Start with Karl.</p>
+    </div>
+    <ul class="threads" id="threads"></ul>
+  </aside>
+  <section class="chat" aria-label="Conversation">
+    <div class="ch">
+      <button class="iconbtn back" id="back" aria-label="Back to chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="av" id="cav"></div>
+      <button class="chn" id="chn" aria-label="Open contact info"><b id="ctitle"></b><small id="csub"></small></button>
+      <button class="iconbtn theme" id="theme" aria-label="Toggle night mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+      <button class="iconbtn" id="infob" aria-label="Contact info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+    </div>
+    <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+    <div class="qr" id="qr" aria-label="Quick questions"></div>
+    <form class="comp" id="comp">
+      <label class="sr" for="ta">Ask Karl something</label>
+      <textarea id="ta" rows="1" placeholder="Ask Karl anything…"></textarea>
+      <button class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20 21 12 3 4v6l12 2-12 2z"/></svg></button>
+    </form>
+  </section>
+  <aside class="info" id="info" aria-label="Contact info">
+    <div class="ip">
+      <button class="iconbtn closeinfo" id="closeinfo" aria-label="Close contact info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="bigav"><img src="../../media/pv-051.jpg" alt="Karl Hermann Kenfack"></div>
+      <h2 class="serif">Karl Hermann Kenfack</h2>
+      <p class="role">Creative Strategist · Product Marketing<br>Paris → New York, Canada, Australia, New Zealand, London</p>
+      <span class="avail"><span class="online"></span>Available from January</span>
+      <div class="igrid">
+        <a class="ib" href="mailto:kenfackkarl@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        <a class="ib" href="tel:+33760734716"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+        <a class="ib" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3v11H4zM5.5 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6M10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.2 0 3.6 2.1 3.6 4.8V20h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3z"/></svg>LinkedIn</a>
+        <button class="ib" id="vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Save</button>
+      </div>
+      <a class="btn hot" href="../../cv.html?v=creative">Open the interactive CV →</a>
+      <div class="sec"><h4>About</h4><p>I generate a lot of ideas, I look for the angle nobody has tried, and I like to challenge a brief before I answer it. I'm happiest handing the final polish to people who love polishing.</p></div>
+      <div class="sec"><h4>Experience</h4><ul>
+        <li><strong>Offstages</strong> — Digital &amp; Content Manager, since Feb 2026</li>
+        <li><strong>OnOff Business</strong> — Customer Success, 2025–2026</li>
+        <li><strong>Ringover</strong> — Key Account / Customer Success, May 2023 – Mar 2025 (incl. AXA)</li>
+      </ul></div>
+      <div class="sec"><h4>Education</h4><ul>
+        <li>MSc, INSEEC Paris — 2022</li><li>M1, IAE Caen — 2021 · Erasmus in Oulu, Finland</li><li>BBA, ESLSCA — 2020</li>
+      </ul></div>
+      <div class="sec"><h4>Languages</h4><div class="tags"><span>French · native</span><span>English · bilingual</span><span>Spanish · A2</span></div></div>
+      <div class="sec"><h4>Off the clock</h4><div class="tags"><span>Music</span><span>Anime</span><span>Cooking</span><span>Sport</span><span>Travel</span><span>Makeup</span></div></div>
+      <div class="sec"><h4>Shared media</h4><div class="media" id="media"></div></div>
+    </div>
+  </aside>
+</main>
+<div class="scrim" id="scrim"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="iconbtn x" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="iconbtn p" id="lbp" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 5-7 7 7 7"/></svg></button>
+  <img id="lbi" alt="">
+  <button class="iconbtn n" id="lbn" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"/></svg></button>
+  <p id="lbc"></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+const M='../../media/';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const PHOTOS=[['pv-051','Paris'],['pv-014','Street, Paris'],['pv-016','Café'],['pv-017','Arcades'],['pv-024','Summer'],['pv-026','Red door'],['pv-027','Stripes'],['pv-057','Golden hour'],['pv-061','Morning']];
+const EPS=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0',"This Isn't Really a Podcast Anymore"],['3PvwvOUFJMk','Storytime']];
+const ADS=[
+ {b:'Offstages · immersive listening',q:'Remember the song you had on repeat at 16? We’ll play it back. Loud.',i:'Nostalgia is specific: one song, one age, one bedroom.',a:'Make the memory the ticket, not the venue.'},
+ {b:'B2B SaaS · business phone',q:'That call you missed at 12:47? It was your biggest client.',i:'Nobody buys “call management”. They fear the lost deal.',a:'Open on the cost of the miss, then show the fix.'},
+ {b:'Fitness · UGC',q:'I almost didn’t come today. Here’s what got me out of bed.',i:'The hardest rep is getting out of bed.',a:'A confession, filmed like a voice note. No before/after.'},
+ {b:'Invoicing app · freelancers',q:'Seen 23:14. Paid never. Let us do the chasing.',i:'Freelancers hate chasing money more than doing the work.',a:'Borrow the language of being left on read.'},
+ {b:'Language app',q:'You laughed before the subtitles. That’s the level.',i:'Progress is felt in moments, not in levels.',a:'Sell the moment you stop translating in your head.'},
+ {b:'Relocation service',q:'Your new home is one long flight and one yes away.',i:'Big moves stall on one small decision.',a:'Shrink the decision, not the move.'}
+];
+
+/* message builders */
+const k=(h,o)=>Object.assign({f:'k',t:'txt',h},o||{});
+const r=h=>({f:'r',t:'txt',h});
+const sys=h=>({t:'sys',h});
+const big=h=>({f:'k',t:'txt',h,big:1});
+const pic=(src,cap)=>({f:'k',t:'pic',src,cap});
+const vid=(i)=>({f:'k',t:'vid',i});
+const links=(ids)=>({f:'k',t:'links',ids});
+const ad=(i)=>({f:'k',t:'ad',i});
+const card=(h)=>({f:'k',t:'card',h});
+
+const TL='<div class="kicker">Pinned · the 30-second version</div><h3>Creative Strategist / Product Marketing</h3><ul><li><strong>3 years in B2B SaaS</strong> — Ringover (incl. the AXA account) and OnOff Business: onboarding, demos, trainings, upsell campaigns.</li><li><strong>Offstages</strong> — Digital &amp; Content Manager since Feb 2026: site, SEO, ticketing, launch of Nostalgia.16, socials.</li><li><strong>Creator</strong> — video podcast <em>Your Private Little Spot</em> · Instagram @ka_ashk, ~3.9K (Nov 2026).</li><li><strong>Builder</strong> — Everhome, a personal product built with Claude, and KIRA, an AI assistant in progress.</li></ul><div class="acts"><a class="btn hot" href="../../cv.html?v=creative">Interactive CV</a><a class="btn" href="mailto:kenfackkarl@gmail.com">Email Karl</a></div>';
+const CONTACT='<div class="kicker">Contact card</div><h3>Karl Hermann Kenfack</h3><ul><li><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></li><li><a href="tel:+33760734716">+33 7 60 73 47 16</a></li><li><a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn profile</a></li><li>Paris · open to New York, Canada, Australia, New Zealand, London · available from January</li></ul><div class="acts"><a class="btn hot" href="mailto:kenfackkarl@gmail.com?subject=Interview%20request%20%E2%80%94%20Karl%20Kenfack">Request an interview</a><a class="btn" href="../../cv.html?v=creative">CV</a><button class="btn" data-vcf>Save contact</button></div>';
+
+const T=[
+ {id:'karl',name:'Karl Hermann Kenfack',av:'pv-051',sub:'<span class="online"></span>online · replies are pre-written from his real CV',prev:'Hey 👋 I’m Karl.',time:'now',pin:1,
+  m:[{t:'day',h:'Today'},big('Hey 👋 I’m <em>Karl</em>.'),k('Creative Strategist / Product Marketing. Paris-based, open to relocation — New York, Canada, Australia, New Zealand, London. Available from January.'),card(TL),k('Ask me anything below, or open another chat. <strong>Every chat is a project.</strong>'),sys('Tip: double-tap any message to react ❤️')]},
+ {id:'offstages',name:'Offstages',av:'offstages-home',sub:'Digital & Content Manager · since Feb 2026',prev:'The launch of Nostalgia.16',time:'Feb',unread:3,
+  m:[sys('Project chat · Offstages — a Parisian brand of immersive music listening sessions'),k('<strong>The brief:</strong> one person to own everything digital for a small brand built on music and memory.'),pic('offstages-home','The Squarespace site I run: structure, SEO, UX.'),k('<strong>What I do:</strong> website on Squarespace · SEO &amp; UX · ticketing on Shotgun · newsletter · social content in Canva and CapCut · coordinating suppliers and press.'),pic('offstages-nostalgia','Nostalgia.16 — the launch I worked on.'),k('<strong>The launch:</strong> Nostalgia.16, rolled out across the site, the ticketing, the newsletter and the socials.'),k('And the kind of line I’d write for it 👇'),ad(0)]},
+ {id:'saas',name:'Ringover · OnOff Business',av:'',ini:'SaaS',col:'#2f5bff',sub:'Key Account / Customer Success · 3 years',prev:'AXA was one of my accounts.',time:'2023',unread:2,
+  m:[sys('Project chat · B2B SaaS, May 2023 → 2026'),k('<strong>Ringover</strong>, May 2023 – March 2025 — Key Account / Customer Success. AXA was one of my accounts.'),k('<strong>OnOff Business</strong>, 2025–2026 — Customer Success.'),card('<div class="kicker">What the job actually was</div><h3>Close to the customer, every day</h3><ul><li>Onboarding and trainings</li><li>Product demos</li><li>Integrations: Salesforce, HubSpot, API</li><li>Follow-up and upsell campaigns</li><li>A weekly report of feature requests to the product team</li></ul>'),k('Why it matters for creative and product marketing work: three years of hearing customers describe their problems <em>in their own words</em>. That’s where hooks come from.'),ad(1)]},
+ {id:'builder',name:'Everhome & KIRA',av:'everhome-home',sub:'Things I build with Claude',prev:'24 dashboards, a Career World, a 3D island.',time:'2026',unread:2,
+  m:[sys('Project chat · personal products'),k('<strong>Everhome</strong> is my personal product, built with Claude: 24 dashboards, a Career World and a 3D island.'),pic('everhome-home','Everhome — the home screen.'),pic('everhome-atlas','Career World — the international view.'),k('<strong>KIRA</strong> is the AI assistant I’m building now. Work in progress.'),pic('kira-mark','KIRA — the mark.'),k('Building my own products teaches me the hardest part of product marketing: explaining a thing simply.')]},
+ {id:'podcast',name:'Your Private Little Spot',av:'ypls-05-Dse9sMrk',sub:'Video podcast · 7 episodes',prev:'Tap an episode to play it here.',time:'YT',unread:7,
+  m:[sys('Channel · English talk format, filmed on Osmo'),k('My video podcast. I do the concepts, the hooks, the thumbnails and the animation. Tap any episode to play it right here.')].concat(EPS.map((e,i)=>vid(i)))},
+ {id:'creator',name:'@ka_ashk',av:'pv-024',sub:'Instagram · ~3.9K followers (Nov 2026)',prev:'Reels 2–3 times a week.',time:'IG',
+  m:[sys('Creator chat'),k('Instagram <a href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">@ka_ashk</a> — about 3.9K followers in November 2026 (the number moves).'),k('Reels 2 to 3 times a week. A collaboration with Celsius in France, through the Club app.'),{f:'k',t:'album'},k('Tap a photo to open it.')]},
+ {id:'ads',name:'Ad ideas (spec)',av:'',ini:'✍️',col:'#ff5b2e',sub:'Drafts · spec examples, not client work',prev:'Seen 23:14. Paid never.',time:'Drafts',unread:6,
+  m:[sys('Spec examples I wrote to show how I think. Not client campaigns. Tap a card to flip it to the strategy.')].concat(ADS.map((a,i)=>ad(i)))},
+ {id:'hire',name:'Hire Karl',av:'',ini:'→',col:'#151311',sub:'Contact · CV · next step',prev:'Request an interview',time:'',
+  m:[sys('This one is for you.'),card(CONTACT),k('Type a message below and hit send — it opens an email to me, already written.')]}
+];
+const byId=id=>T.find(t=>t.id===id);
+
+const QA={
+ what:{q:'What do you actually do?',a:[k('I find the angle, then write the idea.'),k('Three years in B2B SaaS put me next to customers every day: onboarding, demos, trainings, Salesforce/HubSpot/API integrations, follow-up and upsell campaigns, and a weekly feature-request report to product.'),k('Since February 2026 I run digital &amp; content at Offstages. On the side I make a video podcast and build my own products.')]},
+ projects:{q:'Show me 3 projects',a:[k('Three chats to open 👇'),links(['offstages','saas','builder'])]},
+ camera:{q:'Can I see you on camera?',a:[k('Of course. This is my podcast — I write the concept, the hook and the thumbnail.'),vid(0),links(['podcast'])]},
+ ads:{q:'Got any ad ideas?',a:[k('Always. Here’s one — the rest are in my drafts.'),ad(3),links(['ads'])]},
+ how:{q:'How do you work?',a:[k('I generate a lot of ideas. Like, a lot.'),k('I look for the angle nobody has tried, and I like to challenge the brief before I answer it.'),k('And I know my lane: I bring the directions and the one that’s different — I’m happy to hand the final polish to people who love polishing.')]},
+ where:{q:'Where & when?',a:[k('Paris today. Open to relocation: <strong>New York, Canada, Australia, New Zealand, London</strong>.'),k('Available from January.')]},
+ school:{q:'Languages & school?',a:[k('French native, English bilingual, Spanish A2.'),k('MSc at INSEEC Paris (2022) · M1 at IAE Caen (2021) with an Erasmus in Oulu, Finland · BBA at ESLSCA (2020).')]},
+ life:{q:'What are you into?',a:[k('Music, anime, cooking, sport, travel and makeup. 🎧🍳')]},
+ talk:{q:'Let’s talk',a:[k('Love that. Here’s everything you need:'),card(CONTACT)]}
+};
+const KW=[[/project|work|portfolio|case|example/i,'projects'],[/ad|idea|hook|copy|campaign|spec/i,'ads'],[/video|podcast|camera|youtube|film/i,'camera'],[/where|reloc|move|visa|city|new york|london|canada|australia|zealand|available|start|when|january/i,'where'],[/language|english|french|spanish|school|study|degree|master|msc|education/i,'school'],[/how|process|approach|style|personality|strength/i,'how'],[/hobby|interest|free time|music|anime|fun/i,'life'],[/contact|email|phone|call|interview|hire|cv|resume|linkedin/i,'talk'],[/saas|ringover|axa|onoff|customer|account|hubspot|salesforce/i,'saas'],[/offstages|nostalgia|event|ticket/i,'off'],[/everhome|kira|claude|ai|build/i,'build'],[/who|about|what do you|role|job|do you do/i,'what']];
+
+let cur=null, typingNow=false;
+const seen=new Set(JSON.parse(LS.get('dlv-seen')||'[]'));
+const reacts=JSON.parse(LS.get('dlv-rx')||'{}');
+
+/* thread list */
+function avHTML(t){return t.av?`<img src="${M+t.av}.jpg" alt="">`:`<span>${t.ini}</span>`}
+function drawList(){
+  $('#threads').innerHTML=T.map(t=>{const un=t.unread&&!seen.has(t.id);return `<li><button class="th" data-t="${t.id}" aria-current="${cur===t.id}"><span class="av" style="${t.col?'background:'+t.col:''}">${avHTML(t)}</span><span class="tmeta"><b><span>${esc(t.name)}</span><i>${t.pin?'<span class="pin">Pinned</span>':esc(t.time)}</i></b><small>${esc(t.prev)}</small></span>${un?`<span class="badge" aria-label="${t.unread} unread">${t.unread}</span>`:''}</button></li>`}).join('');
+}
+
+/* message rendering */
+function mid(tid,i){return tid+'-'+i}
+function msgHTML(m,key){
+  if(m.t==='day')return `<div class="day">${m.h}</div>`;
+  if(m.t==='sys')return `<div class="sys">${m.h}</div>`;
+  let inner='';
+  if(m.t==='txt')inner=`<div class="b${m.big?' big':''}" data-k="${key}">${m.h}</div>`;
+  else if(m.t==='card')inner=`<div class="card" data-k="${key}">${m.h}</div>`;
+  else if(m.t==='pic')inner=`<figure class="pic" data-k="${key}"><button data-lb="${m.src}" aria-label="Open image: ${esc(m.cap)}"><img src="${M+m.src}.jpg" alt="${esc(m.cap)}" loading="lazy"></button><p>${esc(m.cap)}</p></figure>`;
+  else if(m.t==='album')inner=`<div class="album" data-k="${key}">${PHOTOS.map(p=>`<button data-lb="${p[0]}" aria-label="Open photo: ${p[1]}"><img src="${M+p[0]}.jpg" alt="Karl — ${p[1]}" loading="lazy"></button>`).join('')}</div>`;
+  else if(m.t==='vid'){const e=EPS[m.i];inner=`<div class="vid" data-k="${key}"><button class="vb" data-yt="${e[0]}" aria-label="Play episode: ${esc(e[1])}"><img src="${M}ypls-${e[0]}.jpg" alt="" loading="lazy"></button><p>${esc(e[1])}<small>Your Private Little Spot · tap to play</small></p></div>`}
+  else if(m.t==='links')inner=`<div class="links">${m.ids.map(id=>{const t=byId(id);return `<button class="lk" data-t="${id}"><span class="av" style="${t.col?'background:'+t.col:''}">${avHTML(t)}</span><span><b>${esc(t.name)}</b><small>${esc(t.sub.replace(/<[^>]+>/g,''))}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>`}).join('')}</div>`;
+  else if(m.t==='ad'){const a=ADS[m.i];inner=`<div class="ad" data-k="${key}"><button aria-label="Flip spec ad: ${esc(a.q)}" aria-pressed="false"><span class="face f"><span class="kicker">Spec · ${esc(a.b)}</span><q>${esc(a.q)}</q><small>Spec example — not a client campaign · tap to flip</small></span><span class="face k"><span class="kicker">The thinking</span><p><strong>Insight:</strong> ${esc(a.i)}</p><p><strong>Angle:</strong> ${esc(a.a)}</p><small>Tap to flip back</small></span></button></div>`}
+  const rx=reacts[key]?`<span class="rx">${reacts[key]}</span>`:'';
+  if(rx)inner=inner.replace(/(<\/div>|<\/figure>)$/,rx+'$1');
+  return `<div class="row ${m.f==='r'?'r':''}">${inner}<span class="t">${m.f==='r'?'You':'Karl'} · ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div>`;
+}
+function addMsg(m,key){$('#msgs').insertAdjacentHTML('beforeend',msgHTML(m,key));scrollEnd()}
+function scrollEnd(){const el=$('#msgs');el.scrollTop=el.scrollHeight}
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+async function typeIn(list,prefix){
+  typingNow=true;const tid=cur;
+  for(let i=0;i<list.length;i++){
+    if(cur!==tid)break;
+    const m=list[i];
+    if(m.f==='k'&&!RM){const el=document.createElement('div');el.className='typing';el.setAttribute('aria-label','Karl is typing');el.innerHTML='<i></i><i></i><i></i>';$('#msgs').appendChild(el);scrollEnd();await wait(Math.min(1100,350+(m.h?m.h.length*6:400)));el.remove()}
+    if(cur!==tid)break;
+    addMsg(m,prefix+i);
+    await wait(120);
+  }
+  typingNow=false;
+}
+
+/* open thread */
+async function open(id,fromUser){
+  const t=byId(id);if(!t)return;
+  cur=id;seen.add(id);LS.set('dlv-seen',JSON.stringify([...seen]));
+  drawList();
+  $('#cav').innerHTML=avHTML(t);$('#cav').style.background=t.col||'';
+  $('#ctitle').textContent=t.name;$('#csub').innerHTML=t.sub;
+  $('#qr').style.display=id==='karl'?'':'none';
+  $('#ta').placeholder=id==='hire'?'Write to Karl — send opens your email':'Ask Karl anything…';
+  document.body.classList.add('inchat');
+  const box=$('#msgs');box.innerHTML='';
+  if(fromUser!==false)try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(id==='karl'&&!introDone){introDone=true;drawChips();await typeIn(t.m,'karl-');return}
+  t.m.forEach((m,i)=>box.insertAdjacentHTML('beforeend',msgHTML(m,mid(id,i))));
+  if(id==='karl'){(extra||[]).forEach(x=>box.insertAdjacentHTML('beforeend',msgHTML(x.m,x.k)));drawChips();scrollEnd()}else box.scrollTop=0;
+}
+let extra=[],introDone=false;
+
+function drawChips(){
+  const used=new Set(extra.filter(x=>x.q).map(x=>x.q));
+  $('#qr').innerHTML=Object.entries(QA).map(([key,v])=>`<button class="chipq${used.has(key)?' used':''}" data-q="${key}">${esc(v.q)}</button>`).join('');
+}
+async function say(list){const base=extra.length;list.forEach((m,i)=>extra.push({m,k:'karl-x'+base+'-'+i}));await typeIn(list,'karl-x'+base+'-')}
+async function ask(key,text){
+  if(typingNow)return;
+  if(cur!=='karl')await open('karl');
+  const qa=QA[key];
+  const q=r(esc(text||qa.q)),qk='karl-x'+extra.length;
+  extra.push({m:q,k:qk,q:key});addMsg(q,qk);
+  await say(qa.a);
+  drawChips();
+}
+function freeText(text){
+  text=text.trim();if(!text)return;
+  if(cur==='hire'){
+    location.href='mailto:kenfackkarl@gmail.com?subject='+encodeURIComponent('Hello Karl — from your DELIVERED portfolio')+'&body='+encodeURIComponent(text);
+    toast('Opening your email app…');return;
+  }
+  let hit=null;for(const [re,key] of KW){if(re.test(text)){hit=key;break}}
+  if(hit==='saas'||hit==='off'||hit==='build'){
+    const map={saas:'saas',off:'offstages',build:'builder'};
+    if(typingNow)return;
+    (async()=>{if(cur!=='karl')await open('karl');const q=r(esc(text)),qk='karl-x'+extra.length;extra.push({m:q,k:qk});addMsg(q,qk);await say([k('There’s a whole chat on that 👇'),links([map[hit]])])})();
+    return;
+  }
+  if(hit){ask(hit,text);return}
+  if(typingNow)return;
+  (async()=>{if(cur!=='karl')await open('karl');const q=r(esc(text)),qk='karl-x'+extra.length;extra.push({m:q,k:qk});addMsg(q,qk);await say([k('Good question — that one deserves the real me, not a pre-written reply.'),k(`<a href="mailto:kenfackkarl@gmail.com?subject=${encodeURIComponent('A question from your portfolio')}&body=${encodeURIComponent(text)}">Send it to me by email</a> and I’ll answer personally.`)])})();
+}
+
+/* search */
+function plain(t){const d=document.createElement('div');d.innerHTML=t.m.map(m=>m.h||(m.t==='ad'?ADS[m.i].q+' '+ADS[m.i].b:'')+(m.cap||'')+(m.t==='vid'?EPS[m.i][1]:'')).join(' ')+' '+t.name+' '+t.sub;return d.textContent.toLowerCase()}
+const IDX=T.map(t=>[t.id,plain(t)]);
+$('#q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('.th').forEach(b=>{const hit=!v||IDX.find(x=>x[0]===b.dataset.t)[1].includes(v);b.classList.toggle('hide',!hit);if(hit)n++});
+  $('#hint').textContent=v?(n?`${n} chat${n>1?'s':''} mention “${e.target.value.trim()}”`:'No match — try “AXA”, “SEO” or “podcast”'):'Every chat is a project. Start with Karl.';
+});
+
+/* reactions */
+let lastTap=0,lastEl=null;
+function react(el){
+  const key=el.dataset.k;if(!key)return;
+  const cycle=['❤️','🔥','👏','😂',''];const now=reacts[key]||'';
+  const next=cycle[(cycle.indexOf(now)+1)%cycle.length];
+  if(next)reacts[key]=next;else delete reacts[key];
+  LS.set('dlv-rx',JSON.stringify(reacts));
+  const old=el.querySelector(':scope > .rx');if(old)old.remove();
+  if(next)el.insertAdjacentHTML('beforeend',`<span class="rx">${next}</span>`);
+}
+$('#msgs').addEventListener('dblclick',e=>{const el=e.target.closest('[data-k]');if(el&&!e.target.closest('button,a')){e.preventDefault();try{getSelection().removeAllRanges()}catch(_){}react(el)}});
+$('#msgs').addEventListener('touchend',e=>{const el=e.target.closest('[data-k]');if(!el||e.target.closest('button,a'))return;const t=Date.now();if(t-lastTap<320&&lastEl===el){e.preventDefault();react(el);lastTap=0}else{lastTap=t;lastEl=el}},{passive:false});
+
+/* clicks */
+document.addEventListener('click',e=>{
+  const th=e.target.closest('[data-t]');if(th){open(th.dataset.t);closeInfo();return}
+  const q=e.target.closest('[data-q]');if(q){ask(q.dataset.q);return}
+  const yt=e.target.closest('[data-yt]');if(yt){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+yt.dataset.yt+'?autoplay=1&rel=0';f.title='Your Private Little Spot episode';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;yt.replaceWith(f);return}
+  const adb=e.target.closest('.ad>button');if(adb){const w=adb.parentNode;w.classList.toggle('on');adb.setAttribute('aria-pressed',w.classList.contains('on'));return}
+  const lb=e.target.closest('[data-lb]');if(lb){openLB(lb.dataset.lb);return}
+  if(e.target.closest('[data-vcf]')){vcard();return}
+});
+$('#back').onclick=()=>{document.body.classList.remove('inchat')};
+$('#comp').addEventListener('submit',e=>{e.preventDefault();const v=$('#ta').value;$('#ta').value='';autoH();freeText(v)});
+$('#ta').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#comp').requestSubmit()}});
+function autoH(){const t=$('#ta');t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight)+'px'}
+$('#ta').addEventListener('input',autoH);
+
+/* info drawer */
+function openInfo(){$('#info').classList.add('on');$('#scrim').classList.add('on')}
+function closeInfo(){$('#info').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#infob').onclick=openInfo;$('#chn').onclick=openInfo;$('#closeinfo').onclick=closeInfo;$('#scrim').onclick=closeInfo;
+$('#media').innerHTML=PHOTOS.map(p=>`<button data-lb="${p[0]}" aria-label="Open photo: ${p[1]}"><img src="${M+p[0]}.jpg" alt="" loading="lazy"></button>`).join('');
+$('#vcf').onclick=vcard;
+function vcard(){
+  const v=['BEGIN:VCARD','VERSION:3.0','N:Kenfack;Karl Hermann;;;','FN:Karl Hermann Kenfack','TITLE:Creative Strategist / Product Marketing','EMAIL;TYPE=INTERNET:kenfackkarl@gmail.com','TEL;TYPE=CELL:+33760734716','URL:https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/','ADR;TYPE=WORK:;;;Paris;;;France','NOTE:Open to relocation (New York, Canada, Australia, New Zealand, London). Available from January.','END:VCARD'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Karl-Hermann-Kenfack.vcf';document.body.appendChild(a);a.click();a.remove();
+  toast('Contact card saved — Karl is in your contacts');
+}
+
+/* theme */
+const pref=LS.get('dlv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=pref;
+$('#theme').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;LS.set('dlv-theme',n);toast(n==='dark'?'Night mode on 🌙':'Day mode on ☀️')};
+
+/* lightbox */
+let lbI=0;const LBL=['offstages-home','offstages-nostalgia','everhome-home','everhome-atlas','kira-mark'];
+let lbSet=PHOTOS.map(p=>p[0]);
+function openLB(src){lbSet=LBL.includes(src)?LBL:PHOTOS.map(p=>p[0]);lbI=lbSet.indexOf(src);showLB();$('#lb').classList.add('on');$('#lbx').focus()}
+function showLB(){const s=lbSet[lbI];$('#lbi').src=M+s+'.jpg';const p=PHOTOS.find(x=>x[0]===s);$('#lbi').alt=p?'Karl — '+p[1]:s;$('#lbc').textContent=(lbI+1)+' / '+lbSet.length+(p?' · '+p[1]:'')}
+const lbClose=()=>$('#lb').classList.remove('on');
+$('#lbx').onclick=lbClose;$('#lbp').onclick=()=>{lbI=(lbI-1+lbSet.length)%lbSet.length;showLB()};$('#lbn').onclick=()=>{lbI=(lbI+1)%lbSet.length;showLB()};
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+let sx=0;$('#lb').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('#lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)(d<0?$('#lbn'):$('#lbp')).click()});
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on')){if(e.key==='Escape')closeInfo();return}if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')$('#lbn').click();if(e.key==='ArrowLeft')$('#lbp').click()});
+
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* start */
+const h=(location.hash||'').slice(1);
+drawList();
+open(byId(h)?h:'karl',false);
+if(!byId(h)&&innerWidth<=700)document.body.classList.add('inchat');
+})();
+</script>
+</body>
+</html>
