@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AFTER HOURS — Club Karl · Karl Hermann Kenfack</title>
+<meta name="description" content="Karl Hermann Kenfack, Creative Strategist and Product Marketing, as a night club you walk into: guest list, a dance floor of skills, VIP booths for three projects, a bar of spec ad ideas, a screening room for his podcast, and a last call.">
+<meta name="theme-color" content="#07060b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Unbounded:wght@400;600;800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060b;--bg2:#100d18;--wall:#1a1424;--ink:#f4f0ff;--ink2:#c9c1dc;--mute:#8e86a3;--line:rgba(255,255,255,.12);
+  --pink:#ff2e88;--cyan:#29f0ff;--uv:#9b5cff;--amber:#ffb000;--velvet:#8d0f2e;
+  --a:var(--pink);--b:var(--cyan);
+  --disp:'Unbounded',system-ui,sans-serif;--neon:'Monoton','Unbounded',sans-serif;--mono:'DM Mono',ui-monospace,monospace;--body:'Instrument Sans',system-ui,sans-serif;
+}
+body.house{
+  --bg:#f2eee6;--bg2:#e7e1d5;--wall:#ddd5c6;--ink:#17121f;--ink2:#3d3548;--mute:#6a6175;--line:rgba(0,0,0,.14);
+  --pink:#c8005a;--cyan:#00778a;--uv:#5a22c8;--amber:#9a5a00;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;padding-bottom:76px;transition:background .6s,color .6s}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.k{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:.25em 0 .35em}
+h2 em{font-style:normal;color:var(--pink);text-shadow:0 0 18px color-mix(in srgb,var(--pink) 60%,transparent)}
+body.house h2 em{text-shadow:none}
+.sub{color:var(--ink2);max-width:60ch}
+section{padding:96px 0;position:relative;scroll-margin-top:64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--line);background:rgba(255,255,255,.04);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.btn.hot{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 24px color-mix(in srgb,var(--pink) 55%,transparent)}
+body.house .btn.hot{box-shadow:none}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink2)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.who b{display:block;font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:.02em}
+.who span{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.06em}
+.bar nav{display:flex;gap:8px}
+.bar .btn{min-height:44px;padding:0 16px;font-size:13px;white-space:nowrap}
+
+/* ---------- dock ---------- */
+.dock{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--bg2) 90%,transparent);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:calc(100% - 20px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.dock::-webkit-scrollbar{display:none}
+.dock a{flex:none;scroll-snap-align:start;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink2);white-space:nowrap}
+.dock a.on{background:var(--pink);color:#fff}
+
+/* ---------- door ---------- */
+#door{min-height:100svh;padding:110px 0 70px;display:flex;align-items:center;overflow:hidden;
+  background:
+   radial-gradient(60% 50% at 50% 30%,color-mix(in srgb,var(--pink) 16%,transparent),transparent 70%),
+   repeating-linear-gradient(0deg,transparent 0 28px,rgba(0,0,0,.35) 28px 30px),
+   repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.28) 58px 60px),
+   var(--wall)}
+body.house #door{background:radial-gradient(60% 50% at 50% 30%,rgba(255,255,255,.6),transparent 70%),repeating-linear-gradient(0deg,transparent 0 28px,rgba(0,0,0,.06) 28px 30px),var(--wall)}
+.door-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.sign{font-family:var(--neon);font-weight:400;font-size:clamp(46px,9vw,124px);line-height:.95;color:#fff;letter-spacing:.02em;
+  text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 42px var(--pink),0 0 80px var(--pink);animation:flick 6s infinite}
+body.house .sign{color:var(--pink);text-shadow:none;animation:none}
+.sign small{display:block;font-family:var(--disp);font-size:.2em;font-weight:600;letter-spacing:.32em;color:var(--cyan);text-shadow:0 0 12px var(--cyan);margin-top:14px}
+body.house .sign small{text-shadow:none}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+.brief{margin-top:28px;display:grid;gap:10px;max-width:58ch}
+.brief p{color:var(--ink2)}
+.brief strong{color:var(--ink)}
+.brief .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.doorway{position:relative;aspect-ratio:3/4;max-height:620px;width:100%;border-radius:200px 200px 10px 10px;overflow:hidden;border:6px solid #2a2233;box-shadow:0 0 0 2px #000,0 30px 80px rgba(0,0,0,.6)}
+body.house .doorway{border-color:#b9ae9c;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.inside{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;
+  background:radial-gradient(circle at 50% 70%,var(--a),transparent 60%),radial-gradient(circle at 30% 20%,var(--b),transparent 50%),#0b0613}
+.inside .welcome{font-family:var(--disp);font-weight:800;font-size:clamp(22px,3vw,32px);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.inside p{color:#fff;opacity:.85;margin:8px 0 16px}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:
+  linear-gradient(90deg,rgba(255,255,255,.05),transparent 30%,rgba(0,0,0,.3)),
+  repeating-linear-gradient(90deg,#241b2e 0 18px,#1d1526 18px 20px);transition:transform 1.1s cubic-bezier(.7,0,.2,1);z-index:2}
+body.house .leaf{background:repeating-linear-gradient(90deg,#4b3e57 0 18px,#43374e 18px 20px)}
+.leaf.l{left:0;border-right:2px solid #000}.leaf.r{right:0}
+.leaf::after{content:"";position:absolute;top:52%;width:10px;height:70px;border-radius:6px;background:linear-gradient(#d7c48a,#8d7a3e)}
+.leaf.l::after{right:16px}.leaf.r::after{left:16px}
+.open .leaf.l{transform:translateX(-102%)}.open .leaf.r{transform:translateX(102%)}
+.list{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;width:min(330px,88%);background:#f6f1e4;color:#18121f;border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .4s,transform .5s}
+.open .list{opacity:0;transform:translate(-50%,30px);pointer-events:none}
+.list label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6a6175}
+.list input{display:block;width:100%;min-height:48px;margin:6px 0 10px;padding:0 12px;border-radius:8px;border:1.5px solid #cfc6b5;font:inherit;font-size:17px;background:#fff;color:#18121f}
+.list .btn{width:100%;color:#fff}
+.stamp{position:absolute;z-index:4;top:16%;left:50%;transform:translate(-50%,0) rotate(-10deg) scale(1.6);opacity:0;padding:10px 18px;border:3px solid var(--uv);border-radius:12px;font-family:var(--disp);font-weight:800;color:var(--uv);background:rgba(155,92,255,.08);text-align:center;text-shadow:0 0 14px var(--uv);transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.stamp small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em}
+.open .stamp{opacity:1;transform:translate(-50%,0) rotate(-10deg) scale(1)}
+
+/* ---------- floor ---------- */
+#floor{background:var(--bg2);overflow:hidden}
+#floor::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(240px 240px at var(--mx,30%) var(--my,40%),color-mix(in srgb,var(--a) 35%,transparent),transparent 70%),
+  radial-gradient(300px 300px at calc(100% - var(--mx,30%)) calc(100% - var(--my,40%)),color-mix(in srgb,var(--b) 28%,transparent),transparent 70%);transition:background .2s}
+body.house #floor::before{opacity:.35}
+.desk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 26px;padding:12px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--line);width:fit-content;max-width:100%}
+body.house .desk{background:rgba(255,255,255,.5)}
+.desk .mono{color:var(--mute);margin-right:4px}
+.desk button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+.desk button[aria-pressed=true]{border-color:var(--a);color:var(--a);box-shadow:inset 0 0 12px color-mix(in srgb,var(--a) 30%,transparent)}
+.desk .drop{background:var(--a);color:#fff;border-color:var(--a)}
+.floor-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;position:relative}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;perspective:900px}
+.tile{position:relative;min-height:104px;padding:14px;border-radius:12px;text-align:left;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.01));font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.2;display:flex;align-items:flex-end;transition:background .25s,box-shadow .25s,transform .25s,color .25s}
+.tile span{position:absolute;top:12px;left:14px;font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400}
+.tile:hover{transform:translateY(-3px)}
+.tile.on,.tile.chase{background:var(--a);color:#fff;box-shadow:0 0 30px color-mix(in srgb,var(--a) 60%,transparent);border-color:transparent}
+.tile.on span,.tile.chase span{color:#fff}
+.tile.alt.chase{background:var(--b);color:#08060c;box-shadow:0 0 30px color-mix(in srgb,var(--b) 60%,transparent)}
+.panel{position:sticky;top:84px;padding:22px;border-radius:16px;background:rgba(0,0,0,.45);border:1px solid var(--line);min-height:220px}
+body.house .panel{background:rgba(255,255,255,.65)}
+.panel h3{font-family:var(--disp);font-size:22px;margin:8px 0}
+.panel p{color:var(--ink2)}
+
+/* ---------- set times ---------- */
+.sets{margin-top:30px;border-top:1px solid var(--line)}
+.set{border-bottom:1px solid var(--line)}
+.set>button{width:100%;display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;text-align:left;padding:18px 4px;min-height:64px}
+.set .when{font-family:var(--mono);font-size:14px;color:var(--cyan)}
+.set .act{font-family:var(--disp);font-weight:600;font-size:clamp(17px,2.2vw,23px)}
+.set .act small{display:block;font-family:var(--body);font-weight:400;font-size:15px;color:var(--mute)}
+.set .pm{font-family:var(--mono);font-size:22px;color:var(--pink);transition:transform .3s}
+.set[open-set] .pm{transform:rotate(45deg)}
+.set .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.set[open-set] .more{grid-template-rows:1fr}
+.set .more>div{overflow:hidden}
+.set .more p{padding:0 4px 20px 172px;color:var(--ink2);max-width:90ch}
+.set.live .when::before{content:"● ";color:var(--pink)}
+
+/* ---------- booths ---------- */
+#booths{background:linear-gradient(var(--bg),#14060d 40%,var(--bg))}
+body.house #booths{background:var(--bg)}
+.booths{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.booth{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.booth header{padding:20px 20px 14px}
+.booth header .tag{border-color:var(--amber);color:var(--amber)}
+.booth h3{font-family:var(--disp);font-size:24px;line-height:1.1;margin:10px 0 4px}
+.booth header p{color:var(--mute);font-size:15px}
+.stage{position:relative;flex:1;min-height:420px}
+.stage .content{padding:0 20px 22px}
+.stage .content img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:14px;background:#000}
+.stage .content ul{list-style:none;display:grid;gap:7px}
+.stage .content li{padding-left:18px;position:relative;color:var(--ink2);font-size:16px}
+.stage .content li::before{content:"✦";position:absolute;left:0;color:var(--pink);font-size:12px;top:3px}
+.curtain{position:absolute;inset:0;display:flex;pointer-events:none;z-index:2}
+.curtain i{flex:1;background:
+  linear-gradient(180deg,rgba(0,0,0,.2),transparent 20%,rgba(0,0,0,.35)),
+  repeating-linear-gradient(90deg,#5c0a1f 0 14px,var(--velvet) 14px 26px,#a8173c 26px 30px,var(--velvet) 30px 40px);
+  transition:transform 1s cubic-bezier(.6,0,.2,1)}
+.curtain i:first-child{transform-origin:left}.curtain i:last-child{transform-origin:right}
+.booth.open .curtain i{transform:scaleX(.06)}
+.pull{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:#f6f1e4;color:#18121f;border-color:transparent}
+.pull:hover{border-color:var(--amber)}
+.booth.open .pull{opacity:0;pointer-events:none}
+.rope{height:8px;margin:0 20px;border-radius:8px;background:linear-gradient(90deg,#c6a74a,#8a6a1e,#c6a74a)}
+.booth.open .rope{opacity:.25}
+
+/* ---------- bar ---------- */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:34px}
+.drink{position:relative;padding:22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),transparent);display:flex;flex-direction:column;gap:12px;min-height:340px}
+.drink .glass{font-size:44px;line-height:1;display:inline-block;transform-origin:50% 80%}
+.drink.shaking .glass{animation:shake .7s}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-24deg) translateY(-6px)}30%{transform:rotate(22deg)}45%{transform:rotate(-20deg) translateY(-4px)}60%{transform:rotate(16deg)}80%{transform:rotate(-8deg)}}
+.drink h3{font-family:var(--disp);font-size:21px}
+.drink .for{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.drink dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.drink dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding-top:2px}
+.drink dd{color:var(--ink2)}
+.drink .served{display:none;padding:14px;border-radius:10px;background:var(--a);color:#fff;font-family:var(--disp);font-weight:600;font-size:18px;line-height:1.3}
+.drink.done .served{display:block;animation:pour .5s}
+@keyframes pour{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.drink .spec{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.drink .btn{margin-top:auto;align-self:flex-start}
+
+/* ---------- screen ---------- */
+#screen{background:#000;color:#f4f0ff}
+body.house #screen{background:#1b1622}
+#screen .sub{color:#c9c1dc}
+.cinema{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:30px}
+.big{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 0 80px color-mix(in srgb,var(--uv) 35%,transparent)}
+.big img,.big iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.big .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 40%,rgba(0,0,0,.7))}
+.big .play b{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--pink);color:#fff;font-size:30px;box-shadow:0 0 40px var(--pink)}
+.big .cap{position:absolute;left:16px;bottom:14px;right:16px;font-family:var(--disp);font-weight:600;font-size:clamp(16px,2vw,21px);color:#fff;pointer-events:none}
+.eps{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
+.ep{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:left;padding:6px;border-radius:10px;border:1px solid transparent;min-height:60px;color:#f4f0ff}
+.ep img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.ep span{font-size:15px;line-height:1.3}
+.ep[aria-current=true]{border-color:var(--pink);background:rgba(255,46,136,.1)}
+.role{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.role .tag{color:#c9c1dc;border-color:rgba(255,255,255,.2)}
+
+/* ---------- photo booth ---------- */
+.pb{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;margin-top:30px}
+.strip{position:relative;width:220px;padding:12px 12px 40px;background:#fafafa;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:rotate(-3deg);display:grid;gap:10px}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;filter:grayscale(.2) contrast(1.05);background:#ddd}
+.strip figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12px;color:#333;letter-spacing:.06em}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:80}
+.flash.go{animation:flash .45s}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:90px;color:var(--pink);text-shadow:0 0 30px var(--pink);pointer-events:none;z-index:2}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.stat{padding:14px 18px;border-radius:12px;border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--disp);font-size:26px;color:var(--cyan)}
+.stat span{font-size:14px;color:var(--mute)}
+
+/* ---------- coat check ---------- */
+.coat{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start;margin-top:30px}
+.ticket{position:relative;display:block;text-decoration:none;color:#18121f;background:#ffd84a;border-radius:10px;padding:26px 24px;box-shadow:0 20px 50px rgba(0,0,0,.45);transform:rotate(2deg);transition:transform .3s}
+.ticket:hover{transform:rotate(0) translateY(-4px)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket .no{font-family:var(--disp);font-weight:800;font-size:64px;line-height:1}
+.ticket .mono{color:#5a4a12}
+.ticket .go{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 16px;border-radius:999px;background:#18121f;color:#ffd84a;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fact{padding:18px;border-radius:14px;border:1px solid var(--line)}
+.fact h3{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:500;margin-bottom:8px}
+.fact p,.fact li{color:var(--ink2);font-size:16px}
+.fact ul{list-style:none;display:grid;gap:4px}
+
+/* ---------- last call ---------- */
+#last{text-align:center;padding-bottom:120px}
+#last h2{font-family:var(--neon);font-weight:400;font-size:clamp(44px,8vw,110px);color:#fff;text-shadow:0 0 8px #fff,0 0 30px var(--cyan),0 0 60px var(--cyan)}
+body.house #last h2{color:var(--cyan);text-shadow:none}
+#last .sub{margin:0 auto 26px}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.cities{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0}
+.foot{margin-top:40px;color:var(--mute);font-size:14px}
+.foot a{color:var(--ink2);display:inline-block;padding:12px 0}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .door-grid{grid-template-columns:1fr;gap:36px}
+  .doorway{max-width:440px;margin-inline:auto}
+  .floor-grid{grid-template-columns:1fr}
+  .panel{position:relative;top:0}
+  .booths{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
+  .cinema{grid-template-columns:1fr}
+  .eps{grid-template-columns:1fr 1fr;max-height:none}
+  .coat{grid-template-columns:1fr}
+  .ticket{max-width:420px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:72px 0}
+  .who span{display:none}
+  .bar .btn{padding:0 13px}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tile{min-height:92px;font-size:15px}
+  .set>button{grid-template-columns:1fr auto;gap:4px 12px}
+  .set .when{grid-column:1/-1}
+  .set .pm{grid-row:2;grid-column:2}
+  .set .more p{padding:0 4px 18px}
+  .eps{grid-template-columns:1fr}
+  .pb{grid-template-columns:1fr;gap:34px;justify-items:center}
+  .facts{grid-template-columns:1fr}
+  .stage{min-height:460px}
+  .drink dl{font-size:16px}
+  .k,.mono,.tag,.drink .for,.drink dt,.drink .spec,.tile span,.ticket .mono,.list label,.dock a{font-size:14px}
+  .sign small{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a href="#booths" class="btn" style="position:absolute;left:-9999px;top:8px;z-index:99" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to work</a>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="who"><b>KARL HERMANN KENFACK</b><span>Creative Strategist · Product Marketing</span></div>
+    <nav aria-label="Quick links">
+      <a class="btn" href="../../cv.html?v=creative">CV ↗</a>
+      <a class="btn hot" href="#last">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ DOOR ============ -->
+<section id="door">
+  <div class="wrap door-grid">
+    <div>
+      <p class="k">Paris · Doors open · Tonight only</p>
+      <h1 class="sign">AFTER<br>HOURS<small>CLUB KARL</small></h1>
+      <div class="brief">
+        <p><strong>Karl Hermann Kenfack</strong> — Creative Strategist &amp; Product Marketing. Based in Paris, open to relocation (New York, Canada, Australia, New Zealand, London). <strong>Available from January.</strong></p>
+        <p>Tonight's line-up: 3 years in B2B SaaS customer success, Digital &amp; Content Manager at Offstages, host and maker of the video podcast <em>Your Private Little Spot</em>, and builder of Everhome.</p>
+        <div class="row">
+          <a class="btn hot" href="#booths">See the work</a>
+          <a class="btn" href="#screen">Watch</a>
+          <a class="btn" href="../../cv.html?v=creative">Interactive CV</a>
+        </div>
+      </div>
+    </div>
+    <div class="doorway" id="doorway">
+      <div class="inside" aria-live="polite">
+        <div>
+          <div class="welcome" id="welcome">The floor is open.</div>
+          <p>Lights are on. Walk in.</p>
+          <a class="btn hot" href="#floor">To the floor ↓</a>
+        </div>
+      </div>
+      <div class="leaf l" aria-hidden="true"></div><div class="leaf r" aria-hidden="true"></div>
+      <div class="stamp" aria-hidden="true"><span id="stampName">GUEST</span><small>+1 · CLUB KARL</small></div>
+      <form class="list" id="guest">
+        <label for="gname">Guest list — your name or company</label>
+        <input id="gname" name="gname" autocomplete="organization" placeholder="e.g. Hiring team" maxlength="28">
+        <button class="btn hot" type="submit">Get stamped &amp; enter</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOOR ============ -->
+<section id="floor">
+  <div class="wrap">
+    <p class="k rv">01 · The dance floor</p>
+    <h2 class="rv">Every tile is a <em>skill.</em></h2>
+    <p class="sub rv">Tap a tile to light it up and see where I actually used it. Then take the light desk and drop the beat.</p>
+    <div class="desk rv" role="group" aria-label="Light desk">
+      <span class="mono">Light desk</span>
+      <button data-mood="neon" aria-pressed="true">Neon</button>
+      <button data-mood="uv" aria-pressed="false">UV</button>
+      <button data-mood="sunrise" aria-pressed="false">Sunrise</button>
+      <button class="drop" id="drop">Drop the beat</button>
+    </div>
+    <div class="floor-grid">
+      <div class="tiles" id="tiles"></div>
+      <aside class="panel" aria-live="polite" id="panel">
+        <p class="k">Spotlight</p>
+        <h3>Pick a tile.</h3>
+        <p>Twelve skills, each tied to a real job or project. No buzzwords without a receipt.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SET TIMES ============ -->
+<section id="sets">
+  <div class="wrap">
+    <p class="k rv">02 · Set times</p>
+    <h2 class="rv">The night so far, <em>set by set.</em></h2>
+    <p class="sub rv">Open a set for what happened on stage.</p>
+    <div class="sets" id="setlist"></div>
+  </div>
+</section>
+
+<!-- ============ BOOTHS ============ -->
+<section id="booths">
+  <div class="wrap">
+    <p class="k rv">03 · VIP booths</p>
+    <h2 class="rv">Three booths. <em>Three bodies of work.</em></h2>
+    <p class="sub rv">Pull the curtain. Each booth is a real project, with what I did and nothing I didn't.</p>
+    <div class="booths">
+      <article class="booth rv">
+        <header><span class="tag">Booth 1 · Brand &amp; content</span><h3>Offstages</h3><p>Digital &amp; Content Manager · since Feb 2026 · Paris</p></header>
+        <div class="rope"></div>
+        <div class="stage">
+          <div class="curtain" aria-hidden="true"><i></i><i></i></div>
+          <button class="btn pull" aria-expanded="false">Pull the curtain</button>
+          <div class="content">
+            <img src="../../media/offstages-home.jpg" alt="Offstages website home page" loading="lazy">
+            <p style="color:var(--ink2);margin-bottom:10px">A Parisian brand of immersive music listening sessions. I run its digital presence end to end.</p>
+            <ul>
+              <li>Squarespace site, SEO and UX</li>
+              <li>Ticketing on Shotgun</li>
+              <li>Launch of Nostalgia.16</li>
+              <li>Newsletter and social media (Canva, CapCut)</li>
+              <li>Coordination of vendors and press</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="booth rv">
+        <header><span class="tag">Booth 2 · B2B SaaS</span><h3>Ringover &amp; OnOff Business</h3><p>Key Account / Customer Success · 3 years</p></header>
+        <div class="rope"></div>
+        <div class="stage">
+          <div class="curtain" aria-hidden="true"><i></i><i></i></div>
+          <button class="btn pull" aria-expanded="false">Pull the curtain</button>
+          <div class="content">
+            <img src="../../media/pv-017.jpg" alt="Karl seated in a bright Parisian café" loading="lazy" style="object-position:50% 30%">
+            <p style="color:var(--ink2);margin-bottom:10px">Ringover (May 2023 – Mar 2025, incl. the AXA account), then OnOff Business (2025 – 2026). Where I learned how customers really talk about a product.</p>
+            <ul>
+              <li>Onboarding, trainings and product demos</li>
+              <li>Salesforce, HubSpot and API integrations</li>
+              <li>Reactivation and upsell campaigns</li>
+              <li>Weekly feature-request reports to product</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="booth rv">
+        <header><span class="tag">Booth 3 · Builder</span><h3>Everhome &amp; KIRA</h3><p>Personal products · built with Claude</p></header>
+        <div class="rope"></div>
+        <div class="stage">
+          <div class="curtain" aria-hidden="true"><i></i><i></i></div>
+          <button class="btn pull" aria-expanded="false">Pull the curtain</button>
+          <div class="content">
+            <img src="../../media/everhome-home.jpg" alt="Everhome home screen" loading="lazy">
+            <p style="color:var(--ink2);margin-bottom:10px">Everhome is my personal life-and-career OS; KIRA is the AI assistant I'm building next.</p>
+            <ul>
+              <li>24 dashboards in one product</li>
+              <li>Career World and a 3D island</li>
+              <li>KIRA: AI assistant, in progress</li>
+              <li>Proof I can ship, not only pitch</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAR ============ -->
+<section id="bar">
+  <div class="wrap">
+    <p class="k rv">04 · The bar</p>
+    <h2 class="rv">Cocktails made of <em>ad ideas.</em></h2>
+    <p class="sub rv">Each drink is a spec ad: an insight, a tension, a twist. Shake it to get the line. These are example ideas I wrote, not client campaigns.</p>
+    <div class="menu" id="menu"></div>
+  </div>
+</section>
+
+<!-- ============ SCREEN ============ -->
+<section id="screen">
+  <div class="wrap">
+    <p class="k rv">05 · Back-room screening</p>
+    <h2 class="rv">Now showing: <em>Your Private Little Spot.</em></h2>
+    <p class="sub rv">My video podcast. A talk format in English, filmed on Osmo. I come up with the concepts, write the hooks, design the thumbnails and animate. Pick an episode, then press play.</p>
+    <div class="cinema">
+      <div class="big" id="big"></div>
+      <div class="eps" id="eps" role="list"></div>
+    </div>
+    <div class="role">
+      <span class="tag">Concepts</span><span class="tag">Hooks</span><span class="tag">Thumbnails</span><span class="tag">Animation</span><span class="tag">Hosting</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTO BOOTH ============ -->
+<section id="photo">
+  <div class="wrap pb">
+    <figure class="strip rv" id="strip">
+      <div class="count" id="count" aria-hidden="true"></div>
+      <img alt="Karl, photo 1" src="../../media/pv-016.jpg">
+      <img alt="Karl, photo 2" src="../../media/pv-024.jpg">
+      <img alt="Karl, photo 3" src="../../media/pv-051.jpg">
+      <figcaption>@ka_ashk · Paris</figcaption>
+    </figure>
+    <div>
+      <p class="k rv">06 · Photo booth</p>
+      <h2 class="rv">The creator <em>side.</em></h2>
+      <p class="sub rv">On Instagram as @ka_ashk I post 2 to 3 Reels a week, and I've worked with Celsius in France through the Club app. Take a strip to shuffle the shoot.</p>
+      <div class="stats rv">
+        <div class="stat"><b>~3.9K</b><span>followers · Nov 2026</span></div>
+        <div class="stat"><b>2–3</b><span>Reels a week</span></div>
+        <div class="stat"><b>Celsius</b><span>collab · via Club app</span></div>
+      </div>
+      <div class="rv" style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn hot" id="snap">Take a strip</button>
+        <a class="btn" href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">@ka_ashk ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COAT CHECK ============ -->
+<section id="coat">
+  <div class="wrap">
+    <p class="k rv">07 · Coat check</p>
+    <h2 class="rv">Your ticket to the <em>full CV.</em></h2>
+    <div class="coat">
+      <a class="ticket rv" href="../../cv.html?v=creative">
+        <span class="mono">Coat check · Club Karl</span>
+        <div class="no">Nº 01</div>
+        <p>Interactive CV — Creative version. Intro, videos, skills and an “Ask me” chat.</p>
+        <span class="go">Collect it ↗</span>
+      </a>
+      <div class="facts">
+        <div class="fact rv"><h3>Education</h3><ul><li>MSc, INSEEC Paris — 2022</li><li>M1, IAE Caen — 2021, with an Erasmus in Oulu, Finland</li><li>BBA, ESLSCA — 2020</li></ul></div>
+        <div class="fact rv"><h3>Languages</h3><ul><li>French — native</li><li>English — bilingual</li><li>Spanish — A2</li></ul></div>
+        <div class="fact rv"><h3>How I work</h3><p>I generate a lot of ideas and love finding the angle nobody has tried. I'd rather challenge a brief than decorate it, and I'm happy to hand the final polish to people who love polishing.</p></div>
+        <div class="fact rv"><h3>Off the clock</h3><p>Music, anime, cooking, sport, travel, makeup.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAST CALL ============ -->
+<section id="last">
+  <div class="wrap">
+    <p class="k rv">08 · Last call</p>
+    <h2 class="rv">LAST CALL</h2>
+    <p class="sub rv">Before the lights come up: I'm looking for Creative Strategist and Product Marketing roles, from January. Paris, or wherever the team is.</p>
+    <div class="contact rv">
+      <a class="btn hot" href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>
+      <a class="btn" href="tel:+33760734716">+33 7 60 73 47 16</a>
+      <a class="btn" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="../../cv.html?v=creative">Interactive CV ↗</a>
+    </div>
+    <div class="cities rv"><span class="tag">Paris</span><span class="tag">New York</span><span class="tag">Canada</span><span class="tag">London</span><span class="tag">Australia</span><span class="tag">New Zealand</span></div>
+    <button class="btn rv" id="house" aria-pressed="false">House lights up</button>
+    <p class="foot">AFTER HOURS is one of several portfolios. <a href="../../">Back to Signal, the main portfolio</a>. Spec ads on this page are example ideas, not client work.</p>
+  </div>
+</section>
+</main>
+
+<nav class="dock" id="dock" aria-label="Rooms">
+  <a href="#door">Door</a><a href="#floor">Floor</a><a href="#sets">Set times</a><a href="#booths">VIP · Work</a><a href="#bar">Bar · Ideas</a><a href="#screen">Screen · Videos</a><a href="#photo">Photo booth</a><a href="#coat">Coat check · CV</a><a href="#last">Last call</a>
+</nav>
+<div class="flash" id="flash"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* door / guest list */
+  $('#guest').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = ($('#gname').value || '').trim() || 'Guest';
+    $('#stampName').textContent = n.toUpperCase();
+    $('#welcome').textContent = 'Welcome in, ' + n + '.';
+    $('#doorway').classList.add('open');
+  });
+
+  /* floor */
+  const SK = [
+    ['Concepts & hooks', 'Your Private Little Spot', 'I come up with each episode concept and write the hooks that open it, and I post 2–3 Reels a week on @ka_ashk.'],
+    ['Challenging the brief', 'How I work', 'I look for the angle nobody has tried yet. Questioning a brief early is cheaper than fixing a campaign late.'],
+    ['Customer insight', 'Ringover · OnOff Business', 'Every week I collected and reported feature requests from customer calls back to the product team.'],
+    ['Onboarding & demos', 'Ringover · OnOff Business', 'Onboarding, trainings and product demos for B2B clients, including the AXA account at Ringover.'],
+    ['CRM & API integrations', 'Ringover · OnOff Business', 'Set up Salesforce, HubSpot and API integrations with clients so the product fit their stack.'],
+    ['Lifecycle campaigns', 'Ringover · OnOff Business', 'Ran reactivation and upsell campaigns for existing accounts.'],
+    ['SEO & UX', 'Offstages', 'I run the Squarespace site: structure, SEO and the path from discovery to ticket.'],
+    ['Launches', 'Offstages', 'Launched Nostalgia.16, with ticketing on Shotgun, plus press and vendor coordination.'],
+    ['Newsletter & social', 'Offstages', 'Newsletter and social media, produced in Canva and CapCut.'],
+    ['Video & thumbnails', 'Your Private Little Spot', 'Filmed on Osmo; I design the thumbnails and do the animation.'],
+    ['Brand partnerships', '@ka_ashk', 'Collaboration with Celsius in France through the Club app.'],
+    ['Building with AI', 'Everhome · KIRA', 'Built Everhome with Claude: 24 dashboards, a Career World and a 3D island. KIRA, an AI assistant, is in progress.']
+  ];
+  const tiles = $('#tiles');
+  tiles.innerHTML = SK.map((s, i) => `<button class="tile${i % 3 === 1 ? ' alt' : ''}" data-i="${i}" aria-pressed="false"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s[0])}</button>`).join('');
+  tiles.addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t) return;
+    $$('.tile').forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-pressed', x === t); });
+    const s = SK[+t.dataset.i];
+    $('#panel').innerHTML = `<p class="k">${esc(s[1])}</p><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p>`;
+  });
+  const MOODS = { neon: ['#ff2e88', '#29f0ff'], uv: ['#9b5cff', '#ff2e88'], sunrise: ['#ff7a1a', '#ffd84a'] };
+  $$('[data-mood]').forEach(b => b.addEventListener('click', () => {
+    const m = MOODS[b.dataset.mood];
+    document.documentElement.style.setProperty('--a', m[0]); document.documentElement.style.setProperty('--b', m[1]);
+    $$('[data-mood]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+  let chasing = false;
+  $('#drop').addEventListener('click', () => {
+    if (chasing) return; const ts = $$('.tile');
+    if (reduce) { ts.forEach(t => t.classList.add('chase')); setTimeout(() => ts.forEach(t => t.classList.remove('chase')), 900); return; }
+    chasing = true; let step = 0;
+    const order = [0,1,2,3,7,6,5,4,8,9,10,11];
+    const iv = setInterval(() => {
+      ts.forEach(t => t.classList.remove('chase'));
+      if (step < 24) { ts[order[step % 12]].classList.add('chase'); if (step % 4 === 3) ts[order[(step + 6) % 12]].classList.add('chase'); }
+      else if (step < 30) { if (step % 2 === 0) ts.forEach(t => t.classList.add('chase')); }
+      else { clearInterval(iv); chasing = false; }
+      step++;
+    }, 110);
+  });
+  const floor = $('#floor');
+  if (!reduce) floor.addEventListener('pointermove', e => {
+    const r = floor.getBoundingClientRect();
+    floor.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    floor.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+
+  /* set times */
+  const SETS = [
+    ['2020', 'Warm-up', 'BBA · ESLSCA', 'Bachelor in Business Administration.'],
+    ['2021', 'Opening set', 'M1 · IAE Caen + Erasmus in Oulu, Finland', 'First-year Master’s in Caen, with an Erasmus exchange at Oulu, Finland.'],
+    ['2022', 'Main room', 'MSc · INSEEC Paris', 'Master’s degree completed in Paris.'],
+    ['May 2023 – Mar 2025', 'Ringover', 'Key Account / Customer Success', 'Onboarding, trainings, demos and Salesforce/HubSpot/API integrations for B2B clients, including the AXA account. Reactivation and upsell campaigns; weekly feature-request reports to product.'],
+    ['2025 – 2026', 'OnOff Business', 'Customer Success', 'Same craft, new product: onboarding, trainings, integrations, upsell campaigns and the voice of the customer sent back to product every week.'],
+    ['Feb 2026 – now', 'Offstages', 'Digital & Content Manager', 'Squarespace site, SEO, UX, Shotgun ticketing, the launch of Nostalgia.16, newsletter, social media (Canva, CapCut), vendors and press.', 1],
+    ['All night', 'Side stage', 'Your Private Little Spot · @ka_ashk · Everhome · KIRA', 'A video podcast in English, 2–3 Reels a week, a Celsius collaboration via the Club app, and products I build with AI.', 1],
+    ['From January', 'Headliner slot', 'Your team', 'Creative Strategist or Product Marketing. Paris, New York, Canada, London, Australia or New Zealand.']
+  ];
+  $('#setlist').innerHTML = SETS.map((s, i) => `<div class="set rv${s[4] ? ' live' : ''}"><button aria-expanded="false" aria-controls="sm${i}"><span class="when">${esc(s[0])}</span><span class="act">${esc(s[1])}<small>${esc(s[2])}</small></span><span class="pm" aria-hidden="true">+</span></button><div class="more" id="sm${i}"><div><p>${esc(s[3])}</p></div></div></div>`).join('');
+  $('#setlist').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const set = b.parentElement, on = !set.hasAttribute('open-set');
+    set.toggleAttribute('open-set', on); b.setAttribute('aria-expanded', on);
+  });
+
+  /* booths */
+  $$('.booth').forEach(bo => {
+    const btn = $('.pull', bo);
+    btn.addEventListener('click', () => { bo.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.tabIndex = -1; });
+  });
+
+  /* bar */
+  const DR = [
+    ['🍸', 'The Sixteen', 'Offstages · immersive listening', 'The song you loved at 16 still knows exactly who you were.', 'Adults rarely get to hear those songs loud, with other people.', 'Remember the song you had on repeat at 16? We’ll play it back. Loud.'],
+    ['🥃', 'Missed Call Sour', 'B2B telephony SaaS', 'Teams lose deals in the gaps nobody measures.', 'A missed call looks harmless until you see who it was.', 'That call you missed at 12:47? It was your biggest client.'],
+    ['🍹', 'Morning Mule', 'Fitness brand', 'Motivation is a story people tell after showing up.', 'Most days, nobody actually feels like going.', 'I almost didn’t come today. Here’s what got me out of bed.'],
+    ['🍷', 'Unread Spritz', 'Customer success platform', 'Churn is usually announced long before it happens.', 'The warning sits in a ticket nobody connected to the renewal.', 'Your customer told you they were leaving. In a support ticket. Eight weeks ago.'],
+    ['☕', 'Second Coffee', 'Language-learning app', 'People don’t want fluency, they want one moment that works.', 'Classes promise perfection; travellers just want to not freeze.', 'You don’t need to be fluent. You need to order the second coffee.']
+  ];
+  $('#menu').innerHTML = DR.map((d, i) => `<article class="drink rv" data-i="${i}"><div><span class="glass" aria-hidden="true">${d[0]}</span></div><span class="for">For: ${esc(d[2])}</span><h3>${esc(d[1])}</h3><dl><dt>Insight</dt><dd>${esc(d[3])}</dd><dt>Tension</dt><dd>${esc(d[4])}</dd></dl><div class="served" aria-live="polite">“${esc(d[5])}”</div><span class="spec">Spec idea — not a client campaign</span><button class="btn hot" aria-expanded="false">Shake it</button></article>`).join('');
+  $('#menu').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.closest('.drink');
+    if (d.classList.contains('done')) { d.classList.remove('done'); b.textContent = 'Shake it'; b.setAttribute('aria-expanded', 'false'); return; }
+    const serve = () => { d.classList.remove('shaking'); d.classList.add('done'); b.textContent = 'Another round'; b.setAttribute('aria-expanded', 'true'); };
+    if (reduce) return serve();
+    d.classList.add('shaking'); setTimeout(serve, 700);
+  });
+
+  /* screen */
+  const EP = [
+    ['05-Dse9sMrk', 'What If Losing Your Spark Is The Point?'],
+    ['c9xmSR-78gQ', 'Life Fatigue: Overstimulated, Bored & Lowkey Over It'],
+    ['80jbUTUrZl0', 'What If You Loved Yourself More?'],
+    ['agwMKAcca2I', 'Not Knowing The Answer Is Completely Okay'],
+    ['8wGVkqUk44I', 'The Dating Life and the Ghosting'],
+    ['jjfkGCbmPu0', 'This Isn’t Really a Podcast Anymore'],
+    ['3PvwvOUFJMk', 'Storytime']
+  ];
+  let cur = 0;
+  const big = $('#big');
+  function poster(i) {
+    cur = i; const e = EP[i];
+    big.innerHTML = `<img src="../../media/ypls-${e[0]}.jpg" alt=""><button class="play" aria-label="Play episode: ${esc(e[1])}"><b aria-hidden="true">▶</b></button><div class="cap">${esc(e[1])}</div>`;
+    $('.play', big).addEventListener('click', () => {
+      big.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${e[0]}?autoplay=1&rel=0" title="${esc(e[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    });
+    $$('.ep').forEach((b, j) => b.setAttribute('aria-current', j === i));
+  }
+  $('#eps').innerHTML = EP.map((e, i) => `<button class="ep" role="listitem" data-i="${i}"><img src="../../media/ypls-${e[0]}.jpg" alt="" loading="lazy"><span>${esc(e[1])}</span></button>`).join('');
+  $('#eps').addEventListener('click', ev => { const b = ev.target.closest('.ep'); if (b) poster(+b.dataset.i); });
+  poster(0);
+
+  /* photo booth */
+  const PICS = ['pv-014', 'pv-016', 'pv-017', 'pv-024', 'pv-026', 'pv-027', 'pv-051', 'pv-057', 'pv-061'];
+  let snapping = false;
+  $('#snap').addEventListener('click', () => {
+    if (snapping) return; snapping = true;
+    const imgs = $$('#strip img'), pool = PICS.slice().sort(() => Math.random() - .5);
+    const shoot = k => {
+      if (k >= imgs.length) { $('#count').textContent = ''; snapping = false; return; }
+      imgs[k].src = '../../media/' + pool[k] + '.jpg';
+      if (!reduce) { const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+      setTimeout(() => shoot(k + 1), reduce ? 0 : 520);
+    };
+    if (reduce) return shoot(0);
+    let n = 3; const c = $('#count');
+    c.textContent = n;
+    const iv = setInterval(() => { n--; if (n) c.textContent = n; else { clearInterval(iv); c.textContent = ''; shoot(0); } }, 420);
+  });
+
+  /* house lights */
+  $('#house').addEventListener('click', e => {
+    const on = document.body.classList.toggle('house');
+    e.currentTarget.setAttribute('aria-pressed', on);
+    e.currentTarget.textContent = on ? 'Lights down again' : 'House lights up';
+    document.querySelector('meta[name=theme-color]').content = on ? '#f2eee6' : '#07060b';
+  });
+
+  /* reveal + dock */
+  const rvs = $$('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rvs.forEach(r => io.observe(r));
+  } else rvs.forEach(r => r.classList.add('in'));
+  const links = $$('#dock a'), secs = links.map(a => $(a.getAttribute('href')));
+  const spy = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + x.target.id;
+      a.classList.toggle('on', on);
+      if (on) { const d = $('#dock'); d.scrollTo({ left: a.offsetLeft - d.clientWidth / 2 + a.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' }); }
+    });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => s && spy.observe(s));
+})();
+</script>
+</body>
+</html>
