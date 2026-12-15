@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE BLANK PANEL: Karl, Volume One</title>
+<meta name="description" content="Karl Hermann Kenfack, Creative Strategist and Product Marketing, Paris, open to relocation. An original manga portfolio you read panel by panel.">
+<meta name="theme-color" content="#FFCB05">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a4a;--paper:#FFCB05;--red:#E0301F;--wh:#fff;--disp:'Dela Gothic One',Impact,sans-serif;--hand:'Klee One','Trebuchet MS',sans-serif;--b:4px;--g:14px;--bar:60px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+main{overflow-x:clip}.ch{overflow-x:clip}
+body{background:#FFCB05;color:var(--ink);font:600 18px/1.45 var(--hand);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}p a:not(.btn){padding:11px 0}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.02;text-wrap:balance}
+
+/* bar */
+.bar{position:fixed;z-index:50;top:0;left:0;right:0;height:var(--bar);background:var(--wh);color:#1d1a4a;border-bottom:4px solid #1d1a4a;display:flex;align-items:stretch;padding:0 max(10px,env(safe-area-inset-left))}
+.bar .nm{font:400 17px/1 var(--disp);text-decoration:none;display:flex;align-items:center;padding:0 14px 0 8px;margin-right:auto;white-space:nowrap}
+.bar button,.bar .l{border:0;background:none;text-decoration:none;display:flex;align-items:center;gap:9px;padding:0 15px;min-height:44px;font-size:17px;white-space:nowrap}
+.bar .l.hire{background:var(--red);color:#fff;margin-left:8px;border-left:4px solid #1d1a4a;padding:0 22px;margin-right:calc(-1*max(10px,env(safe-area-inset-left)))}
+.bar button:hover,.bar .l:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+.sw{width:38px;height:22px;border:3px solid currentColor;border-radius:20px;position:relative;background:radial-gradient(currentColor 1.4px,transparent 1.7px) 0 0/5px 5px}
+.sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;border-radius:50%;background:#1d1a4a;transition:transform .2s}
+.colour .sw{background:linear-gradient(90deg,#E0301F,#FFCB05,#2aa77d,#2b6be8)}.colour .sw::after{transform:translateX(16px);background:#fff;box-shadow:0 0 0 2px #1d1a4a}
+.prog{position:absolute;left:0;bottom:-4px;height:4px;background:var(--red);width:100%;transform-origin:0 0;transform:scaleX(0)}
+
+/* karl figures */
+.k{position:absolute;border:0;background:none;padding:0;display:block;aspect-ratio:var(--ar);height:var(--hh,var(--h));left:var(--x);bottom:var(--y,0);z-index:1}
+.k>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.k .fill,.k .tint,.scene{-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.k .fill{background:var(--fig,var(--paper))}.k .tint{background:var(--ink)}
+.k .col{clip-path:circle(0% at var(--cx,50%) var(--cy,40%));transition:clip-path .7s cubic-bezier(.3,.7,.2,1);object-fit:fill}
+.k.c .col{clip-path:circle(150% at var(--cx,50%) var(--cy,40%))}
+.k.flip>*{transform:scaleX(-1)}
+.scene{position:absolute;inset:0;background:var(--ink);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:var(--pos,50% 50%);mask-position:var(--pos,50% 50%)}
+
+/* cover */
+.cover{position:relative;min-height:100svh;padding-top:var(--bar);overflow:hidden;display:flex;flex-direction:column;background:#FFCB05}
+.cover .lines{position:absolute;inset:0;width:100%;height:100%;fill:#FF8A00}
+.cv{position:relative;flex:1;min-height:520px}
+.title{position:absolute;z-index:3;left:max(4vw,20px);top:5vh;font-size:min(13.2vw,23vh);line-height:.88;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:.075em var(--ink);paint-order:stroke fill;filter:drop-shadow(.045em .045em 0 var(--ink))}
+.title span{display:block;width:max-content}
+.title .t1{font-size:.5em;margin-left:.1em;transform:rotate(-4deg);color:#FFCB05}
+.title .t3{margin-left:.35em;color:var(--red)}
+.cover .k{--h:min(104%,900px);left:auto;right:3vw;bottom:-40px;z-index:2}
+.cover .k canvas{pointer-events:none}
+.vol{position:absolute;z-index:4;right:max(4vw,20px);top:4vh;width:112px;height:112px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-content:center;text-align:center;font:400 16px/1.05 var(--disp);transform:rotate(10deg)}
+.vol b{font-size:46px;font-weight:400;display:block;line-height:.95}
+.cover .bub{--x:47vw;--y:7vh;--w:220px;z-index:4}
+.obi{position:relative;z-index:5;background:var(--red);color:#fff;border-top:5px solid var(--ink);padding:24px max(4vw,20px) 28px;display:grid;grid-template-columns:1.25fr 1.35fr auto;gap:18px 46px;align-items:center}
+.obi h2{font-size:clamp(25px,2.5vw,38px)}
+.obi p{font-size:18px;line-height:1.4;margin-top:8px;max-width:34em}
+.obi ul{list-style:none;padding:0;display:grid;gap:1px}
+.obi li a{display:flex;gap:12px;align-items:baseline;text-decoration:none;min-height:44px;padding:8px 0 4px;line-height:1.3}
+.obi li b{font:400 18px/1.2 var(--disp);white-space:nowrap}.obi li a:hover b{text-decoration:underline;text-underline-offset:5px}
+.acts{display:grid;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;background:var(--wh);color:#1d1a4a;border:var(--b) solid #1d1a4a;text-decoration:none;font:400 17px/1.2 var(--disp);box-shadow:5px 5px 0 #1d1a4a;transition:transform .12s,box-shadow .12s;text-align:center}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #1d1a4a}.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 #1d1a4a}
+.btn.y{background:#FFCB05}.btn.r{background:var(--red);color:#fff}
+
+/* chapters */
+.ch{background:var(--paper);padding:clamp(54px,8vw,110px) 0;position:relative;border-top:5px solid #1d1a4a}
+.pk{--paper:#F9C3CF;--ink:#34104a}.mt{--paper:#B6E3CC;--ink:#0b2f45}.sk{--paper:#BCD8F7;--ink:#1d1a4a}.nt{--paper:#1d1a4a;--ink:#1d1a4a;color:#fff}.yl{--paper:#FFCB05;--ink:#1d1a4a}.wh{--paper:#fff;--ink:#1d1a4a}.or{--paper:#FFB48A;--ink:#1d1a4a}
+.page{width:min(1180px,100% - 48px);margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+.page+.page{margin-top:var(--g)}
+.cell{position:relative;grid-column:span var(--c,12);min-height:var(--mh,440px);min-width:0}
+.pan{position:absolute;inset:0;background:var(--ink);--s:0px}
+.pan>.in{position:absolute;inset:var(--b);background:var(--bg,var(--paper));overflow:hidden}
+.cut-l .pan,.cut-l .pan>.in{clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}
+.cut-r{margin-left:-70px}.cut-r .pan,.cut-r .pan>.in{clip-path:polygon(70px 0,100% 0,100% 100%,0 100%)}
+.cut-l2 .pan,.cut-l2 .pan>.in{clip-path:polygon(0 0,calc(100% - 70px) 0,100% 100%,0 100%)}
+.cut-r2{margin-left:-70px}.cut-r2 .pan,.cut-r2 .pan>.in{clip-path:polygon(0 0,100% 0,100% 100%,70px 100%)}
+.in>.lines{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
+.dots{background-image:radial-gradient(var(--ink) 1.5px,transparent 1.9px);background-size:8px 8px}
+.in.grad::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--ink) 2.6px,transparent 3px) 0 0/9px 9px;-webkit-mask:linear-gradient(var(--gd,0deg),#000,transparent 65%);mask:linear-gradient(var(--gd,0deg),#000,transparent 65%)}
+.cap{position:absolute;z-index:3;background:var(--wh);color:#1d1a4a;border:3px solid var(--ink);padding:9px 14px;font-size:17px;line-height:1.38;max-width:var(--w,300px);left:var(--x,-8px);top:var(--y,18px)}
+.cap.b{top:auto;bottom:var(--y,18px)}.cap.r{left:auto;right:var(--x,-8px)}
+.bub{position:absolute;z-index:3;left:var(--x);top:var(--y);width:var(--w,250px);text-align:center;padding:26px 30px;line-height:1.32;color:#1d1a4a;font-size:18px;text-wrap:balance}
+.bub>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:-1;fill:#fff;stroke:#1d1a4a;stroke-width:3.5;stroke-linejoin:round}
+.bub.shout{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1.14;padding:44px 46px}
+.bub.dark{color:#fff}.bub.dark>svg{fill:var(--ink)}
+.sfx{position:absolute;z-index:2;font:400 var(--fs,90px)/.85 var(--disp);color:var(--wh);-webkit-text-stroke:.1em var(--ink);paint-order:stroke fill;left:var(--x);top:var(--y);transform:rotate(var(--r,-8deg));pointer-events:none;white-space:nowrap}
+.hd{grid-column:1/-1;display:flex;align-items:flex-end;gap:26px;margin-bottom:22px}
+.hd .n{font:400 clamp(92px,13vw,178px)/.74 var(--disp);color:var(--wh);-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill;flex:none;padding-left:.04em}
+.hd h2{font-size:clamp(34px,5.4vw,72px);letter-spacing:-.01em}
+.hd p{font-size:19px;margin-top:10px;max-width:38em}
+.nt .hd .n{color:var(--red);-webkit-text-stroke-color:#fff}
+
+/* prologue */
+.blankline{position:absolute;inset:0;display:grid;place-items:center}
+.cursor{width:5px;height:64px;background:var(--ink);animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+
+/* phone */
+.phone{position:absolute;left:50%;top:46%;width:min(230px,46%);transform:translate(-50%,-50%);z-index:1}
+.phone .hs{transform-origin:50% 60%}
+.ring .phone .hs{animation:ring .5s linear infinite}@keyframes ring{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) translateY(-5px)}75%{transform:rotate(7deg) translateY(-5px)}}
+.call{position:absolute;inset:0}.call[hidden]{display:none}
+.pick{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}.pick:hover{transform:translateX(-50%) translate(2px,2px)}
+
+/* volume */
+.vl{position:absolute;inset:0;width:100%;height:100%}.vl path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round}
+.vol-ui{position:relative;z-index:3;padding:26px 28px 28px 92px;height:100%;display:flex;flex-direction:column;gap:16px;color:#1d1a4a}
+.vol-ui h3{font-size:27px}
+.vol-ui ol{list-style:none;padding:0;display:grid;gap:10px;flex:1;align-content:start}
+.vol-ui li{border:3px solid var(--ink);padding:10px 14px;background:var(--paper);color:var(--ink);opacity:.5;transition:opacity .25s,background .25s}
+.vol-ui li b{font:400 18px/1.25 var(--disp);display:block}.vol-ui li.on{opacity:1;background:#fff}
+.vol-ui label{font-size:17px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border:3px solid var(--ink);background:linear-gradient(90deg,var(--red) var(--p,10%),#fff var(--p,10%))}
+input[type=range]::-moz-range-track{height:10px;border:3px solid var(--ink);background:#fff}input[type=range]::-moz-range-progress{height:10px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:44px;margin-top:-18px;background:#fff;border:4px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+input[type=range]::-moz-range-thumb{width:28px;height:38px;background:#fff;border:4px solid var(--ink);border-radius:0}
+
+/* screenshots */
+.shot{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#0b0b18}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:var(--op,0 0)}
+.shot::after{content:"Look closer";position:absolute;right:12px;bottom:12px;background:#fff;color:#1d1a4a;border:3px solid #1d1a4a;padding:4px 12px;font-size:16px}
+.txt{position:relative;padding:26px 28px;color:var(--ink);height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.txt h3{font-size:clamp(24px,2.5vw,33px);line-height:1.1}
+.txt.inv{color:#fff}
+
+#kira{position:absolute;left:0;top:0;height:100%;width:47%;object-fit:cover;transform:scale(1.2)}
+/* episodes */
+.tv{grid-column:span 8;position:relative;aspect-ratio:16/9;border:var(--b) solid #fff;background:#000;overflow:hidden}
+.tv iframe,.tv img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.tv button{position:absolute;inset:0;border:0;background:none;width:100%}
+.tv button span{position:absolute;left:18px;bottom:18px}
+.notes{grid-column:span 4;background:#fff;color:#1d1a4a;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.notes h3{font-size:24px;line-height:1.12}
+.eps{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--g)}
+.ep{border:var(--b) solid #fff;background:#000;padding:0;text-align:left;color:#fff;display:flex;flex-direction:column;grid-column:span 2}
+.ep img{width:100%;aspect-ratio:16/9;object-fit:cover}.ep span{padding:10px 13px 13px;line-height:1.3;font-size:17px}
+.ep:nth-child(-n+4){grid-column:span 3;flex-direction:row}.ep:nth-child(-n+4) img{width:52%}.ep:nth-child(-n+4) span{flex:1;align-self:center;font-size:18px}
+.ep:hover,.ep[aria-pressed=true]{border-color:#FFCB05;background:#FFCB05;color:#1d1a4a}
+
+/* battle */
+.stage{grid-column:span 7;min-height:600px}
+.fight{grid-column:span 5;display:flex;flex-direction:column;gap:var(--g)}
+.hp{position:absolute;z-index:4;right:18px;top:18px;width:min(300px,50%);font:400 16px/1.2 var(--disp);color:#1d1a4a;background:#fff;border:3px solid var(--ink);padding:8px 12px 11px}
+.hp i{display:block;height:15px;border:3px solid var(--ink);margin-top:6px;background:#fff;position:relative}.hp i b{position:absolute;inset:0;background:#b9ad97;transform-origin:0 0;transition:transform .5s}
+.mon{position:absolute;right:5%;bottom:12px;height:74%;z-index:1;transition:transform .5s;transform-origin:50% 100%;overflow:visible}
+.mon .ln{font:600 25px var(--hand);fill:#6b6252}.mon .x{stroke:var(--red);stroke-width:8;stroke-linecap:round;stroke-dasharray:330;stroke-dashoffset:330;transition:stroke-dashoffset .3s}.mon .x.on{stroke-dashoffset:0}
+.mon .body{animation:breathe 3.4s ease-in-out infinite;transform-origin:50% 100%}@keyframes breathe{50%{transform:scaleY(.985) rotate(-.6deg)}}
+.hit .in{animation:shake .38s}@keyframes shake{20%{transform:translate(-12px,6px)}45%{transform:translate(10px,-7px)}70%{transform:translate(-6px,3px)}}
+.hit .mon{animation:ouch .38s}@keyframes ouch{30%{transform:translateX(34px) rotate(7deg)}}
+.pow{position:absolute;z-index:3;right:24%;top:34%;width:270px;height:210px;display:none;place-items:center;font:400 44px/1 var(--disp);color:var(--red);transform:rotate(-10deg)}
+.pow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;fill:#fff;stroke:#1d1a4a;stroke-width:5}
+.pow.on{display:grid;animation:pow .95s forwards}@keyframes pow{0%{transform:rotate(-10deg) scale(.3)}18%{transform:rotate(-10deg) scale(1.12)}30%,80%{transform:rotate(-10deg) scale(1);opacity:1}100%{opacity:0;transform:rotate(-10deg) scale(1.04)}}
+.moves{display:flex;flex-wrap:wrap;gap:10px}
+.mv{border:var(--b) solid var(--ink);background:#fff;color:#1d1a4a;min-height:50px;padding:6px 17px;font:400 16px/1.15 var(--disp);box-shadow:4px 4px 0 var(--ink)}
+.mv:hover{background:var(--red);color:#fff}.mv.used{background:var(--ink);color:#fff;box-shadow:none}.mv[aria-pressed=true]{background:var(--red);color:#fff}
+.ad{flex:1;border:var(--b) solid var(--ink);background:#fff;color:#1d1a4a;padding:26px 26px 24px;min-height:330px;display:flex;flex-direction:column;gap:14px}
+.ad .q{font:400 clamp(23px,2.3vw,31px)/1.2 var(--disp)}
+.ad .tag{align-self:flex-start;background:#FFCB05;padding:2px 10px;font-size:16px}
+.ad .why{margin-top:auto;border-top:3px solid var(--ink);padding-top:12px;font-size:18px}
+.plane{position:absolute;z-index:3;right:24%;bottom:24%;width:210px;display:none}
+.won .mon{transform:scale(.1) rotate(200deg);opacity:0}.won .plane{display:block;animation:fly 2.6s .3s cubic-bezier(.4,0,.5,1) both}@keyframes fly{0%{transform:scale(.2) rotate(40deg);opacity:0}20%{transform:scale(1) rotate(0);opacity:1}60%{transform:translate(-40px,-70px) rotate(-12deg)}100%{transform:translate(18px,-210px) rotate(-16deg)}}
+
+/* notes */
+.fact{border-top:3px solid var(--ink);padding:13px 0;display:grid;grid-template-columns:130px 1fr;gap:16px}
+.fact b{font:400 17px/1.35 var(--disp)}
+.facts{grid-column:span 7;align-self:center;padding-left:30px}
+
+/* end */
+.draft .in{background:#fff}
+.draft .bub{--x:7%;--y:54px;--w:min(440px,78%)}
+.form{grid-column:span 5;padding-left:26px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.form label{display:block;font-size:18px}
+.form input{width:100%;min-height:52px;border:var(--b) solid var(--ink);background:#fff;padding:8px 14px;margin-top:6px;font-size:18px;border-radius:0}
+.contact{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);margin-top:20px}
+.contact a{border:var(--b) solid var(--ink);background:#fff;color:#1d1a4a;padding:18px;text-decoration:none;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow-wrap:anywhere;line-height:1.25}
+.contact a:hover{background:#FFCB05}.contact b{font:400 20px/1.1 var(--disp)}
+footer{background:#1d1a4a;color:#fff;padding:26px max(4vw,20px) 34px;display:flex;flex-wrap:wrap;gap:8px 30px;font-size:16px}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+
+/* guided */
+.gd{position:fixed;z-index:49;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;background:#fff;color:#1d1a4a;border:4px solid #1d1a4a;box-shadow:5px 5px 0 #1d1a4a;align-items:stretch}
+.guided .gd{display:flex}.gd button{border:0;background:none;min-height:52px;padding:0 20px;font:400 16px var(--disp);white-space:nowrap}.gd .nx{background:var(--red);color:#fff}.gd span{align-self:center;padding:0 10px;font-size:16px;white-space:nowrap}
+.beat{transition:opacity .35s}
+.guided .beat{opacity:.13}.guided .beat.cur{opacity:1}
+.guided .hd{opacity:.35}
+
+dialog{border:5px solid #1d1a4a;padding:0;background:#fff;color:#1d1a4a;max-width:none;max-height:92dvh;margin:auto}
+dialog::backdrop{background:rgba(29,26,74,.78)}
+#toc{width:min(620px,94vw);padding:26px 28px 28px}#toc h2{font-size:32px;margin-bottom:12px}
+#toc a:not(.btn){display:flex;gap:16px;align-items:center;min-height:54px;border-top:3px solid #1d1a4a;text-decoration:none;font-size:18px;line-height:1.25}#toc a b{font:400 28px/1 var(--disp);width:34px;color:var(--red);flex:none}#toc a:not(.btn):hover{background:#FFCB05}
+#toc .row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+#look{width:min(1200px,96vw)}#look img{width:100%}#look .ft{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:14px 20px;border-top:4px solid #1d1a4a}
+
+/* intro */
+@media (prefers-reduced-motion:no-preference){
+.cover .lines{animation:lin .7s cubic-bezier(.1,.8,.2,1) both;transform-origin:72% 45%}@keyframes lin{from{transform:scale(2.6);opacity:0}}
+.cover .k{animation:kin .6s .15s cubic-bezier(.1,.9,.2,1) both}@keyframes kin{from{transform:translateY(60%) scale(1.15)}}
+.title span{animation:tin .34s cubic-bezier(.2,1.5,.4,1) both}.title .t1{animation-delay:.45s}.title .t2{animation-delay:.58s}.title .t3{animation-delay:.74s}@keyframes tin{from{scale:2.3;opacity:0}}
+.cover .bub,.vol{animation:tin .3s 1.1s both}
+.obi{animation:oin .4s .9s cubic-bezier(.2,.8,.2,1) both}@keyframes oin{from{transform:translateY(105%)}}
+}
+@media (max-width:1100px){.obi{grid-template-columns:1fr 1fr}.acts{grid-column:1/-1;display:flex;flex-wrap:wrap}.bar .ct{display:none}}
+@media (max-width:1300px){.obi li a{display:block;padding:5px 0}.obi li b{display:block}}
+@media (max-width:1000px){
+ .title{font-size:min(16vw,19vh)}.cover .k{--h:calc(100% - 21vw);right:-3vw}.cover .bub{--x:5vw;--y:62%;--w:220px}
+ .t6{grid-column:span 6!important}
+ .stage,.fight,.facts{grid-column:1/-1}.facts,.form{padding-left:0}.vol-ui{padding-left:28px}.stage{min-height:560px}.ad{min-height:270px}
+ .tv,.notes{grid-column:1/-1}
+ .contact{grid-template-columns:1fr 1fr}
+ .t12{grid-column:1/-1!important;margin-left:0!important}.t12 .pan,.t12 .pan>.in{clip-path:none!important}
+}
+@media (max-width:700px){
+ :root{--g:12px;--bar:56px}
+ .bar{padding:0}.bar .nm{font-size:15px;padding-left:14px}.bar button,.bar .l{padding:0 11px;font-size:16px}.bar .lab,.bar .cvl{display:none}.bar .l.hire{margin:0;padding:0 16px}
+ .page{width:calc(100% - 28px)}
+ .cell{grid-column:1/-1!important;margin-left:0!important;min-height:var(--mmh,var(--mh,420px))}
+ .cell .pan,.cell .pan>.in{clip-path:none!important}
+ .half{grid-column:span 6!important}
+ .k{--hh:var(--mhh,var(--h));left:var(--mx,var(--x))}
+ .cap{--w:260px;left:var(--mxc,-6px);top:var(--myc,var(--y,14px))}.cap.r{right:-6px;left:auto}.cap.b{top:auto;bottom:var(--myc,14px)}
+ .bub{left:var(--mx,var(--x));top:var(--my,var(--y));width:var(--mw,var(--w,230px));font-size:17px;padding:24px 26px}
+ .bub.shout{font-size:18px;padding:38px 36px}
+ .hd{display:block}.hd .n{display:block;margin-bottom:18px;padding-top:8px}.hd p{font-size:18px}
+ .cv{min-height:max(62svh,480px)}
+ .title{font-size:min(18.5vw,12svh);top:14px;left:16px}
+ .cover .k{--h:calc(100% - min(43vw,28svh));right:-7vw;bottom:-14px}#kira{width:100%;height:68%}.plane{width:130px;bottom:6%;right:20%}.vol{width:94px;height:94px;font-size:16px;right:14px;top:auto;bottom:auto;top:12px}.vol b{font-size:30px}
+ .cover .bub{--mx:10px;--my:66%;--mw:172px;padding:22px 20px;font-size:16px}
+ .obi{grid-template-columns:1fr;padding:20px 18px 24px;gap:14px}.acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn:first-child{grid-column:1/-1}
+ .obi li a{display:block;padding:6px 0}.obi li b{display:block}
+ .btn{padding:8px 16px}
+ .stage{min-height:440px!important;grid-column:1/-1}.mon{right:2%;height:72%}.pow{width:190px;height:150px;font-size:30px;right:8%;top:40%}
+ .mv{padding:6px 13px;font-size:16px}.fight .moves{order:-1}.ad{padding:20px;min-height:290px}
+ .eps{display:flex;flex-direction:column}.ep,.ep:nth-child(-n+4){flex-direction:row}.ep img,.ep:nth-child(-n+4) img{width:46%}.ep span,.ep:nth-child(-n+4) span{flex:1;align-self:center;font-size:17px;padding:8px 12px}
+ .fact{grid-template-columns:1fr;gap:2px}
+ .form{grid-column:1/-1}.draft .bub{--mx:12px;--my:30px;--mw:calc(100% - 24px)}
+ .contact{grid-template-columns:1fr}.contact a{padding:13px 16px;min-height:74px}
+ .vol-ui,.txt{padding:22px 20px}
+ .gd{width:calc(100% - 28px)}.gd button{padding:0 12px;flex:1}.gd .ex{flex:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pow.on{display:none}.won .plane{transform:translate(0,-120px) rotate(-14deg)}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <a class="nm" href="#cover">Karl, Vol. 1</a>
+ <button id="btoc" aria-haspopup="dialog">Chapters</button>
+ <button id="bcol" aria-pressed="false" aria-label="Colour the whole book"><i class="sw" aria-hidden="true"></i><span class="lab">Colour</span></button>
+ <a class="l cvl" href="../../cv.html?v=creative">Interactive CV</a>
+ <a class="l hire" href="#next">Hire Karl</a>
+ <i class="prog" id="prog" aria-hidden="true"></i>
+</header>
+<main>
+
+<section class="cover" id="cover" aria-label="Cover">
+ <svg class="lines" data-lines="72,46,16,120" aria-hidden="true"></svg>
+ <div class="cv" id="cvz">
+  <h1 class="title" aria-label="The Blank Panel"><span class="t1">The</span><span class="t2">Blank</span><span class="t3">Panel</span></h1>
+  <div class="k" data-k="024" data-cover id="hero" role="img" aria-label="Karl Hermann Kenfack, smiling, drawn in manga ink"></div>
+  <p class="bub" data-t="20,46">Rub me with your cursor. I look better in colour.</p>
+  <p class="vol"><span>Volume<b>1</b>Karl</span></p>
+ </div>
+ <div class="obi">
+  <div><h2>Karl Hermann Kenfack</h2><p>Creative Strategist and Product Marketing. Based in Paris, ready to relocate, available from January. Three years in B2B SaaS, then content, a podcast and a whole product of his own.</p></div>
+  <ul aria-label="Three projects">
+   <li><a href="#c2"><b>Offstages</b><span>Site, tickets and launch for immersive listening sessions</span></a></li>
+   <li><a href="#c4"><b>Your Private Little Spot</b><span>His video podcast, seven episodes to play</span></a></li>
+   <li><a href="#c3"><b>Everhome</b><span>A personal product with 24 dashboards and a 3D island</span></a></li>
+  </ul>
+  <div class="acts"><button class="btn y" id="gstart">Read panel by panel</button><a class="btn" href="../../cv.html?v=creative">Open the CV</a><a class="btn" href="mailto:kenfackkarl@gmail.com?subject=Interview%20request">Email Karl</a></div>
+ </div>
+</section>
+
+<section class="ch wh" id="c0" aria-label="Prologue">
+ <div class="page">
+  <div class="cell beat" style="--mh:400px;--mmh:300px"><div class="pan"><div class="in"><div class="blankline"><i class="cursor"></i></div></div></div><p class="cap" style="--x:-10px;--w:330px">Every campaign starts with a panel like this one.</p><p class="cap b r" style="--w:280px">Empty. Expensive. Due Friday.</p></div>
+  <div class="cell beat cut-l t6" style="--c:6;--mh:560px;--mmh:480px"><div class="pan"><div class="in grad"><div class="k" data-k="014" style="--x:30%;--h:104%;--y:-6%;--mhh:100%;--mx:34%"></div></div></div><p class="bub" data-t="22,44" style="--x:4%;--y:34px;--w:235px;--mx:4%;--mw:200px">Most people fill it with what worked last time.</p></div>
+  <div class="cell beat cut-r t6" style="--c:6;--mh:560px;--mmh:480px"><div class="pan"><div class="in"><svg class="lines" data-lines="42,40,30,90"></svg><div class="k flip" data-k="051" style="--x:22%;--h:88%;--mhh:70%;--mx:20%"></div></div></div><p class="bub shout" data-burst style="--x:calc(100% - 290px);--y:-26px;--w:310px;--mx:12%;--my:-18px;--mw:270px">What has nobody tried in here yet?</p></div>
+ </div>
+</section>
+
+<section class="ch pk" id="c1" aria-labelledby="h1">
+ <div class="page">
+  <header class="hd"><span class="n" aria-hidden="true">1</span><div><h2 id="h1">Three years of picking up the phone</h2><p>Before writing for customers, Karl spent three years talking to them, in B2B software.</p></div></header>
+  <div class="cell beat" style="--mh:600px;--mmh:560px"><div class="pan"><div class="in"><i class="scene" data-s="017" style="--pos:50% 46%"></i></div></div>
+   <p class="cap" style="--w:350px">Paris, May 2023. Karl joins Ringover, a B2B software company, as Key Account and Customer Success.</p>
+   <p class="bub" data-t="205,60" data-mt="-62,64" style="--x:62%;--y:250px;--w:270px;--mx:10px;--my:calc(100% - 134px);--mw:212px">My accounts included AXA. No pressure, then.</p></div>
+  <div class="cell beat cut-l2 ring t12" id="ph" style="--c:7;--mh:560px;--mmh:560px"><div class="pan"><div class="in"><svg class="lines" data-lines="50,46,30,80"></svg>
+    <svg class="phone" viewBox="0 0 240 220" aria-hidden="true"><path d="M44 112h152l26 88q2 12-12 12H30q-14 0-12-12z" fill="#fff" stroke="#34104a" stroke-width="8" stroke-linejoin="round"/><circle cx="120" cy="160" r="33" fill="#E0301F" stroke="#34104a" stroke-width="7"/><circle cx="120" cy="160" r="11" fill="#fff" stroke="#34104a" stroke-width="6"/><path d="M84 112V92M156 112V92" stroke="#34104a" stroke-width="12"/><g class="hs"><path d="M12 84q-6-62 108-64 114 2 108 64 0 12-12 12h-34q-12 0-13-12-1-18-49-18T71 84q-1 12-13 12H24q-12 0-12-12z" fill="#E0301F" stroke="#34104a" stroke-width="8" stroke-linejoin="round"/></g></svg>
+   </div></div>
+   <span class="sfx" id="rsfx" style="--x:6%;--y:34px;--fs:clamp(60px,8vw,96px)" aria-hidden="true">RIIING</span>
+   <div class="call" id="call" hidden aria-live="polite"></div>
+   <button class="btn r pick" id="pick">Pick up the phone</button></div>
+  <div class="cell beat cut-r2 t12" style="--c:5;--mh:560px;--mmh:500px"><div class="pan"><div class="in grad" style="--gd:180deg"><div class="k" data-k="026" style="--x:30%;--h:99%;--y:-16%;--mhh:92%;--mx:26%"></div></div></div>
+   <p class="cap" style="--x:34%;--w:250px;--mxc:-6px;--y:-12px">2025 to 2026. Customer Success at OnOff Business.</p>
+   <p class="bub" data-t="-70,40" style="--x:18%;--y:calc(100% - 178px);--w:300px;--mx:6%;--mw:88%;--my:calc(100% - 156px)">Same habit, new company: listen first, pitch second.</p></div>
+  <div class="cell beat" style="--mh:210px;--mmh:260px"><div class="pan"><div class="in" style="--bg:var(--ink)"></div></div><div class="txt inv"><h3>Three years of hearing why people buy, why they stay and why they go quiet. That turned out to be strategy training.</h3></div></div>
+ </div>
+</section>
+
+<section class="ch mt" id="c2" aria-labelledby="h2">
+ <div class="page">
+  <header class="hd"><span class="n" aria-hidden="true">2</span><div><h2 id="h2">The loudest quiet room in Paris</h2><p>Since February 2026, Karl is Digital &amp; Content Manager at Offstages, a Parisian brand of immersive music listening sessions.</p></div></header>
+  <div class="cell beat cut-l t12" style="--c:7;--mh:620px;--mmh:430px"><div class="pan"><div class="in" style="--bg:var(--ink)"><svg class="vl" id="waves" viewBox="0 0 700 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><span class="sfx" id="doom" style="--x:3%;--y:7%;--fs:70px;z-index:0" aria-hidden="true">doom</span><div class="k" data-k="057" style="--x:24%;--h:92%;--y:-8%;--mhh:90%;--mx:22%"></div></div></div>
+   <p class="cap b r" style="--w:270px;--x:40px">Phones down. Lights low. One record, played properly.</p></div>
+  <div class="cell beat cut-r t12" style="--c:5;--mh:620px;--mmh:560px"><div class="pan"><div class="in" style="--bg:#fff"></div></div>
+   <div class="vol-ui"><h3>Turn it up to see the job</h3>
+    <ol id="jobs"><li><b>The website</b>Squarespace, SEO and UX</li><li><b>The door</b>Ticketing on Shotgun</li><li><b>The noise</b>Newsletter and social, made in Canva and CapCut</li><li><b>The launch</b>Nostalgia.16, with suppliers and press to coordinate</li></ol>
+    <label for="vol">Volume<input type="range" id="vol" min="0" max="100" value="40" aria-describedby="jobs"></label></div></div>
+  <div class="cell beat t6" style="--c:6;--mh:330px;--mmh:200px"><div class="pan"><div class="in"><button class="shot" data-l="offstages-home" data-cap="Offstages, the home page. The headline reads: leave the world outside."><img src="../../media/offstages-home.jpg" alt="Offstages website home page" loading="lazy"></button></div></div></div>
+  <div class="cell beat t6" style="--c:6;--mh:330px;--mmh:200px"><div class="pan"><div class="in"><button class="shot" data-l="offstages-nostalgia" data-cap="The Nostalgia.16 event page on the Offstages site."><img src="../../media/offstages-nostalgia.jpg" alt="Nostalgia.16 event page" loading="lazy"></button></div></div></div>
+ </div>
+</section>
+
+<section class="ch sk" id="c3" aria-labelledby="h3">
+ <div class="page">
+  <header class="hd"><span class="n" aria-hidden="true">3</span><div><h2 id="h3">He needed a tool. He built an island.</h2><p>Everhome is Karl's personal product, built with Claude and directed by him.</p></div></header>
+  <div class="cell beat t12" style="--c:8;--mh:470px;--mmh:230px"><div class="pan"><div class="in"><button class="shot" style="--op:0 50%" data-l="everhome-home" data-cap="Career World, the part of Everhome that maps an international job search."><img src="../../media/everhome-home.jpg" alt="Everhome Career World with a globe" loading="lazy"></button></div></div><p class="cap" style="--w:280px;--myc:-14px">Career World: a job search you can walk around in.</p></div>
+  <div class="cell beat t6" style="--c:4;--mh:470px;--mmh:470px"><div class="pan"><div class="in"><svg class="lines" data-lines="55,38,32,80"></svg><div class="k" data-k="027" style="--x:8%;--h:88%;--y:-10%;--mhh:92%;--mx:26%"></div></div></div><p class="bub" data-t="112,38" style="--x:24%;--y:-26px;--w:270px;--mx:6%;--my:-10px;--mw:250px">I like running a product the way I'd brief a campaign.</p></div>
+  <div class="cell beat t6" style="--c:4;--mh:360px;--mmh:300px"><div class="pan"><div class="in" style="--bg:var(--red)"></div></div><div class="txt inv"><h3 style="font-size:clamp(92px,10vw,132px);line-height:.8">24</h3><p style="font-size:20px">dashboards, one Career World and a 3D island to walk between them.</p></div></div>
+  <div class="cell beat t12" style="--c:8;--mh:360px;--mmh:500px"><div class="pan"><div class="in" style="--bg:#0a0d26"><img id="kira" src="../../media/kira-mark.jpg" alt="KIRA logo, a white and crimson ribbon" loading="lazy" ></div></div>
+   <p class="bub dk" data-t="180,50" data-mt="-80,40" style="--x:54%;--y:110px;--w:330px;--mx:5%;--my:calc(100% - 152px);--mw:90%" id="kb">And this is KIRA, an AI assistant. Still in the making, already in the story.</p></div>
+ </div>
+</section>
+
+<section class="ch nt" id="c4" aria-labelledby="h4">
+ <div class="page">
+  <header class="hd"><span class="n" aria-hidden="true">4</span><div><h2 id="h4">The colour pages</h2><p>Your Private Little Spot is Karl's video podcast, in English. He does the concepts, the hooks, the thumbnails, the animation and the talking.</p></div></header>
+  <div class="tv beat" id="tv"></div>
+  <div class="notes beat"><h3>Shot on an Osmo, from a sofa, on purpose</h3><p>A talk format with nowhere to hide: one person, one question, no tricks.</p><p>On Instagram, <a href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">@ka_ashk</a> runs at two to three Reels a week for ~3.9K followers (Nov 2026), with a Celsius collaboration in France through the Club app.</p></div>
+  <div class="eps beat" id="eps"></div>
+ </div>
+</section>
+
+<section class="ch or" id="c5" aria-labelledby="h5">
+ <div class="page">
+  <header class="hd"><span class="n" aria-hidden="true">5</span><div><h2 id="h5">Karl versus the Bland Brief</h2><p>It wants to please everyone. Pick an industry to throw a hook. These are spec ideas written for this book, not client campaigns.</p></div></header>
+  <div class="cell stage beat" id="stage"><div class="pan"><div class="in"><svg class="lines" data-lines="66,56,34,100" style="fill:#FF7A45"></svg>
+    <svg class="mon" id="mon" viewBox="0 0 420 520" role="img" aria-label="The Bland Brief, a paper monster covered in vague instructions"><g class="body"><path d="M120 470v38h-34M290 470v38h34" fill="none" stroke="#1d1a4a" stroke-width="13" stroke-linecap="round"/><path d="M40 250q-50 40-26 96M378 250q52 34 28 92" fill="none" stroke="#1d1a4a" stroke-width="13" stroke-linecap="round"/><path d="M42 26l246-12 88 82 8 372-338 10z" fill="#EDE6D6" stroke="#1d1a4a" stroke-width="9" stroke-linejoin="round"/><path d="M288 14l6 84 82-2z" fill="#CFC5AF" stroke="#1d1a4a" stroke-width="8" stroke-linejoin="round"/>
+     <ellipse cx="136" cy="112" rx="30" ry="32" fill="#fff" stroke="#1d1a4a" stroke-width="7"/><ellipse cx="240" cy="112" rx="30" ry="32" fill="#fff" stroke="#1d1a4a" stroke-width="7"/><g id="pup"><circle cx="130" cy="118" r="11" fill="#1d1a4a"/><circle cx="234" cy="118" r="11" fill="#1d1a4a"/></g><path id="lid" d="M100 98h74M204 98h74" stroke="#1d1a4a" stroke-width="13" stroke-linecap="round"/><path id="mou" d="M150 176h76" stroke="#1d1a4a" stroke-width="10" stroke-linecap="round" fill="none"/>
+     <g id="lns"></g></g></svg>
+    <svg class="plane" viewBox="0 0 210 130" aria-hidden="true"><path d="M8 62L200 8 118 118 84 84z" fill="#EDE6D6" stroke="#1d1a4a" stroke-width="7" stroke-linejoin="round"/><path d="M84 84L200 8 70 120z" fill="#CFC5AF" stroke="#1d1a4a" stroke-width="7" stroke-linejoin="round"/></svg>
+    <div class="k" data-k="061" data-btl style="--x:-2%;--h:82%;--y:-8%;--mhh:55%;--mx:0%"></div></div></div>
+   <div class="hp"><span id="hpt">Blandness 100%</span><i><b id="hpb"></b></i></div><div class="pow" id="pow" aria-hidden="true"><svg viewBox="0 0 270 210"></svg><span></span></div>
+   <p class="bub" id="mb" data-t="55,34" style="--x:5%;--y:26px;--w:230px;--mx:8px;--my:78px;--mw:186px" hidden></p></div>
+  <div class="fight beat"><div class="ad" id="ad" aria-live="polite"></div><div class="moves" id="moves" role="group" aria-label="Throw a hook"></div></div>
+ </div>
+</section>
+
+<section class="ch wh" id="c6" aria-labelledby="h6">
+ <div class="page">
+  <header class="hd"><div><h2 id="h6">Notes from the author</h2><p>The page at the back where the author stops posing.</p></div></header>
+  <div class="cell beat t12" style="--c:5;--mh:600px;--mmh:420px"><div class="pan"><div class="in grad" style="--bg:#F9C3CF;--fig:#F9C3CF"><div class="k" data-k="016" style="--x:7%;--h:80%;--y:-3%;--mhh:76%;--mx:18%"></div></div></div><p class="bub" data-t="105,36" style="--x:20%;--y:-22px;--w:290px;--mx:8%;--my:-14px;--mw:270px">I'd rather bring ten angles than polish one for a week.</p></div>
+  <div class="facts beat">
+   <div class="fact"><b>At work</b><span>Produces ideas by the dozen, likes to challenge a brief, and is happiest next to someone who loves finishing touches.</span></div>
+   <div class="fact"><b>Studies</b><span>MSc, INSEEC Paris, 2022. Master 1, IAE Caen, 2021, with an Erasmus in Oulu, Finland. BBA, ESLSCA, 2020.</span></div>
+   <div class="fact"><b>Languages</b><span>French (native), English (bilingual), Spanish (A2).</span></div>
+   <div class="fact"><b>Off duty</b><span>Music, anime, cooking, sport, travel, make-up.</span></div>
+   <div class="fact"><b>Will move to</b><span>New York, Canada, London, Australia or New Zealand.</span></div>
+   <p style="margin-top:16px"><a class="btn y" href="../../cv.html?v=creative">Open the interactive CV</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="ch yl" id="next" aria-labelledby="h7">
+ <div class="page">
+  <header class="hd"><div><h2 id="h7">Volume two starts with your panel</h2><p>It's blank. Tell Karl what goes in it and watch it get lettered.</p></div></header>
+  <div class="cell draft beat t12" style="--c:7;--mh:560px;--mmh:520px"><div class="pan"><div class="in"><svg class="lines" data-lines="66,62,40,70" style="fill:#FFE27a"></svg><div class="k" data-k="024" style="--x:42%;--h:72%;--y:-4%;--mhh:62%;--mx:24%;--fig:#fff"></div></div></div><p class="bub" id="lt" data-t="55,44"></p></div>
+  <form class="form beat t12" id="frm"><label>Your team or company<input id="ft" maxlength="40" autocomplete="organization" placeholder="The team"></label><label>The brief, in one line<input id="fb" maxlength="90" autocomplete="off" placeholder="Make people care about..."></label><div><button class="btn r" type="submit">Email this panel to Karl</button></div><p>It opens a ready-written email on your side. Nothing is sent from this page.</p></form>
+  <nav class="contact" aria-label="Contact"><a href="mailto:kenfackkarl@gmail.com"><b>Email</b>kenfackkarl@gmail.com</a><a href="tel:+33760734716"><b>Phone</b>+33 7 60 73 47 16</a><a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><b>LinkedIn</b>Karl Hermann Kenfack</a><a href="../../cv.html?v=creative"><b>CV</b>The interactive version</a></nav>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Karl Hermann Kenfack. An original story, inked from his own photos. Built with Claude, directed by Karl.</span><a href="../../index.html#mps">See his other portfolios</a></footer>
+
+<div class="gd" role="group" aria-label="Panel by panel reading"><button class="ex" id="gx">Exit</button><button id="gp">Back</button><span id="gc"></span><button class="nx" id="gn">Next panel</button></div>
+<dialog id="toc" aria-labelledby="toch"><h2 id="toch">Chapters</h2><nav><a href="#c1"><b>1</b>Three years of picking up the phone (Ringover, OnOff)</a><a href="#c2"><b>2</b>The loudest quiet room in Paris (Offstages)</a><a href="#c3"><b>3</b>He needed a tool. He built an island. (Everhome, KIRA)</a><a href="#c4"><b>4</b>The colour pages (podcast, Instagram)</a><a href="#c5"><b>5</b>Karl versus the Bland Brief (ad ideas)</a><a href="#c6"><b>+</b>Notes from the author (studies, languages)</a><a href="#next"><b>?</b>Your panel (contact)</a></nav><div class="row"><a class="btn y" href="../../cv.html?v=creative">Interactive CV</a><button class="btn" data-x>Close</button></div></dialog>
+<dialog id="look" aria-label="Screenshot"><img alt=""><div class="ft"><span></span><button class="btn" data-x>Close</button></div></dialog>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+
+/* ink figures: paper silhouette + tinted ink mask + colour photo */
+var AR={'014':[555,1100],'016':[717,1100],'024':[792,1100],'026':[508,1100],'027':[583,1100],'051':[714,1100],'057':[525,1100],'061':[494,1100]};
+function mask(el,u){el.style.webkitMaskImage=el.style.maskImage='url("'+u+'")'}
+function arm(el){if(el._a)return;el._a=1;
+ if(el.dataset.s){mask(el,'ink/'+el.dataset.s+'-scene.webp');return}
+ var k=el.dataset.k,f=document.createElement('i'),t=document.createElement('i');f.className='fill';t.className='tint';mask(f,'ink/'+k+'-fill.webp');mask(t,'ink/'+k+'-ink.webp');el.append(f,t);
+ if(document.body.classList.contains('colour'))paint(el,true)}
+function paint(el,on){arm(el);if(on&&!$('.col',el)){var i=new Image();i.className='col';i.alt='';i.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.toggle('c',el._on)})})};el._on=on;i.src='ink/'+el.dataset.k+'-col.webp';el.append(i)}else{el._on=on;el.classList.toggle('c',on)}}
+$$('.k').forEach(function(e){var a=AR[e.dataset.k];e.style.setProperty('--ar',a[0]+'/'+a[1]);
+ if(!e.hasAttribute('data-cover')){e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','Karl, drawn in ink. Tap to colour him in.');e.style.cursor='pointer';
+  var go=function(ev){var r=e.getBoundingClientRect();if(ev.clientX){e.style.setProperty('--cx',(ev.clientX-r.left)/r.width*100+'%');e.style.setProperty('--cy',(ev.clientY-r.top)/r.height*100+'%')}paint(e,!e._on)};
+  e.addEventListener('click',go);e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(ev)}})}});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){arm(x.target);io.unobserve(x.target)}})},{rootMargin:'900px'});$$('.k,.scene').forEach(function(e){io.observe(e)});
+
+/* speed lines */
+$$('svg[data-lines]').forEach(function(s){var d=s.dataset.lines.split(',').map(Number);s.setAttribute('viewBox','0 0 100 100');s.setAttribute('preserveAspectRatio','none');var p='';
+ for(var i=0;i<d[3];i++){var a=(i+rnd()*.8)/d[3]*6.2832,w=(.004+rnd()*.016),r=d[2]*(.85+rnd()*.9),R=150;p+='M'+(d[0]+Math.cos(a)*r).toFixed(2)+' '+(d[1]+Math.sin(a)*r).toFixed(2)+'L'+(d[0]+Math.cos(a-w)*R).toFixed(2)+' '+(d[1]+Math.sin(a-w)*R).toFixed(2)+'L'+(d[0]+Math.cos(a+w)*R).toFixed(2)+' '+(d[1]+Math.sin(a+w)*R).toFixed(2)+'Z'}
+ var e=document.createElementNS(NS,'path');e.setAttribute('d',p);s.append(e)});
+
+/* balloons */
+function burst(w,h,n,j){var s=seed;seed=99;var p='';for(var i=0;i<n*2;i++){var a=i/(n*2)*6.2832,k=i%2?.8+rnd()*.05:1+rnd()*j;p+=(i?'L':'M')+(w/2+Math.cos(a)*w/2*k).toFixed(1)+' '+(h/2+Math.sin(a)*h/2*k).toFixed(1)}seed=s;return p+'Z'}
+function balloon(b){var w=b.offsetWidth,h=b.offsetHeight;if(!w)return;var s=b._s;if(!s){s=document.createElementNS(NS,'svg');s.setAttribute('aria-hidden','true');s.append(document.createElementNS(NS,'path'));b.append(s);b._s=s}if(!s.parentNode)b.append(s);s.setAttribute('viewBox','0 0 '+w+' '+h);
+ var p='';if('burst' in b.dataset)p=burst(w,h,17,.07);else{var t=((innerWidth<701&&b.dataset.mt)||b.dataset.t||'90,30').split(',').map(Number),ta=((t[0]%360)+360)%360,N=2/2.7,f=1;
+  for(var a=0;a<360;a+=3){var dd=Math.abs(((a-ta+540)%360)-180),r=a*Math.PI/180,c=Math.cos(r),q=Math.sin(r),x=w/2+Math.sign(c)*Math.pow(Math.abs(c),N)*w/2,y=h/2+Math.sign(q)*Math.pow(Math.abs(q),N)*h/2;
+   if(dd<9){if(dd<1.6){var tr=ta*Math.PI/180;x=w/2+Math.cos(tr)*w/2+Math.cos(tr+.22)*t[1];y=h/2+Math.sin(tr)*h/2+Math.sin(tr+.22)*t[1]}else continue}
+   p+=(f?'M':'L')+x.toFixed(1)+' '+y.toFixed(1);f=0}p+='Z'}
+ s.firstChild.setAttribute('d',p)}
+var ro=new ResizeObserver(function(es){es.forEach(function(e){balloon(e.target)})});$$('.bub').forEach(function(b){ro.observe(b)});
+function say(b,t){b.textContent=t;b._s=null;balloon(b)}
+
+/* cover: rub to colour */
+(function(){var h=$('#hero'),z=$('#cvz');arm(h);var c=document.createElement('canvas');c.width=792;c.height=1100;h.append(c);var x=c.getContext('2d'),im=new Image(),last=null,ok=0;
+ im.onload=function(){x.strokeStyle=x.fillStyle=x.createPattern(im,'no-repeat');x.lineCap=x.lineJoin='round';ok=1};im.src='ink/024-col.webp';
+ z.style.touchAction='pan-y';
+ function mv(e){if(!ok)return;var r=h.getBoundingClientRect(),p=[(e.clientX-r.left)/r.width*792,(e.clientY-r.top)/r.height*1100];x.lineWidth=e.pointerType==='mouse'?130:230;x.beginPath();x.moveTo.apply(x,last||p);x.lineTo(p[0]+.1,p[1]);x.stroke();last=p}
+ z.addEventListener('pointermove',mv);z.addEventListener('pointerdown',function(e){last=null;mv(e)});z.addEventListener('pointerleave',function(){last=null});z.addEventListener('pointercancel',function(){last=null});
+ if(matchMedia('(pointer:coarse)').matches)say($('.bub',z),'Rub me with your finger. I look better in colour.');
+ window.__cover=c})();
+$('#bcol').onclick=function(){var on=document.body.classList.toggle('colour');this.setAttribute('aria-pressed',on);$$('.k').forEach(function(k){if(k._a)paint(k,on)});if(!on){var c=window.__cover;c.getContext('2d').clearRect(0,0,792,1100)}};
+
+/* chapter 1: calls */
+var CALLS=[["We just signed. Now what?","Now I onboard you, and train the whole team."],["Does it talk to our CRM?","Salesforce, HubSpot or your own API. Let me demo it."],["We kind of stopped using it.","Then I owe you a good reason to come back. That's a campaign."],["Could it also do this one thing?","Noted. It goes in this week's feature requests."]],ci=-1;
+$('#pick').onclick=function(){ci=(ci+1)%(CALLS.length+1);var c=$('#call'),ph=$('#ph'),rs=$('#rsfx');
+ if(ci===CALLS.length){c.hidden=true;rs.hidden=false;rs.style.display='';ph.classList.add('ring');this.textContent='Pick up the phone';ci=-1;return}
+ ph.classList.remove('ring');rs.style.display='none';c.hidden=false;c.innerHTML='<p class="bub" data-burst style="--x:4%;--y:26px;--w:310px;--mx:4%;--mw:270px;padding:40px 44px"></p><p class="bub" data-t="100,30" style="--x:calc(100% - 400px);--y:calc(100% - 222px);--w:310px;--mx:calc(100% - 290px);--my:calc(100% - 226px);--mw:276px"></p>';
+ var b=$$('.bub',c);say(b[0],CALLS[ci][0]);say(b[1],CALLS[ci][1]);b.forEach(function(q){ro.observe(q)});this.textContent=ci<CALLS.length-1?'Take the next call':'Hang up'};
+
+/* chapter 2: volume */
+var V=$('#vol'),W=$('#waves'),D=$('#doom'),ps=[];for(var i=0;i<9;i++){var e=document.createElementNS(NS,'path');W.append(e);ps.push(e)}
+function wave(t){var v=V.value/100;ps.forEach(function(p,i){var y0=50+i*65,d='';for(var x=-10;x<=710;x+=14){var env=Math.exp(-Math.pow((x-350)/240,2));d+=(x<0?'M':'L')+x+' '+(y0+Math.sin(x*.045+i*1.3+t*.004)*Math.sin(x*.013+t*.0017+i)*env*(6+v*88)).toFixed(1)}p.setAttribute('d',d);p.style.opacity=.25+v*.6})}
+function setV(){var v=+V.value;V.style.setProperty('--p',v+'%');$$('#jobs li').forEach(function(l,i){l.classList.toggle('on',v>=[8,34,60,86][i])});D.textContent=v<34?'doom':v<60?'DOOM':v<86?'DOOOM':'DOOOOM!';D.style.setProperty('--fs','calc('+(40+v*.36)+'px + '+(1+v*.045).toFixed(2)+'vw)');V.setAttribute('aria-valuetext',v+'%, '+$$('#jobs li.on').length+' of 4 parts of the job visible');if(!vis||RM)wave(0)}
+var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!RM)requestAnimationFrame(lp)}).observe(W);function lp(t){if(!vis)return;wave(t);requestAnimationFrame(lp)}V.oninput=setV;setV();
+
+/* podcast */
+var EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0',"This Isn't Really a Podcast Anymore"],['3PvwvOUFJMk','Storytime']];
+function tv(i,play){var t=$('#tv');t.innerHTML='';if(play){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+EP[i][0]+'?autoplay=1&rel=0';f.title=EP[i][1];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';t.append(f)}
+ else{var m=new Image();m.src='../../media/ypls-'+EP[i][0]+'.jpg';m.alt='';var b=document.createElement('button');b.setAttribute('aria-label','Play '+EP[i][1]);b.innerHTML='<span class="btn y">Play the latest chapter</span>';b.firstChild.textContent='Play this episode';b.onclick=function(){tv(i,true)};t.append(m,b)}
+ $$('.ep').forEach(function(e,j){e.setAttribute('aria-pressed',j===i)})}
+EP.forEach(function(e,i){var b=document.createElement('button');b.className='ep';b.innerHTML='<img alt="" loading="lazy" src="../../media/ypls-'+e[0]+'.jpg"><span></span>';b.lastChild.textContent=e[1];b.onclick=function(){tv(i,true);$('#tv').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})};$('#eps').append(b)});tv(0,false);
+
+/* battle */
+var M=[['Music','Remember the song you had on repeat at 16? We’ll play it back. Loud.','Offstages','Nobody remembers a sound system. Everybody remembers being sixteen.','BOOM!'],['SaaS','That call you missed at 12:47? It was your biggest client.','a business phone app','The feature is call routing. The feeling is a cold lunch.','RIIIP!'],['Fitness','I almost didn’t come today. Here’s what got me out of bed.','a gym','Start with the excuse, because that’s where the customer is.','WHAM!'],['Coaching','You’ve won this argument in the shower nine times. Try it once out loud.','a speaking coach app','People already rehearse. Sell them an audience, not a lesson.','KRAK!'],['Second-hand','Somebody has been searching for that jacket you never wear since Tuesday.','a resale app','Guilt doesn’t empty wardrobes. Being wanted does.','SNAP!']];
+var LN=['Target: everyone','Make it pop','Tone: fun but serious','Go viral (free)','Like the others, but us'],hit={},hits=0;
+LN.forEach(function(t,i){var y=236+i*50;$('#lns').insertAdjacentHTML('beforeend','<text class="ln" x="78" y="'+y+'">'+t+'</text><path class="x" d="M66 '+(y-6)+'L352 '+(y-12)+'"/>')});
+$('#pow svg').innerHTML='<path d="'+burst(270,210,13,.12)+'"/>';
+$('#ad').innerHTML='<p class="q">“Hello. I am a brief. I would like something original, but similar.”</p><p class="why">Five hooks should do it. Pick where to start.</p>';
+function att(i,b){var m=M[i],st=$('#stage');$('#ad').innerHTML='<span class="tag"></span><p class="q"></p><p class="why"></p>';$('#ad .tag').textContent='Spec idea for '+m[2];$('#ad .q').textContent=m[1];$('#ad .why').textContent='Why it lands: '+m[3];
+ $$('.mv').forEach(function(x){x.setAttribute('aria-pressed',x===b)});b.classList.add('used');
+ if(hit[i])return;hit[i]=1;$$('.mon .x')[hits].classList.add('on');hits++;var hp=100-hits*20;$('#hpt').textContent='Blandness '+hp+'%';$('#hpb').style.transform='scaleX('+hp/100+')';
+ st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit');var p=$('#pow');p.lastElementChild.textContent=m[4];p.classList.remove('on');void p.offsetWidth;p.classList.add('on');
+ $('#lid').setAttribute('d',hits<2?'M100 98h74M204 98h74':'M100 '+(98-hits*2)+'L174 '+(84-hits*5)+'M204 '+(84-hits*5)+'L278 '+(98-hits*2));$('#mou').setAttribute('d',hits<3?'M150 176h76':'M150 180q19 -18 38 0t38 0');$('#mon').style.transform='scale('+(1-hits*.045)+')';
+ var mb=$('#mb');mb.hidden=false;say(mb,['Ow. Was that a point of view?','Please. Think of the stakeholders.','I can feel myself becoming specific!','Not a real insight! Anything but that!','Fine. I’ll be a paper plane.'][hits-1]);mb.dataset.t='10,40';
+ if(hits===5)setTimeout(function(){$('#mon').style.transform='';st.classList.add('won');mb.dataset.t='82,44';say(mb,'Brief beaten. Now send me a real one.');var n=$('#ad .why');n.insertAdjacentHTML('afterend','<a class="btn r" href="#next" style="align-self:flex-start">Send Karl a real brief</a>')},RM?0:1000)}
+M.forEach(function(m,i){var b=document.createElement('button');b.className='mv';b.textContent=m[0];b.setAttribute('aria-pressed','false');b.onclick=function(){att(i,b)};$('#moves').append(b)});
+
+/* blank panel lettering */
+function letter(){var t=$('#ft').value.trim(),b=$('#fb').value.trim();say($('#lt'),(t?t+' called.':'Your team called.')+' '+(b?'The brief: “'+b+'”. Give me a pen.':'The panel is empty. Give me a brief and a pen.'))}
+$('#ft').oninput=$('#fb').oninput=letter;letter();
+$('#frm').onsubmit=function(e){e.preventDefault();var t=$('#ft').value.trim(),b=$('#fb').value.trim();location.href='mailto:kenfackkarl@gmail.com?subject='+encodeURIComponent('Volume two: '+(t||'a panel for you'))+'&body='+encodeURIComponent('Hi Karl,\n\nWe read The Blank Panel'+(t?' at '+t:'')+' and would like to talk.\n\n'+(b?'The brief: '+b+'\n\n':'')+'When are you free for an interview?\n')};
+
+/* dialogs */
+$('#btoc').onclick=function(){$('#toc').showModal()};$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-x]')||e.target.closest('nav a'))d.close()})});
+$$('.shot').forEach(function(s){s.setAttribute('aria-label','Look closer at the screenshot: '+s.dataset.cap);s.onclick=function(){var l=$('#look');$('img',l).src='../../media/'+s.dataset.l+'.jpg';$('img',l).alt=s.dataset.cap;$('span',l).textContent=s.dataset.cap;l.showModal()}});
+
+/* panel by panel */
+var B=$$('.beat'),gi=0;
+function show(i){gi=Math.max(0,Math.min(B.length-1,i));B.forEach(function(b,j){b.classList.toggle('cur',j===gi)});$('#gc').textContent=(gi+1)+' / '+B.length;$('#gn').textContent=gi===B.length-1?'The end':'Next panel';var r=B[gi].getBoundingClientRect(),free=innerHeight-60-90;scrollTo({top:scrollY+r.top-60-Math.max(24,(free-r.height)/2),behavior:RM?'auto':'smooth'})}
+function guide(on){document.body.classList.toggle('guided',on)}
+$('#gstart').onclick=function(){guide(true);show(0)};$('#gx').onclick=function(){guide(false)};$('#gp').onclick=function(){show(gi-1)};$('#gn').onclick=function(){gi===B.length-1?guide(false):show(gi+1)};
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){guide(false)})});
+addEventListener('keydown',function(e){if(!document.body.classList.contains('guided')||/INPUT/.test(e.target.tagName)||$('dialog[open]'))return;if(e.key==='ArrowRight'){e.preventDefault();show(gi+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(gi-1)}if(e.key==='Escape')guide(false)});
+addEventListener('scroll',function(){$('#prog').style.transform='scaleX('+scrollY/(document.documentElement.scrollHeight-innerHeight)+')'},{passive:true});
+if(document.fonts)document.fonts.ready.then(function(){$$('.bub').forEach(balloon)});
+})();
+</script>
+</body>
+</html>
