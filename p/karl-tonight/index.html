@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KARL TONIGHT — The Evening Broadcast</title>
+<meta name="description" content="Karl Hermann Kenfack — Creative Strategist & Product Marketing, Paris, open to relocation. A portfolio you watch as an evening news broadcast.">
+<meta name="theme-color" content="#0a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Archivo+Narrow:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --room:#0a0f1f; --room2:#121a33; --ink:#f4f1ea; --mute:#a9b1c7;
+  --red:#e8322b; --gold:#ffc93c; --navy:#13224d; --blue:#2c5bff; --set:#1b1d22; --set2:#2a2d34;
+  --wide:"Archivo",system-ui,sans-serif; --narrow:"Archivo Narrow","Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --top:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 700px at 30% 0%,#1d2a55 0%,var(--room) 60%) fixed,var(--room);color:var(--ink);font:16px/1.5 var(--wide);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- top bar: always visible ---------- */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:10px 20px;background:rgba(10,15,31,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.who{min-width:0;flex:1}
+.who b{display:block;font:900 18px/1.1 var(--wide);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font:500 14px/1.3 var(--narrow);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:6px;flex-wrap:nowrap}
+.nav a,.nav button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);font:700 14px var(--narrow);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.nav a:hover,.nav button:hover{background:rgba(255,255,255,.12)}
+.nav .hot{background:var(--red);border-color:var(--red)}
+.nav i{font-style:normal}
+
+/* ---------- studio layout ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:28px;max-width:1360px;margin:0 auto;padding:22px 24px 8px;align-items:start}
+.tv{position:relative;background:linear-gradient(160deg,var(--set2),var(--set) 60%);border-radius:28px;padding:18px 18px 46px;box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.tv:after{content:"";position:absolute;left:50%;bottom:-18px;width:34%;height:18px;transform:translateX(-50%);background:linear-gradient(#25272d,#141519);border-radius:0 0 14px 14px}
+.brand-plate{position:absolute;left:24px;bottom:12px;font:800 12px var(--mono);letter-spacing:.32em;color:#6d717c}
+.led{position:absolute;right:26px;bottom:17px;width:10px;height:10px;border-radius:50%;background:#4a1110;box-shadow:0 0 0 2px #111}
+.tv.on .led{background:#45ff8a;box-shadow:0 0 10px #45ff8a,0 0 0 2px #111}
+.screen{position:relative;height:calc(100vh - var(--top) - 150px);min-height:520px;max-height:760px;border-radius:16px;overflow:hidden;background:#05070d;isolation:isolate}
+.scan{pointer-events:none;position:absolute;inset:0;z-index:30;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.vign{pointer-events:none;position:absolute;inset:0;z-index:31;box-shadow:inset 0 0 120px rgba(0,0,0,.65);border-radius:16px}
+#noise{position:absolute;inset:0;width:100%;height:100%;z-index:25;opacity:0;pointer-events:none;image-rendering:pixelated}
+#noise.show{opacity:1}
+
+/* standby */
+.standby{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 45%,#141a2c,#020306 70%)}
+.standby h1{margin:0;font:900 clamp(34px,6vw,76px)/.92 var(--wide);letter-spacing:-.02em}
+.standby h1 em{font-style:normal;color:var(--red)}
+.standby p{margin:0;max-width:560px;color:var(--mute);font-size:17px}
+.pwr{width:96px;height:96px;border-radius:50%;border:2px solid var(--red);background:radial-gradient(circle,#2a0b0a,#120404);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(232,50,43,.12),0 0 40px rgba(232,50,43,.35)}
+.pwr svg{width:38px;height:38px}
+.pwr:hover{box-shadow:0 0 0 12px rgba(232,50,43,.18),0 0 60px rgba(232,50,43,.5)}
+.linkbtn{background:none;border:0;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:4px;color:var(--gold);font:700 16px var(--narrow);letter-spacing:.04em}
+.tv.on .standby{display:none}
+.tv.booting .screen-in{animation:crt .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes crt{0%{transform:scale(1,.004);filter:brightness(4)}45%{transform:scale(1,.004)}70%{transform:scale(1,1);filter:brightness(2)}100%{transform:none;filter:none}}
+
+/* in-screen chrome */
+.screen-in{position:absolute;inset:0;display:flex;flex-direction:column}
+.bug{position:absolute;top:14px;right:16px;z-index:12;display:flex;align-items:center;gap:8px;font:800 13px var(--mono);letter-spacing:.14em;pointer-events:none}
+.bug .live{background:var(--red);padding:3px 8px;border-radius:3px}
+.bug .clk{background:rgba(0,0,0,.55);padding:3px 8px;border-radius:3px}
+.osd{position:absolute;top:14px;left:16px;z-index:26;font:700 30px var(--mono);color:#7dff9b;text-shadow:0 0 8px #2bff6a;opacity:0;transition:opacity .2s;pointer-events:none}
+.osd.show{opacity:1}
+.chs{position:relative;flex:1;min-height:0}
+.ch{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:58px 28px 28px;display:none;-webkit-overflow-scrolling:touch}
+.ch.on{display:block}
+.kick{display:inline-block;font:800 13px var(--mono);letter-spacing:.18em;text-transform:uppercase;background:var(--gold);color:#120d00;padding:4px 9px;border-radius:2px}
+.ch h2{font:900 clamp(28px,3.6vw,48px)/1 var(--wide);letter-spacing:-.015em;margin:12px 0 10px}
+.ch .dek{color:#d6d9e3;max-width:760px;font-size:18px;margin:0 0 18px}
+.ticker{position:relative;display:flex;align-items:stretch;height:44px;background:#f4f1ea;color:#0b1020;flex:none;z-index:12;overflow:hidden}
+.ticker .tag{flex:none;display:flex;align-items:center;padding:0 14px;background:var(--red);color:#fff;font:900 14px var(--narrow);letter-spacing:.12em;text-transform:uppercase}
+.ticker .belt{flex:1;overflow:hidden;position:relative;border:0;background:none;padding:0;text-align:left}
+.ticker .track{display:inline-flex;white-space:nowrap;height:44px;align-items:center;animation:crawl 60s linear infinite;font:700 16px var(--narrow)}
+.ticker .track span{padding:0 26px;position:relative}
+.ticker .track span:before{content:"■";position:absolute;left:4px;color:var(--red);font-size:10px;top:50%;transform:translateY(-50%)}
+.ticker.paused .track,.ticker:hover .track{animation-play-state:paused}
+@keyframes crawl{to{transform:translateX(-50%)}}
+
+/* CH1 headlines */
+.desk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
+.cam{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/4.3;background:#0c1226}
+.cam img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:saturate(1.05) contrast(1.05)}
+.cam .rec{position:absolute;top:10px;left:10px;font:700 12px var(--mono);letter-spacing:.14em;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:3px}
+.cam .rec:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.l3{position:absolute;left:0;right:0;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;transform:translateX(-102%);transition:transform .6s cubic-bezier(.2,.8,.2,1) .25s}
+.ch.on .l3{transform:none}
+.l3 b{background:var(--navy);padding:8px 14px 6px;font:900 clamp(16px,1.8vw,22px)/1.1 var(--wide);letter-spacing:.02em;text-transform:uppercase;border-left:6px solid var(--red)}
+.l3 span{background:#f4f1ea;color:#0b1020;padding:5px 14px;font:700 15px/1.25 var(--narrow);border-left:6px solid var(--gold)}
+.anchor p{font-size:18px;margin:0 0 14px}
+.anchor .sig{font:700 15px var(--narrow);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.stories{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none;counter-reset:s}
+.stories button{width:100%;text-align:left;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;min-height:56px;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;counter-increment:s}
+.stories button:before{content:counter(s,decimal-leading-zero);font:800 16px var(--mono);color:var(--gold)}
+.stories button:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
+.stories b{display:block;font:800 17px/1.25 var(--wide)}
+.stories small{display:block;font:500 15px/1.3 var(--narrow);color:var(--mute)}
+.stories i{font-style:normal;font:700 13px var(--mono);color:var(--gold)}
+
+/* CH2 field reports */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font:800 15px var(--narrow);letter-spacing:.06em;text-transform:uppercase}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#140f00;border-color:var(--gold)}
+.rep{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.rep.on{display:grid}
+.rep .pics{display:grid;gap:10px}
+.rep figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:#0c1226}
+.rep figure img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.rep figcaption{position:absolute;left:0;bottom:0;background:var(--navy);padding:4px 10px;font:700 13px var(--mono);letter-spacing:.08em}
+.rep h3{font:900 26px/1.1 var(--wide);margin:0 0 4px}
+.rep .role{font:700 15px var(--narrow);color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+.rep ul{margin:0 0 14px;padding-left:20px}
+.rep li{margin:0 0 6px}
+.why{border-left:4px solid var(--red);background:rgba(232,50,43,.08);padding:10px 14px;border-radius:0 8px 8px 0;margin:0}
+.why b{display:block;font:800 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ff8d87;margin-bottom:4px}
+
+/* CH3 talk show */
+.show{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+.player{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.player img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));border:0;padding:0}
+.player .play span{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.player .play svg{width:34px;height:34px;margin-left:5px}
+.player .ptitle{position:absolute;left:14px;right:14px;bottom:12px;text-align:left;font:800 18px/1.2 var(--wide);pointer-events:none}
+.eps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.eps button{width:100%;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;text-align:left;min-height:56px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.eps button[aria-current="true"]{border-color:var(--red);background:rgba(232,50,43,.12)}
+.eps img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.eps b{font:700 15px/1.25 var(--narrow)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font:600 15px var(--narrow)}
+
+/* CH4 weather */
+.wx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cities button{min-height:84px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#1c3a8a,#10204d);padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.cities button[aria-pressed="true"]{background:linear-gradient(160deg,var(--gold),#f39a1a);color:#1a1000;border-color:var(--gold)}
+.cities b{font:900 16px/1.1 var(--wide)}
+.cities span{font:700 22px var(--mono)}
+.fc{margin:12px 0 0;min-height:96px;padding:14px 16px;border-radius:10px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.2);font-size:17px}
+.fc b{color:var(--gold)}
+.fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.spec{perspective:900px;min-height:170px;border:0;background:none;padding:0;text-align:left}
+.spec .in{position:relative;display:block;width:100%;height:100%;min-height:170px;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.spec.flip .in{transform:rotateY(180deg)}
+.spec .f,.spec .b{position:absolute;inset:0;padding:14px;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.spec .f{background:#f4f1ea;color:#0b1020}
+.spec .b{background:var(--navy);transform:rotateY(180deg);border:1px solid rgba(255,255,255,.15)}
+.spec small{font:800 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.spec q{font:800 18px/1.2 var(--wide);quotes:"“" "”"}
+.spec .b p{margin:0;font-size:16px;line-height:1.4}
+.spec .hint{font:700 13px var(--mono);color:var(--red)}
+.disc{font:600 14px var(--mono);color:var(--mute);margin:10px 0 0}
+
+/* CH5 markets + poll */
+.mk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+.board{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.row{width:100%;display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;min-height:52px;padding:8px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.35);text-align:left;font:700 16px var(--mono)}
+.row:last-child{border-bottom:0}
+.row .sym{color:var(--gold)}
+.row .val{color:#7dff9b;text-align:right}
+.row .up{font-family:var(--narrow);font-weight:600;color:#d6d9e3}
+.row[aria-expanded="true"]{background:rgba(255,201,60,.1)}
+.row-note{display:none;padding:10px 14px 14px 134px;background:rgba(255,201,60,.06);font-size:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.row[aria-expanded="true"]+.row-note{display:block}
+.poll{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
+.poll h3{margin:0 0 4px;font:900 22px var(--wide)}
+.q{margin:12px 0 0}
+.q p{margin:0 0 6px;font-size:17px}
+.yn{display:flex;gap:8px}
+.yn button{flex:1;min-height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;font:800 15px var(--narrow);letter-spacing:.08em}
+.yn button[aria-pressed="true"]{background:var(--gold);color:#140f00;border-color:var(--gold)}
+.result{margin-top:14px;display:none}
+.result.show{display:block}
+.bar{height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .8s}
+
+/* CH6 interview */
+.iv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cta{display:grid;gap:10px}
+.cta a,.cta button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);text-decoration:none;font:800 17px var(--wide);text-align:left}
+.cta .main{background:var(--red);border-color:var(--red)}
+.cta a:hover,.cta button:hover{border-color:var(--gold)}
+.cta small{font:600 14px var(--mono);color:var(--mute)}
+.cta .main small{color:#ffe1df}
+.credits{position:relative;height:300px;overflow:hidden;border-radius:10px;background:#000;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.roll{position:absolute;left:0;right:0;top:100%;text-align:center;animation:roll 26s linear -7s infinite;padding:0 12px}
+.credits:hover .roll{animation-play-state:paused}
+.roll h4{margin:22px 0 4px;font:800 13px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.roll p{margin:0;font:600 17px/1.45 var(--narrow)}
+@keyframes roll{to{transform:translateY(calc(-100% - 300px))}}
+
+/* ---------- remote ---------- */
+.remote{position:sticky;top:calc(var(--top) + 22px);background:linear-gradient(170deg,#2b2e36,#17181c);border-radius:40px;padding:22px 14px;display:grid;gap:10px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+.remote .r-pwr{justify-self:center;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);display:grid;place-items:center}
+.remote .r-pwr svg{width:22px;height:22px}
+.pad{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rb{min-height:48px;border-radius:12px;border:0;background:#3a3e48;box-shadow:0 3px 0 #0e0f12;font:800 18px var(--mono);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.rb small{font:700 10px var(--narrow);letter-spacing:.08em;text-transform:uppercase;color:#b9becb;margin-top:3px}
+.rb:active{transform:translateY(2px);box-shadow:0 1px 0 #0e0f12}
+.rb[aria-current="true"]{background:var(--gold);color:#140f00}
+.rb[aria-current="true"] small{color:#3a2a00}
+.rb.info{background:var(--blue)}
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r-name{text-align:center;font:800 10px var(--mono);letter-spacing:.3em;color:#6d717c}
+
+/* ---------- guide ---------- */
+.guide{max-width:1360px;margin:34px auto 0;padding:0 24px 40px}
+.guide h2{font:900 28px var(--wide);margin:0 0 4px}
+.guide>p{color:var(--mute);margin:0 0 16px}
+.listings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.listings button{text-align:left;min-height:96px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-content:start}
+.listings button:hover{border-color:var(--gold)}
+.listings .t{grid-row:span 2;font:800 15px var(--mono);color:var(--gold)}
+.listings b{font:800 17px/1.2 var(--wide)}
+.listings small{font:500 15px/1.35 var(--narrow);color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);color:var(--mute);font-size:15px}
+.foot a{min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- info modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,12,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal.show{display:flex}
+.sheet{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#f4f1ea;color:#0b1020;border-radius:16px;padding:26px 24px 22px;border-top:8px solid var(--red)}
+.sheet h2{margin:6px 0 4px;font:900 30px/1.05 var(--wide)}
+.sheet .kick{background:var(--navy);color:#fff}
+.sheet ul{padding-left:20px;margin:10px 0}
+.sheet li{margin:0 0 6px}
+.sheet .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#0b1020;color:#fff;font-size:22px}
+.sheet .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sheet .acts a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:#0b1020;color:#fff;text-decoration:none;font:800 15px var(--narrow);letter-spacing:.06em;text-transform:uppercase}
+.sheet .acts a.r{background:var(--red)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:var(--gold);color:#140f00;padding:10px 16px;border-radius:999px;font:800 15px var(--narrow);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .studio{grid-template-columns:minmax(0,1fr);padding:16px 16px 0;gap:0}
+  .remote{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:45;border-radius:22px 22px 0 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:stretch}
+  .remote .r-pwr,.r-name,.rk{display:none}
+  .pad{display:flex;flex:1;gap:6px}
+  .pad .rb{flex:1;min-width:0}
+  .remote>.info{flex:0 0 56px}
+  body{padding-bottom:80px}
+  .screen{height:calc(100vh - var(--top) - 190px);min-height:560px}
+  .toast{bottom:100px}
+}
+@media (max-width:1100px) and (min-width:761px){.cities{grid-template-columns:repeat(2,minmax(0,1fr))}.fronts{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .desk,.rep,.show,.wx,.mk,.iv{grid-template-columns:minmax(0,1fr)}
+  .desk>*,.rep>*,.show>*,.wx>*,.mk>*,.iv>*{min-width:0}
+  .cam{aspect-ratio:4/3.4}
+  .listings{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  :root{--top:112px}
+  .top{flex-direction:column;align-items:stretch;gap:8px;padding:8px 16px}
+  .nav{justify-content:space-between}
+  .nav a,.nav button{flex:1;padding:0 6px;font-size:13px}
+  .nav .lbl{display:none}
+  .tv{padding:10px 10px 38px;border-radius:20px}
+  .screen{height:auto;min-height:0;max-height:none;border-radius:12px}
+  .screen-in{position:relative;inset:auto}
+  .chs{flex:none}
+  .ch{position:relative;inset:auto;padding:54px 16px 20px;overflow:visible}
+  .standby{position:relative;min-height:440px}
+  .tv:not(.on) .screen-in{display:none}
+  .cities{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fronts{grid-template-columns:1fr}
+  .listings{grid-template-columns:1fr}
+  .row{grid-template-columns:86px 1fr auto;padding:8px 10px;font-size:15px}
+  .row-note{padding:10px 12px 14px}
+  .stories button{grid-template-columns:34px 1fr}
+  .stories i{display:none}
+  .eps button{grid-template-columns:84px 1fr}
+  .eps img{width:84px}
+  .rb small{display:none}
+  .ch .dek{font-size:17px}
+  .guide{padding:0 16px 30px}
+  .osd{font-size:20px;top:44px}
+  .who span,.stories small,.l3 span,.cta small,.facts li,.listings small,.row-note,.spec .b p,.eps b,.disc,.rep .role,.foot,.row,.roll p,.sheet,.listings .t,.ticker .track,.cities b{font-size:16px}
+  .kick,.why b,.spec small,.hint,.roll h4,.rep figcaption,.stories i,.yn button,.tabs button{font-size:16px;letter-spacing:.08em}
+  .row{grid-template-columns:74px 1fr auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .ticker .belt{overflow-x:auto}
+  .roll{position:static;padding:12px}
+  .credits{height:auto;max-height:340px;overflow:auto;mask-image:none;-webkit-mask-image:none}
+  .l3{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#guide">Skip to programme guide</a>
+
+<header class="top" id="top">
+  <div class="who"><b>Karl Hermann Kenfack</b><span>Creative Strategist · Product Marketing — Paris, open to relocation · from January</span></div>
+  <nav class="nav" aria-label="Quick links">
+    <button type="button" data-info><i aria-hidden="true">ⓘ</i><span class="lbl">30-sec</span><span class="sr"> brief</span></button>
+    <button type="button" data-go="2"><i aria-hidden="true">▤</i><span class="lbl">Work</span><span class="sr"> projects</span></button>
+    <button type="button" data-go="3"><i aria-hidden="true">▶</i><span class="lbl">Videos</span><span class="sr"> podcast videos</span></button>
+    <a href="../../cv.html?v=creative"><i aria-hidden="true">✦</i><span class="lbl">CV</span><span class="sr"> interactive CV</span></a>
+    <button type="button" class="hot" data-go="6"><i aria-hidden="true">✉</i><span class="lbl">Contact</span><span class="sr"> Karl</span></button>
+  </nav>
+</header>
+
+<main class="studio">
+  <div class="tv" id="tv">
+    <div class="screen" id="screen">
+      <div class="standby" id="standby">
+        <span class="kick">Tonight · 8 PM</span>
+        <h1>KARL<br><em>TONIGHT</em></h1>
+        <p>The evening broadcast on Karl Hermann Kenfack — creative strategist, product marketer, podcast host. Six channels. Press power.</p>
+        <button type="button" class="pwr" id="pwr" aria-label="Turn the TV on"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+        <button type="button" class="linkbtn" data-info>Or read the 30-second brief</button>
+      </div>
+      <div class="screen-in" id="screenIn" aria-live="polite">
+        <div class="bug" aria-hidden="true"><span class="live">LIVE</span><span class="clk" id="clk">PARIS --:--</span></div>
+        <div class="osd" id="osd" aria-hidden="true">CH 01</div>
+        <canvas id="noise" width="160" height="90" aria-hidden="true"></canvas>
+        <div class="chs">
+
+          <!-- CH1 -->
+          <section class="ch" data-ch="1" aria-labelledby="h1t">
+            <div class="desk">
+              <div class="cam">
+                <img src="../../media/pv-051.jpg" alt="Karl Hermann Kenfack in a green cardigan, Paris">
+                <span class="rec">CAM 1</span>
+                <div class="l3"><b>Karl Hermann Kenfack</b><span>Creative Strategist · Product Marketing · Paris → NYC, Canada, AU, NZ, London</span></div>
+              </div>
+              <div class="anchor">
+                <span class="kick">Headlines</span>
+                <h2 id="h1t">Good evening.</h2>
+                <p>Tonight: a Paris-based creative who spent three years inside B2B SaaS, now runs digital and content for an immersive listening brand, hosts his own video podcast — and builds products with AI on the side.</p>
+                <p>He generates a lot of ideas, likes finding the angle nobody has tried yet, and will happily challenge your brief. Available from January, open to relocation.</p>
+                <span class="sig">Top stories — tap to cut to the report</span>
+                <ol class="stories">
+                  <li><button type="button" data-go="2" data-tab="offstages"><span><b>Offstages: running digital for Paris's immersive listening nights</b><small>Site, SEO, ticketing, the Nostalgia.16 launch, social</small></span><i>CH 02</i></button></li>
+                  <li><button type="button" data-go="2" data-tab="saas"><span><b>Three years in B2B SaaS, from the AXA account to feature requests</b><small>Ringover · OnOff Business</small></span><i>CH 02</i></button></li>
+                  <li><button type="button" data-go="2" data-tab="everhome"><span><b>Built with Claude: a 24-dashboard personal OS and an AI assistant</b><small>Everhome · KIRA</small></span><i>CH 02</i></button></li>
+                  <li><button type="button" data-go="3"><span><b>The talk show he films, cuts and packages himself</b><small>Your Private Little Spot · 7 episodes</small></span><i>CH 03</i></button></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <!-- CH2 -->
+          <section class="ch" data-ch="2" aria-labelledby="h2t">
+            <span class="kick">Field reports</span>
+            <h2 id="h2t">Three reports from the field</h2>
+            <div class="tabs" role="tablist" aria-label="Reports">
+              <button type="button" role="tab" id="t-offstages" aria-controls="r-offstages" aria-selected="true" data-tabbtn="offstages">Offstages</button>
+              <button type="button" role="tab" id="t-saas" aria-controls="r-saas" aria-selected="false" data-tabbtn="saas">B2B SaaS</button>
+              <button type="button" role="tab" id="t-everhome" aria-controls="r-everhome" aria-selected="false" data-tabbtn="everhome">Everhome &amp; KIRA</button>
+            </div>
+            <article class="rep on" id="r-offstages" role="tabpanel" aria-labelledby="t-offstages">
+              <div class="pics">
+                <figure><img src="../../media/offstages-home.jpg" alt="Offstages website home page" loading="lazy"><figcaption>ON LOCATION · OFFSTAGES.COM</figcaption></figure>
+                <figure><img src="../../media/offstages-nostalgia.jpg" alt="Offstages Nostalgia.16 launch page" loading="lazy"><figcaption>NOSTALGIA.16 LAUNCH</figcaption></figure>
+              </div>
+              <div>
+                <h3>Offstages</h3>
+                <p class="role">Digital &amp; Content Manager · since Feb 2026 · Paris</p>
+                <p>A Parisian brand of immersive music listening sessions. I run everything people see before they buy a ticket.</p>
+                <ul>
+                  <li>Squarespace website: structure, SEO and UX</li>
+                  <li>Shotgun ticketing set-up for each night</li>
+                  <li>Launch of <b>Nostalgia.16</b></li>
+                  <li>Newsletter and social media (Canva, CapCut)</li>
+                  <li>Coordination with vendors and press</li>
+                </ul>
+                <p class="why"><b>Why it matters</b>The product is a feeling, not a playlist. My job is turning that feeling into a page, a post and a reason to book tonight.</p>
+              </div>
+            </article>
+            <article class="rep" id="r-saas" role="tabpanel" aria-labelledby="t-saas" hidden>
+              <div class="pics">
+                <figure><img src="../../media/pv-016.jpg" alt="Karl at a café table in Paris, working" loading="lazy" style="object-position:50% 60%"><figcaption>3 YEARS · B2B SAAS</figcaption></figure>
+              </div>
+              <div>
+                <h3>Ringover &amp; OnOff Business</h3>
+                <p class="role">Key Account / Customer Success · Ringover, May 2023 – Mar 2025 · Customer Success · OnOff Business, 2025 – 2026</p>
+                <p>Three years on the customer side of business telephony software, including the AXA account at Ringover.</p>
+                <ul>
+                  <li>Onboarding, training sessions and product demos</li>
+                  <li>Salesforce, HubSpot and API integrations</li>
+                  <li>Follow-up and upsell campaigns</li>
+                  <li>Weekly feature-request reporting to the product team</li>
+                </ul>
+                <p class="why"><b>Why it matters</b>I've sat in the demos, the onboardings and the follow-ups. I know how customers actually describe a product — which is where good positioning starts.</p>
+              </div>
+            </article>
+            <article class="rep" id="r-everhome" role="tabpanel" aria-labelledby="t-everhome" hidden>
+              <div class="pics">
+                <figure><img src="../../media/everhome-home.jpg" alt="Everhome home screen" loading="lazy"><figcaption>EVERHOME · HOME</figcaption></figure>
+                <figure><img src="../../media/everhome-atlas.jpg" alt="Everhome Atlas screen" loading="lazy"><figcaption>EVERHOME · ATLAS</figcaption></figure>
+              </div>
+              <div>
+                <h3>Everhome &amp; KIRA</h3>
+                <p class="role">Personal products · built with Claude</p>
+                <p><b>Everhome</b> is my own product, built with Claude: 24 dashboards, a Career World and a 3D island that organise my life and job search in one place.</p>
+                <p><b>KIRA</b> is an AI assistant I'm building now — still in progress.</p>
+                <ul>
+                  <li>Concept, naming, flows and copy: mine</li>
+                  <li>Built by iterating fast with AI, shipping, and fixing</li>
+                </ul>
+                <p class="why"><b>Why it matters</b>I don't just talk about AI tools. I build with them every day — and I know where they help and where a human still has to decide.</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- CH3 -->
+          <section class="ch" data-ch="3" aria-labelledby="h3t">
+            <span class="kick">The talk show</span>
+            <h2 id="h3t">Your Private Little Spot</h2>
+            <p class="dek">My video podcast — a talk format in English, filmed on Osmo. I write the concepts and hooks, design the thumbnails and do the animation.</p>
+            <div class="show">
+              <div>
+                <div class="player" id="player"></div>
+                <ul class="facts">
+                  <li>Instagram @ka_ashk · ~3.9K followers (Nov 2026)</li>
+                  <li>2–3 Reels a week</li>
+                  <li>Celsius collaboration in France via the Club app</li>
+                </ul>
+              </div>
+              <ul class="eps" id="eps" aria-label="Episodes"></ul>
+            </div>
+          </section>
+
+          <!-- CH4 -->
+          <section class="ch" data-ch="4" aria-labelledby="h4t">
+            <span class="kick">Weather</span>
+            <h2 id="h4t">The Idea Forecast</h2>
+            <p class="dek">Tap a city for Karl's relocation forecast. Then flip the ideas front — spec ads in the style I write.</p>
+            <div class="wx">
+              <div>
+                <div class="cities" id="cities"></div>
+                <p class="fc" id="fc" aria-live="polite">Tap a city to see the forecast.</p>
+              </div>
+              <div>
+                <div class="fronts" id="fronts"></div>
+                <p class="disc">SPEC IDEAS — examples of my writing, not client campaigns.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- CH5 -->
+          <section class="ch" data-ch="5" aria-labelledby="h5t">
+            <span class="kick">Markets</span>
+            <h2 id="h5t">The Karl Index</h2>
+            <p class="dek">Real numbers only. Tap a ticker for the story behind it.</p>
+            <div class="mk">
+              <div class="board" id="board"></div>
+              <div class="poll" id="poll">
+                <span class="kick">Live poll</span>
+                <h3>Should you hire Karl?</h3>
+                <div id="qs"></div>
+                <div class="result" id="result" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- CH6 -->
+          <section class="ch" data-ch="6" aria-labelledby="h6t">
+            <span class="kick">Exclusive</span>
+            <h2 id="h6t">Book the interview</h2>
+            <p class="dek">Available from January. Based in Paris, open to relocating to New York, Canada, Australia, New Zealand or London.</p>
+            <div class="iv">
+              <div class="cta">
+                <a class="main" href="mailto:kenfackkarl@gmail.com?subject=Interview%20request%20%E2%80%94%20Karl%20Tonight">Request the interview <small>kenfackkarl@gmail.com</small></a>
+                <button type="button" id="copy">Copy email <small>kenfackkarl@gmail.com</small></button>
+                <a href="tel:+33760734716">Call <small>+33 7 60 73 47 16</small></a>
+                <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn <small>karl-hermann-kenfack</small></a>
+                <a href="../../cv.html?v=creative">Interactive CV <small>creative version</small></a>
+              </div>
+              <div class="credits" aria-label="End credits">
+                <div class="roll">
+                  <h4>Starring</h4><p>Karl Hermann Kenfack</p>
+                  <h4>Education</h4><p>MSc — INSEEC Paris, 2022<br>M1 — IAE Caen, 2021<br>Erasmus — Oulu, Finland<br>BBA — ESLSCA, 2020</p>
+                  <h4>Languages</h4><p>French — native<br>English — bilingual<br>Spanish — A2</p>
+                  <h4>Off camera</h4><p>Music · Anime · Cooking<br>Sport · Travel · Make-up</p>
+                  <h4>Known for</h4><p>Too many ideas · The untried angle<br>Challenging the brief</p>
+                  <h4>Filmed in</h4><p>Paris, France</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="ticker" id="ticker">
+          <span class="tag">Breaking</span>
+          <button type="button" class="belt" id="belt" aria-label="Pause or play the news ticker"><span class="track" id="track"></span></button>
+        </div>
+      </div>
+      <div class="scan" aria-hidden="true"></div><div class="vign" aria-hidden="true"></div>
+    </div>
+    <span class="brand-plate" aria-hidden="true">KARL·26</span><span class="led" aria-hidden="true"></span>
+  </div>
+
+  <aside class="remote" aria-label="Remote control">
+    <button type="button" class="r-pwr" id="rpwr" aria-label="Power"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+    <div class="pad" id="pad"></div>
+    <div class="rk"><button type="button" class="rb" data-step="-1" aria-label="Previous channel">CH▼</button><button type="button" class="rb" data-step="1" aria-label="Next channel">CH▲</button></div>
+    <button type="button" class="rb info" data-info aria-label="Info: 30-second brief">i<small>Info</small></button>
+    <span class="r-name" aria-hidden="true">REMOTE</span>
+  </aside>
+</main>
+
+<section class="guide" id="guide" aria-labelledby="gt">
+  <h2 id="gt">Tonight's programme guide</h2>
+  <p>Every channel, in one place. Tap a show to tune in.</p>
+  <div class="listings" id="listings"></div>
+  <div class="foot">
+    <span>KARL TONIGHT — an original broadcast concept. Karl Hermann Kenfack, Paris.</span>
+    <a href="../../">← All portfolios</a>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="sheet">
+    <button type="button" class="x" id="mx" aria-label="Close">×</button>
+    <span class="kick">Info · 30 seconds</span>
+    <h2 id="mt">Karl Hermann Kenfack</h2>
+    <p><b>Creative Strategist / Product Marketing.</b> Paris, open to relocation (New York, Canada, Australia, New Zealand, London). Available from January.</p>
+    <ul>
+      <li><b>Offstages</b> — Digital &amp; Content Manager since Feb 2026: website, SEO, ticketing, Nostalgia.16 launch, newsletter, social.</li>
+      <li><b>B2B SaaS, 3 years</b> — Ringover (incl. the AXA account) and OnOff Business: onboarding, demos, integrations, upsell campaigns, feature requests.</li>
+      <li><b>Everhome &amp; KIRA</b> — products I build with Claude: 24 dashboards; an AI assistant in progress.</li>
+      <li><b>Creator</b> — video podcast <i>Your Private Little Spot</i> (7 episodes on YouTube), @ka_ashk ~3.9K followers (Nov 2026).</li>
+    </ul>
+    <p>MSc INSEEC Paris · French native, English bilingual.</p>
+    <div class="acts">
+      <a class="r" href="mailto:kenfackkarl@gmail.com?subject=Interview%20request">Email Karl</a>
+      <a href="../../cv.html?v=creative">Interactive CV</a>
+      <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CH = [
+    [1,'News','Headlines','Good evening — who Karl is, in four stories.'],
+    [2,'Work','Field reports','Offstages, three years in B2B SaaS, Everhome & KIRA.'],
+    [3,'Talk','The talk show','Your Private Little Spot — 7 playable episodes.'],
+    [4,'Ideas','The Idea Forecast','Relocation forecast and spec-ad fronts to flip.'],
+    [5,'Index','The Karl Index','Real numbers, plus a live poll: should you hire Karl?'],
+    [6,'Hire','Book the interview','Email, phone, LinkedIn, CV — and the end credits.']
+  ];
+  const tv = $('#tv');
+  let cur = 0;
+
+  /* remote pad + guide */
+  $('#pad').innerHTML = CH.map(c => `<button type="button" class="rb" data-go="${c[0]}" aria-label="Channel ${c[0]}: ${c[2]}">${c[0]}<small>${c[1]}</small></button>`).join('');
+  $('#listings').innerHTML = CH.map((c,i) => `<button type="button" data-go="${c[0]}"><span class="t">${['8:00','8:05','8:15','8:30','8:40','8:55'][i]}<br>CH ${String(c[0]).padStart(2,'0')}</span><b>${c[2]}</b><small>${c[3]}</small></button>`).join('');
+
+  /* ticker */
+  const news = ['Karl Hermann Kenfack: Creative Strategist & Product Marketing, Paris','Available from January — open to New York, Canada, Australia, New Zealand, London','3 years in B2B SaaS: Ringover (AXA account) and OnOff Business','Digital & Content Manager at Offstages since Feb 2026','Launched Nostalgia.16','Video podcast “Your Private Little Spot”: 7 episodes on YouTube','@ka_ashk: ~3.9K followers (Nov 2026)','Everhome: 24 dashboards built with Claude','French native · English bilingual · Spanish A2'];
+  const t = news.map(n => `<span>${n}</span>`).join('');
+  $('#track').innerHTML = t + news.map(n => `<span aria-hidden="true">${n}</span>`).join('');
+  $('#belt').addEventListener('click', () => $('#ticker').classList.toggle('paused'));
+
+  /* clock */
+  const clk = () => { try { $('#clk').textContent = 'PARIS ' + new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).format(new Date()); } catch(e){} };
+  clk(); setInterval(clk, 20000);
+
+  /* static noise */
+  const cv = $('#noise'), cx = cv.getContext('2d');
+  let nraf = 0;
+  function noise(ms){
+    if (RM || !cx) return;
+    cv.classList.add('show'); const end = performance.now() + ms;
+    const img = cx.createImageData(160,90);
+    cancelAnimationFrame(nraf);
+    const draw = now => {
+      for (let i = 0; i < img.data.length; i += 4){ const v = Math.random()*255|0; img.data[i]=img.data[i+1]=img.data[i+2]=v; img.data[i+3]=255; }
+      cx.putImageData(img,0,0);
+      if (now < end) nraf = requestAnimationFrame(draw); else cv.classList.remove('show');
+    };
+    nraf = requestAnimationFrame(draw);
+  }
+
+  /* power */
+  function powerOn(){
+    if (tv.classList.contains('on')) return;
+    tv.classList.add('on');
+    if (!RM){ tv.classList.add('booting'); setTimeout(()=>tv.classList.remove('booting'), 800); }
+    const h = parseInt((location.hash.match(/ch(\d)/)||[])[1]);
+    tune(h>=1&&h<=6 ? h : 1, true);
+  }
+  function powerToggle(){
+    if (tv.classList.contains('on')){ tv.classList.remove('on'); $$('.ch').forEach(c=>c.classList.remove('on')); cur = 0; markRemote(); $('#pwr').focus({preventScroll:true}); }
+    else powerOn();
+  }
+  $('#pwr').addEventListener('click', powerOn);
+  $('#rpwr').addEventListener('click', powerToggle);
+
+  /* tuning */
+  const osd = $('#osd'); let osdT;
+  function markRemote(){ $$('.pad .rb').forEach(b => b.setAttribute('aria-current', String(+b.dataset.go === cur))); }
+  function tune(n, quiet){
+    n = ((n-1+6)%6)+1;
+    if (!tv.classList.contains('on')){ tv.classList.add('on'); }
+    if (n === cur) return;
+    cur = n;
+    if (!quiet) noise(260);
+    $$('.ch').forEach(c => c.classList.toggle('on', +c.dataset.ch === n));
+    const sec = $(`.ch[data-ch="${n}"]`); sec.scrollTop = 0;
+    osd.textContent = `CH ${String(n).padStart(2,'0')} ${CH[n-1][1].toUpperCase()}`;
+    osd.classList.add('show'); clearTimeout(osdT); osdT = setTimeout(()=>osd.classList.remove('show'), 1400);
+    markRemote();
+    try { history.replaceState(null,'','#ch'+n); } catch(e){}
+  }
+  function bringScreen(){
+    const r = $('#screen').getBoundingClientRect(), top = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 64;
+    if (r.top < top || r.top > innerHeight*0.5) scrollTo({top: scrollY + r.top - top - 10, behavior: RM ? 'auto' : 'smooth'});
+  }
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]');
+    if (g){ tune(+g.dataset.go); if (g.dataset.tab) setTab(g.dataset.tab); if (!g.closest('.remote')) bringScreen(); else if (innerWidth <= 640) bringScreen(); return; }
+    const s = e.target.closest('[data-step]'); if (s){ tune((cur||1) + +s.dataset.step); return; }
+    if (e.target.closest('[data-info]')) openInfo();
+  });
+  addEventListener('keydown', e => {
+    if ($('#modal').classList.contains('show')){ if (e.key === 'Escape') closeInfo(); return; }
+    if (/input|textarea/i.test(e.target.tagName)) return;
+    if (/^[1-6]$/.test(e.key)) tune(+e.key);
+    else if (e.key === 'ArrowRight' && tv.classList.contains('on') && !e.target.closest('[role=tablist]')) tune(cur+1);
+    else if (e.key === 'ArrowLeft' && tv.classList.contains('on') && !e.target.closest('[role=tablist]')) tune(cur-1);
+    else if (e.key === 'i' || e.key === 'I') openInfo();
+  });
+  /* swipe on screen */
+  let sx = 0, sy = 0;
+  $('#screen').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  $('#screen').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)*1.6 && tv.classList.contains('on') && !e.target.closest('.tabs,.ticker,.player')) tune(cur + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
+  /* tabs */
+  function setTab(id){
+    $$('[data-tabbtn]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tabbtn === id)));
+    $$('.rep').forEach(r => { const on = r.id === 'r-'+id; r.classList.toggle('on', on); r.hidden = !on; });
+  }
+  $$('[data-tabbtn]').forEach((b,i,all) => {
+    b.addEventListener('click', () => setTab(b.dataset.tabbtn));
+    b.addEventListener('keydown', e => { if (e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n = all[(i + (e.key==='ArrowRight'?1:all.length-1)) % all.length]; n.focus(); setTab(n.dataset.tabbtn); } });
+  });
+
+  /* talk show */
+  const EP = [['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  $('#eps').innerHTML = EP.map((e,i) => `<li><button type="button" data-ep="${i}" aria-current="${i===0}"><img src="../../media/ypls-${e[0]}.jpg" alt="" loading="lazy"><b>${esc(e[1])}</b></button></li>`).join('');
+  function cue(i, play){
+    const e = EP[i];
+    $$('[data-ep]').forEach(b => b.setAttribute('aria-current', String(+b.dataset.ep === i)));
+    $('#player').innerHTML = play
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${e[0]}?autoplay=1&rel=0&playsinline=1" title="${esc(e[1])}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : `<img src="../../media/ypls-${e[0]}.jpg" alt=""><button type="button" class="play" data-play="${i}" aria-label="Play episode: ${esc(e[1])}"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></span></button><span class="ptitle">${esc(e[1])}</span>`;
+  }
+  cue(0, false);
+  $('#eps').addEventListener('click', e => { const b = e.target.closest('[data-ep]'); if (b) cue(+b.dataset.ep, true); });
+  $('#player').addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) cue(+b.dataset.play, true); });
+
+  /* weather */
+  const CITY = [
+    ['Paris','☀','Home base. Clear skies, French native — ideas on tap all year.'],
+    ['New York','⚡','From January: <b>100% chance of ideas</b>. Bilingual English, ready to relocate.'],
+    ['London','🌦','Light drizzle, heavy concepts. Open to relocating from January.'],
+    ['Canada','❄','Cold outside, warm hooks inside. Open to relocating from January.'],
+    ['Australia','☀','High UV, higher output: 2–3 Reels a week. Open to relocating from January.'],
+    ['New Zealand','🌈','Long-haul, no jet lag on the briefs. Open to relocating from January.']
+  ];
+  $('#cities').innerHTML = CITY.map((c,i) => `<button type="button" data-city="${i}" aria-pressed="false"><span aria-hidden="true">${c[1]}</span><b>${c[0]}</b></button>`).join('');
+  $('#cities').addEventListener('click', e => {
+    const b = e.target.closest('[data-city]'); if (!b) return;
+    $$('[data-city]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const c = CITY[+b.dataset.city]; $('#fc').innerHTML = `<b>${c[0]}:</b> ${c[2]}`;
+  });
+  const SPEC = [
+    ['Heavy nostalgia · Offstages','Remember the song you had on repeat at 16? We’ll play it back. Loud.','The ticket isn’t a seat, it’s a memory. Lead with the listener’s own past and let the venue do the rest.'],
+    ['Scattered missed calls · SaaS','That call you missed at 12:47? It was your biggest client.','Make the cost of a missed call concrete and a little uncomfortable — then the feature sells itself.'],
+    ['Morning doubt, clearing by 7 · Fitness','I almost didn’t come today. Here’s what got me out of bed.','Open on the doubt, not the six-pack. Everyone has the bad morning; few brands admit it.'],
+    ['Idea showers · Notes app','Your best idea happened in the shower. Where is it now?','Sell the loss before the product: the idea you forgot is the most expensive thing you own.']
+  ];
+  $('#fronts').innerHTML = SPEC.map((s,i) => `<button type="button" class="spec" data-spec="${i}" aria-pressed="false" aria-label="Spec idea ${i+1}: ${esc(s[1])} — tap to flip"><span class="in"><span class="f"><small>${s[0]}</small><q>${esc(s[1])}</q><span class="hint">TAP TO FLIP → THE ANGLE</span></span><span class="b"><small>The angle</small><p>${esc(s[2])}</p><span class="hint" style="color:var(--gold)">SPEC · NOT A CLIENT CAMPAIGN</span></span></span></button>`).join('');
+  $('#fronts').addEventListener('click', e => { const b = e.target.closest('.spec'); if (!b) return; b.classList.toggle('flip'); b.setAttribute('aria-pressed', String(b.classList.contains('flip'))); });
+
+  /* markets */
+  const IDX = [
+    ['SAAS','B2B SaaS experience','3 YRS','Ringover (May 2023 – Mar 2025, incl. the AXA account) then OnOff Business (2025–2026): onboarding, training, demos, integrations, upsell.'],
+    ['OFFS','Offstages','SINCE FEB 26','Digital & Content Manager: website, SEO, UX, Shotgun ticketing, Nostalgia.16 launch, newsletter, social, press.'],
+    ['YPLS','Podcast episodes','7','Your Private Little Spot on YouTube: concepts, hooks, thumbnails and animation by Karl. Filmed on Osmo.'],
+    ['IG','@ka_ashk followers','~3.9K','As of November 2026 — the number moves. 2–3 Reels a week, Celsius collaboration in France via the Club app.'],
+    ['EVH','Everhome dashboards','24','Built with Claude, plus a Career World and a 3D island. KIRA, an AI assistant, is in progress.'],
+    ['LANG','Languages','FR · EN · ES','French native, English bilingual, Spanish A2.'],
+    ['EDU','Highest degree','MSc','INSEEC Paris (2022). Before that: M1 IAE Caen (2021, Erasmus in Oulu, Finland), BBA ESLSCA (2020).']
+  ];
+  $('#board').innerHTML = IDX.map((r,i) => `<button type="button" class="row" aria-expanded="false" aria-controls="rn${i}"><span class="sym">${r[0]}</span><span class="up">${r[1]}</span><span class="val">${r[2]}</span></button><div class="row-note" id="rn${i}">${esc(r[3])}</div>`).join('');
+  $('#board').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); });
+
+  const QS = ['Do you need someone who brings ten angles to every brief?','Should your messaging sound like customers, not like a feature list?','Would it help if they could also film, cut and post?','Are you hiring in New York, Canada, Australia, New Zealand, London or Paris?'];
+  const ans = {};
+  $('#qs').innerHTML = QS.map((q,i) => `<div class="q"><p>${q}</p><div class="yn" role="group" aria-label="Answer ${i+1}"><button type="button" data-q="${i}" data-a="1" aria-pressed="false">Yes</button><button type="button" data-q="${i}" data-a="0" aria-pressed="false">No</button></div></div>`).join('');
+  $('#qs').addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    ans[b.dataset.q] = +b.dataset.a;
+    $$(`[data-q="${b.dataset.q}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const n = Object.keys(ans).length; if (n < QS.length) return;
+    const y = Object.values(ans).reduce((a,c)=>a+c,0), pct = Math.round(y/QS.length*100);
+    const verdict = y >= 3 ? 'Verdict: <b>book the interview.</b>' : y === 2 ? 'Verdict: <b>worth a 20-minute call.</b>' : 'Verdict: <b>maybe not this role</b> — but keep the number.';
+    const r = $('#result'); r.classList.add('show');
+    r.innerHTML = `<div class="bar"><i id="barI"></i></div><p style="margin:0 0 8px"><b>${pct}% match.</b> ${verdict}</p><p style="margin:0 0 10px;color:var(--mute)">Also on the record: I'd rather hand the final polish to someone who loves it, and keep generating the next idea.</p><button type="button" class="rb" data-go="6" style="width:100%;font-family:var(--narrow);font-size:16px;padding:0 12px">Cut to CH 06 · Book the interview</button>`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ const bi = $('#barI'); if (bi) bi.style.width = pct + '%'; }));
+  });
+
+  /* copy */
+  const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 1800); };
+  $('#copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('kenfackkarl@gmail.com'); toast('Email copied'); }
+    catch(e){ toast('kenfackkarl@gmail.com'); }
+  });
+
+  /* info modal */
+  let last = null;
+  function openInfo(){ last = document.activeElement; $('#modal').classList.add('show'); $('#mx').focus(); }
+  function closeInfo(){ $('#modal').classList.remove('show'); if (last && last.focus) last.focus({preventScroll:true}); }
+  $('#mx').addEventListener('click', closeInfo);
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeInfo(); });
+
+  /* deep link */
+  if (/#ch[1-6]/.test(location.hash)) powerOn();
+  markRemote();
+})();
+</script>
+</body>
+</html>

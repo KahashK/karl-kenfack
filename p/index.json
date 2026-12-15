@@ -1,5 +1,11 @@
 [
  {
+  "slug": "karl-tonight",
+  "title": "KARL TONIGHT \u2014 The Evening Broadcast",
+  "concept": "An evening news broadcast you watch on a TV set: press power for a CRT switch-on, change channels with a remote (buttons, number keys or swipe) through static, the anchor reads the headlines with a lower third, field reports cover Offstages, B2B SaaS and Everhome & KIRA, the talk show plays the podcast, the weather is an idea forecast (relocation cities and spec-ad fronts to flip), the markets board is the Karl Index with a live poll \u201cShould you hire Karl?\u201d, and the last channel books the interview over the end credits.",
+  "date": "2026-12-15"
+ },
+ {
   "slug": "delivered",
   "title": "DELIVERED \u2014 Messages with Karl",
   "concept": "A portfolio you read as a messaging app: the pinned chat with Karl opens with a 30-second summary and quick-reply questions (or type your own), every other chat is a project (Offstages, Ringover/AXA + OnOff, Everhome & KIRA), the podcast is a channel of playable episodes, @ka_ashk is a shared photo album, spec ads are drafts that flip to the strategy, double-tap to react, search every message, night mode, save Karl's contact card and send an interview request from the Hire Karl chat.",
