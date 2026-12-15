@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MAKE IT POP — A Pop-Up Book by Karl Hermann Kenfack</title>
+<meta name="description" content="A portfolio that folds up off the page. Karl Hermann Kenfack, Creative Strategist and Product Marketing, Paris, open to relocation, available from January.">
+<meta property="og:title" content="MAKE IT POP — A Pop-Up Book by Karl Hermann Kenfack">
+<meta property="og:description" content="Every brief says “make it pop”. So I took it literally. Open the book, pull the tabs, lift the flaps.">
+<meta property="og:image" content="https://kahashk.github.io/karl-kenfack/p/make-it-pop/cover.jpg">
+<meta name="theme-color" content="#ffc9d6">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Dela Gothic One';src:url(fonts/dela.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Karla';src:url(fonts/karla.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--ink:#1d1440;--tomato:#f2412e;--sun:#ffc933;--cobalt:#2b46d9;--table:#ffc9d6;--paper:#fffdf8;--d:'Dela Gothic One',Impact,sans-serif;--b:'Karla',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:500 18px/1.5 var(--b);color:var(--ink);background:var(--table);transition:background-color .9s;min-height:100dvh;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{text-wrap:pretty;font-family:var(--d);font-weight:400;line-height:1.06;letter-spacing:-.01em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 24px 8px}
+.top .who{margin-right:auto;line-height:1.2;font-weight:800;font-size:17px}
+.top .who span{display:block;font-weight:500;font-size:15px}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:0;background:var(--paper);color:var(--ink);font-weight:800;font-size:16px;text-decoration:none;border-radius:4px;box-shadow:0 2px 0 rgba(29,20,64,.22);transition:transform .15s}
+.tag:hover{transform:translateY(-2px)}.tag:active{transform:translateY(1px)}
+.tag.ink{background:var(--ink);color:#fff}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,31vw,460px);min-height:100dvh}
+.stage{position:sticky;top:0;height:100dvh;overflow:hidden;perspective:2500px;perspective-origin:50% 42%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cam,.cam *{transform-style:flat}
+.cam{position:absolute;left:50%;top:0;width:0;height:0;transform-style:preserve-3d}
+.sp{position:absolute;width:0;height:0;transform-style:preserve-3d}
+.sheet{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.wallw{position:absolute;left:-380px;top:-520px;width:760px;height:520px;transform-origin:50% 100%;transform-style:preserve-3d}
+.wallw>.sheet{inset:0}
+.floor{left:-380px;top:0;width:760px;height:520px;transform-origin:50% 0}
+.grain{position:absolute;inset:0;pointer-events:none;background-size:160px;opacity:.5;mix-blend-mode:multiply}
+.shade{position:absolute;inset:0;pointer-events:none;background:#12093a;opacity:0}
+.crease{position:absolute;left:0;right:0;height:46px;pointer-events:none}
+.wallw .crease{bottom:0;background:linear-gradient(transparent,rgba(18,9,58,.26))}
+.floor .crease{top:0;background:linear-gradient(rgba(18,9,58,.34),transparent)}
+.board{position:absolute;left:-392px;width:784px;height:534px;background:var(--tomato);border-radius:6px}
+.cast{position:absolute;pointer-events:none;background:radial-gradient(closest-side,rgba(18,9,58,.42),transparent)}
+.ly{position:absolute;left:-380px;top:-520px;width:760px;height:520px;transform-origin:50% 100%;pointer-events:none}
+.ly.clip{overflow:hidden}
+.ly.d3,.ly.d3 .d3{transform-style:preserve-3d}
+.ly svg{display:block;width:100%;height:100%;overflow:visible}
+.ly .in{position:absolute;inset:0}
+.ly button,.ly .hit{pointer-events:auto}
+.ly button{position:absolute;border:0;padding:0;background:none}
+.cut{position:absolute;bottom:0;filter:drop-shadow(0 1px 0 rgba(18,9,58,.35))}
+.sh{filter:drop-shadow(0 2px 1px rgba(18,9,58,.32))}
+svg text{font-family:var(--d)}
+
+.panel{position:relative;z-index:5;display:flex;flex-direction:column;justify-content:center;padding:96px 44px 112px 8px;min-height:100dvh}
+.panel h1{font-size:clamp(40px,3.7vw,58px)}
+.panel h2{font-size:clamp(34px,3vw,46px)}
+.panel p{margin-top:16px;max-width:44ch}
+.panel .small{font-size:16px}
+.lead{font-size:20px;line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.picks button{min-height:46px;padding:6px 14px;border:2px solid var(--ink);background:transparent;border-radius:4px;font-weight:700;font-size:16px;line-height:1.2;text-align:left}
+.picks button[aria-pressed=true]{background:var(--ink);color:#fff}
+.note{margin-top:18px;min-height:6.2em}
+.note b{display:block;font-size:19px;font-weight:800;margin-bottom:2px}
+.facts{list-style:none;padding:0;margin-top:18px}
+.acts .tag{flex:0 1 auto}
+.facts li:has(.lnk){padding:2px 0!important}
+.facts li{padding:9px 0;border-top:2px solid rgba(29,20,64,.16);font-size:17px;line-height:1.4}
+.facts b{font-weight:800}
+.pull{margin-top:22px}
+.pull label{display:block;font-weight:800;margin-bottom:4px}
+.pull input{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent;margin:0;cursor:grab;touch-action:pan-y}
+.pull input:active{cursor:grabbing}
+.pull input::-webkit-slider-runnable-track{height:14px;border-radius:3px;background:rgba(29,20,64,.2);box-shadow:inset 0 3px 3px rgba(29,20,64,.22)}
+.pull input::-moz-range-track{height:14px;border-radius:3px;background:rgba(29,20,64,.2)}
+.pull input::-webkit-slider-thumb{-webkit-appearance:none;width:74px;height:50px;margin-top:-18px;border-radius:4px 26px 26px 4px;background:var(--tomato) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 50'%3E%3Cpath d='M24 25h24m-9-9 9 9-9 9M24 25l0 0' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");box-shadow:0 3px 0 rgba(29,20,64,.35)}
+.pull input::-moz-range-thumb{width:74px;height:50px;border:0;border-radius:4px 26px 26px 4px;background:var(--tomato);box-shadow:0 3px 0 rgba(29,20,64,.35)}
+.pull .ends{display:flex;justify-content:space-between;font-size:16px}
+.field{display:block;width:100%;min-height:58px;margin-top:6px;border:0;border-bottom:4px solid var(--ink);background:var(--paper);padding:4px 14px;font-family:var(--d);font-size:26px;border-radius:4px 4px 0 0;text-transform:uppercase}
+.lnk{display:inline-flex;align-items:center;min-height:46px;font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px}
+
+.nav{position:fixed;right:0;bottom:0;width:clamp(370px,31vw,460px);z-index:15;display:flex;gap:8px;padding:12px 44px calc(22px + env(safe-area-inset-bottom)) 8px;background:var(--table);transition:background-color .9s}
+.nav .tag{min-height:52px}
+.nav .mid{flex:1;min-width:0}
+.nav .tag[disabled]{opacity:.45;cursor:default;transform:none}
+
+dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:min(94vw,680px);width:100%;max-height:90dvh;overflow:auto;margin:auto;border-radius:6px}
+dialog::backdrop{background:rgba(29,20,64,.72)}
+.dlg{padding:26px 28px 28px}
+.dlg header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.dlg h2{font-size:30px}.dlg h3{font-size:20px;margin-top:20px}
+.x{flex:none;width:46px;height:46px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-size:20px;font-weight:800}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.toc button{display:flex;align-items:center;gap:12px;min-height:56px;border:0;background:#efeaf9;border-radius:4px;padding:8px 14px;text-align:left;font-weight:700;font-size:17px;line-height:1.2}
+.toc i{flex:none;width:26px;height:32px;border-radius:2px}
+.toc button[aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+#vid{max-width:min(96vw,1040px);background:#000}
+#vid .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;color:#fff;font-weight:700}
+#vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+
+@media (max-width:899px),(max-aspect-ratio:1/1){
+ main{display:block}
+ .stage{position:sticky;top:0;height:54dvh;min-height:330px;z-index:6}
+ .panel{min-height:0;justify-content:flex-start;padding:10px 24px 120px;max-width:680px;margin:0 auto}
+ .panel h1{font-size:38px}.panel h2{font-size:32px}
+ .top{padding-left:16px;padding-right:16px}
+ .top .brief{display:none}
+ .nav{left:0;width:auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--table);transition:background-color .9s}
+ .stage{background:var(--table);transition:background-color .9s}
+}
+@media (min-width:600px) and (max-aspect-ratio:1/1){.top .brief{display:inline-flex}.panel{padding-top:24px}}
+@media (max-width:599px){.stage{height:50dvh}.panel h1{font-size:32px}.panel h2{font-size:27px}.panel .lead{font-size:18px}.picks,.pull{margin-top:14px}.note{min-height:0!important}.panel p{margin-top:12px}}
+@media (max-width:430px){.top .who{font-size:16px}.top .who span{display:none}.top .tag{padding:0 13px}.toc{grid-template-columns:1fr}.dlg{padding:20px 18px 24px}.nav .tag{padding:0 14px}}
+@media (max-height:760px) and (min-width:900px){.panel{padding-top:84px}.panel h1{font-size:38px}.panel h2{font-size:32px}.note{min-height:5em}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="who">Karl Hermann Kenfack<span>Creative Strategist and Product Marketing</span></div>
+ <button class="tag brief" data-brief>30-second version</button>
+ <a class="tag" href="../../cv.html?v=creative">Resume</a>
+ <a class="tag ink" href="mailto:kenfackkarl@gmail.com?subject=Let%27s%20talk%2C%20Karl">Email</a>
+</header>
+<main>
+ <div class="stage" id="stage" aria-hidden="true"><div class="cam" id="cam"></div></div>
+ <section class="panel" id="panel" aria-live="polite" tabindex="-1" style="outline:0"></section>
+</main>
+<nav class="nav" aria-label="Book pages">
+ <button class="tag" id="prev">Back</button>
+ <button class="tag mid" id="toc">Contents</button>
+ <button class="tag ink" id="next">Open</button>
+</nav>
+
+<dialog id="brief" aria-labelledby="bh"><div class="dlg">
+ <header><h2 id="bh">Karl in 30 seconds</h2><button class="x" data-close aria-label="Close">✕</button></header>
+ <p class="lead"><b>Karl Hermann Kenfack</b>, Paris. Looking for a Creative Strategist or Product Marketing role. Available from January, open to relocation: New York, Canada, Australia, New Zealand, London.</p>
+ <h3>Three projects</h3>
+ <ul class="facts">
+  <li><b>Offstages.</b> Digital &amp; Content Manager for a Parisian brand of immersive music listening sessions, since February 2026. Website, SEO, ticketing, the Nostalgia.16 launch.</li>
+  <li><b>Three years in B2B SaaS.</b> Key accounts and customer success at Ringover (including AXA), then OnOff Business.</li>
+  <li><b>Everhome.</b> My own product, built with Claude: 24 dashboards, an international job hub and a 3D island.</li>
+ </ul>
+ <h3>On camera</h3>
+ <p>“Your Private Little Spot”, my video podcast in English. @ka_ashk on Instagram, ~3.9K followers (November 2026).</p>
+ <h3>Languages</h3>
+ <p>French native, English bilingual, Spanish A2.</p>
+ <div class="acts"><a class="tag ink" href="mailto:kenfackkarl@gmail.com?subject=Let%27s%20talk%2C%20Karl">kenfackkarl@gmail.com</a><a class="tag" style="background:#efeaf9" href="../../cv.html?v=creative">Interactive resume</a><a class="tag" style="background:#efeaf9" href="tel:+33760734716">+33 7 60 73 47 16</a><a class="tag" style="background:#efeaf9" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></dialog>
+<dialog id="tocd" aria-labelledby="th"><div class="dlg"><header><h2 id="th">Contents</h2><button class="x" data-close aria-label="Close">✕</button></header><div class="toc" id="toclist"></div></div></dialog>
+<dialog id="vid" aria-label="Podcast episode"><div class="bar"><span id="vt"></span><button class="x" data-close aria-label="Close">✕</button></div><div id="vf"></div></dialog>
+<noscript><p style="padding:100px 24px">Karl Hermann Kenfack, Creative Strategist and Product Marketing, Paris. Offstages, Ringover, OnOff Business, Everhome, Your Private Little Spot. <a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>, <a href="../../cv.html?v=creative">resume</a>.</p></noscript>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M='../../media/',C='cut/';
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const back=t=>{t=clamp(t);const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const H=520;
+
+/* paper grain */
+const g=document.createElement('canvas');g.width=g.height=160;const gx=g.getContext('2d'),gd=gx.createImageData(160,160);
+for(let i=0;i<gd.data.length;i+=4){const v=225+Math.random()*30;gd.data[i]=gd.data[i+1]=gd.data[i+2]=v;gd.data[i+3]=110}
+gx.putImageData(gd,0,0);const GRAIN=`url(${g.toDataURL()})`;
+
+/* ---------- builders ---------- */
+const svg=(b,cls='sh')=>`<svg class="${cls}" viewBox="0 0 760 520" aria-hidden="true">${b}</svg>`;
+const cut=(n,x,h,extra='')=>`<img class="cut" src="${C}${n}.webp" alt="" draggable="false" style="height:${h}px;left:${x}px;${extra}">`;
+const rays=(cx,cy,r,n,c)=>{let s='';for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+.5)/n*6.2832;s+=`<path d="M${cx} ${cy}L${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}L${(cx+r*Math.cos(b)).toFixed(1)} ${(cy+r*Math.sin(b)).toFixed(1)}Z" fill="${c}"/>`}return s};
+const cloud=(x,y,s,c='#fff')=>`<path transform="translate(${x} ${y}) scale(${s})" fill="${c}" d="M0 40a22 22 0 0 1 8-42A34 34 0 0 1 70-12 26 26 0 0 1 108 8a17 17 0 0 1-4 32Z"/>`;
+const bld=(x,w,h,c,wc,cols=3)=>{let s=`<path fill="${c}" d="M${x} 520V${520-h}h${w}V520Z"/><path fill="rgba(255,255,255,.14)" d="M${x} ${520-h}h${w}v9h-${w}Z"/>`;const gw=w/(cols*2+1);for(let r=0;r<Math.floor((h-50)/46);r++)for(let i=0;i<cols;i++)s+=`<rect x="${x+gw*(i*2+1)}" y="${520-h+26+r*46}" width="${gw}" height="26" fill="${wc}"/>`;return s};
+const tree=(x,s,c,c2)=>`<g transform="translate(${x} 520) scale(${s})"><path fill="#6b3a24" d="M-7 0v-70H7V0Z"/><path fill="${c}" d="M0-190C46-190 60-140 46-112 70-92 52-52 16-56H-16C-52-52-70-92-46-112-60-140-46-190 0-190Z"/><path fill="${c2}" d="M0-190C46-190 60-140 46-112 70-92 52-52 16-56H4C30-80 30-160 0-190Z"/></g>`;
+const bush=(x,w,h,c)=>`<path fill="${c}" d="M${x} 520c-6-${h*.6} ${w*.2}-${h*.9} ${w*.3}-${h*.6} ${w*.05}-${h*.6} ${w*.35}-${h*.6} ${w*.4} 0 ${w*.2}-${h*.3} ${w*.34} ${h*.1} ${w*.3} ${h*.6}Z"/>`;
+
+/* sp = {name,table,wall,floor,ws(wall svg),fs(floor svg),ly:[{d,html,...}],panel(),init(p)} */
+const EP=[['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+const ROLES=[['Creative Strategist','CREATIVE STRATEGIST','I generate far too many ideas, then go looking for the angle nobody has tried. Concepts, hooks, scripts, and a healthy habit of challenging the brief. I’m happiest starting things and handing the polish to people who love polish.'],['Product Marketing','PRODUCT MARKETING','Three years next to B2B SaaS customers: demos, win-back and upsell campaigns, and feature requests carried to the product team every week. I know how people describe a product when nobody is writing the copy.'],['Product Enablement','PRODUCT ENABLEMENT','Onboarding, training sessions, live demos, Salesforce, HubSpot and API integrations. I’ve explained software to the people who have to use it on Monday.']];
+const PLANKS=[['Onboarding','New accounts set up, and their teams started on the right foot.'],['Training','Training sessions for the customer’s team, so the tool gets used and not just bought.'],['Demos','Live demos that show what changes for the customer, not just what the buttons do.'],['Integrations','Salesforce, HubSpot and API connections, so the phone system talks to everything else.'],['Campaigns','Win-back and upsell campaigns to bring accounts back and help them grow.'],['Feedback','Feature requests gathered and passed to the product team every week. That’s the product marketing part.']];
+const FLAPS=[['24 dashboards','24','Everhome keeps my work and my life in 24 dashboards, from content planning to fitness.','#ffc933'],['Career World','img:everhome-home.jpg','An international job hub inside Everhome: offers, countries and applications in one place.','#2b46d9'],['3D island','3D','Everhome has a village you can walk around. I directed it one prompt at a time.','#8fdcc2'],['Portfolio Atlas','img:everhome-atlas.jpg','Where every version of my portfolio lives. This book is one of them.','#f2412e'],['KIRA','img:kira-mark.jpg','My AI assistant. Still in progress, and I like showing things in progress.','#141033'],['How it’s built','+','I bring the idea, the direction and the taste. Claude writes the code with me.','#ff8fab']];
+const DOLLS=[['026','Reels','Two to three Reels a week. I come up with the concept, shoot it and edit it in CapCut.'],['027','Audience','@ka_ashk has ~3.9K followers (November 2026).'],['061','Celsius','A collaboration with Celsius in France, through the Club app.'],['014','Tools','An Osmo to film, CapCut to edit, Canva for visuals.'],['057','Off duty','Music, anime, cooking, sport, travel and makeup. All good places to borrow an angle from.']];
+const ADS=[['Offstages','Remember the song you had on repeat at 16?','We’ll play it back. Loud.','It sells a memory, not an event. Everybody has an answer before they finish reading the line.','#f2412e','#fff','#ffc933'],['Business phone','That call you missed at 12:47?','It was your biggest client.','A precise time makes a vague fear real. The product only has to walk in afterwards.','#1d1440','#ffc933','#ff8fab'],['Gym','I almost didn’t come today.','Here’s what got me out of bed.','It starts with the excuse the viewer is using right now, said by somebody already at the gym.','#2b46d9','#fff','#8fdcc2'],['Sunscreen','You bought a case for your phone.','Your face is still waiting.','It borrows a habit nobody questions and makes the missing one look absurd.','#ffc933','#1d1440','#f2412e'],['Night trains','Two hours early, to queue in socks.','Or fall asleep and wake up there.','It attacks the airport, not the flight. The train wins without listing one feature.','#0f7c74','#fff','#ffc933'],['Cloud storage','Nobody opens “Final_v7” with confidence.','One file. The right one.','Anyone who has ever sent an attachment has lived this. It needs no explanation.','#ff8fab','#1d1440','#2b46d9']];
+const YEARS=[['2020','BBA, ESLSCA','Where it starts: business school.','#2b46d9'],['2021','M1, IAE Caen','With an Erasmus exchange in Oulu, Finland.','#0f7c74'],['2022','MSc, INSEEC Paris','Master’s degree, in Paris.','#7b3fc4'],['2023','Ringover','Key accounts and customer success, May 2023 to March 2025, including the AXA account.','#f2412e'],['2025','OnOff Business','Customer success, 2025 to 2026. Third year of B2B SaaS.','#d4267d'],['2026','Offstages','Digital & Content Manager since February. Next step: your team, from January.','#1d1440']];
+
+const S=[
+/* 0 closed */
+{name:'Cover',table:'#ffc9d6',panel:()=>`<h1>Every brief says “make it pop”.</h1><p class="lead">So I took it literally. I’m Karl Hermann Kenfack, and this is my portfolio as a <span style="white-space:nowrap">pop-up</span> book. Pull the tabs, lift the flaps, see if you’d like me on your team.</p><p>Looking for a Creative Strategist or Product Marketing role. Based in Paris, open to relocation, available from January.</p><div class="acts"><button class="tag ink" data-next>Open the book</button><button class="tag" data-brief>30-second version</button></div>`},
+/* 1 hello */
+{name:'Hi, I’m Karl',table:'#cfd8ff',wall:'#2b46d9',floor:'#ffc933',
+ ws:`<g id="wheel" style="transform-origin:380px 330px;transition:transform .9s cubic-bezier(.3,1.5,.5,1)">${rays(380,330,640,18,'#4562f5')}</g>`,
+ fs:`<path d="M0 520 380 0 760 520Z" fill="#ffd966"/>`,
+ ly:[{d:50,html:svg(['K','A','R','L'].map((c,i)=>`<g transform="translate(${[112,272,488,654][i]} ${[262,220,220,262][i]}) rotate(${[-9,-4,4,9][i]})"><rect x="-8" y="0" width="16" height="340" fill="#1a2fa3"/><text text-anchor="middle" font-size="196" fill="${['#f2412e','#fffdf8','#ffc933','#ff8fab'][i]}" stroke="#fffdf8" stroke-width="${i==1?0:8}" paint-order="stroke">${c}</text></g>`).join(''))},
+  {d:130,html:svg(`${bush(-20,260,120,'#0f7c74')}${bush(540,260,130,'#0f7c74')}`)},
+  {d:190,html:cut('024',222,426)},
+  {d:290,html:svg(`<path fill="#f2412e" d="M120 408h520l-22 46 22 46H120l22-46Z"/><path fill="#1d1440" d="M150 520v-24h14v24ZM596 520v-24h14v24Z"/><text id="roleSign" x="380" y="468" text-anchor="middle" font-size="27" fill="#fff">CREATIVE STRATEGIST</text>`)},
+  {d:380,html:svg(`${bush(-10,170,62,'#14a08f')}${bush(610,170,70,'#14a08f')}`)}],
+ panel:()=>`<h2>Hi, I’m Karl. Which one do you need?</h2><div class="picks" role="group" aria-label="Role">${ROLES.map((r,i)=>`<button aria-pressed="${!i}" data-role="${i}">${r[0]}</button>`).join('')}</div><p class="note" id="rn">${ROLES[0][2]}</p><ul class="facts"><li><b>Paris</b>, open to New York, Canada, Australia, New Zealand and London</li><li><b>Available</b> from January</li><li><b>French</b> native, <b>English</b> bilingual, <b>Spanish</b> A2</li></ul>`,
+ init(p,root){$$('[data-role]',p).forEach(b=>b.onclick=()=>{const i=+b.dataset.role;press(p,'[data-role]',b);$('#rn').textContent=ROLES[i][2];$('#roleSign').textContent=ROLES[i][1];$('#wheel').style.transform=`rotate(${i*80}deg)`;pop(this,3)})},
+ reset(){$('#roleSign').textContent=ROLES[0][1];$('#wheel').style.transform=''}},
+/* 2 offstages */
+{name:'Offstages',table:'#dccdf7',wall:'#9ad4ff',floor:'#5a2b8c',
+ ws:`${cloud(70,90,1.1)}${cloud(520,140,1.3)}${cloud(300,60,.8)}<rect id="night" width="760" height="520" fill="#1c1248" opacity="0"/>`,
+ fs:`<ellipse cx="380" cy="230" rx="330" ry="180" fill="#6d3aa6"/><ellipse cx="380" cy="230" rx="240" ry="125" fill="#8450bf"/>`,
+ ly:[{d:40,clip:1,v:t=>1-back(clamp(t*1.6-.6)),html:`<div style="position:absolute;left:150px;top:60px;width:460px;height:262px;background:#fffdf8;padding:10px"><img src="${M}offstages-home.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:60% 100%;display:block"></div>`+svg(`<path fill="#fffdf8" d="M250 320h14v200h-14ZM496 320h14v200h-14Z"/>`,'')},
+  {d:70,clip:1,v:t=>clamp(t*1.5),html:svg(bld(0,130,330,'#f2412e','#ffd966')+bld(120,110,420,'#ff8a3d','#fff3c4')+bld(224,150,290,'#d4267d','#ffc9d6')+bld(366,110,450,'#f2412e','#ffd966')+bld(470,150,340,'#ff8a3d','#fff3c4',4)+bld(612,148,400,'#d4267d','#ffc9d6'))},
+  {d:150,clip:1,v:t=>clamp(t*1.5-.15),html:svg(bld(40,150,190,'#2b46d9','#9ad4ff',4)+bld(196,120,250,'#1d1440','#ffc933')+bld(452,130,220,'#1d1440','#ffc933')+bld(588,150,170,'#2b46d9','#9ad4ff',4))},
+  {d:130,clip:1,v:t=>1-back(clamp(t*1.7-.55)),html:svg([[26,0],[610,0]].map(([x])=>`<path fill="#f2412e" d="M${x} 520V180h124V520Z"/><path fill="#c22d1d" d="M${x+110} 520V180h14V520Z"/><circle cx="${x+56}" cy="400" r="44" fill="#1d1440"/><circle cx="${x+56}" cy="400" r="18" fill="#ffc933"/><circle cx="${x+56}" cy="290" r="32" fill="#1d1440"/><circle cx="${x+56}" cy="290" r="12" fill="#ffc933"/><circle cx="${x+56}" cy="220" r="16" fill="#1d1440"/>`).join(''))},
+  {d:230,clip:1,v:t=>1-back(clamp(t*1.8-.75)),html:cut('051',238,330)},
+  {d:300,clip:1,v:t=>clamp(t*1.8),html:svg(`<g><path fill="#ffc933" d="M120 506v-46l40-6 26-40h94l34 42 36 8v42Z"/><path fill="#9ad4ff" d="M196 454l18-28h26v28ZM250 454v-28h26l22 28Z"/><circle cx="178" cy="504" r="20" fill="#1d1440"/><circle cx="306" cy="504" r="20" fill="#1d1440"/><path fill="#8fdcc2" d="M430 506V400h210v106Z"/><path fill="#fffdf8" d="M446 416h40v36h-40ZM498 416h40v36h-40ZM550 416h40v36h-40ZM602 416h28v36h-28Z"/><circle cx="480" cy="504" r="20" fill="#1d1440"/><circle cx="590" cy="504" r="20" fill="#1d1440"/></g><g transform="translate(250 330) rotate(-7)"><path fill="#fffdf8" d="M-70-34h150l14-16-2 60 16 26-34-8H-84l8-30Z"/><text x="6" y="14" text-anchor="middle" font-size="36" fill="#f2412e">HONK</text></g><g transform="translate(560 320) rotate(6)"><path fill="#fffdf8" d="M-64-30H64l12 26-14 30H-56L-78 4Z"/><text y="10" text-anchor="middle" font-size="20" fill="#2b46d9">PING PING</text></g>`)}],
+ panel:()=>`<h2>Offstages: first, get rid of the noise.</h2><p>Offstages is a Parisian brand of immersive music listening sessions. I’ve been its Digital &amp; Content Manager since February 2026.</p><div class="pull"><label for="noise">Pull the tab to leave the city outside</label><input id="noise" type="range" min="0" max="100" value="0"><div class="ends"><span>Street</span><span>Listening room</span></div></div><ul class="facts"><li><b>Website:</b> Squarespace, UX and SEO, with Shotgun ticketing</li><li><b>Launch:</b> Nostalgia.16, from the page to the newsletter</li><li><b>Content:</b> social posts in Canva and CapCut</li><li><b>People:</b> coordination with suppliers and press</li></ul>`,
+ init(p){const r=$('#noise');r.oninput=()=>{this.t=r.value/100;$('#night').setAttribute('opacity',clamp(this.t*1.3-.1));kick()}},
+ reset(){this.t=0;$('#night').setAttribute('opacity',0)}},
+/* 3 saas */
+{name:'Three years in SaaS',table:'#cdeee2',wall:'#8fdcc2',floor:'#2b46d9',
+ ws:`<circle cx="600" cy="120" r="62" fill="#ffc933"/>${cloud(90,110,1.2)}${cloud(420,180,1)}${cloud(250,60,.7)}`,
+ fs:`<g fill="none" stroke="#6f86f7" stroke-width="10" stroke-linecap="round">${[60,130,200,270,340,410].map((y,j)=>[60,230,400,570].map(x=>`<path d="M${x+(j%2)*60} ${y}q20-18 40 0t40 0"/>`).join('')).join('')}</g>`,
+ ly:[{d:40,html:svg(`<path fill="#5fbfa0" d="M0 520V360l90-80 80 70 110-120 120 130 90-70 110 90 90-110 70 60v190Z"/>`)},
+  {d:110,html:svg(`<path fill="#0f7c74" d="M0 520V300h150l26 50-14 60 22 110Z"/><path fill="#14a08f" d="M0 300h150l12 22H0Z"/><path fill="#0f7c74" d="M760 520V300H622l-24 50 14 60-20 110Z"/><path fill="#14a08f" d="M760 300H622l-12 22h150Z"/><g transform="translate(618 300)"><path fill="#1d1440" d="M-4 0v-150h8V0Z"/><g id="flag" style="transform:scaleX(0);transform-origin:4px 0;transition:transform .5s cubic-bezier(.3,1.6,.5,1)"><path fill="#f2412e" d="M4-150h74l-18 26 18 26H4Z"/></g></g>`)},
+  {d:130,html:`<svg viewBox="0 0 760 520">${PLANKS.map((p,i)=>`<g class="pk" style="transform-origin:${164+i*74}px 306px;transform:rotate(92deg) scaleX(.9);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .15s"><path fill="${['#f2412e','#ffc933','#ff8fab','#fffdf8','#ff8a3d','#7b3fc4'][i]}" d="M${162+i*74} 300h76v30h-76Z"/><path fill="rgba(29,20,64,.2)" d="M${162+i*74} 320h76v10h-76Z"/><path fill="#1d1440" d="M${196+i*74} 330h8v190h-8Z"/></g>`).join('')}</svg><button class="hit" id="bridge" tabindex="-1" style="left:150px;top:200px;width:470px;height:320px"></button>`},
+  {d:136,html:`<div id="walker" style="position:absolute;left:56px;bottom:220px;width:74px;height:130px;transition:transform .8s cubic-bezier(.5,0,.3,1)"><svg viewBox="0 0 74 130"><path fill="#fffdf8" d="M37 0a24 24 0 0 1 16 42c14 6 18 22 18 46h-8l-4 42H15l-4-42H3c0-24 4-40 18-46A24 24 0 0 1 37 0Z"/><circle cx="37" cy="24" r="16" fill="#8a4b2d"/><path fill="#1d1440" d="M20 20a17 17 0 0 1 34 0q-17-8-34 0Z"/><path fill="#f2412e" d="M18 50q19-12 38 0l5 34H13Z"/><path fill="#1d1440" d="M19 84h36l-4 40H40l-3-28-3 28H23Z"/><path fill="#ffc933" d="M50 76h22v20H50Z"/></svg></div>`},
+  {d:118,html:cut('027',640,236,'bottom:217px;')},
+  {d:330,html:svg(`${bush(-10,150,60,'#0f7c74')}${bush(600,170,66,'#0f7c74')}`)}],
+ panel:()=>`<h2>Every customer starts on the wrong side of a gap.</h2><p>For three years I built the bridge, at Ringover (Key Account and Customer Success, including AXA) and then OnOff Business. Lay the planks.</p><div class="picks" role="group" aria-label="Planks">${PLANKS.map((p,i)=>`<button aria-pressed="false" data-pk="${i}">${p[0]}</button>`).join('')}</div><p class="note" id="pn"><b>Nobody has crossed yet</b>Pick a plank, or tap the gap in the book.</p>`,
+ init(p){const on=this.on=new Set;const walk=()=>{let n=0;while(on.has(n))n++;$('#walker').style.transform=`translateX(${n===6?498:n*74+(n?40:0)}px)`;$('#flag').style.transform=n===6?'scaleX(1)':'scaleX(0)'};
+  const lay=i=>{on.add(i);const k=$$('.pk')[i];k.style.transform='none';k.style.opacity=1;const b=$(`[data-pk="${i}"]`,p);b.setAttribute('aria-pressed',true);$('#pn').innerHTML=`<b>${PLANKS[i][0]}${on.size===6?'. And they’re across.':''}</b>${PLANKS[i][1]}`;walk()};
+  $$('[data-pk]',p).forEach(b=>b.onclick=()=>lay(+b.dataset.pk));$('#bridge').onclick=()=>{for(let i=0;i<6;i++)if(!on.has(i))return lay(i)}},
+ reset(){$$('.pk').forEach(k=>{k.style.transform='rotate(92deg) scaleX(.9)';k.style.opacity=0});$('#walker').style.transform='';$('#flag').style.transform='scaleX(0)'}},
+/* 4 everhome */
+{name:'Everhome and KIRA',table:'#ffd5de',wall:'#ff8fab',floor:'#14a08f',
+ ws:`<circle cx="380" cy="300" r="250" fill="#ffabc0"/>${cloud(40,120,1.1,'#ffd5de')}${cloud(600,90,1.1,'#ffd5de')}`,
+ fs:`<path fill="#f6d58a" d="M330 0h100l90 520H240Z"/>`,
+ ly:[{d:50,html:svg(tree(90,1.7,'#0f7c74','#0b615b')+tree(676,1.85,'#0f7c74','#0b615b'))},
+  {d:110,d3:1,html:svg(`<path fill="#fffdf8" d="M150 520V210h460V520Z"/><path fill="#2b46d9" d="M112 220 380 44 648 220Z"/><path fill="#1a2fa3" d="M112 220 380 44 380 68 148 220Z"/><path fill="#f2412e" d="M516 120V60h46v92Z"/><circle cx="380" cy="150" r="32" fill="#ffc933"/><path fill="#1d1440" d="M376 128h8v20h16v8h-24Z"/><path fill="#1d1440" d="M347 520v-34a33 33 0 0 1 66 0v34Z"/>`)+FLAPS.map((f,i)=>{const x=176+(i%3)*140,y=234+Math.floor(i/3)*112;return`<div style="position:absolute;left:${x}px;top:${y}px;width:128px;height:${100}px;background:${f[3]};overflow:hidden;display:grid;place-items:center;font:60px/1 var(--d);color:${i==2||i==0||i==5?'#1d1440':'#fff'}">${f[1].startsWith('img:')?`<img src="${M+f[1].slice(4)}" alt="" style="width:100%;height:100%;object-fit:cover">`:f[1]}</div><button class="flap" data-flap="${i}" tabindex="-1" style="left:${x}px;top:${y}px;width:128px;height:100px;transform-origin:0 50%;transform:translateZ(2px);transition:transform .8s cubic-bezier(.3,1.35,.5,1);background:${['#ffc933','#8fdcc2','#f2412e','#ff8a3d','#2b46d9','#ffc933'][i]};box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)"><svg viewBox="0 0 128 100"><path d="M64 6v88M6 50h116" stroke="#fffdf8" stroke-opacity=".55" stroke-width="6"/><circle cx="112" cy="56" r="7" fill="#1d1440"/></svg></button>`}).join('')},
+  {d:240,html:cut('057',6,330)+svg(tree(710,.75,'#ffc933','#eaa91c'))},
+  {d:330,html:svg(bush(150,120,44,'#0f7c74')+bush(540,130,50,'#0f7c74'))}],
+ panel:()=>`<h2>I wanted one place for everything, so I built a house.</h2><p>Everhome is my own product, built with Claude. Open the shutters.</p><div class="picks" role="group" aria-label="Shutters">${FLAPS.map((p,i)=>`<button aria-pressed="false" data-fl="${i}">${p[0]}</button>`).join('')}</div><p class="note" id="fn"><b>Nobody’s looking yet</b>Six shutters, six reasons it keeps growing.</p>`,
+ init(p){const op=new Set;const go=i=>{const f=$(`[data-flap="${i}"]`),b=$(`[data-fl="${i}"]`,p);const o=!op.has(i);o?op.add(i):op.delete(i);f.style.transform=o?'translateZ(2px) rotateY(-118deg)':'translateZ(2px)';b.setAttribute('aria-pressed',o);if(o)$('#fn').innerHTML=`<b>${FLAPS[i][0]}</b>${FLAPS[i][2]}`};
+  $$('[data-fl]',p).forEach(b=>b.onclick=()=>go(+b.dataset.fl));$$('[data-flap]').forEach(b=>b.onclick=()=>go(+b.dataset.flap))},
+ reset(){$$('[data-flap]').forEach(f=>f.style.transform='translateZ(2px)')}},
+/* 5 podcast */
+{name:'The podcast',table:'#ffe0c2',wall:'#ff8a3d',floor:'#7b3fc4',
+ ws:`${[300,240,180,120,60].map((r,i)=>`<circle cx="380" cy="250" r="${r*1.15}" fill="${i%2?'#ff8a3d':'#ffa35f'}"/>`).join('')}`,
+ fs:`<circle cx="380" cy="250" r="236" fill="#9a63de"/><circle cx="380" cy="250" r="170" fill="#7b3fc4"/>`,
+ ly:[{d:26,html:svg(`<text x="380" y="96" text-anchor="middle" font-size="55" fill="#fffdf8">YOUR PRIVATE</text><text x="380" y="158" text-anchor="middle" font-size="55" fill="#1d1440">LITTLE SPOT</text><path fill="#e06f24" d="M60 168h10v352H60ZM690 168h10v352h-10Z"/><path fill="#1d1440" d="M40 168h680v10H40Z"/>`)},
+  {d:250,html:svg(`<path fill="#1d1440" d="M372 520V330h16V520Z"/><path fill="#ffc933" d="M340 210a40 40 0 0 1 80 0v80a40 40 0 0 1-80 0Z"/><path fill="#1d1440" d="M340 238h80v10h-80ZM340 262h80v10h-80Z"/><path fill="none" stroke="#1d1440" stroke-width="10" d="M322 262v30a58 58 0 0 0 116 0v-30"/>`)},
+  ...EP.map((e,i)=>({ring:i,d:250,html:`<div style="position:absolute;left:238px;bottom:0;width:284px;height:208px"><div style="position:absolute;left:134px;bottom:0;width:16px;height:60px;background:#fffdf8"></div><button tabindex="-1" data-ep="${i}" style="left:0;top:0;width:284px;height:166px;background:#fffdf8;padding:7px;box-shadow:0 3px 0 rgba(29,20,64,.35)"><img src="${M}ypls-${e[0]}.jpg" alt="" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block"></button></div>`}))],
+ panel:()=>`<h2>My podcast goes round in circles. On purpose.</h2><p>“Your Private Little Spot” is a talk-format video podcast in English. I do the concepts, the hooks, the thumbnails and the talking, and film it on an Osmo.</p><p class="note" id="en" style="min-height:3.4em"></p><div class="acts" style="margin-top:6px"><button class="tag ink" id="play">Play this episode</button><button class="tag" id="ep0" aria-label="Previous episode">Back</button><button class="tag" id="ep1" aria-label="Next episode">Next</button></div><p class="small">Seven episodes. Drag the carousel to spin it.</p>`,
+ init(p){const me=this;me.sel=0;me.rot=me.rotT=0;const show=()=>{const i=((Math.round(-me.rotT/(360/7))%7)+7)%7;me.sel=i;$('#en').innerHTML=`<b>${EP[i][1]}</b>Episode ${i+1} of 7 on the carousel`};me.show=show;
+  const st=n=>{me.rotT=Math.round(me.rotT/(360/7)-n)*(360/7);show();kick()};me.step=st;
+  $('#ep0').onclick=()=>st(-1);$('#ep1').onclick=()=>st(1);$('#play').onclick=()=>play(me.sel);
+  $$('[data-ep]').forEach(b=>b.onclick=()=>{if(dragged)return;const i=+b.dataset.ep;if(i===me.sel)play(i);else{let k=i-me.sel;if(k>3)k-=7;if(k<-3)k+=7;st(k)}});show()},reset(){this.rot=this.rotT=0}},
+/* 6 creator */
+{name:'@ka_ashk',table:'#dff0b4',wall:'#b4dc3c',floor:'#f2412e',
+ ws:`${[0,1,2,3,4].map(i=>`<path fill="#c9ea63" d="M${30+i*146} 520V250a58 58 0 0 1 116 0V520Z"/>`).join('')}`,
+ fs:`${[0,1,2,3,4,5].map(i=>`<path fill="#ff6a50" d="M${i*130-10} 0h60v520h-60Z"/>`).join('')}`,
+ ly:[{d:24,html:svg(`<text x="380" y="116" text-anchor="middle" font-size="88" fill="#1d1440">@ka_ashk</text>`,'')},
+  ...DOLLS.map((d,i)=>({doll:i,d:90,html:`<div style="position:absolute;left:280px;width:200px;bottom:0;height:370px;display:flex;justify-content:center;align-items:flex-end"><img src="${C}${d[0]}.webp" alt="" draggable="false" style="height:100%;display:block;filter:drop-shadow(0 1px 0 rgba(18,9,58,.4))"><button tabindex="-1" data-doll="${i}" style="inset:0;width:100%;height:100%"></button></div>`}))],
+ panel:()=>`<h2>I test ideas on myself first.</h2><p>Creator on the side, so I know what a brief feels like from the other end of it. Bring one of me forward.</p><div class="picks" role="group" aria-label="Paper Karls">${DOLLS.map((p,i)=>`<button aria-pressed="false" data-dl="${i}">${p[1]}</button>`).join('')}</div><p class="note" id="dn"></p><a class="lnk" href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">See @ka_ashk on Instagram</a>`,
+ init(p){const go=i=>{this.sel=i;press(p,'[data-dl]',$(`[data-dl="${i}"]`,p));$('#dn').innerHTML=`<b>${DOLLS[i][1]}</b>${DOLLS[i][2]}`;kick()};$$('[data-dl]',p).forEach(b=>b.onclick=()=>go(+b.dataset.dl));$$('[data-doll]').forEach(b=>b.onclick=()=>go(+b.dataset.doll));go(0)},reset(){this.sel=0}},
+/* 7 ads */
+{name:'Ads nobody asked for',table:'#c8ecff',wall:'#5cc4f5',floor:'#3b3358',
+ ws:`${cloud(60,110,1.2)}${cloud(560,80,1.2)}${cloud(330,50,.8)}`,
+ fs:`<path fill="#ffc933" d="M60 300h110v20H60ZM230 300h110v20H230ZM400 300h110v20H400ZM570 300h110v20H570Z"/><path fill="#6b6190" d="M0 0h760v150H0Z"/>`,
+ ly:[{d:34,html:svg(bld(-10,120,250,'#2b46d9','#9ad4ff')+bld(120,130,330,'#4562f5','#cfd8ff')+bld(500,130,310,'#4562f5','#cfd8ff')+bld(640,130,240,'#2b46d9','#9ad4ff'))},
+  {d:100,d3:1,html:svg(`<path fill="#1d1440" d="M190 520V300h18V520ZM552 520V300h18V520Z"/><path fill="#1d1440" d="M66 62h628v316H66Z"/><path fill="#f2412e" d="M66 378h628v14H66Z"/>`)+`<div class="d3" id="slats" style="position:absolute;left:80px;top:76px;width:600px;height:288px"></div><button class="hit" id="bb" tabindex="-1" style="left:66px;top:62px;width:628px;height:330px;transform:translateZ(34px)"></button>`},
+  {d:290,html:cut('014',560,300)+svg(`<path fill="#14a08f" d="M40 520v-40h120v40Z"/><path fill="#0f7c74" d="M40 480h120v10H40Z"/>${bush(34,132,66,'#8fdcc2').replace(/520/g,'484')}`)}],
+ panel:()=>`<h2>Ads nobody asked me for.</h2><p>Spec ideas, written for practice. None of these are client campaigns. Tap the billboard to turn it and read the thinking behind.</p><div class="picks" role="group" aria-label="Spec ads">${ADS.map((p,i)=>`<button aria-pressed="${!i}" data-ad="${i}">${p[0]}</button>`).join('')}</div><p class="note" id="an" style="min-height:8.4em"></p><button class="tag ink" id="turn">Turn the billboard</button>`,
+ init(p){this.ad=0;this.side=0;const N=10,W=60,sl=$('#slats');
+  const face=(html,bg,tf,i)=>`<div style="position:absolute;inset:0;overflow:hidden;background:${bg};backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:${tf}"><div style="position:absolute;left:${-i*W}px;top:0;width:600px;height:288px;display:flex;flex-direction:column;justify-content:center;padding:0 34px;gap:14px;font-family:var(--d);line-height:1.08;text-wrap:balance">${html}</div></div>`;
+  const A=a=>[`<div style="font-size:42px;color:${a[5]}">${a[1]}</div><div style="font-size:27px;color:${a[6]}">${a[2]}</div>`,a[4]];
+  const B=a=>[`<div style="font-size:25px;color:${'#f2412e'}">Why it works</div><div style="font:800 31px/1.24 var(--b);color:#1d1440">${a[3]}</div>`,'#fffdf8'];
+  const draw=(n)=>{const a=ADS[n],f=A(a),b=B(a);sl.innerHTML=[...Array(N)].map((_,i)=>`<div class="d3 slat" style="position:absolute;left:${i*W}px;top:0;width:${W+.6}px;height:288px;transform:rotateY(0deg);transition:transform .7s ${RM?0:i*.05}s cubic-bezier(.5,0,.3,1.2)">${face(f[0],f[1],'translateZ(1px)',i)}${face(b[0],b[1],'rotateY(180deg) translateZ(1px)',i)}</div>`).join('');say()};
+  const say=()=>{const a=ADS[this.ad];$('#an').innerHTML=`<b>${a[1]} ${a[2]}</b>${this.side?a[3]:'Spec example, not a client campaign.'}`;$('#turn').textContent=this.side?'Turn it back':'Turn the billboard'};
+  const turn=()=>{this.side^=1;$$('.slat').forEach(s=>s.style.transform=`rotateY(${this.side?180:0}deg)`);say()};
+  $('#turn').onclick=$('#bb').onclick=turn;
+  $$('[data-ad]',p).forEach(b=>b.onclick=()=>{press(p,'[data-ad]',b);this.ad=+b.dataset.ad;this.side=0;draw(this.ad);if(!RM){const s=$$('.slat');s.forEach(x=>{x.style.transition='none';x.style.transform='rotateY(-180deg)'});sl.offsetWidth;s.forEach((x,i)=>{x.style.transition=`transform .7s ${i*.05}s cubic-bezier(.5,0,.3,1.2)`;x.style.transform='rotateY(0deg)'})}});draw(0)}},
+/* 8 years */
+{name:'How I got here',table:'#fff0bd',wall:'#ffc933',floor:'#ff8fab',
+ ws:`${rays(760,0,1000,22,'#ffd65c')}`,fs:`<path fill="#ffabc0" d="M0 0h760L560 520H200Z"/>`,
+ ly:[{d:30,html:svg(YEARS.map((y,i)=>`<path fill="rgba(29,20,64,.07)" stroke="#1d1440" stroke-opacity=".35" stroke-width="3" stroke-dasharray="10 9" d="M${62+i*106} 520V${470-i*52}h104V520Z"/>`).join(''),'')},...YEARS.map((y,i)=>({d:60+i*6,clip:1,v:t=>1-back(clamp(t*5.2-i+1)),html:svg(`<path fill="${y[3]}" d="M${62+i*106} 520V${470-i*52}h104V520Z"/><path fill="rgba(255,255,255,.22)" d="M${62+i*106} ${470-i*52}h104v10h-104Z"/><text x="${114+i*106}" y="${470-i*52+43}" text-anchor="middle" font-size="27" fill="#fff">${y[0]}</text>`,'')})),
+  {d:100,climb:1,html:cut('026',0,225,'left:-55px;')},
+  {d:260,html:svg(bush(-12,170,70,'#14a08f')+bush(200,90,36,'#0f7c74')+bush(640,130,54,'#14a08f'))}],
+ panel:()=>`<h2>How I got here, one step at a time.</h2><div class="pull"><label for="yr">Pull the tab to build the stairs</label><input id="yr" type="range" min="0" max="5" step="1" value="0"><div class="ends"><span>2020</span><span>2026</span></div></div><p class="note" id="yn" aria-live="polite"></p><ul class="facts"><li><b>Education:</b> INSEEC Paris, IAE Caen, ESLSCA</li><li><b>B2B SaaS:</b> three years, Ringover and OnOff Business</li></ul><div class="acts"><a class="tag ink" href="../../cv.html?v=creative">Open the interactive resume</a></div>`,
+ init(p){const r=$('#yr');const s=()=>{const y=YEARS[r.value];this.tT=r.value/5;$('#yn').innerHTML=`<b>${y[0]}: ${y[1]}</b>${y[2]}`;kick()};r.oninput=s;s()},reset(){this.t=this.tT=0}},
+/* 9 contact */
+{name:'Your turn',table:'#c9d3ff',wall:'#f2412e',floor:'#1d1440',
+ ws:rays(380,520,760,20,'#ff5a45'),fs:`<path fill="#2e2160" d="M0 520 380 0 760 520Z"/>`,
+ ly:[{d:70,html:cut('016',226,400)},{d:190,d3:1,word:1,html:`<div id="word" class="d3" style="position:absolute;inset:0"></div>`},{d:330,html:svg(bush(-12,150,60,'#14a08f')+bush(624,150,66,'#14a08f'))}],
+ panel:()=>`<h2>Your turn. What should pop next?</h2><p>Type the one word your brand needs to own. I’ll bring the angle nobody has tried.</p><label for="wd" style="font-weight:800;margin-top:18px;display:block">Your word</label><input class="field" id="wd" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Hello"><div class="acts"><a class="tag ink" id="send" href="#">Email Karl this word</a><a class="tag" href="../../cv.html?v=creative">Interactive resume</a></div><ul class="facts"><li><a class="lnk" href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></li><li><a class="lnk" href="tel:+33760734716">+33 7 60 73 47 16</a></li><li><a class="lnk" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a></li><li>Available from January. Send a test brief, I enjoy those.</li></ul>`,
+ init(p){const f=$('#wd'),COL=['#ffc933','#fffdf8','#8fdcc2','#ff8fab','#5cc4f5'];let prev='';
+  const draw=()=>{const w=(f.value.trim()||'HELLO').toUpperCase(),n=w.length,fs=Math.min(190,690/(n*.98));const cell=690/n>fs*1.02?fs*1.02:690/n;
+   $('#word').innerHTML=[...w].map((c,i)=>{const neu=prev[i]!==c;return`<div class="lt" data-n="${neu?1:0}" style="position:absolute;bottom:0;left:${380-n*cell/2+i*cell}px;width:${cell}px;height:${fs*1.18}px;display:grid;place-items:end center;transform-origin:50% 100%;transform:translateZ(${(i%2)*46}px) rotateX(${neu&&!RM?-88:0}deg);transition:transform .6s ${neu?i*.04:0}s cubic-bezier(.3,1.9,.5,1);font:${fs}px/1.05 var(--d);color:${COL[i%5]};filter:drop-shadow(0 4px 0 rgba(18,9,58,.55))"><span></span></div>`}).join('');
+   $$('.lt').forEach((e,i)=>{e.firstChild.textContent=w[i]});$('#word').offsetWidth;$$('.lt').forEach((e,i)=>e.style.transform=`translateZ(${(i%2)*46}px) rotateX(0deg)`);prev=w;
+   const t=f.value.trim();$('#send').href='mailto:kenfackkarl@gmail.com?subject='+encodeURIComponent(t?`Make “${t}” pop`:'Let’s make something pop')+'&body='+encodeURIComponent(`Hi Karl,\n\nI went through your pop-up book.${t?` Our word is “${t}”.`:''}\n\nThe role:\nThe brief:\nWhen can we talk?\n\n`)};
+  f.oninput=draw;draw()}}
+];
+function press(p,s,b){$$(s,p).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function play(i){$('#vt').textContent=EP[i][1];$('#vf').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${EP[i][0]}?autoplay=1&rel=0" title="${EP[i][1].replace(/"/g,'')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;$('#vid').showModal()}
+
+/* ---------- build book ---------- */
+const cam=$('#cam'),stage=$('#stage');
+const bF=document.createElement('div');bF.className='board';bF.style.cssText='top:0;transform-origin:50% 0;clip-path:polygon(0 0,13px 0,13px 519px,771px 519px,771px 0,784px 0,784px 534px,0 534px)';
+const bW=document.createElement('div');bW.className='board';bW.style.cssText='top:-534px;transform-origin:50% 100%;clip-path:polygon(0 0,784px 0,784px 534px,771px 534px,771px 15px,13px 15px,13px 534px,0 534px)';
+const edge=document.createElement('div');edge.style.cssText='position:absolute;left:-380px;top:0;width:760px;height:3px;background:repeating-linear-gradient(#fffdf8 0 2px,#d9d0ea 2px 3px)';
+cam.append(bF,bW,edge);
+const COVER=`<div class="sheet" style="inset:-14px -12px 0;background:#f2412e;border-radius:6px;transform:rotateX(180deg) translateZ(4px)"><svg viewBox="0 0 760 520" style="width:100%;height:100%;display:block">${rays(380,300,700,16,'#ff5a45')}<g text-anchor="middle"><text x="250" y="212" font-size="126" transform="rotate(-5 250 212)" fill="#b32414" dx="7" dy="9">MAKE</text><text x="250" y="212" font-size="126" transform="rotate(-5 250 212)" fill="#fffdf8">MAKE</text><text x="592" y="190" font-size="126" transform="rotate(5 592 190)" fill="#b32414" dx="7" dy="9">IT</text><text x="592" y="190" font-size="126" transform="rotate(5 592 190)" fill="#8fdcc2">IT</text><text x="380" y="416" font-size="226" fill="#b32414" dx="9" dy="13">POP!</text><text x="380" y="416" font-size="226" fill="#ffc933">POP!</text><text x="380" y="484" font-size="27" fill="#fffdf8">A pop-up book by Karl Hermann Kenfack</text></g></svg><div class="grain"></div></div>`;
+S.forEach((s,i)=>{if(!i)return;const e=document.createElement('div');e.className='sp';e.style.display='none';
+ e.innerHTML=`<div class="sheet floor" style="background:${s.floor}"><svg viewBox="0 0 760 520" style="width:100%;height:100%;display:block">${s.fs||''}</svg>${s.ly.filter(l=>l.ring==null&&l.doll==null&&!l.climb).map(l=>`<div class="cast" style="left:8%;right:8%;top:${l.d-16}px;height:60px"></div>`).join('')}<div class="crease"></div><div class="grain"></div><div class="shade"></div></div><div class="wallw"><div class="sheet" style="background:${s.wall}"><svg viewBox="0 0 760 520" style="width:100%;height:100%;display:block">${s.ws||''}</svg><div class="crease"></div><div class="grain"></div><div class="shade"></div></div>${i===1?COVER:''}</div>`;
+ s.ly.forEach(l=>{const d=document.createElement('div');d.className='ly'+(l.clip?' clip':'')+(l.d3?' d3':'');d.innerHTML=l.clip?`<div class="in">${l.html}</div>`:l.html;l.el=d;l.inn=l.clip?d.firstChild:null;e.append(d)});
+ s.el=e;s.fl=$('.floor',e);s.wl=$('.wallw',e);s.sh=$$('.shade',e);s.t=0;cam.append(e)});
+$$('.grain').forEach(x=>x.style.backgroundImage=GRAIN);
+
+/* ---------- state + render ---------- */
+let cur=0,lo=0,hi=0,p=0,anim=null,wob=0,wobI=-1,yaw=0,yawT=0,pit=0,pitT=0,raf=0,last=0,dragged=false,ajar=0;
+const pop=(s,k)=>{wob=performance.now();wobI=k;kick()};
+let SC=1,HY=0,HC=0;
+function size(){const w=stage.clientWidth,h=stage.clientHeight,top=w===innerWidth?66:84;
+ SC=Math.min((w+(w<500?34:-30))/900,(h-top-14)/ (w===innerWidth?(w<600?655:735):725),1.28);HY=top+(h-top)/2+SC*(w===innerWidth?(w<600?180:140):165);HC=top+(h-top)/2-SC*190;kick()}
+function setSpread(s,o){ // o: wall angle a, floor angle f, phi (closing), layer fn
+ const{a,f,phi,fy}=o;s.el.style.display='';s.wl.style.transform=`rotateX(${a}deg)`;s.fl.style.transform=`translateY(${fy||0}px) rotateX(${f}deg)`;
+ const dark=Math.pow(clamp(Math.abs(a)/90),2)*.8,dk=clamp(phi/90)*.45;s.sh[0].style.opacity=Math.max(dark,dk);s.sh[1].style.opacity=Math.max(dark,dk);
+ const r=phi*Math.PI/180,now=performance.now();
+ s.ly.forEach((l,i)=>{let d=l.d,x=0,ry=0,lift=0,ang=a;
+  if(l.ring!=null){const t=(l.ring*360/7+(s.rot||0))*Math.PI/180;x=Math.sin(t)*250;d=215+Math.cos(t)*170;ry=t*180/Math.PI;lift=26+(1-Math.cos(t))*62;ry=Math.sin(t)*15;l.el.style.filter=`brightness(${(.72+.28*(Math.cos(t)+1)/2).toFixed(3)})`}
+  if(l.doll!=null){const k=l.k=l.k||0;const base=(l.doll-2)*138,n=s.fo||[];const fw=n[l.doll]||0;x=mix(base,base*.45,fw);d=mix(70+(l.doll%2)*50,330,fw)}
+  if(l.climb){x=114+(s.t||0)*530;lift=50+(s.t||0)*260}
+  if(l.v){const v=l.v(s.t||0);l.inn.style.transform=`translateY(${(v*100).toFixed(2)}%)`;l.el.style.visibility=v>.995?'hidden':''}
+  if(wobI!==-1&&s===S[cur]&&lo===hi){const t=(now-wob)/1000;if(wobI===-2||wobI===i)ang+=-9*Math.exp(-4.2*t)*Math.sin(12*t+i*.35)*(wobI===i?1:Math.min(1,.35+i*.16))}
+  const eps=.4+i*.35;
+  l.el.style.transform=`translate3d(${x.toFixed(2)}px,${(-d*Math.sin(r)-lift).toFixed(2)}px,${(d*Math.cos(r)+eps).toFixed(2)}px) rotateX(${ang.toFixed(3)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  l.el.style.opacity=(a<-74||phi>84)?0:1;});
+}
+function render(){const open=lo===0?(hi===0?0:p):1;const q=lo===0&&hi===0?0:open;const cp=mix(58,19,q)+pit,hy=mix(HC,HY,q),z=SC*mix(.84,1,q);
+ cam.style.transform=`translate3d(${mix(stage.clientWidth*.035,0,q).toFixed(1)}px,${hy}px,0) scale3d(${z},${z},${z}) rotateX(${-cp}deg) rotateY(${yaw*mix(.35,1,q)+mix(-9,0,q)}deg)`;
+ S.forEach((s,i)=>{if(i&&i!==lo&&i!==hi&&!(lo===0&&i===1))s.el.style.display='none'});
+ if(lo===0){const s=S[hi||1],w=hi===0?-90+ajar:-90+90*p;setSpread(s,{a:w,f:90,phi:0});bW.style.transform=`translateZ(0) rotateX(${w}deg) translateZ(-2px)`;if(hi>1)s.el}
+ else{bW.style.transform='translateZ(-2px)';if(lo===hi)setSpread(S[lo],{a:0,f:90,phi:0});else{setSpread(S[lo],{a:0,f:90+90*p,phi:90*p,fy:-.6});setSpread(S[hi],{a:-90+90*p,f:90,phi:0})}}
+ bF.style.transform='translateY(3px) rotateX(90deg)';edge.style.transform='translateZ(520px)';
+}
+function frame(now){raf=0;const dt=Math.min(50,now-last||16);last=now;let more=false;
+ if(anim){const k=clamp((now-anim.t0)/anim.dur);p=anim.from+(anim.to-anim.from)*ease(k);if(k<1)more=true;else{const a=anim;anim=null;lo=hi=a.dest;p=0;wob=now;wobI=RM?-1:-2;more=!RM;a.done&&a.done()}}
+ if(wobI!==-1){if(now-wob>1300)wobI=-1;else more=true}
+ const f=1-Math.pow(.0018,dt/1000*1.6);
+ const ap=(o,k,t)=>{if(o[k]==null)o[k]=t;const d=t-o[k];if(Math.abs(d)>.0015){o[k]+=RM?d:d*f;if(!RM)return true}else o[k]=t;return false};
+ const y={yaw,pit};if(ap(y,'yaw',yawT)|ap(y,'pit',pitT))more=true;yaw=y.yaw;pit=y.pit;
+ const s=S[cur];if(s.rotT!=null&&ap(s,'rot',s.rotT))more=true;if(s.tT!=null&&ap(s,'t',s.tT))more=true;
+ if(cur===6){s.fo=s.fo||[1,0,0,0,0];for(let i=0;i<5;i++)if(ap(s.fo,i,i===s.sel?1:0))more=true}
+ if(ajarT!==ajar){const o={a:ajar};if(ap(o,'a',ajarT))more=true;ajar=o.a}
+ render();if(more)kick()}
+let ajarT=0;
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+
+/* ---------- navigation ---------- */
+const panel=$('#panel');
+function fill(first){const s=S[cur];panel.innerHTML=s.panel();s.init&&s.init(panel);
+ document.body.style.setProperty('--table',s.table);document.querySelector('meta[name=theme-color]').content=s.table;
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===S.length-1;$('#next').textContent=cur===0?'Open':'Next';$('#toc').textContent=cur===0?'Contents':`Page ${cur} of ${S.length-1}`;
+ $$('#toclist button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+ $$('[data-next]',panel).forEach(b=>b.onclick=()=>go(cur+1));$$('[data-brief]',panel).forEach(b=>b.onclick=()=>$('#brief').showModal());
+ if(!first){scrollTo({top:0,behavior:'auto'});try{history.replaceState(null,'','#'+cur)}catch(e){}}}
+function go(n){n=clamp(n,0,S.length-1);if(n===cur||anim)return;const from=cur;cur=n;if(S[n].reset)S[n].reset();yawT=pitT=0;wobI=-1;
+ fill();lo=Math.min(from,n);hi=Math.max(from,n);const fw=n>from;
+ anim={from:fw?0:1,to:fw?1:0,t0:performance.now(),dur:RM?1:(lo===0?1500:1200),dest:n};p=anim.from;ajarT=n===0?9:0;if(n)ajar=0;kick()}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#toclist').innerHTML=S.map((s,i)=>`<button data-go="${i}"><i style="background:linear-gradient(${s.wall||'#f2412e'} 60%,${s.floor||'#ffc933'} 60%)"></i>${s.name}</button>`).join('');
+$$('[data-go]').forEach(b=>b.onclick=()=>{$('#tocd').close();go(+b.dataset.go)});
+$('#toc').onclick=()=>$('#tocd').showModal();$('.top [data-brief]').onclick=()=>$('#brief').showModal();
+$$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',()=>{if(d.id==='vid')$('#vf').innerHTML=''})});
+addEventListener('keydown',e=>{if($('dialog[open]')||/INPUT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+
+/* ---------- look around / spin ---------- */
+let dn=null;
+stage.addEventListener('pointermove',e=>{if(dn){const dx=e.clientX-dn.x;if(Math.abs(dx)>6)dragged=true;if(cur===5){S[5].rotT=dn.r+dx*.42;S[5].show()}else yawT=clamp(dn.y+dx*.12,-30,30);kick();return}
+ if(e.pointerType==='mouse'&&!RM){const r=stage.getBoundingClientRect();yawT=((e.clientX-r.left)/r.width-.5)*(cur===5?10:26);pitT=((e.clientY-r.top)/r.height-.5)*-9;kick()}});
+stage.addEventListener('pointerdown',e=>{dragged=false;dn={x:e.clientX,y:yawT,r:S[5].rotT||0}});
+const up=()=>{if(!dn)return;dn=null;if(cur===5&&dragged)S[5].step(0);else if(dragged)yawT=0;kick()};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+stage.addEventListener('pointerleave',()=>{if(!dn){yawT=pitT=0;kick()}});
+stage.addEventListener('click',()=>{if(cur===0&&!dragged)go(1)});
+addEventListener('resize',size);new ResizeObserver(size).observe(stage);
+
+const h=+location.hash.slice(1);
+if(h>0&&h<S.length){cur=lo=hi=h;if(S[h].reset)S[h].reset()}
+fill(true);size();render();if(cur===0)setTimeout(()=>{ajarT=RM?6:9;kick()},500);
+window.__book={go,S,get cur(){return cur},get busy(){return !!anim}};
+})();
+</script>
+</body>
+</html>
