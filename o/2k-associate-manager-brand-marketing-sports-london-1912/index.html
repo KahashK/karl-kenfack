@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack for 2K Sports</title>
+<meta name="claude:search" content="A one-page portfolio for a brand marketing application at a sports video game publisher, styled like a sports game career mode. A rookie draft card opens the page; a scouting report maps the job's needs to evidence; a season-by-season career mode lets the reader pick a season and filter plays by skill. A replay reel shows podcast, website and AI side projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f2ec,#120e0b);--ink:light-dark(#141210,#f4efe8);--soft:light-dark(#5c544c,#bdb3a7);
+ --wood1:light-dark(#d79a5b,#6b4325);--wood2:light-dark(#c47f3e,#4e2f19);--line:light-dark(#e2d8cc,#2c241e);
+ --card:light-dark(#ffffff,#1c1612);--red:#e4002b;--chalk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* hero: hardwood court */
+.court{background:linear-gradient(180deg,var(--wood1),var(--wood2));color:#1a0f06;position:relative;overflow:hidden}
+:root[data-theme=dark] .court,.court{}
+.court::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.07) 118px 120px);pointer-events:none}
+.court::after{content:"";position:absolute;right:-12vw;top:50%;width:46vw;height:46vw;max-width:620px;max-height:620px;border:6px solid rgba(255,255,255,.55);border-radius:50%;transform:translateY(-50%);pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,8vw,104px);font-weight:800;text-transform:uppercase;color:#140a03}
+.pos{font-size:clamp(18px,2.2vw,24px);font-weight:600;margin:14px 0 8px}
+.lead{font-size:17px;max-width:56ch;margin:0 0 22px;color:#2a1a0c}
+:root[data-theme=dark] .court,:root:not([data-theme=light]) .court{}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .court{color:#f6e9da}:root:not([data-theme=light]) .hero h1{color:#fff3e4}:root:not([data-theme=light]) .lead{color:#ead7c2}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#fff3e4;color:#140a03;border-color:#fff3e4}:root:not([data-theme=light]) .btn.ghost{background:transparent;color:#fff3e4}}
+:root[data-theme=dark] .btn{background:#fff3e4;color:#140a03;border-color:#fff3e4}:root[data-theme=dark] .btn.ghost{background:transparent;color:#fff3e4}
+:root[data-theme=dark] .court{color:#f6e9da}:root[data-theme=dark] .hero h1{color:#fff3e4}:root[data-theme=dark] .lead{color:#ead7c2}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #140a03;background:#140a03;color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+
+/* draft card */
+.card{background:#111;color:#fff;border-radius:18px;padding:12px;box-shadow:0 24px 50px rgba(40,18,0,.35);transform:rotate(2.5deg);max-width:360px;justify-self:center;width:100%}
+.card .ph{position:relative;border-radius:10px;overflow:hidden;background:#e9e4dc;aspect-ratio:4/4.4}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font:700 15px/1 'Barlow Condensed','Arial Narrow',sans-serif;padding:6px 10px;border-radius:6px}
+.card .num{position:absolute;right:12px;bottom:6px;font:800 64px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.card h3{font-size:28px;margin:12px 4px 2px;text-transform:uppercase}
+.card .sub{margin:0 4px 10px;color:#cfc6bb;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #333}
+.stats div{padding:10px 4px 4px;text-align:center}
+.stats b{display:block;font:800 26px/1 'Barlow Condensed','Arial Narrow',sans-serif}
+.stats span{font-size:12.5px;color:#bdb3a7;line-height:1.2;display:block;margin-top:3px}
+
+/* ticker */
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font:700 18px/1 'Barlow Condensed','Arial Narrow',sans-serif;padding:12px 0}
+.ticker div{display:inline-block;padding-left:100%;animation:tk 38s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:16px}}
+
+h2{font-size:clamp(34px,5vw,52px);font-weight:800;text-transform:uppercase;margin-bottom:8px}
+.kick{color:var(--red);font-weight:600;margin:0 0 6px}
+.intro{color:var(--soft);max-width:64ch;margin:0 0 24px}
+
+/* scouting report */
+.scout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.scout article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.scout h3{font-size:24px;text-transform:uppercase}
+.scout .need{color:var(--soft);font-size:14.5px;margin:4px 0 10px}
+.scout p{margin:0 0 8px;font-size:15.5px}
+.scout .gap{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px;margin:0}
+
+/* career mode */
+.mode{background:#121212;color:#f3efe9}
+.mode .intro{color:#b9b2a9}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4440;background:transparent;color:#f3efe9;font-weight:600}
+.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.season{scroll-snap-align:start;flex:0 0 auto;width:128px;min-height:104px;border-radius:12px;border:1.5px solid #3c3732;background:#1d1b19;color:#f3efe9;text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.season b{font:800 34px/1 'Barlow Condensed','Arial Narrow',sans-serif}
+.season small{font-size:13px;color:#b9b2a9}
+.season .dots{display:flex;gap:4px;min-height:8px}
+.season .dots i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.season[aria-selected=true]{background:#f3efe9;color:#121212;border-color:#f3efe9}
+.season[aria-selected=true] small{color:#4a4440}
+.board{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:18px;margin-top:16px}
+.score{background:#1d1b19;border-radius:14px;padding:18px;border:1.5px solid #3c3732}
+.score .yr{font:800 72px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--red)}
+.score .lab{font-size:15px;color:#b9b2a9;margin:6px 0 14px}
+.score dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:15px}
+.score dt{color:#b9b2a9}.score dd{margin:0;font-weight:600}
+.roles{display:grid;gap:12px}
+.role{background:#1d1b19;border-radius:14px;padding:16px 18px;border:1.5px solid #3c3732}
+.role h3{font-size:26px;text-transform:uppercase}
+.role .meta{color:#b9b2a9;font-size:14.5px;margin:2px 0 10px}
+.play{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #2e2a26;transition:opacity .2s}
+.play .t{flex:none;font:700 13px/1 'Barlow Condensed','Arial Narrow',sans-serif;background:#2e2a26;color:#e9e2d9;border-radius:5px;padding:5px 7px;margin-top:2px;text-transform:uppercase}
+.play.hit .t{background:var(--red);color:#fff}
+.play.dim{opacity:.32}
+.tools{font-size:14px;color:#b9b2a9;margin:8px 0 0}
+
+/* replay reel */
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.clip{scroll-snap-align:start;flex:0 0 min(84%,440px);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.clip img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.clip div{padding:14px 16px 18px}
+.clip h3{font-size:26px;text-transform:uppercase}
+.clip p{margin:6px 0 10px;font-size:15.5px}
+.clip a{font-weight:600;color:var(--red)}
+.nav{display:flex;gap:8px;margin-top:6px}
+.nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px}
+
+.foot{background:var(--red);color:#fff}
+.foot h2{color:#fff}
+.foot .row{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:17px;margin-top:10px}
+.foot a{color:#fff;font-weight:600}
+.foot small{display:block;margin-top:22px;opacity:.85;font-size:13.5px}
+
+@media(max-width:820px){.hero,.board{grid-template-columns:minmax(0,1fr)}.card{transform:rotate(1.5deg)}.court::after{display:none}}
+</style>
+</head>
+<body>
+
+<header class="court band">
+ <div class="wrap hero">
+  <div>
+   <h1>Karl Hermann<br>Kenfack</h1>
+   <p class="pos cond">Rookie application · Associate Manager, Brand Marketing – 2K Sports</p>
+   <p class="lead">Early-career brand marketer who runs campaigns for live music events in Paris, hosts his own video podcast and builds side projects with AI. A fan of games and sport culture, ready to help a new sports franchise find its voice.</p>
+   <div class="btns"><a class="btn" href="#career">Enter career mode</a><a class="btn ghost" href="#contact">Contact</a></div>
+  </div>
+  <figure class="card" aria-label="Draft card">
+   <div class="ph"><img src="media/karl.jpg" alt="Portrait of Karl Hermann Kenfack"><span class="tag">Rookie 2027</span><span class="num">26</span></div>
+   <h3>Karl Kenfack</h3>
+   <p class="sub">Position: brand marketing · Base: Paris · Open to London</p>
+   <div class="stats">
+    <div><b>3</b><span>software companies</span></div>
+    <div><b>2</b><span>working languages</span></div>
+    <div><b>7</b><span>podcast episodes</span></div>
+    <div><b>3.9k</b><span>Instagram followers</span></div>
+   </div>
+  </figure>
+ </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>Brand campaigns · Content calendar · Audience insight · Partners and vendors · Timelines and reporting · Gaming and sport culture · English and French · Built with AI · Brand campaigns · Content calendar · Audience insight · Partners and vendors</div></div>
+
+<section class="band">
+ <div class="wrap">
+  <p class="kick">Scouting report</p>
+  <h2>What the role needs, what I bring</h2>
+  <p class="intro">Five needs from the 2K Sports job post, each with real evidence and the gap I would still have to close.</p>
+  <div class="scout" id="scout"></div>
+ </div>
+</section>
+
+<section class="mode band" id="career">
+ <div class="wrap">
+  <p class="kick">Interactive CV</p>
+  <h2>Career mode</h2>
+  <p class="intro">Pick a season to see the roster and the plays. Choose a skill to light up the plays that prove it; the dots on each season count them.</p>
+  <div class="filters" id="filters" role="group" aria-label="Show plays for"></div>
+  <div class="rail" id="rail" role="tablist" aria-label="Seasons"></div>
+  <div class="board">
+   <aside class="score" id="score" aria-live="polite"></aside>
+   <div class="roles" id="roles"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <p class="kick">Replay reel</p>
+  <h2>Work you can open</h2>
+  <div class="reel" id="reel" tabindex="0" aria-label="Projects"></div>
+  <div class="nav"><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button></div>
+ </div>
+</section>
+
+<footer class="foot band" id="contact">
+ <div class="wrap">
+  <h2>Ready for tip-off</h2>
+  <p>Available from January 2027, open to relocating to London.</p>
+  <div class="row">
+   <a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>
+   <span>+33 7 60 73 47 16</span>
+   <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn</a>
+   <a href="https://kahashk.github.io/karl-kenfack/">Full portfolio</a>
+  </div>
+  <small>Karl Hermann Kenfack · made for the 2K Sports brand marketing application, December 2026. Independent page, not affiliated with 2K.</small>
+ </div>
+</footer>
+
+<script>
+{
+const SK={all:'All plays',camp:'Brand campaigns',cont:'Content',ins:'Insight',part:'Partners and vendors',ops:'Timelines and ops'};
+const NEEDS=[
+ ['Brand campaigns','Integrated global campaigns that build awareness and affinity.','At Offstages I plan and run campaigns for music events across social media, email and web, from the first idea to event day.','Not yet a global, multi-market campaign.'],
+ ['Content planning','Own the franchise content calendar across owned, earned and paid.','I own the Offstages content calendar and my podcast\u2019s editorial calendar, and write the copy myself.','Paid media so far only at small scale.'],
+ ['Voice of the player','Research projects and market intelligence that feed decisions.','In software I turned customer conversations into insight and feature requests for the product team.','First time applying it to players and games.'],
+ ['Partners and vendors','Toolkits, brand partners and vendors who deliver on time.','For Nostalgia.16 I coordinated vendors, partners, press and media to a fixed date.','No licensing deals yet.'],
+ ['Team operations','Timelines, reporting cadence and the Master Marketing Milestone.','Managing key accounts such as AXA at Ringover taught me timelines, follow-up and clear status updates.','Purchase orders and budget admin would be new.']
+];
+const ROLES=[
+ {id:'eslsca',t:'Bachelor of Business Administration',co:'ESLSCA, Paris',d:'Graduated 2020',from:2020,to:2020,team:'Campus',p:[['ops','Business administration degree, Paris']]},
+ {id:'iae',t:'Master\u2019s Year 1, International Management',co:'IAE Caen',d:'2021',from:2021,to:2021,team:'Campus',p:[['ins','Erasmus semester in Oulu, Finland: working across cultures']]},
+ {id:'inseec',t:'MSc Business Development',co:'INSEEC, Paris',d:'2022',from:2022,to:2022,team:'Campus',p:[['ops','MSc completed alongside an apprenticeship']]},
+ {id:'swile',t:'Junior Customer Success Manager (apprenticeship)',co:'Swile',d:'Jan 2022 \u2013 Aug 2023',from:2022,to:2023,team:'B2B software',p:[['ins','Apprenticeship in customer success during the MSc']]},
+ {id:'ring1',t:'Customer Success Manager',co:'Ringover',d:'May \u2013 Dec 2023',from:2023,to:2023,team:'B2B software',p:[['part','Coordinated HubSpot, Salesforce and API integrations with technical teams']]},
+ {id:'ring2',t:'Key Account Manager, AXA account',co:'Ringover',d:'Jan 2024 \u2013 Mar 2025',from:2024,to:2025,team:'B2B software',p:[['ops','Managed strategic accounts including AXA; kept projects, deadlines and stakeholders aligned'],['ins','Passed customer feature requests to the product team']]},
+ {id:'onoff',t:'Customer Success Manager',co:'OnOff Business',d:'Aug 2025 \u2013 Oct 2026',from:2025,to:2026,team:'B2B software',p:[['ins','Turned customer conversations into insight and feature requests for the product team']]},
+ {id:'off',t:'Digital & Content Manager',co:'Offstages, live music and events, Paris',d:'Feb 2026 \u2013 present',from:2026,to:2026,team:'Live music',tools:'Squarespace, Shotgun, Mailchimp, Canva, CapCut',p:[['camp','Launch campaigns for listening nights across social media, email and web'],['cont','Own the content calendar, write the copy and make the visuals in Canva and CapCut'],['part','Led Nostalgia.16 communications: vendors, partners, press and media to a fixed date'],['camp','Reworked the Squarespace site: journeys, SEO, a shorter path to the ticket'],['ins','Read ticket sales and engagement to adjust the next campaign']]},
+ {id:'pod',t:'Creator and host, video podcast',co:'Your Private Little Spot, YouTube and Spotify',d:'Ongoing side project',from:2026,to:2026,team:'Creator',tools:'YouTube, Canva',p:[['cont','Seven episodes: topics, angles, titles, thumbnails and on-camera hosting'],['ins','Titles written as questions people already ask themselves'],['part','Creator programme with Celsius in France: influencer marketing from the creator\u2019s side']]},
+ {id:'ai',t:'Product maker',co:'Everhome and KIRA, built with Claude',d:'Side projects',from:2026,to:2026,team:'Side projects',p:[['cont','Everhome: a personal online world with a 3D island inspired by anime and games'],['ops','KIRA: an AI assistant app taken from concept to working product']]}
+];
+const YEARS=[2020,2021,2022,2023,2024,2025,2026];
+const LABEL={2020:'Draft day',2021:'Study abroad',2022:'Two teams',2023:'First call-up',2024:'Big account',2025:'Transfer window',2026:'Breakout season'};
+let skill='all',year=2026;
+const $=id=>document.getElementById(id);
+$('scout').innerHTML=NEEDS.map(n=>`<article><h3>${n[0]}</h3><p class="need">${n[1]}</p><p>${n[2]}</p><p class="gap">Still to learn: ${n[3]}</p></article>`).join('');
+$('filters').innerHTML=Object.entries(SK).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===skill}">${v}</button>`).join('');
+const inYear=y=>ROLES.filter(r=>r.from<=y&&r.to>=y);
+const count=y=>inYear(y).reduce((n,r)=>n+r.p.filter(p=>skill==='all'||p[0]===skill).length,0);
+function rail(){$('rail').innerHTML=YEARS.map(y=>`<button class="season" role="tab" data-y="${y}" aria-selected="${y===year}"><small>Season</small><b>${y}</b><span class="dots">${skill==='all'?'':'<i></i>'.repeat(Math.min(count(y),6))}</span><small>${LABEL[y]}</small></button>`).join('')}
+function board(){
+ const rs=inYear(year),teams=[...new Set(rs.map(r=>r.team))];
+ const plays=rs.reduce((n,r)=>n+r.p.length,0);
+ $('score').innerHTML=`<div class="yr">${year}</div><p class="lab">${LABEL[year]}</p><dl><dt>Teams</dt><dd>${teams.join(', ')}</dd><dt>Roster spots</dt><dd>${rs.length}</dd><dt>Plays</dt><dd>${plays}</dd>${skill==='all'?'':`<dt>${SK[skill]}</dt><dd>${count(year)} matching</dd>`}</dl>`;
+ $('roles').innerHTML=rs.map(r=>`<article class="role"><h3>${r.t}</h3><p class="meta">${r.co} · ${r.d}</p>${r.p.map(p=>{const hit=skill!=='all'&&p[0]===skill,dim=skill!=='all'&&!hit;return `<div class="play${hit?' hit':''}${dim?' dim':''}"><span class="t">${SK[p[0]]}</span><span>${p[1]}</span></div>`}).join('')}${r.tools?`<p class="tools">Tools: ${r.tools}</p>`:''}</article>`).join('');
+}
+function draw(){rail();board()}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;skill=b.dataset.k;[...$('filters').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('rail').addEventListener('click',e=>{const b=e.target.closest('.season');if(!b)return;year=+b.dataset.y;draw()});
+$('rail').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const i=YEARS.indexOf(year)+(e.key==='ArrowRight'?1:-1);if(i<0||i>=YEARS.length)return;year=YEARS[i];draw();$('rail').querySelector(`[data-y="${year}"]`).focus()});
+draw();
+$('rail').scrollLeft=$('rail').scrollWidth;
+const CLIPS=[
+ ['media/ypls-2.jpg','Your Private Little Spot','A video podcast about what people feel but rarely say. I pick the topics, write the hooks, design the thumbnails and host.','https://www.youtube.com/watch?v=05-Dse9sMrk','Watch an episode'],
+ ['media/offstages-site.jpg','Offstages website','The site I reworked for Offstages listening nights: the message in three seconds, a shorter path to the ticket.','https://offstages.org/fr/','Open the live site'],
+ ['media/nostalgia.jpg','Nostalgia.16','Communications for an Offstages night, with vendors, partners, press and media lined up to one date.','',''],
+ ['media/everhome.jpg','Everhome','A personal online world I designed and built with Claude, including a 3D island inspired by anime and games.','',''],
+ ['media/karl-no-sekai.jpg','Karl no Sekai','My career told as an anime season: an opening and five episodes, in English and French.','',''],
+ ['media/kira.jpg','KIRA','An AI assistant app I took from idea to a working product.','','']
+];
+$('reel').innerHTML=CLIPS.map(c=>`<article class="clip"><img src="${c[0]}" alt="${c[1]}" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p>${c[3]?`<a href="${c[3]}">${c[4]} ↗</a>`:''}</div></article>`).join('');
+const step=d=>{const r=$('reel'),w=r.querySelector('.clip').offsetWidth+16;r.scrollBy({left:d*w,behavior:'smooth'})};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('reel').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('claude:export',e=>e.detail.setRows('#roles',ROLES.map(r=>({Role:r.t,Company:r.co,Dates:r.d,Plays:r.p.map(p=>p[1]).join(' | ')}))));
+}
+</script>
+</body>
+</html>
