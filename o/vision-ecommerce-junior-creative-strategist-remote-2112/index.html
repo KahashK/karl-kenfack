@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karl Kenfack · Junior Creative Strategist · Vision Ecommerce</title>
+<meta name="description" content="Karl Kenfack's application page for the Junior Creative Strategist role at Vision Ecommerce: a review-mining room, a 60-day trial plan, three example ideas and an interactive CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--panel:#0f0f0e;--panel2:#161513;--ink:#f4f1ea;--mute:#a8a8a8;--line:#2a2824;--gold:#c9a45c;--gold2:#e6c886;--goldd:#8a6d33}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Geist',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--gold2)}
+nav{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:58px}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2em;font-size:13px;margin-right:auto;white-space:nowrap}
+nav .logo i{width:22px;height:14px;border:1.5px solid var(--gold);border-radius:50%;display:inline-block;position:relative}
+nav .logo i:after{content:"";position:absolute;left:50%;top:1px;bottom:1px;width:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+nav a.l{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#000;text-decoration:none;font:600 15px 'Geist',sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#3a3833}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+header{position:relative;padding:72px 0 64px;text-align:center;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(201,164,92,.18),transparent 70%),repeating-radial-gradient(circle at 30% 40%,transparent 0 22px,rgba(255,255,255,.025) 23px 24px);pointer-events:none}
+.gem{width:116px;height:76px;margin:0 auto 28px;position:relative;clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%);background:linear-gradient(160deg,var(--gold2),var(--goldd) 70%,#5a4520)}
+.gem:after{content:"";position:absolute;left:50%;top:16%;width:16px;height:68%;margin-left:-8px;border-radius:50%;background:#1a140a;box-shadow:-22px 0 0 -3px #1a140a,22px 0 0 -3px #1a140a}
+h1{font-weight:600;font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-.03em;margin:14px 0 18px}
+h2{font-weight:600;font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 14px}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px}
+.lead{max-width:640px;margin:0 auto 26px;color:#cfcac0;font-size:17px}
+.hero-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.me{display:flex;align-items:center;gap:14px;justify-content:center;margin:34px auto 0;max-width:560px;text-align:left}
+.me img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--goldd);background:#ddd}
+.me p{margin:0;font-size:14px;color:var(--mute)}
+section{padding:76px 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);max-width:680px}
+/* review room */
+.room{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;margin-top:28px}
+.reviews{display:grid;gap:14px}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.rev .who{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+.rev p{margin:0;color:#d9d4ca}
+.ph{display:inline;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-bottom:1.5px dashed var(--gold);cursor:pointer;border-radius:4px;text-align:left}
+.ph:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}.ph:hover{background:rgba(201,164,92,.14)}
+.ph[aria-pressed=true]{background:var(--gold);color:#120d04;border-bottom-color:transparent}
+.out{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #3b3424;border-radius:14px;padding:22px;position:sticky;top:76px;align-self:start}
+.out .q{font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;line-height:1.2;color:var(--gold2);margin:8px 0 14px}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0 0 14px}
+.kv dt{color:var(--mute);font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.kv dd{margin:0}
+.hooks{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.hooks li{background:#000;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:500}
+.hooks li span{display:block;font-family:'Geist Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.beat{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:14px;color:#d9d4ca;padding:8px 0;border-top:1px dashed var(--line)}
+.beat b{font-family:'Geist Mono',monospace;color:var(--gold2);font-weight:500}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+/* trial */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
+.tab{min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid #3a3833;background:transparent;color:var(--ink);font:500 15px 'Geist',sans-serif;cursor:pointer}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:var(--gold);color:#120d04;border-color:var(--gold)}
+.track{height:6px;background:var(--line);border-radius:6px;position:relative;margin-bottom:22px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--goldd),var(--gold2));border-radius:6px;transition:width .5s}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:4px 0}
+/* fit */
+.fit{display:grid;gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.fit div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fit b{font-weight:600}
+.fit span{color:#d0cbc1}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.idea .n{font-family:'Instrument Serif',serif;font-style:italic;font-size:42px;color:var(--gold);line-height:1}
+.idea .tag{align-self:flex-start;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--goldd);color:var(--gold2);border-radius:99px;padding:3px 10px}
+.idea p{color:#d0cbc1;font-size:15px}
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.work figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.work img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+.work figcaption{padding:14px 16px 18px;font-size:14px;color:#cfcac0}
+.work figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* cv */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--goldd)}
+.tl>li{padding:0 0 16px 22px;position:relative}
+.tl>li:before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;transform:rotate(45deg);background:var(--gold)}
+.tl>li[hidden]{display:none}
+summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;list-style:none;padding-top:2px}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:18px;font-weight:600}
+summary span{font-size:14px;color:var(--mute)}
+details ul{margin:6px 0 4px;padding-left:18px;color:#d0cbc1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.facts div{border-top:1px solid var(--goldd);padding-top:10px;font-size:15px;color:#d0cbc1}
+.facts b{display:block;color:var(--ink);margin-bottom:4px}
+.contact{text-align:center;background:radial-gradient(ellipse 60% 80% at 50% 100%,rgba(201,164,92,.16),transparent 70%)}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 22px;text-align:left}
+.cgrid div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cgrid a{font-weight:600;overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--mute);padding:24px 0 40px;text-align:center}
+@media(max-width:920px){.room,.plan{grid-template-columns:minmax(0,1fr)}.out{position:static}.ideas,.work{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){nav a.l{display:none}nav a.l.keep{display:inline}.ideas,.work,.facts,.cgrid{grid-template-columns:minmax(0,1fr)}.fit div{grid-template-columns:minmax(0,1fr);gap:4px}header{padding:52px 0 48px}section{padding:56px 0}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{padding-top:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><div class="wrap"><span class="logo"><i></i>KARL KENFACK</span><a class="l" href="#room">Review room</a><a class="l" href="#trial">60 days</a><a class="l" href="#ideas">Ideas</a><a class="l keep" href="#cv">CV</a><a class="btn" href="#contact" style="min-height:38px;padding:6px 16px;font-size:14px">Contact</a></div></nav>
+
+<header><div class="wrap">
+ <div class="gem" aria-hidden="true"></div>
+ <p class="mono">Application · Junior Creative Strategist · Remote from Paris (CET)</p>
+ <h1>I write in <span class="serif">her</span> words.</h1>
+ <p class="lead">I'm Karl. I spent two years on customer calls before I moved into content and campaigns. I listen for the exact sentence a customer uses, then turn it into an angle. I want to learn direct response at Vision, with a coach reading my hooks every day.</p>
+ <div class="hero-row"><a class="btn" href="#room">Open the review room</a><a class="btn ghost" href="cv.pdf">Download my CV (PDF)</a></div>
+ <div class="me"><img src="media/karl.jpg" alt="Portrait of Karl Kenfack" width="64" height="64"><p>Karl Hermann Kenfack · French native, English bilingual · Digital &amp; Content Manager at Offstages, Paris. Personal application page, not an official Vision Ecommerce page.</p></div>
+</div></header>
+
+<section id="room"><div class="wrap">
+ <p class="mono">01 · The review room</p>
+ <h2>Most of the job happens <span class="serif">before</span> the first line.</h2>
+ <p class="sub">Your posting says it: understand where she is stuck, what she tried, why she thinks it failed, then find the angle. Click an underlined phrase in these reviews. The panel turns it into an angle, three hooks and a brief for the editor.</p>
+ <div class="room">
+  <div class="reviews" id="reviews"></div>
+  <article class="out" id="out" aria-live="polite"></article>
+ </div>
+ <p class="note">The reviews are invented examples for a generic evening magnesium drink, written for this page. They are not Vision's products or customers, and the hooks make no medical claim.</p>
+</div></section>
+
+<section id="trial"><div class="wrap">
+ <p class="mono">02 · The 60-day trial</p>
+ <h2>How I'd use the <span class="serif">checkpoints</span>.</h2>
+ <p class="sub">Your trial has checkpoints at day 14 and day 30, and graduation at day 60. Here is what I'd aim to show at each one.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="track" aria-hidden="true"><i id="bar"></i></div>
+ <div class="plan" id="plan" role="tabpanel"></div>
+</div></section>
+
+<section id="fit"><div class="wrap">
+ <p class="mono">03 · What you ask, what I bring</p>
+ <h2>Coachable, hungry, <span class="serif">AI fluent</span>.</h2>
+ <div class="fit">
+  <div><b>Find where the customer is stuck</b><span>Two years of daily customer conversations at Ringover (key accounts, including AXA) and OnOff. I wrote up what customers asked for and passed it to the product team.</span></div>
+  <div><b>Write hooks, scripts and headlines</b><span>I write the campaign copy, social posts and emails for Offstages (Canva, CapCut, Mailchimp), including the Nostalgia.16 event. I script and host my own podcast, Your Private Little Spot.</span></div>
+  <div><b>Brief the editor</b><span>At Offstages I brief vendors, media and press. I think in seconds: what the viewer must see first, and why.</span></div>
+  <div><b>AI fluent</b><span>I build with Claude every day. Everhome (my personal site with a job-search world) and KIRA (an AI assistant app) went from idea to working product.</span></div>
+  <div><b>English for American readers</b><span>Bilingual English. My podcast is in English. Paid Meta testing is the part I want to learn from your coaches.</span></div>
+ </div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+ <p class="mono">04 · Three ideas for Vision</p>
+ <h2>Example ideas, <span class="serif">to be tested</span>.</h2>
+ <p class="sub">Written from the outside, with no data. They show how I think, not what would win.</p>
+ <div class="ideas">
+  <div class="idea"><span class="n">i.</span><span class="tag">Example idea</span><h3>The "what I tried" wall</h3><p>Collect the products customers say they tried before. Turn the list into a scrolling text ad: "Tried the pills. Tried the app. Tried the tea." The last line is the turn. It names her history before it names the product.</p></div>
+  <div class="idea"><span class="n">ii.</span><span class="tag">Example idea</span><h3>Comment-to-hook loop</h3><p>Every week, pull the ten most-liked comments under the running ads and write one new hook per comment, in the commenter's words. The comments section becomes a free source of angles.</p></div>
+  <div class="idea"><span class="n">iii.</span><span class="tag">Example idea</span><h3>One angle, five lenses</h3><p>Take a winning angle and rewrite it for five moments of her day (morning, commute, lunch, evening, 2 a.m.). Same promise, new scene. Five hooks to test against the original.</p></div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <p class="mono">05 · Work I can show</p>
+ <h2>Real projects, <span class="serif">real numbers</span> to come.</h2>
+ <div class="work">
+  <figure><img src="media/offstages-site.jpg" alt="Offstages website home page" loading="lazy"><figcaption><b>Offstages website</b>Squarespace site for a Paris live-music brand: pages, user journeys to Shotgun tickets, SEO.</figcaption></figure>
+  <figure><img src="media/nostalgia.jpg" alt="Nostalgia.16 event page" loading="lazy"><figcaption><b>Nostalgia.16</b>Communication for the event: the angle, the posts, the emails and the briefs for vendors and press.</figcaption></figure>
+  <figure><img src="media/ypls-2.jpg" alt="Your Private Little Spot podcast" loading="lazy"><figcaption><b>Your Private Little Spot</b>My podcast on YouTube and Spotify: concepts, hooks, thumbnails, Reels and a UGC strategy.</figcaption></figure>
+  <figure><img src="media/everhome.jpg" alt="Everhome personal site" loading="lazy"><figcaption><b>Everhome</b>My personal online space with a job-search Career World. Built with Claude.</figcaption></figure>
+  <figure><img src="media/kira.jpg" alt="KIRA app icon" loading="lazy" style="object-fit:contain;background:#111"><figcaption><b>KIRA</b>An AI assistant app, taken from a concept to a working product with Claude.</figcaption></figure>
+  <figure style="display:flex;flex-direction:column;justify-content:center;padding:22px;background:linear-gradient(160deg,#1a160d,#0f0f0e)"><figcaption style="padding:0"><b style="font-size:22px">Your round two</b>The first ad work I'd love to show you is the exercise from your lesson. That is the portfolio that counts here.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+ <p class="mono">06 · Interactive CV</p>
+ <h2>Filter, then <span class="serif">open</span> a line.</h2>
+ <div class="filters" id="filters">
+  <button class="tab" type="button" aria-pressed="true" data-k="all">Everything</button>
+  <button class="tab" type="button" aria-pressed="false" data-k="content">Content &amp; campaigns</button>
+  <button class="tab" type="button" aria-pressed="false" data-k="insight">Customer insight</button>
+  <button class="tab" type="button" aria-pressed="false" data-k="ai">Built with AI</button>
+  <button class="tab" type="button" aria-pressed="false" data-k="edu">Education</button>
+ </div>
+ <ul class="tl" id="tl"></ul>
+ <div class="facts">
+  <div><b>Languages</b>French: native · English: bilingual · Spanish: intermediate (A2)</div>
+  <div><b>Tools</b>Canva, CapCut, Mailchimp, Squarespace, Shotgun, HubSpot, Salesforce, Claude, ChatGPT</div>
+  <div><b>Where</b>Based in France (Paris, CET). Full-time, fully remote. Can work US-friendly hours.</div>
+ </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <p class="mono">07 · Contact</p>
+ <h2>Ready for the <span class="serif">hard feedback</span>.</h2>
+ <div class="cgrid">
+  <div><span class="mono">Email</span><br><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></div>
+  <div><span class="mono">Phone</span><br><a href="tel:+33760734716">+33 7 60 73 47 16</a></div>
+  <div><span class="mono">LinkedIn</span><br><a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn profile</a></div>
+  <div><span class="mono">CV</span><br><a href="cv.pdf">Download (PDF)</a> · <a href="https://kahashk.github.io/karl-kenfack/">Main portfolio</a></div>
+ </div>
+</div>
+<footer>Karl Kenfack's personal application page. Not affiliated with Vision Ecommerce. Vision's name is used only to describe the role.</footer>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=[
+ {who:"Dana, 46",s:5,t:["I'd ",{id:"tried",p:"tried everything from apps to tea"}," and nothing stuck. This is the first thing I ",{id:"look",p:"actually look forward to at night"},"."]},
+ {who:"Mel, 38",s:4,t:["Honestly I bought it ",{id:"doubt",p:"expecting to be disappointed again"},". Two weeks in, my evenings feel calmer and I ",{id:"phone",p:"stopped scrolling in bed"},"."]},
+ {who:"Rita, 52",s:5,t:["My daughter got it for me because I ",{id:"kids",p:"was always the last one in the house to sleep"},". Now I ",{id:"ritual",p:"have my own little ritual"},"."]}
+];
+const A={
+ tried:{q:"tried everything from apps to tea",stuck:"She has a long list of things that failed.",belief:"\u201cNothing works for me.\u201d",angle:"The last thing on the list",hooks:["Tried the apps. Tried the tea. Here's what finally stuck.","If your nightstand looks like a pharmacy shelf, watch this.","Number 11 on my list of things I tried. The only one I kept."],b3:"A messy nightstand covered in half-used products.",b15:"Her hand moves them aside for one glass."},
+ look:{q:"actually look forward to at night",stuck:"Evenings feel like a chore, not a rest.",belief:"\u201cSelf-care is another task.\u201d",angle:"Something to look forward to",hooks:["The only part of my evening I look forward to.","I don't 'do self-care'. I do this.","8:59 pm. My favourite minute of the day."],b3:"A clock at 8:59 pm, a kitchen light switching off.",b15:"The drink poured, her shoulders dropping."},
+ doubt:{q:"expecting to be disappointed again",stuck:"She has been let down before.",belief:"\u201cThis will be another waste of money.\u201d",angle:"Permission to doubt",hooks:["I bought it to prove it wouldn't work.","Skeptical? Good. So was I.","Day 1, I was sure I'd return it. Day 14:"],b3:"Arms crossed, the box still sealed.",b15:"Same kitchen, two weeks later, box half empty."},
+ phone:{q:"stopped scrolling in bed",stuck:"The phone takes her last hour.",belief:"\u201cI can't switch off.\u201d",angle:"The phone loses",hooks:["You're reading this in bed, aren't you?","My screen time dropped and I didn't try.","POV: the last thing you hold at night isn't your phone."],b3:"A phone screen glowing in a dark bedroom.",b15:"The phone face down, a glass on the nightstand."},
+ kids:{q:"was always the last one in the house to sleep",stuck:"She takes care of everyone before herself.",belief:"\u201cMy rest comes last.\u201d",angle:"Her turn",hooks:["For the one who turns off every light in the house.","Mom is always the last one awake. Not anymore.","Everyone's asleep. Now it's my turn."],b3:"Her switching off the lights, room by room.",b15:"She sits down. A glass that is hers."},
+ ritual:{q:"have my own little ritual",stuck:"She has no moment that belongs to her.",belief:"\u201cI don't have time for myself.\u201d",angle:"A ritual, not a supplement",hooks:["It's not a supplement. It's my 5 minutes.","Every evening, same mug, same 5 minutes.","My ritual costs less than my coffee."],b3:"The same mug, filmed every night of one week.",b15:"Day 7: she smiles at the camera."}
+};
+let cur="tried";
+function reviews(){
+ document.getElementById('reviews').innerHTML=R.map(r=>`<div class="rev"><div class="who"><span class="mono" style="letter-spacing:.08em">${esc(r.who)}</span><span class="stars" aria-label="${r.s} stars">${'\u2605'.repeat(r.s)}</span></div><p>${r.t.map(x=>typeof x==='string'?esc(x):`<span role="button" tabindex="0" class="ph" data-id="${x.id}" aria-pressed="${x.id===cur}">${esc(x.p)}</span>`).join('')}</p></div>`).join('');
+}
+function draw(){
+ const a=A[cur];
+ document.getElementById('out').innerHTML=`<span class="mono">Her words</span><div class="q">\u201c${esc(a.q)}\u201d</div>
+ <dl class="kv"><dt>Stuck</dt><dd>${esc(a.stuck)}</dd><dt>Belief</dt><dd>${esc(a.belief)}</dd><dt>Angle</dt><dd><b>${esc(a.angle)}</b></dd></dl>
+ <ul class="hooks">${a.hooks.map((h,i)=>`<li><span>Hook ${String.fromCharCode(65+i)}</span>${esc(h)}</li>`).join('')}</ul>
+ <span class="mono">Brief for the editor</span>
+ <div class="beat"><b>0\u20133 s</b><span>${esc(a.b3)} Hook A on screen, captions on.</span></div>
+ <div class="beat"><b>~15 s</b><span>${esc(a.b15)} The product appears here, not before.</span></div>
+ <p class="note">First test: three hooks, same body. Judge on hook rate, then cost per purchase. Keep the winner, change one thing.</p>`;
+}
+const pick=e=>{const b=e.target.closest('.ph');if(!b)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();}cur=b.dataset.id;reviews();draw();const n=document.querySelector('.ph[data-id='+cur+']');if(e.type==='keydown'&&n)n.focus();};
+const rv=document.getElementById('reviews');rv.addEventListener('click',pick);rv.addEventListener('keydown',pick);
+reviews();draw();
+
+const P=[
+ {k:"Day 1",w:4,a:["Read the playbook, the swipe files and years of reviews","Write my first 20 hooks from real customer phrases","Ask my coach what a 'no' looks like here, and why"],b:["A notebook of customer phrases, sorted by belief","Hooks that sound like her, not like an ad"]},
+ {k:"Day 14",w:24,a:["Ship scripts every day and fix them the same day","Brief editors in seconds: what she sees at 3 s and at 15 s","Read the Ad Library of the category every week"],b:["Fewer rewrites per script","First concepts live with real budget"]},
+ {k:"Day 30",w:50,a:["Read my numbers before anyone asks","Build the next ten ads from whatever won","Use the AI tools to turn ideas into finished ads in hours"],b:["A clear note for each test: hypothesis, result, next step","My own winning pattern, written down"]},
+ {k:"Day 60",w:100,a:["Own a set of angles for one brand","Bring the fix with the news when something fails","Help the next junior with the notebook I built"],b:["Graduation: ads that sell","A playbook page with my name on it"]}
+];
+let pi=0;
+function plan(){
+ document.getElementById('tabs').innerHTML=P.map((p,i)=>`<button class="tab" role="tab" type="button" aria-selected="${i===pi}" data-i="${i}">${p.k}</button>`).join('');
+ const p=P[pi];document.getElementById('bar').style.width=p.w+'%';
+ document.getElementById('plan').innerHTML=`<div><span class="mono">What I'd do</span><ul>${p.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><span class="mono">What you'd see</span><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;pi=+b.dataset.i;plan();});
+plan();
+
+const T=[
+ {k:"content",when:"Feb 2026 \u2013 now",role:"Digital & Content Manager",org:"Offstages, Paris (live music and events)",pts:["Campaigns and social content with Canva, CapCut and Mailchimp","Squarespace website, SEO and user journeys to Shotgun ticketing","Communication for the Nostalgia.16 event; coordination of vendors, media and press"]},
+ {k:"content",when:"Ongoing",role:"Creator",org:"Your Private Little Spot (YouTube, Spotify)",pts:["Concepts, hooks and hosting of my own podcast","Reels and a UGC content strategy"]},
+ {k:"ai",when:"2025 \u2013 2026",role:"Builder, with Claude",org:"Everhome \u00b7 KIRA",pts:["Everhome: my personal online space with a job-search Career World","KIRA: an AI assistant app, from concept to working product"]},
+ {k:"insight",when:"2025",role:"Customer Success Manager",org:"OnOff Business (B2B software)",pts:["Turned customer conversations into feature requests for the product team"]},
+ {k:"insight",when:"2023 \u2013 2025",role:"Key Account & Customer Success Manager",org:"Ringover (B2B SaaS)",pts:["Key accounts, including AXA","HubSpot, Salesforce and API integrations with technical teams","Relayed customer feature requests to product"]},
+ {k:"edu",when:"2020 \u2013 2022",role:"Education",org:"INSEEC \u00b7 IAE Caen \u00b7 ESLSCA",pts:["MSc Business Development, INSEEC (2022)","M1 International Management, IAE Caen (2021), Erasmus in Oulu, Finland","Bachelor in Business Administration, ESLSCA (2020)"]}
+];
+const tl=document.getElementById('tl');
+tl.innerHTML=T.map(t=>`<li data-k="${t.k}"><details><summary><b>${esc(t.role)}</b><span>${esc(t.org)} \u00b7 ${esc(t.when)}</span></summary><ul>${t.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details></li>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ tl.querySelectorAll(':scope>li').forEach(li=>li.hidden=!(b.dataset.k==='all'||li.dataset.k===b.dataset.k));});
+}
+</script>
+</body></html>
