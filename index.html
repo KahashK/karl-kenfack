@@ -1,451 +1,422 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karl Hermann Kenfack — Creative Strategist · Product Marketing</title>
-<meta name="description" content="Portfolio of Karl Hermann Kenfack: junior Creative Strategist and Product Marketing profile in Paris. Customer insight, ad thinking, video podcast, AI-built products and an interactive resume.">
-<meta property="og:title" content="Karl Hermann Kenfack — Creative Strategist · Product Marketing">
-<meta property="og:description" content="Customer insight, turned into ideas that ship. Videos, case studies, creative lab and an immersive interactive resume.">
-<meta property="og:image" content="media/pv-016.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Hermann Kenfack · The Deck · Creative, Content, Brand &amp; Communications</title>
+<meta name="description" content="Karl Hermann Kenfack, Paris. Creative strategy, social and content, brand marketing, communications and events, creators and community, web and product. Pick the card you are hiring for.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0D0B0A;--ink2:#17130F;--ink3:#110E0C;--line:#3A2F27;--cream:#F4F1EA;--mute:#C9BBAE;--red:#FF5A1F;--coral:#FFB38A;--cyan:#C7A6FF}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--cream);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--coral)}a:hover{color:#fff}
-img{max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),var(--coral),var(--cyan));z-index:60}
-.spot{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(520px circle at var(--x,50%) var(--y,30%),rgba(255,90,31,.09),transparent 60%)}
-nav{position:sticky;top:0;z-index:50;background:rgba(13,11,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px;gap:16px}
-.logo{font-family:'Space Grotesk';font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--cream);text-decoration:none}.logo b{color:var(--red)}
-.links{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}.links a{color:var(--mute);text-decoration:none;padding:8px 11px;border-radius:999px}.links a:hover,.links a.on{color:#fff;background:rgba(255,90,31,.18)}
-.links a.cta{background:var(--red);color:#fff}
-main{position:relative;z-index:2}
-.k{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);margin:0 0 14px}
-h1{font-family:'Space Grotesk';font-size:clamp(42px,6.6vw,88px);line-height:.96;margin:0 0 22px;letter-spacing:-.02em}
-h1 em,h2 em{font-family:'Instrument Serif';font-weight:400;font-style:italic;color:var(--coral)}
-h2{font-family:'Space Grotesk';font-size:clamp(32px,4.4vw,56px);line-height:1.03;margin:0 0 14px;letter-spacing:-.01em}
-h3{font-family:'Space Grotesk'}
-.lead{font-size:clamp(17px,1.7vw,20px);color:#E8DED3;max-width:620px;margin:0 0 28px}
-.sub{color:var(--mute);max-width:660px;margin:0 0 38px;font-size:17px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;min-height:46px;border:1px solid var(--line);color:var(--cream);background:rgba(23,19,15,.6);cursor:pointer;font:inherit;font-weight:600;transition:transform .2s,border-color .2s,background .2s}
-.btn:hover{border-color:var(--coral);color:#fff;transform:translateY(-2px)}
-.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.p:hover{background:#E0480F}
-/* HERO */
-.hero{position:relative;padding:70px 0 40px}
-.hero .grid{display:grid;grid-template-columns:1.2fr .95fr;gap:52px;align-items:center}
-.hello{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;color:var(--mute);margin-bottom:22px;background:rgba(23,19,15,.6)}
-.hello i{width:28px;height:28px;border-radius:50%;background:url(media/pv-024.jpg) center/cover;border:1px solid var(--coral)}
-.dot{width:8px;height:8px;border-radius:50%;background:#43d17a;box-shadow:0 0 0 0 rgba(67,209,122,.6);animation:ping 2s infinite}
-@keyframes ping{to{box-shadow:0 0 0 10px rgba(67,209,122,0)}}
-.rot{display:inline-block;min-width:1ch}
-.reel{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.55);background:#000}
-.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease}
-.reel img.on{opacity:1;animation:kb 6.5s ease-out forwards}
-@keyframes kb{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1.02) translate(0,0)}}
-.reel .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:14px;font-family:'JetBrains Mono';font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
-.reel .rec{display:flex;align-items:center;gap:6px}.reel .rec:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.reel .bars{position:absolute;left:14px;right:14px;top:40px;display:flex;gap:4px}.reel .bars span{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}.reel .bars span b{display:block;height:100%;width:0;background:#fff}
-.reel .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(13,11,10,.82);border:1px solid var(--line);padding:10px 12px;border-radius:12px;font-size:13px}
-.reel .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;background:rgba(255,90,31,.92);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 0 0 0 rgba(255,90,31,.6);animation:ping2 2.2s infinite}
-@keyframes ping2{to{box-shadow:0 0 0 22px rgba(255,90,31,0)}}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:56px 0 0}
-.kpi{border:1px solid var(--line);background:var(--ink2);border-radius:16px;padding:18px}
-.kpi b{display:block;font-family:'Space Grotesk';font-size:38px;color:var(--red);line-height:1}.kpi span{font-size:13px;color:var(--mute)}
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;margin-top:56px;background:var(--ink3)}
-.marquee div{display:inline-block;animation:mq 38s linear infinite;font-family:'Space Grotesk';font-size:22px;color:var(--mute)}
-.marquee span{margin:0 22px}.marquee span:nth-child(odd){color:var(--cream)}.marquee em{color:var(--red);font-style:normal}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:96px 0;border-top:1px solid var(--line);position:relative}
-/* ABOUT */
-.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-.polaroids{position:relative;height:520px}
-.polaroids figure{position:absolute;margin:0;background:#F4F1EA;padding:10px 10px 38px;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.5);width:62%;transition:transform .5s cubic-bezier(.2,.8,.2,1),z-index 0s;cursor:pointer}
-.polaroids figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.polaroids figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:'Instrument Serif';font-style:italic;color:#333;font-size:18px}
-.polaroids figure:nth-child(1){left:0;top:30px;transform:rotate(-7deg)}
-.polaroids figure:nth-child(2){right:0;top:0;transform:rotate(5deg)}
-.polaroids figure:nth-child(3){left:18%;top:170px;transform:rotate(-1deg)}
-.polaroids figure:hover{transform:rotate(0) scale(1.05)!important;z-index:5}
-.story p{color:#E8DED3;font-size:17px;margin:0 0 16px}
-.story p strong{color:#fff}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
-.fact{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--ink2)}
-.fact b{display:block;font-size:14px}.fact span{font-size:13px;color:var(--mute)}
-/* VIDEO */
-.vid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}
-.player{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
-.player .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(transparent 40%,rgba(0,0,0,.8));pointer-events:none}
-.player .ov h3{margin:0;font-size:24px}.player .ov p{margin:4px 0 0;color:#ddd;font-size:14px}
-.player .pb{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;cursor:pointer;transition:transform .2s}
-.player .pb:hover{transform:translate(-50%,-50%) scale(1.08)}
-.plist{display:grid;gap:10px;max-height:470px;overflow:auto;padding-right:4px}
-.ep{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;border:1px solid var(--line);background:var(--ink2);border-radius:14px;padding:8px;cursor:pointer;text-align:left;color:var(--cream);font:inherit;transition:border-color .2s,background .2s}
-.ep:hover,.ep.on{border-color:var(--red);background:#2A1F18}
-.ep img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
-.ep b{display:block;font-size:14px;line-height:1.3}.ep span{font-size:12px;color:var(--mute)}
-.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.learn div{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--ink2)}
-.learn b{font-family:'Space Grotesk';color:var(--coral);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.learn p{margin:6px 0 0;color:#E8DED3;font-size:15px}
-/* WORK */
-.cases{display:grid;gap:28px}
-.case{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:start;border:1px solid var(--line);background:var(--ink2);border-radius:24px;padding:24px}
-.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative}
-.shot img{display:block;width:100%;height:auto;transition:transform .7s}
-.case:hover .shot img{transform:scale(1.04)}
-.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.thumbs img{width:100%;border-radius:8px;display:block;border:1px solid var(--line);cursor:zoom-in}
-.case h3{font-size:28px;margin:4px 0 12px;line-height:1.1}
-.tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
-.tabs button{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
-.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
-.pane{display:none;color:#E8DED3}.pane.on{display:block;animation:fade .4s}
-.pane ul{margin:0;padding-left:18px}.pane li{margin:0 0 6px}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}.chips li{font-size:12px;border:1px solid var(--line);padding:5px 10px;border-radius:20px;color:var(--mute)}
-/* LAB */
-.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.flip{perspective:1100px;height:380px;cursor:pointer}
-.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
-.flip.on .in{transform:rotateY(180deg)}
-.flip .f,.flip .b{position:absolute;inset:0;border-radius:20px;border:1px solid var(--line);padding:22px;backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
-.flip .f{background:linear-gradient(160deg,#2A1F18,#110E0C)}
-.flip .f .tag{font-family:'JetBrains Mono';font-size:11px;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase}
-.flip .f h3{font-size:24px;margin:10px 0 8px;line-height:1.15}.flip .f p{color:var(--mute);margin:0;font-size:15px}
-.flip .f .hk{margin-top:auto;font-family:'Instrument Serif';font-style:italic;font-size:26px;line-height:1.15;color:var(--cream)}
-.flip .f small{color:var(--coral);font-size:12px;margin-top:12px}
-.flip .b{background:#120F0C;transform:rotateY(180deg);font-size:14px;color:#E8DED3}
-.flip .b dl{margin:0;display:grid;gap:9px}.flip .b dt{font-family:'JetBrains Mono';font-size:11px;color:var(--coral);letter-spacing:.12em;text-transform:uppercase}.flip .b dd{margin:0}
-.note{font-size:13px;color:var(--mute);margin-top:16px}
-/* PROCESS */
-.proc{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:stretch}
-.psteps{display:grid;gap:8px}
-.psteps button{text-align:left;font:inherit;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--ink2);color:var(--mute);cursor:pointer;transition:all .25s}
-.psteps button b{font-family:'Space Grotesk';color:var(--red);font-size:20px}
-.psteps button.on{color:#fff;border-color:var(--red);background:#2A1F18;transform:translateX(6px)}
-.pview{border:1px solid var(--line);border-radius:20px;background:var(--ink2);padding:30px;position:relative;overflow:hidden;min-height:330px}
-.pview h3{font-size:30px;margin:0 0 10px}.pview p{color:#E8DED3;font-size:17px;max-width:640px}
-.pview .ex{margin-top:18px;border-left:3px solid var(--red);padding:12px 16px;background:rgba(255,90,31,.08);border-radius:0 12px 12px 0;font-size:15px}
-.pview .ex b{display:block;font-family:'JetBrains Mono';font-size:11px;color:var(--coral);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.pview .big{position:absolute;right:20px;bottom:-30px;font-family:'Space Grotesk';font-size:200px;color:rgba(255,90,31,.07);line-height:1;pointer-events:none}
-.autoplay{height:3px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}.autoplay i{display:block;height:100%;width:0;background:var(--red)}
-/* GALLERY */
-.gallery{columns:3 240px;column-gap:14px}.gallery img{width:100%;margin:0 0 14px;border-radius:14px;display:block;border:1px solid var(--line);cursor:zoom-in;transition:transform .4s,filter .4s;filter:grayscale(.25)}.gallery img:hover{transform:scale(1.02);filter:none}
-/* CV WINDOW */
-.win{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0A0807;box-shadow:0 40px 100px rgba(0,0,0,.6)}
-.win .bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#120F0C;flex-wrap:wrap}
-.win .bar i{width:11px;height:11px;border-radius:50%;background:#4A3B30;display:inline-block;margin-right:6px}.win .bar i:first-child{background:var(--red)}
-.win .url{flex:1;min-width:180px;font-family:'JetBrains Mono';font-size:12px;color:var(--mute);background:#0A0807;border:1px solid var(--line);border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vtabs{display:flex;gap:6px;flex-wrap:wrap}
-.vtabs button{font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
-.vtabs button.on{background:var(--red);border-color:var(--red);color:#fff}
-.win iframe{display:block;width:100%;height:78vh;min-height:560px;border:0;background:#080706}
-.mps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.mp{display:flex;flex-direction:column;text-decoration:none;color:var(--cream);background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s}
-.mp:hover{transform:translateY(-6px);border-color:var(--red);color:var(--cream)}
-.mp img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.mp .mpk{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);padding:12px 14px 0}
-.mp b{font-family:'Space Grotesk';font-size:19px;padding:4px 14px 0}.mp small{color:var(--mute);font-size:13px;padding:4px 14px 14px;line-height:1.45}
-/* CONTACT */
-.contact{text-align:center}.contact .btns{justify-content:center}
-.big-cta{font-family:'Space Grotesk';font-size:clamp(40px,8vw,110px);line-height:.95;margin:0 0 26px;letter-spacing:-.02em}
-.big-cta em{font-family:'Instrument Serif';font-weight:400;font-style:italic;color:var(--coral)}
-footer{padding:28px 0;color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line);position:relative;z-index:2}
-/* MODAL */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.92);display:none;align-items:center;justify-content:center;padding:24px}
-.modal.on{display:flex;animation:fade .3s}
-.modal .box{width:min(1100px,100%);position:relative}
-.modal .box .ratio{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
-.modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.modal img.full{max-height:86vh;width:auto;max-width:100%;display:block;margin:0 auto;border-radius:12px}
-.modal .x{position:absolute;top:-48px;right:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--ink2);color:#fff;font-size:18px;cursor:pointer}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
-@media (max-width:900px){.hero .grid,.about,.vid,.case,.proc,.lab{grid-template-columns:1fr}.kpis,.facts,.learn{grid-template-columns:repeat(2,minmax(0,1fr))}.links a:not(.cta){display:none}.polaroids{height:440px}.flip{height:360px}}
-@media (max-width:560px){.learn{grid-template-columns:1fr}.ep{grid-template-columns:96px 1fr}.ep img{width:96px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.reel img.on{opacity:1}}
+:root{--bg:#0a0a12;--bg2:#11111c;--panel:#161624;--line:#2a2a40;--ink:#f3efe6;--mute:#a7a4b8;--gold:#f2c14e;--coral:#ff6b4a;--violet:#7b6cff;--teal:#2ed3b7;--r:18px;
+--c-strat:#ff6b4a;--c-social:#ff4fa3;--c-brand:#f2c14e;--c-comms:#4fb3ff;--c-creators:#2ed3b7;--c-product:#9a8cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,110px) 0}
+.k{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);margin:0 0 14px}
+h2{font-size:clamp(34px,5vw,60px)}
+.sub{color:var(--mute);max-width:62ch;font-size:18px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px 'Space Grotesk',sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.o:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* nav */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,10,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.top b{font-weight:700;letter-spacing:.02em}
+.top b span{color:var(--gold)}
+.top nav{display:flex;gap:2px}
+.top nav a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:10px;font-size:15px}
+.top nav a:hover{color:var(--ink);background:var(--panel)}
+@media(max-width:860px){.top nav a:not(.cta){display:none}}
+.top nav a.cta{color:var(--bg);background:var(--gold);font-weight:600}
+/* hero */
+.hero{padding:clamp(34px,5vw,64px) 0 30px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 70%,rgba(123,108,255,.18),transparent 70%),radial-gradient(40% 35% at 20% 10%,rgba(255,107,74,.12),transparent 70%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:end}
+.hero h1{font-size:clamp(40px,5.6vw,78px);letter-spacing:-.04em}
+.hero h1 .serif{color:var(--gold)}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);color:#d6d2e2;max-width:48ch;margin:18px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{font:500 13px 'JetBrains Mono',monospace;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.howto{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:linear-gradient(160deg,#16162a,#0f0f19)}
+.howto ol{margin:8px 0 0;padding-left:20px;color:#d6d2e2}
+.howto li{margin:4px 0}
+.howto b{color:var(--gold)}
+/* table */
+.table{position:relative;margin-top:34px;border-radius:28px;padding:clamp(18px,3vw,34px);background:radial-gradient(120% 90% at 50% 0%,#1c1830 0%,#0e0d18 70%);border:1px solid var(--line);box-shadow:inset 0 0 120px rgba(0,0,0,.5)}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.tbar p{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute);letter-spacing:.06em}
+.tbar p b{color:var(--gold)}
+.tbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.tbar button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px 'Space Grotesk';cursor:pointer}
+.tbar button:hover{border-color:var(--ink)}
+.deck{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.6vw,20px);perspective:1600px}
+@media(max-width:1080px){.deck{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.deck{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;aspect-ratio:63/88;border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit;text-align:left;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);animation:deal .8s cubic-bezier(.2,.8,.2,1) backwards}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.12s}.card:nth-child(3){animation-delay:.19s}.card:nth-child(4){animation-delay:.26s}.card:nth-child(5){animation-delay:.33s}.card:nth-child(6){animation-delay:.4s}
+@keyframes deal{from{opacity:0;transform:translateY(-60px) rotate(-8deg) scale(.9)}to{opacity:1;transform:none}}
+.card:hover:not(.up){transform:translateY(-8px) rotate(-1deg)}
+.card.up{transform:rotateY(180deg)}
+.card.sel{outline:3px solid var(--gold);outline-offset:6px;border-radius:16px}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.back{background:#14132a;border:2px solid #3a3560;display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.back::before{content:"";position:absolute;inset:8px;border-radius:9px;border:1px solid rgba(242,193,78,.45);background:
+repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 6px,transparent 6px 12px),
+radial-gradient(circle at 50% 50%,#2a2152 0%,#14132a 62%)}
+.sigil{position:relative;width:58%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,var(--coral),var(--gold),var(--teal),var(--violet),var(--coral));display:grid;place-items:center;animation:spin 14s linear infinite;box-shadow:0 0 34px rgba(123,108,255,.45)}
+.sigil::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#14132a}
+.sigil b{position:relative;z-index:1;font:700 clamp(18px,2.4vw,30px) 'Space Grotesk';letter-spacing:-.06em;color:var(--ink);animation:spin 14s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.back .q{position:absolute;bottom:10%;left:0;right:0;text-align:center;font:700 10px 'JetBrains Mono';letter-spacing:.2em;color:rgba(242,193,78,.8)}
+.front{transform:rotateY(180deg);background:#f6f1e6;color:#16131f;border:3px solid var(--c);display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,200,255,.25) 50%,transparent 62%);background-size:250% 250%;background-position:var(--hx,100%) 0;mix-blend-mode:soft-light;pointer-events:none;transition:background-position .2s}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px 5px;background:var(--c);color:#14111c}
+.fh b{font:700 clamp(11px,1.05vw,14px)/1.1 'Space Grotesk';letter-spacing:-.01em}
+.fh i{font:700 9px 'JetBrains Mono';font-style:normal;letter-spacing:.08em;background:#14111c;color:var(--c);padding:2px 5px;border-radius:4px;white-space:nowrap}
+.art{margin:6px 7px 0;flex:1 1 auto;min-height:0;border-radius:6px;background:#ddd center 22%/cover;border:1px solid rgba(0,0,0,.25)}
+.ty{margin:5px 8px 0;font:700 9px 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;color:#4b4560}
+.st{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center;margin:4px 8px 8px;font:600 9.5px 'JetBrains Mono';color:#3a3448}
+.st s{display:block;height:5px;border-radius:3px;background:#e2dccd;text-decoration:none;overflow:hidden}
+.st s::after{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+/* hand */
+.hand{display:none;margin-top:26px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(150deg,#17162a,#0f0f1a);overflow:hidden}
+.hand.on{display:grid;grid-template-columns:280px 1fr;animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hand .pic{background:#222 center 22%/cover;min-height:340px;border-right:3px solid var(--hc,var(--gold))}
+.hand .body{padding:clamp(18px,3vw,30px)}
+.hand h3{font-size:clamp(26px,3vw,38px)}
+.hand h3 em{font-family:'Instrument Serif';font-weight:400;color:var(--hc,var(--gold))}
+.hand .pitch{font-size:18px;color:#d6d2e2;margin:10px 0 0;max-width:62ch}
+.hcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.hcols h4{margin:0 0 8px;font:700 12px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--hc,var(--gold))}
+.hcols ul{margin:0;padding-left:18px}
+.hcols li{margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a,.chips span{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;text-decoration:none;background:var(--panel)}
+.chips a:hover{border-color:var(--hc,var(--ink))}
+.hact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:820px){.hand.on{grid-template-columns:1fr}.hand .pic{min-height:260px;border-right:0;border-bottom:3px solid var(--hc,var(--gold))}.hcols{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr}}
+/* proof strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.strip div{border-top:1px solid var(--line);padding-top:12px}
+.strip b{display:block;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em}
+.strip span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}}
+/* work */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:34px}
+.w{grid-column:span 6;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2);display:flex;flex-direction:column}
+.w.big{grid-column:span 12;display:grid;grid-template-columns:1.2fr 1fr}
+.w img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.w.big img{height:100%;aspect-ratio:auto;min-height:300px}
+.w .tx{padding:20px 22px 22px}
+.w .tg{font:700 12px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.w h3{font-size:26px;margin:8px 0}
+.w p{margin:0 0 10px;color:#d6d2e2}
+.w ul{margin:0 0 12px;padding-left:18px;color:#d6d2e2}
+.w li{margin:3px 0}
+.w .roles{display:flex;flex-wrap:wrap;gap:6px}
+.w .roles span{font:600 11.5px 'JetBrains Mono';padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.w.dim{opacity:.45;transition:opacity .3s}
+@media(max-width:860px){.w,.w.big{grid-column:span 12}.w.big{grid-template-columns:1fr}.w.big img{min-height:0;aspect-ratio:16/9}}
+.saasart{aspect-ratio:16/9;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;padding:20px;background:radial-gradient(circle at 30% 30%,#2a2152,#12111f 70%)}.saasart span{font:600 13px 'JetBrains Mono';border:1px solid #3a3560;border-radius:999px;padding:5px 10px;color:#d6d2e2;background:rgba(255,255,255,.04)}
+/* podcast */
+.pod{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:30px;align-items:start}
+.player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line)}
+.player button{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center;background:#000 center/cover}
+.player button::after{content:"▶";display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:rgba(10,10,18,.75);border:2px solid var(--ink);font-size:26px;padding-left:5px}
+.player button:focus-visible{outline:3px solid var(--gold)}
+.player iframe{width:100%;height:100%;border:0}
+.eps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.eps button{width:100%;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;text-align:left;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px 'Space Grotesk';cursor:pointer;min-height:64px}
+.eps button[aria-current=true]{border-color:var(--gold)}
+.eps img{border-radius:8px;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:860px){.pod{grid-template-columns:1fr}}
+/* tailored */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filt button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 14px 'Space Grotesk';cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.tm{position:relative;display:flex;flex-direction:column;gap:4px;min-height:132px;padding:16px 16px 14px 20px;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:16px;transition:transform .25s,border-color .25s}
+.tm::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:16px 0 0 16px;background:var(--c)}
+.tm:hover{transform:translateY(-3px);border-color:var(--c)}
+.tm .l{font:700 11px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tm b{font-size:19px;line-height:1.15}
+.tm small{color:var(--mute);font-size:14px;line-height:1.4}
+.tm .g{margin-top:auto;font-size:13px;font-weight:600;color:var(--c)}
+.tm[hidden]{display:none}
+/* cv + contact */
+.cvbox{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.cvbox .pane{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg2)}
+.cvbox h3{font-size:24px;margin-bottom:8px}
+.cvbox p{color:#d6d2e2;margin:0 0 14px}
+.cvbox .row{display:flex;flex-wrap:wrap;gap:10px}
+.langs{list-style:none;padding:0;margin:0 0 14px}
+.langs li{position:relative;padding-left:18px;margin:4px 0}
+.langs li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+@media(max-width:760px){.cvbox{grid-template-columns:1fr}}
+.contact{background:linear-gradient(180deg,var(--bg),#141127)}
+.contact h2{font-size:clamp(40px,7vw,90px);letter-spacing:-.04em}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.more{margin-top:40px;color:var(--mute);font-size:15px}
+.more a{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="progress" id="prog"></div>
-<div class="spot" id="spot" aria-hidden="true"></div>
-<nav><div class="wrap"><a class="logo" href="#top">KARL <b>KENFACK</b></a>
-<div class="links"><a href="#sur-mesure">Sur mesure</a><a href="#about">About</a><a href="#watch">Watch</a><a href="#work">Work</a><a href="#lab">Creative lab</a><a href="#process">Process</a><a href="#cv">Interactive CV</a><a href="#more">More</a><a class="cta" href="#contact">Contact</a></div></div></nav>
+<header class="top"><div class="wrap"><b>KARL<span>·</span>KENFACK</b>
+<nav aria-label="Sections"><a href="#deck">The deck</a><a href="#work">Work</a><a href="#watch">On camera</a><a href="#tailored">Tailored</a><a href="#cv">CV</a><a class="cta" href="#contact">Contact</a></nav></div></header>
+
 <main>
-<header class="hero" id="top"><div class="wrap">
-<div class="grid">
-<div>
-<div class="hello rv"><i></i><span class="dot"></span>Available from January · Paris · open to relocation</div>
-<p class="k">Creative Strategist · Product Marketing</p>
-<h1>Hi, I'm Karl. I find <em>why people buy</em> — and turn it into <span class="rot" id="rot">hooks.</span></h1>
-<p class="lead">Three years on the phone with customers in B2B SaaS taught me what makes people say yes, hesitate or leave. Today I turn that into campaigns, content and ad concepts — and I build my own products with AI to move faster.</p>
-<div class="btns"><a class="btn p" href="#work">See my work →</a><a class="btn" href="#cv">Interactive CV ✦</a><button class="btn" data-yt="3PvwvOUFJMk" data-t="Storytime — Your Private Little Spot">▶ Watch me on camera</button></div>
-</div>
-<div class="reel rv" id="reel" aria-label="Photo reel of Karl">
-<img class="on" src="media/pv-016.jpg" alt="Karl in a white half-zip sweater in a Paris café"><img src="media/pv-017.jpg" alt="Karl walking under the Louvre arcades"><img src="media/pv-026.jpg" alt="Karl leaning on a red door"><img src="media/pv-051.jpg" alt="Karl in a green cardigan"><img src="media/pv-014.jpg" alt="Karl in a leather jacket on a Paris street">
-<div class="hud"><span class="rec">REC · REEL</span><span id="tc">00:00:00</span></div>
-<div class="bars" id="rbars"></div>
-<button class="play" data-yt="05-Dse9sMrk" data-t="What If Losing Your Spark Is The Point?" aria-label="Play a podcast episode">▶</button>
-<div class="cap"><span>Open to relocation · New York · Canada · ANZ · London</span><span>FR · EN</span></div>
-</div>
-</div>
-<div class="kpis">
-<div class="kpi rv"><b data-n="3">0</b><span>years listening to B2B customers</span></div>
-<div class="kpi rv"><b data-n="7">0</b><span>podcast episodes hosted & published</span></div>
-<div class="kpi rv"><b data-n="24">0</b><span>dashboards built in Everhome with AI</span></div>
-<div class="kpi rv"><b>FR · EN</b><span>bilingual, Spanish A2</span></div>
-</div>
-</div>
-<div class="marquee" aria-hidden="true"><div>
-<span>Customer insight</span><span><em>✦</em></span><span>Hooks & angles</span><span><em>✦</em></span><span>Creative briefs</span><span><em>✦</em></span><span>UGC & video</span><span><em>✦</em></span><span>Social campaigns</span><span><em>✦</em></span><span>AI-native workflows</span><span><em>✦</em></span><span>Product messaging</span><span><em>✦</em></span>
-<span>Customer insight</span><span><em>✦</em></span><span>Hooks & angles</span><span><em>✦</em></span><span>Creative briefs</span><span><em>✦</em></span><span>UGC & video</span><span><em>✦</em></span><span>Social campaigns</span><span><em>✦</em></span><span>AI-native workflows</span><span><em>✦</em></span><span>Product messaging</span><span><em>✦</em></span>
-</div></div>
-</header>
+<section class="hero" id="deck" style="padding-bottom:40px">
+ <div class="wrap">
+  <div class="hgrid">
+   <div>
+    <p class="k">Paris · available from January · open to relocation</p>
+    <h1>One candidate.<br><span class="serif">Six cards</span>&nbsp;to&nbsp;play.</h1>
+    <p class="lead">I’m Karl Hermann Kenfack. I’ve worked across customer success, web, content and events, and I build my own products with AI. Pick the role you’re hiring for: the deck shows you the Karl that fits it.</p>
+    <div class="meta"><span>FR · EN bilingual</span><span>Digital &amp; Content Manager · Offstages</span><span>2+ yrs B2B SaaS</span><span>Podcast host</span></div>
+   </div>
+   <div class="howto">
+    <p class="k" style="margin:0">How to play</p>
+    <ol><li>Six cards lie face down, one per type of role.</li><li><b>Flip</b> the one you’re hiring for.</li><li><b>Play it</b>: the page reshuffles around that role, with proof, matching portfolios and a CV for it.</li></ol>
+   </div>
+  </div>
 
-<section id="sur-mesure"><style>
-.tms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.tm{position:relative;display:flex;flex-direction:column;gap:4px;min-height:150px;padding:18px 18px 16px;text-decoration:none;color:var(--cream);background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s}
-.tm::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
-a.tm:hover,a.tm:focus-visible{transform:translateY(-4px);border-color:var(--c)}
-.tm .tmk{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
-.tm b{font-family:'Space Grotesk',sans-serif;font-size:21px;line-height:1.15}
-.tm small{color:var(--mute);font-size:14px;line-height:1.45}
-.tm .tmg{margin-top:auto;padding-top:8px;font-weight:600;font-size:14px}
-.tm .tml{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.tm .tml a{color:var(--cream);font-size:14px;min-height:30px;display:flex;align-items:center}
-.tm.first{grid-column:span 2;background:linear-gradient(135deg,var(--ink2),#2a1611)}
-.tm.first b{font-size:28px}
-@media(max-width:560px){.tm.first{grid-column:auto}}
-</style><div class="wrap">
-<p class="k rv">// portfolios sur mesure · tailored portfolios</p>
-<h2 class="rv">Portfolios sur mesure, <em>one per company.</em></h2>
-<p class="sub rv">Pour chaque candidature, un portfolio pensé pour l’entreprise. Each application gets its own page, built around the role and the brand.</p>
-<div class="tms"><a class="tm rv first" href="o/vision-ecommerce-junior-creative-strategist-remote-2112/" style="--c:#c9a45c"><span class="tmk">Remote</span><b>Vision Ecommerce</b><small>Junior Creative Strategist</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/milan-charge-projet-web-toulouse-2012/" style="--c:#e8423f"><span class="tmk">Toulouse · Malakoff</span><b>Bayard Jeunesse &amp; Milan</b><small>Chargé(e) de projet Web</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/resident-advisor-marketing-executive-london-1912/" style="--c:#d6402b"><span class="tmk">London</span><b>Resident Advisor</b><small>Marketing Executive</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/insomniac-marketing-campaign-specialist-calabasas-1912/" style="--c:#ff2e88"><span class="tmk">Calabasas, CA</span><b>Insomniac Events</b><small>Marketing Campaign Specialist</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/2k-associate-manager-brand-marketing-sports-london-1912/" style="--c:#e53935"><span class="tmk">London</span><b>2K</b><small>Associate Manager, Brand Marketing</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/hoyoverse-brand-marketing-specialist-genshin-la-1812/" style="--c:#d4a24c"><span class="tmk">Los Angeles, CA</span><b>HoYoverse</b><small>Brand Marketing Specialist</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/fx-specialist-digital-marketing-burbank-1812/" style="--c:#e1261c"><span class="tmk">Burbank, CA</span><b>FX Networks</b><small>Specialist, Digital Marketing</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/ubisoft-junior-communications-creator-strategy-coordinator-1712/" style="--c:#00a6c8"><span class="tmk">Paris</span><b>Ubisoft</b><small>Junior Communications &amp; Creator Strategy Coordinator</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/made-in-akiba-createur-contenu-community-manager-paris-1712/" style="--c:#e60033"><span class="tmk">Paris</span><b>Made In Akiba</b><small>Créateur de contenu · Community Manager</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/esl-faceit-social-media-associate-festivals-stockholm-1712/" style="--c:#ff5a1f"><span class="tmk">Stockholm</span><b>ESL FACEIT Group</b><small>Social Media Associate, Festivals</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/book-of-the-month-growth-creative-program-new-york-1712/" style="--c:#13392e"><span class="tmk">New York</span><b>Book of the Month</b><small>Growth &amp; Creative Rotational Program</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/mediabound-sns-coordinator-kyoto-1712/" style="--c:#c8361f"><span class="tmk">Kyoto · Osaka</span><b>Mediabound</b><small>SNS Coordinator</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/toon-boom-specialiste-marketing-montreal-1712/" style="--c:#ff6a3d"><span class="tmk">Montréal</span><b>Toon Boom Animation</b><small>Spécialiste marketing (contenu)</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/zuru-toys-social-content-executive-auckland-1712/" style="--c:#ffd23f"><span class="tmk">Auckland</span><b>ZURU Toys</b><small>Social and Content Executive</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/zuru-edge-social-content-coordinator-auckland-1712/" style="--c:#00595a"><span class="tmk">Auckland</span><b>ZURU Edge</b><small>Social and Content Coordinator</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/aka-uk-social-content-executive-graduate-theatre-1712/" style="--c:#7a1430"><span class="tmk">London</span><b>AKA</b><small>Social Media &amp; Content Executive</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/fellas-studios-creative-campaigns-podcasts-london-1712/" style="--c:#ff7a3d"><span class="tmk">London</span><b>The Fellas Studios</b><small>Creative Campaigns &amp; Partnerships Coordinator</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/jumpstart-creator-marketing-games-apps-london-1712/" style="--c:#3d2bd9"><span class="tmk">London</span><b>Jumpstart</b><small>Creator Marketing Manager</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/umg-umr-junior-marketing-manager-london-1612/" style="--c:#12235c"><span class="tmk">London</span><b>Universal Music UK</b><small>Junior Marketing Manager</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/interference-charge-communication-junior-toulouse-1612/" style="--c:#2433ff"><span class="tmk">Toulouse</span><b>Interference</b><small>Chargé de communication junior</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/historica-canada-communications-social-media-assistant-1512/" style="--c:#7a1c28"><span class="tmk">Toronto</span><b>Historica Canada</b><small>Communications and Social Media Assistant</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/hachette-boardgames-community-manager-game-park-1512/" style="--c:#123c34"><span class="tmk">Paris</span><b>Hachette Boardgames</b><small>Community Manager · Game Park</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/growth-framed-creative-strategist-remote-1512/" style="--c:#0f3d3a"><span class="tmk">Remote</span><b>Growth Framed</b><small>Creative Strategist</small><span class="tmg">Voir le portfolio →</span></a><div class="tm rv" style="--c:#6b2a5c"><span class="tmk">Remote</span><b>Elavate</b><span class="tml"><a href="o/elavate-junior-creative-strategist-remote-1412/">Junior Creative Strategist →</a><a href="o/elavate-social-media-manager-europe-remote-1712/">Social Media Manager →</a></span></div><a class="tm rv" href="o/hook-and-scale-creative-strategist-remote-1312/" style="--c:#2047ff"><span class="tmk">Remote</span><b>Hook &amp; Scale</b><small>Creative Strategist</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/omnilojo-creative-marketing-mobile-game-ads-1212/" style="--c:#1db6a0"><span class="tmk">Singapore</span><b>Omnilojo</b><small>Creative Marketing (Mobile Game Ads)</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/dtc-brand-junior-creative-strategist-worldwide-1012/" style="--c:#ff5a1f"><span class="tmk">Remote</span><b>DTC e-commerce brand</b><small>Junior Creative Strategist</small><span class="tmg">Voir le portfolio →</span></a><a class="tm rv" href="o/linjer-junior-creative-strategist-hk-0812/" style="--c:#0f5c4d"><span class="tmk">Hong Kong</span><b>Linjer</b><small>Junior Creative Strategist</small><span class="tmg">Voir le portfolio →</span></a></div>
-</div></section>
+  <div class="table">
+   <div class="tbar">
+    <p><b id="count">0</b> / 6 cards revealed · <span id="hint">tap a card to flip it</span></p>
+    <div class="acts"><button type="button" id="all">Flip them all</button><button type="button" id="reset">Shuffle back</button></div>
+   </div>
+   <div class="deck" id="deckgrid" role="list"></div>
+   <div class="hand" id="hand" aria-live="polite"></div>
+  </div>
 
-<section id="about"><div class="wrap about">
-<div class="polaroids rv">
-<figure><img src="media/pv-027.jpg" alt="Karl next to an abstract painting" loading="lazy"><figcaption>art & ideas</figcaption></figure>
-<figure><img src="media/pv-024.jpg" alt="Karl smiling on a Paris street" loading="lazy"><figcaption>Paris, 2026</figcaption></figure>
-<figure><img src="media/pv-017.jpg" alt="Karl at the Louvre" loading="lazy"><figcaption>always curious</figcaption></figure>
-</div>
-<div class="story">
-<p class="k rv">// about me</p>
-<h2 class="rv">Ideas guy, <em>customer brain.</em></h2>
-<p class="rv">I'm Cameroonian, based in Paris, and I studied business between Paris, Caen and Oulu in Finland. I started my career where most creatives never go: <strong>on support and account calls</strong>, with customers telling me exactly why a product worked for them — or didn't.</p>
-<p class="rv">That's my edge. At Ringover and OnOff I trained teams, ran demos and handled enterprise accounts like AXA. I learned to hear the real objection behind the polite one. Now at Offstages, I use that instinct on the other side: <strong>websites, launches, newsletters and social content</strong> for a Paris live-music brand.</p>
-<p class="rv">Honestly? I generate a lot of ideas. I love finding the angle nobody tried, pushing back on a brief when it can hit harder, and working with people who polish what I start. That's exactly why creative strategy feels like home.</p>
-<div class="facts rv">
-<div class="fact"><b>🎙 Podcast host</b><span>My own video show on YouTube</span></div>
-<div class="fact"><b>🤖 AI builder</b><span>I ship products with Claude</span></div>
-<div class="fact"><b>🎧 Music & anime</b><span>Where my references come from</span></div>
-<div class="fact"><b>🏋️ Sport & food</b><span>I coach friends on training plans</span></div>
-</div>
-</div>
-</div></section>
+  <div class="strip">
+   <div><b>2+ yrs</b><span>listening to B2B customers (Ringover, OnOff)</span></div>
+   <div><b>3</b><span>languages: French, English, Spanish (A2)</span></div>
+   <div><b>24</b><span>dashboards in Everhome, built with Claude</span></div>
+   <div><b>7</b><span>podcast episodes on YouTube</span></div>
+  </div>
+ </div>
+</section>
 
-<section id="watch"><div class="wrap">
-<p class="k rv">// watch</p>
-<h2 class="rv">On camera, <em>in my own voice.</em></h2>
-<p class="sub rv">Your Private Little Spot is my video podcast. I come up with the concepts, write the hooks, design the thumbnails and host every episode. Pick one and press play.</p>
-<div class="vid rv">
-<div class="player" id="player">
-<img class="poster" id="pposter" src="media/ypls-05-Dse9sMrk.jpg" alt="">
-<div class="ov"><h3 id="ptitle">What If Losing Your Spark Is The Point?</h3><p>Your Private Little Spot · hosted by Karl</p></div>
-<button class="pb" id="pbtn" aria-label="Play this episode">▶</button>
-</div>
-<div class="plist" id="plist"></div>
-</div>
-<div class="learn">
-<div class="rv"><b>Hooks</b><p>Every title is a question people already ask themselves. That's the same muscle as an ad hook.</p></div>
-<div class="rv"><b>Thumbnails</b><p>Face + emotion + 3 to 5 words. I test what makes people click, and keep what works.</p></div>
-<div class="rv"><b>Storytelling</b><p>Personal stories first, lesson second. People finish content that feels like a conversation.</p></div>
-</div>
-</div></section>
+<section id="work" style="background:var(--bg2);border-top:1px solid var(--line)">
+ <div class="wrap">
+  <p class="k">Selected work</p>
+  <h2>Real projects, <span class="serif">run by me.</span></h2>
+  <p class="sub" id="worksub">Every project is tagged with the cards it proves. Play a card above and the matching ones light up.</p>
+  <div class="work" id="workgrid"></div>
+ </div>
+</section>
 
-<section id="work"><div class="wrap">
-<p class="k rv">// selected work</p>
-<h2 class="rv">Real projects, <em>run by me.</em></h2>
-<p class="sub rv">Click through each tab: the context, what I actually did, and what it taught me.</p>
-<div class="cases">
-<article class="case rv"><div><div class="shot"><img src="media/offstages-nostalgia.jpg" alt="Nostalgia.16 immersive listening event page by Offstages" loading="lazy"></div><div class="thumbs"><img src="media/offstages-home.jpg" alt="Offstages website homepage" loading="lazy"></div></div>
-<div><p class="k">Digital & Content Manager · Feb 2026 – now</p><h3>Offstages — selling an experience people can't picture yet</h3>
-<div class="tabs" role="tablist"><button class="on">Context</button><button>What I did</button><button>What I learned</button></div>
-<div class="pane on"><p>Offstages creates immersive listening events in Paris. The challenge: make people buy a ticket for an experience they've never lived, like the launch of Nostalgia.16.</p></div>
-<div class="pane"><ul><li>Rebuilt the website journeys on Squarespace (SEO, UX, clearer paths to the ticket)</li><li>Ran the Shotgun ticketing and the launch campaigns</li><li>Planned social posts and Mailchimp newsletters, made in Canva and CapCut</li><li>Coordinated vendors, press and media around each event</li></ul></div>
-<div class="pane"><p>When the product is a feeling, the creative has to sell the moment, not the features: nostalgia, the people you'll go with, the fear of missing it. The same logic works for any brand.</p></div>
-<ul class="chips"><li>Squarespace</li><li>Shotgun</li><li>Mailchimp</li><li>Canva · CapCut</li><li>Event launches</li></ul></div></article>
+<section id="watch">
+ <div class="wrap">
+  <p class="k">On camera</p>
+  <h2>Meet me <span class="serif">before we meet.</span></h2>
+  <p class="sub">Your Private Little Spot is my video podcast in English. I come up with the concepts, write the titles, design the thumbnails and host every episode.</p>
+  <div class="pod">
+   <div class="player" id="player"></div>
+   <ul class="eps" id="eps"></ul>
+  </div>
+ </div>
+</section>
 
-<article class="case rv"><div><div class="shot"><img src="media/everhome-home.jpg" alt="Everhome home screen with a 3D globe and Career World section" loading="lazy"></div><div class="thumbs"><img src="media/everhome-atlas.jpg" alt="Everhome portfolio atlas" loading="lazy"><img src="media/kira-mark.jpg" alt="KIRA assistant logo" loading="lazy"></div></div>
-<div><p class="k">Product · Design · AI · personal project</p><h3>Everhome — the product I built for my own life</h3>
-<div class="tabs" role="tablist"><button class="on">Context</button><button>What I did</button><button>What I learned</button></div>
-<div class="pane on"><p>I wanted one place for my job search, habits and projects. No tool did it the way I think, so I imagined it and built it myself, with Claude as my build partner.</p></div>
-<div class="pane"><ul><li>Designed 24 dashboards, including Career World: scored job offers and one CV per country</li><li>A portfolio atlas, a CV studio and a playable 2D/3D island that turns routines into quests</li><li>Started KIRA, a personal AI assistant app (talk, memory, music, routines)</li><li>Wrote every brief and prompt, reviewed every output before shipping</li></ul></div>
-<div class="pane"><p>Briefing an AI well is exactly like briefing a creative team: clear goal, audience, constraints, tone. The better the brief, the better the output.</p></div>
-<ul class="chips"><li>Claude</li><li>Prompt engineering</li><li>Three.js</li><li>Gamification</li><li>Product thinking</li></ul></div></article>
+<section id="tailored" style="background:var(--bg2);border-top:1px solid var(--line)">
+ <div class="wrap">
+  <p class="k">Portfolios sur mesure · tailored portfolios</p>
+  <h2>One portfolio <span class="serif">per company.</span></h2>
+  <p class="sub">Pour chaque candidature, un portfolio pensé pour l’entreprise. For each application I build a page around the role and the brand. Filter by card.</p>
+  <div class="filt" id="filt" role="group" aria-label="Filter by role"></div>
+  <div class="tms" id="tms"></div>
+ </div>
+</section>
 
-<article class="case rv"><div><div class="shot"><img src="media/ypls-3PvwvOUFJMk.jpg" alt="Your Private Little Spot podcast thumbnail" loading="lazy"></div><div class="thumbs"><img src="media/ypls-80jbUTUrZl0.jpg" alt="Podcast thumbnail" loading="lazy"><img src="media/ypls-agwMKAcca2I.jpg" alt="Podcast thumbnail" loading="lazy"><img src="media/ypls-jjfkGCbmPu0.jpg" alt="Podcast thumbnail" loading="lazy"></div></div>
-<div><p class="k">Creator · Host</p><h3>Your Private Little Spot — my lab for attention</h3>
-<div class="tabs" role="tablist"><button class="on">Context</button><button>What I did</button><button>What I learned</button></div>
-<div class="pane on"><p>A video podcast about the things people feel but rarely say: burnout, self-love, dating, not having the answers.</p></div>
-<div class="pane"><ul><li>Concepts and episode angles</li><li>Titles and hooks built as questions the audience already asks</li><li>Thumbnail design and editorial calendar</li><li>Hosting on camera, 7 episodes published</li></ul></div>
-<div class="pane"><p>People don't watch content, they watch themselves in it. Insight-led hooks beat clever hooks every time.</p></div>
-<ul class="chips"><li>YouTube</li><li>Hooks</li><li>Thumbnails</li><li>On camera</li></ul></div></article>
+<section id="cv">
+ <div class="wrap">
+  <p class="k">Resume</p>
+  <h2>The CV, <span class="serif">dealt for your role.</span></h2>
+  <div class="cvbox">
+   <div class="pane">
+    <h3>Interactive CV</h3>
+    <p id="cvtext">Switch between the six roles: the summary, the order of experiences and the skills change with the card. You can print it as a PDF from there.</p>
+    <div class="row"><a class="btn" id="cvlink" href="cv.html">Open the interactive CV</a></div>
+   </div>
+   <div class="pane">
+    <h3>Download</h3>
+    <p>A one-page PDF covering all six roles.</p>
+    <div class="row"><a class="btn o" href="cv.pdf" download>CV in English (PDF)</a><a class="btn o" href="cv-fr.pdf" download>CV en français (PDF)</a></div>
+    <h3 style="margin-top:22px;font-size:20px">Languages</h3>
+    <ul class="langs"><li>French: native</li><li>English: bilingual</li><li>Spanish: intermediate (A2)</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
 
-<article class="case rv"><div><div class="shot" style="aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(135deg,#2A1F18,#0D0B0A)"><div style="text-align:center;padding:30px"><div style="font-family:'Space Grotesk';font-size:60px;color:var(--red);line-height:1">3 yrs</div><div style="color:var(--mute)">Ringover · OnOff Business · Swile</div></div></div></div>
-<div><p class="k">Customer Success · Key Accounts · 2023 – 2026</p><h3>B2B SaaS — where I learned why people buy</h3>
-<div class="tabs" role="tablist"><button class="on">Context</button><button>What I did</button><button>What I learned</button></div>
-<div class="pane on"><p>Cloud telephony and business phone products sold to SMBs and enterprise accounts, including AXA.</p></div>
-<div class="pane"><ul><li>Onboarding, product training and demos for B2B customers</li><li>Salesforce, HubSpot and API rollouts with IT and security teams</li><li>Re-engagement and upsell campaigns</li><li>Weekly feature-request reporting to shape the product roadmap</li></ul></div>
-<div class="pane"><p>Every churn call is a free focus group. I learned to spot the real objection, the words customers use, and the moment they decide. That's the raw material of a good ad.</p></div>
-<ul class="chips"><li>Zendesk</li><li>Salesforce</li><li>HubSpot</li><li>Enablement</li></ul></div></article>
-</div></div></section>
-
-<section id="lab"><div class="wrap">
-<p class="k rv">// creative lab</p>
-<h2 class="rv">How I'd <em>pitch an ad.</em></h2>
-<p class="sub rv">Three spec concepts to show how I think: insight first, then angle, then hook. Click a card to see the full brief.</p>
-<div class="lab">
-<div class="flip rv" tabindex="0" role="button" aria-label="Flip concept card"><div class="in">
-<div class="f"><span class="tag">Event · Offstages</span><h3>Nostalgia that sells out</h3><p>Insight: people don't miss a song, they miss who they were when they heard it.</p><div class="hk">"Remember the song you had on repeat at 16? We'll play it back. Loud."</div><small>Click to flip →</small></div>
-<div class="b"><dl><dt>Audience</dt><dd>25 – 35 in Paris, nostalgic for 2000s and 2010s music</dd><dt>Angle</dt><dd>Your teenage self, one night only</dd><dt>Format</dt><dd>9:16 UGC: guest says their song at 16, cut to the room singing it</dd><dt>Test</dt><dd>3 hooks: memory, FOMO ("last tickets"), social ("bring the friend from back then")</dd><dt>KPI</dt><dd>Hook rate, CTR to ticket page, cost per ticket</dd></dl></div>
-</div></div>
-<div class="flip rv" tabindex="0" role="button" aria-label="Flip concept card"><div class="in">
-<div class="f"><span class="tag">B2B SaaS · spec</span><h3>The missed call ad</h3><p>Insight from my CS years: SMB owners don't buy "telephony", they fear the client who called and nobody answered.</p><div class="hk">"That call you missed at 12:47? It was your biggest client."</div><small>Click to flip →</small></div>
-<div class="b"><dl><dt>Audience</dt><dd>Small business owners, 5 – 50 employees</dd><dt>Angle</dt><dd>Loss aversion: the cost of one missed call</dd><dt>Format</dt><dd>Founder POV, phone buzzing on a desk while they're busy, then the fix in 3 taps</dd><dt>Test</dt><dd>Fear hook vs. relief hook vs. customer testimonial</dd><dt>KPI</dt><dd>Thumb-stop rate, demo bookings, cost per lead</dd></dl></div>
-</div></div>
-<div class="flip rv" tabindex="0" role="button" aria-label="Flip concept card"><div class="in">
-<div class="f"><span class="tag">DTC fitness · spec</span><h3>The 6 a.m. honesty ad</h3><p>Insight: people trust the creator who admits they almost skipped the gym more than the one who never does.</p><div class="hk">"I almost didn't come today. Here's what got me out of bed."</div><small>Click to flip →</small></div>
-<div class="b"><dl><dt>Audience</dt><dd>Gym-goers 20 – 35 who struggle with consistency</dd><dt>Angle</dt><dd>Relatable struggle, product as the small push</dd><dt>Format</dt><dd>Raw 9:16 UGC, morning routine, product in the bag, no studio look</dd><dt>Test</dt><dd>Confession hook vs. before/after vs. "3 things in my gym bag"</dd><dt>KPI</dt><dd>Hold rate at 3 s, add to cart, ROAS</dd></dl></div>
-</div></div>
-</div>
-<p class="note rv">Spec work made for this portfolio, not client campaigns. Happy to do one for your brand as a test brief.</p>
-</div></section>
-
-<section id="process"><div class="wrap">
-<p class="k rv">// how I work</p>
-<h2 class="rv">From research <em>to winning creative.</em></h2>
-<p class="sub rv">My 5-step loop. It plays on its own, or click a step.</p>
-<div class="proc rv">
-<div class="psteps" id="psteps">
-<button class="on"><b>01</b>Dig into the customer</button>
-<button><b>02</b>Find the angle</button>
-<button><b>03</b>Write the hooks</button>
-<button><b>04</b>Brief the creative</button>
-<button><b>05</b>Read the data, scale</button>
-</div>
-<div class="pview" id="pview" aria-live="polite"></div>
-</div>
-<div class="autoplay"><i id="pbar"></i></div>
-</div></section>
-
-<section id="visuals"><div class="wrap">
-<p class="k rv">// visuals</p>
-<h2 class="rv">Art direction <em>& styling.</em></h2>
-<p class="sub rv">Shoots I direct and style myself. The same eye I bring to UGC and brand content. Click to enlarge.</p>
-<div class="gallery" id="gallery">
-<img class="rv" src="media/pv-017.jpg" alt="Karl walking under the Louvre arcades" loading="lazy">
-<img class="rv" src="media/pv-026.jpg" alt="Karl leaning against a red wooden door" loading="lazy">
-<img class="rv" src="media/pv-027.jpg" alt="Karl next to an abstract painting" loading="lazy">
-<img class="rv" src="media/pv-051.jpg" alt="Karl in a green cardigan against a dark wall" loading="lazy">
-<img class="rv" src="media/pv-014.jpg" alt="Karl in a leather jacket on a Paris street" loading="lazy">
-<img class="rv" src="media/pv-024.jpg" alt="Karl smiling on a Paris street" loading="lazy">
-<img class="rv" src="media/pv-057.jpg" alt="Portrait of Karl" loading="lazy">
-<img class="rv" src="media/pv-061.jpg" alt="Portrait of Karl" loading="lazy">
-</div></div></section>
-
-<section id="cv"><div class="wrap">
-<p class="k rv">// interactive resume</p>
-<h2 class="rv">My CV, <em>right here.</em></h2>
-<p class="sub rv">Scroll inside the window to explore it, switch versions, or open it full screen for the complete experience.</p>
-<div class="win rv">
-<div class="bar"><span><i></i><i></i><i></i></span><span class="url" id="cvurl">kahashk.github.io/karl-kenfack/cv.html?v=creative</span>
-<div class="vtabs" id="vtabs"><button class="on" data-v="creative">Creative Strategist</button><button data-v="product">Product Marketing</button><button data-v="ugc">UGC</button><button data-v="showreel">Showreel</button></div>
-<a class="btn" id="cvfull" href="cv.html?v=creative" style="min-height:34px;padding:6px 12px;font-size:13px">Full screen ↗</a></div>
-<iframe id="cvframe" src="cv.html?v=creative&embed=1" title="Interactive resume of Karl Hermann Kenfack" loading="lazy"></iframe>
-</div>
-</div></section>
-
-<section id="more"><div class="wrap">
-<p class="k rv">// more portfolios</p>
-<h2 class="rv">Same Karl, <em>other worlds.</em></h2>
-<p class="sub rv">Each portfolio tells my story in a different format. Pick one.</p>
-<div class="mps" id="mps"><a class="mp rv" href="p/karl-zip/"><img src="p/karl-zip/cover.jpg" alt="" loading="lazy"><span class="mpk">Giant zips · pull</span><b>KARL.ZIP — Open the Attachment</b><small>You were expecting a zip file. This one has teeth. Eight zips to pull, one gets stuck on purpose, and the last one closes on your company.</small></a><a class="mp rv" href="p/pick-me/"><img src="p/pick-me/cover.jpg" alt="" loading="lazy"><span class="mpk">Claw machine · grab</span><b>PICK ME — The Claw Machine with Karl in It</b><small>Every candidate says “pick me”. I’m giving you the claw. Eight toys, dozens of capsules, and it’s rigged in your favour.</small></a><a class="mp rv" href="p/anything-to-declare/"><img src="p/anything-to-declare/cover.jpg" alt="" loading="lazy"><span class="mpk">Airport X-ray · drag</span><b>ANYTHING TO DECLARE? — Karl Through the X-Ray</b><small>Eight bags on a belt and one X-ray window. Drag it over my career and tap whatever looks suspicious.</small></a><a class="mp rv" href="p/dirty-laundry/"><img src="p/dirty-laundry/cover.jpg" alt="" loading="lazy"><span class="mpk">Washing line · grab</span><b>DIRTY LAUNDRY — Karl, Hung Out to Dry</b><small>You were going to look for it anyway. One band tee, eight odd socks and seven pairs of podcast boxers, in cloth you can pull.</small></a><a class="mp rv" href="p/truth-be-told/"><img src="p/truth-be-told/cover.jpg" alt="" loading="lazy"><span class="mpk">Lie detector · quiz</span><b>TRUTH BE TOLD — Karl on the Lie Detector</b><small>Eight claims, two buttons. You call it, then 92 needles draw the answer, from my podcast to your company’s name.</small></a><a class="mp rv" href="p/stand-here/"><img src="p/stand-here/cover.jpg" alt="" loading="lazy"><span class="mpk">Painted rooms · walk</span><b>STAND HERE — Karl from the Right Angle</b><small>Eight rooms that look broken until you find the one spot where they make sense. Finding the angle is the job.</small></a><a class="mp rv" href="p/one-push/"><img src="p/one-push/cover.jpg" alt="" loading="lazy"><span class="mpk">Dominoes · push</span><b>ONE PUSH — Karl in Dominoes</b><small>Thousands of dominoes, two pictures on every one. Push the back row and my name falls into my face, then into every project.</small></a><a class="mp rv" href="p/give-me-a-line/"><img src="p/give-me-a-line/cover.jpg" alt="" loading="lazy"><span class="mpk">Sketchbook · draw</span><b>GIVE ME A LINE — Karl’s Sketchbook</b><small>Draw one line and it becomes my portrait, then every project. Doodle anything and I’ll find the ad in it.</small></a><a class="mp rv" href="p/shake-well/"><img src="p/shake-well/cover.jpg" alt="" loading="lazy"><span class="mpk">Snow globes · shake</span><b>SHAKE WELL — Eight Small Worlds</b><small>Eight snow globes to pick up and shake. The snow settles into the work, and the last one puts me in your city.</small></a><a class="mp rv" href="p/putt-me-in/"><img src="p/putt-me-in/cover.jpg" alt="" loading="lazy"><span class="mpk">Mini golf · putt</span><b>PUTT ME IN — Eight Holes with Karl</b><small>A 3D mini golf course where every hole is a project. Drag back, let go. The last hole is rigged: you can’t miss.</small></a><a class="mp rv" href="p/let-him-cook/"><img src="p/let-him-cook/cover.jpg" alt="" loading="lazy"><span class="mpk">Open kitchen · cook</span><b>LET HIM COOK — The Open Kitchen</b><small>A 3D kitchen where every project is a dish you help make: lift the dome, chop, pop the corn, stack the cake, flip the ad ideas, ring the bell.</small></a><a class="mp rv" href="p/one-seat-left/"><img src="p/one-seat-left/cover.jpg" alt="" loading="lazy"><span class="mpk">Cinema · sit down</span><b>ONE SEAT LEFT — A Film by Karl</b><small>A 3D cinema with one free seat. Every project plays as a different genre: a musical, a thriller, a sci-fi, a silent film you crank by hand.</small></a><a class="mp rv" href="p/make-it-pop/"><img src="p/make-it-pop/cover.jpg" alt="" loading="lazy"><span class="mpk">Pop-up book · unfold</span><b>MAKE IT POP — A Pop-Up Book</b><small>Every brief says it, so I took it literally: a 3D paper book that folds up as you turn the pages. Pull the tabs, lift the flaps, flip the billboard.</small></a><a class="mp rv" href="p/going-up/"><img src="p/going-up/cover.jpg" alt="" loading="lazy"><span class="mpk">Elevator · ride</span><b>GOING UP — The 30-Second Pitch</b><small>An elevator pitch you can actually ride: seven floors in 30 seconds, or press a button and the doors open on a different room.</small></a><a class="mp rv" href="p/the-blank-panel/"><img src="p/the-blank-panel/cover.jpg" alt="" loading="lazy"><span class="mpk">Manga · read</span><b>THE BLANK PANEL — Karl, Volume One</b><small>An original manga inked from my own photos: rub them into colour, pick up the phone, fight the Bland Brief, letter the last panel.</small></a><a class="mp rv" href="p/karl-tonight/"><img src="media/pv-051.jpg" alt="" loading="lazy"><span class="mpk">TV · evening news</span><b>KARL TONIGHT — The Evening Broadcast</b><small>A news broadcast you watch: power on, flip channels with the remote, field reports for the work, the podcast as the talk show, an idea forecast and a live hiring poll.</small></a><a class="mp rv" href="p/delivered/"><img src="media/pv-051.jpg" alt="" loading="lazy"><span class="mpk">Messages · chat</span><b>DELIVERED — Messages with Karl</b><small>A portfolio you read as a messaging app: ask Karl anything, every chat is a project, spec ads are drafts that flip, the last chat books the interview.</small></a><a class="mp rv" href="p/karl-supply/"><img src="media/pv-051.jpg" alt="" loading="lazy"><span class="mpk">Store · add to cart</span><b>KARL SUPPLY — Drop 01</b><small>A parody concept store: projects are the collection, the podcast is the campaign, spec ads are gift cards, checkout is an interview request.</small></a><a class="mp rv" href="p/karl-fm/"><img src="media/pv-057.jpg" alt="" loading="lazy"><span class="mpk">Radio · tune in</span><b>KARL FM — Ideas on Heavy Rotation</b><small>A radio station you tune: the work is the news, the podcast is the talk show, spec ads are the ad break, the request line is contact.</small></a><a class="mp rv" href="p/introducing-karl/"><img src="media/pv-051.jpg" alt="" loading="lazy"><span class="mpk">Keynote · product launch</span><b>INTRODUCING KARL — The Keynote</b><small>A product launch you sit through: pick a finish, explode the hardware, read the release notes, roll the films, pre-order.</small></a><a class="mp rv" href="p/player-select/"><img src="media/pv-051.jpg" alt="" loading="lazy"><span class="mpk">Game · character select</span><b>PLAYER SELECT — Karl</b><small>Pick a build, check the stats, run the quests, play the cutscenes, cast spec-ad special moves, invite Player 2.</small></a><a class="mp rv" href="p/the-karl-file/"><img src="media/pv-051.jpg" alt="" loading="lazy"><span class="mpk">Case file · investigate</span><b>THE KARL FILE — Case 26-K</b><small>A classified dossier: break the seal, declassify the notes, follow the red string, decode the ad ideas, stamp your verdict.</small></a><a class="mp rv" href="p/first-edition/"><img src="media/pv-024.jpg" alt="" loading="lazy"><span class="mpk">Card set · collect</span><b>KARL — First Edition</b><small>A collectible card set: tear open a booster pack, flip holo cards for each project, build the deck your team needs.</small></a><a class="mp rv" href="p/after-hours/"><img src="media/pv-061.jpg" alt="" loading="lazy"><span class="mpk">Night club · enter</span><b>AFTER HOURS — Club Karl</b><small>A club you walk into: a dance floor of skills, VIP booths for the work, cocktails made of spec ads, last call.</small></a><a class="mp rv" href="p/karl-line/"><img src="media/everhome-atlas.jpg" alt="" loading="lazy"><span class="mpk">Metro map · ride</span><b>THE KARL LINE — Network Map</b><small>A metro map you ride: every station is a career step, a route planner, a departure board of spec ads.</small></a><a class="mp rv" href="p/on-repeat/"><img src="media/pv-057.jpg" alt="" loading="lazy"><span class="mpk">Vinyl · music player</span><b>ON REPEAT — The Album</b><small>A vinyl album you play: every project is a track, the podcast is the B-sides, spec ads are 7-inch singles.</small></a><a class="mp rv" href="p/karl-fest/"><img src="media/pv-024.jpg" alt="" loading="lazy"><span class="mpk">Festival · line-up</span><b>KARL FEST — The Line-up</b><small>A festival poster you can walk through: headliners, timetable, map, podcast tent, spec ads.</small></a><a class="mp rv" href="p/the-issue/"><img src="media/pv-051.jpg" alt="" loading="lazy"><span class="mpk">Magazine · flip</span><b>KARL — The Issue</b><small>A fashion magazine you flip page by page: features, spec ads, a hiring quiz.</small></a><a class="mp rv" href="p/universe/"><img src="media/pv-027.jpg" alt="" loading="lazy"><span class="mpk">3D · explore</span><b>Karl's Universe</b><small>Explore my work as a small solar system: every planet is a project.</small></a><a class="mp rv" href="p/launch-room/"><img src="media/everhome-home.jpg" alt="" loading="lazy"><span class="mpk">Product Marketing</span><b>The Launch Room</b><small>Product marketing portfolio: launch board, feature → message translator, onboarding journey.</small></a><a class="mp rv" href="p/podcast/"><img src="media/ypls-05-Dse9sMrk.jpg" alt="" loading="lazy"><span class="mpk">Podcast</span><b>Your Private Little Spot</b><small>My video podcast: episodes, my role, and the anatomy of my hooks.</small></a><a class="mp rv" href="p/media-kit/"><img src="media/pv-014.jpg" alt="" loading="lazy"><span class="mpk">Creator · UGC</span><b>Media Kit 2026</b><small>Creator kit for brands: pillars, formats, collaborations.</small></a><a class="mp rv" href="p/moodboard/"><img src="media/pv-026.jpg" alt="" loading="lazy"><span class="mpk">Creative direction</span><b>Moodboard</b><small>A cork board you can rearrange: photos, palette, type, principles.</small></a></div>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-<p class="k rv">// next step</p>
-<p class="big-cta rv">Let's find the angle <em>nobody tried yet.</em></p>
-<p class="sub rv" style="margin:0 auto 34px">Open to junior Creative Strategist, Product Marketing and Product Enablement roles, remote or with relocation. Available from January. I'm happy to take a test brief.</p>
-<div class="btns rv"><a class="btn p" href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn ↗</a><a class="btn" href="tel:+33760734716">+33 7 60 73 47 16</a></div>
-</div></section>
+<section class="contact" id="contact">
+ <div class="wrap">
+  <p class="k">Next move</p>
+  <h2>Your turn <span class="serif">to play.</span></h2>
+  <p class="sub">Junior roles in creative strategy, social and content, brand marketing, communications, creator programs, web and product marketing. Paris, remote, or with relocation (London, New York, Canada, Australia, New Zealand).</p>
+  <div class="row">
+   <a class="btn" href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>
+   <a class="btn o" href="tel:+33760734716">+33 7 60 73 47 16</a>
+   <a class="btn o" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p class="more">More ways to explore: <a href="p/signal/">the previous version of this site</a>, and a series of experimental portfolios such as <a href="p/karl-zip/">KARL.ZIP</a> and <a href="p/pick-me/">PICK ME</a>.</p>
+ </div>
+</section>
 </main>
-<footer>© 2026 Karl Hermann Kenfack · Paris · Built with Claude, directed by me.</footer>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Media viewer"><div class="box"><button class="x" id="mx" aria-label="Close">✕</button><div id="mbody"></div></div></div>
+<footer><div class="wrap">Karl Hermann Kenfack · Paris · 2026. Original card game designed for this portfolio. Spec ideas are personal examples, not client campaigns.</div></footer>
 
 <script>
-(function(){
-var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
-function yt(id){return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1'}
-// modal
-var modal=document.getElementById('modal'),mb=document.getElementById('mbody');
-function openM(html){mb.innerHTML=html;modal.classList.add('on');document.body.style.overflow='hidden'}
-function closeM(){modal.classList.remove('on');mb.innerHTML='';document.body.style.overflow=''}
-document.getElementById('mx').onclick=closeM;modal.addEventListener('click',function(e){if(e.target===modal)closeM()});addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){openM('<div class="ratio"><iframe src="'+yt(b.dataset.yt)+'" title="'+b.dataset.t+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>')})});
-document.querySelectorAll('.gallery img,.thumbs img').forEach(function(i){i.addEventListener('click',function(){openM('<img class="full" src="'+i.src+'" alt="'+i.alt+'">')})});
-// player + playlist
-var cur=0,pl=document.getElementById('plist'),player=document.getElementById('player');
-EP.forEach(function(e,i){var b=document.createElement('button');b.className='ep'+(i?'':' on');b.innerHTML='<img src="media/ypls-'+e[0]+'.jpg" alt="" loading="lazy"><div><b>'+e[1]+'</b><span>Episode · Your Private Little Spot</span></div>';b.onclick=function(){sel(i,true)};pl.appendChild(b)});
-function sel(i,play){cur=i;[].forEach.call(pl.children,function(c,j){c.classList.toggle('on',j===i)});var f=player.querySelector('iframe');if(f)f.remove();
-document.getElementById('pposter').src='media/ypls-'+EP[i][0]+'.jpg';document.getElementById('ptitle').textContent=EP[i][1];player.querySelector('.ov').style.display='';document.getElementById('pbtn').style.display='';if(play)playIt()}
-function playIt(){var f=document.createElement('iframe');f.src=yt(EP[cur][0]);f.title=EP[cur][1];f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;player.appendChild(f);player.querySelector('.ov').style.display='none';document.getElementById('pbtn').style.display='none'}
-document.getElementById('pbtn').onclick=playIt;document.getElementById('pposter').onclick=playIt;
-// hero reel
-var imgs=[].slice.call(document.querySelectorAll('#reel img')),rb=document.getElementById('rbars'),ri=0,t0=Date.now();
-imgs.forEach(function(){var s=document.createElement('span');s.innerHTML='<b></b>';rb.appendChild(s)});
-function tick(){var el=(Date.now()-t0)/1000,seg=5.5,i=Math.floor(el/seg)%imgs.length,p=(el%seg)/seg;
-if(i!==ri){imgs[ri].classList.remove('on');void imgs[i].offsetWidth;imgs[i].classList.add('on');ri=i}
-[].forEach.call(rb.children,function(s,j){s.firstChild.style.width=(j<i?100:j===i?p*100:0)+'%'});
-var tt=Math.floor(el);document.getElementById('tc').textContent='00:'+String(Math.floor(tt/60)%60).padStart(2,'0')+':'+String(tt%60).padStart(2,'0');requestAnimationFrame(tick)}
-if(!R)tick();
-// rotating word
-var words=['hooks.','campaigns.','content.','products.','ads that sell.'],wi=0,rot=document.getElementById('rot');
-if(!R)setInterval(function(){wi=(wi+1)%words.length;rot.style.opacity=0;setTimeout(function(){rot.textContent=words[wi];rot.style.opacity=1},250)},2400);rot.style.transition='opacity .25s';
-// tabs in cases
-document.querySelectorAll('.case').forEach(function(c){var bs=c.querySelectorAll('.tabs button'),ps=c.querySelectorAll('.pane');bs.forEach(function(b,i){b.onclick=function(){bs.forEach(function(x,j){x.classList.toggle('on',i===j)});ps.forEach(function(x,j){x.classList.toggle('on',i===j)})}})});
-// flip cards
-document.querySelectorAll('.flip').forEach(function(f){function t(){f.classList.toggle('on')}f.onclick=t;f.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
-// process
-var PS=[['Dig into the customer','Reviews, comments, support tickets, competitor ads, Reddit threads. I look for the exact words people use about their problem, because those words become the copy.','Example','At Ringover, the recurring line was "I just need it to work when a client calls". That one sentence is a whole campaign.'],
-['Find the angle','One insight can give five angles: fear, status, relief, identity, humour. I map them and pick the ones competitors aren\'t using yet.','Example','For Offstages: not "a listening event" but "your teenage self, one night only".'],
-['Write the hooks','The first 2 seconds decide everything. I write 10 to 20 hooks per angle, mixing questions, confessions, bold claims and pattern breaks.','Example','"That call you missed at 12:47? It was your biggest client."'],
-['Brief the creative','A clear brief for creators and editors: audience, angle, hook, script beats, visual references, what to avoid. Short enough to read, precise enough to shoot.','Example','The same discipline I use to brief Claude when I build Everhome: goal, constraints, tone, check.'],
-['Read the data, scale','Hook rate, hold rate, CTR, cost per result. I keep the winners, iterate on the near-misses, kill the rest, and feed the learnings into the next round.','Example','Like my podcast thumbnails: test, look at clicks, keep what works.']];
-var pv=document.getElementById('pview'),pb=[].slice.call(document.querySelectorAll('#psteps button')),pi=0,pt=0,pbar=document.getElementById('pbar'),userP=false;
-function showP(i){pi=i;pb.forEach(function(b,j){b.classList.toggle('on',i===j)});var s=PS[i];pv.innerHTML='<span class="big">0'+(i+1)+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="ex"><b>'+s[2]+'</b>'+s[3]+'</div>';pv.firstChild.parentNode.style.animation='none';void pv.offsetWidth;pv.style.animation='fade .45s';pt=0}
-pb.forEach(function(b,i){b.onclick=function(){userP=true;showP(i);pbar.style.width='0'}});showP(0);
-if(!R)setInterval(function(){if(userP)return;pt+=100;pbar.style.width=(pt/6000*100)+'%';if(pt>=6000)showP((pi+1)%PS.length)},100);
-// cv window
-var fr=document.getElementById('cvframe');document.querySelectorAll('#vtabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#vtabs button').forEach(function(x){x.classList.toggle('on',x===b)});fr.src='cv.html?v='+b.dataset.v+'&embed=1';document.getElementById('cvurl').textContent='kahashk.github.io/karl-kenfack/cv.html?v='+b.dataset.v;document.getElementById('cvfull').href='cv.html?v='+b.dataset.v}});
-// spotlight
-var sp=document.getElementById('spot');addEventListener('pointermove',function(e){sp.style.setProperty('--x',e.clientX+'px');sp.style.setProperty('--y',e.clientY+'px')},{passive:true});
-// reveal & counters
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');var b=el.querySelector&&el.querySelector('b[data-n]');if(b){var n=+b.dataset.n,i=0,h=setInterval(function(){i++;b.textContent=Math.round(n*i/30);if(i>=30)clearInterval(h)},35)}io.unobserve(el)})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-// progress + active nav
-var navs=[].slice.call(document.querySelectorAll('.links a'));
-addEventListener('scroll',function(){var h=document.documentElement;document.getElementById('prog').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
-navs.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(!s)return;var r=s.getBoundingClientRect();a.classList.toggle('on',!a.classList.contains('cta')&&r.top<innerHeight*.35&&r.bottom>innerHeight*.35)})},{passive:true});
+(()=>{
+const ROLES=[
+ {id:'strat',name:'The Creative Strategist',short:'Creative Strategy',type:'Ideas · Hooks · Briefs',img:'media/pro-027.jpg',pos:'center 20%',
+  stats:[['Ideas',95],['Insight',90],['Hooks',85],['Polish',60]],
+  pitch:'I spent two years hearing why customers buy, hesitate or leave. I turn that into angles, hooks and briefs, and I generate a lot of ideas, then work with people who polish them.',
+  abil:['Customer insight from B2B SaaS calls, demos and feature requests','Hooks and titles tested on my own podcast','Briefs written for AI and for people: goal, audience, constraints, tone'],
+  proof:['ypls','saas','everhome'],cv:'strat'},
+ {id:'social',name:'The Social & Content Maker',short:'Social & Content',type:'Posts · Reels · Visuals',img:'media/pv-014.jpg',pos:'center 30%',
+  stats:[['Content',90],['Visuals',85],['Trends',85],['Consistency',80]],
+  pitch:'At Offstages I plan and make the social content: visuals in Canva, short videos edited in CapCut, captions in the brand’s tone. On my own channel, I am the creator.',
+  abil:['Editorial calendar and posting for an events brand','Visuals and short videos (Canva, CapCut)','Writing captions, newsletters and web copy'],
+  proof:['offstages','ypls','nostalgia'],cv:'social'},
+ {id:'brand',name:'The Brand Marketer',short:'Brand & Marketing',type:'Campaigns · Launches · Email',img:'media/pv-017.jpg',pos:'center 60%',
+  stats:[['Campaigns',85],['Organisation',85],['Copy',85],['Data',70]],
+  pitch:'I run launches end to end: the website page, the Shotgun ticketing, the Mailchimp newsletter, the social posts and the press. Nostalgia.16 is the latest one.',
+  abil:['Launch campaigns across web, email and social','Mailchimp newsletters and Squarespace pages (SEO)','Coordination of vendors, press and media'],
+  proof:['nostalgia','offstages','saas'],cv:'brand'},
+ {id:'comms',name:'The Comms & Events Planner',short:'Comms & Events',type:'Calendars · Press · Vendors',img:'media/karl-studio.jpg',pos:'center 18%',
+  stats:[['Planning',90],['Writing',85],['Press',75],['Calm',90]],
+  pitch:'I keep the communications calendar of Offstages’ immersive listening sessions: announcements, key messages, press and media, vendors and the day itself.',
+  abil:['Communications calendar for events','Announcements, key messages and press coordination','Several projects at once without dropping one'],
+  proof:['nostalgia','offstages','saas'],cv:'comms'},
+ {id:'creators',name:'The Creator Whisperer',short:'Creators & Community',type:'Creators · UGC · Community',img:'media/pro-016.jpg',pos:'center 25%',
+  stats:[['Empathy',95],['UGC',85],['Community',85],['Follow-up',80]],
+  pitch:'I’m a creator myself: I host a podcast and I have made brand content for Celsius France through a creator app. I know what a creator needs from a brand, and what makes a brief easy to say yes to.',
+  abil:['Podcast host and UGC creator','Brand content made through a creator app (Celsius France, via Club)','Listening first: years of answering users and turning feedback into action'],
+  proof:['ypls','offstages','saas'],cv:'creators'},
+ {id:'product',name:'The Product & Web Builder',short:'Web & Product',type:'Web · SEO · AI · Enablement',img:'media/pv-051.jpg',pos:'center 25%',
+  stats:[['Web',85],['AI tools',90],['Product sense',85],['Training',85]],
+  pitch:'I manage a Squarespace site and its SEO, I trained B2B users and passed their feedback to product teams, and I build my own products with Claude: Everhome and KIRA.',
+  abil:['Website content, SEO and user journeys (Squarespace)','Product training, demos and feature requests (Ringover, OnOff)','Everhome and KIRA, designed and built with AI'],
+  proof:['everhome','offstages','saas'],cv:'product'}
+];
+const WORK=[
+ {id:'offstages',big:1,img:'media/offstages-home.jpg',tg:'Digital & Content Manager · Feb 2026 – now',t:'Offstages',p:'Offstages runs immersive listening sessions in Paris. My job: make people book an experience they have never lived.',
+  ul:['Website journeys, content and SEO on Squarespace','Shotgun ticketing and launch campaigns','Social posts (Canva, CapCut) and Mailchimp newsletters','Vendors, press and media around each session'],r:['social','brand','comms','product']},
+ {id:'nostalgia',img:'media/offstages-nostalgia.jpg',tg:'Event launch · 2026',t:'Nostalgia.16',p:'An archive film event. I ran its communications from the announcement to the day itself: calendar, vendors, press and media, web page and ticketing.',r:['brand','comms','social']},
+ {id:'ypls',img:'media/ypls-80jbUTUrZl0.jpg',tg:'Creator · host',t:'Your Private Little Spot',p:'My talk podcast in English. Concepts, titles written as the questions people ask themselves, thumbnails, filming and editing.',r:['strat','social','creators']},
+ {id:'everhome',img:'media/everhome-home.jpg',tg:'Personal product · built with Claude',t:'Everhome & KIRA',p:'My own space online: 24 dashboards, a job-search world with one CV per country and a 3D island. KIRA is my AI assistant app, in progress.',r:['product','strat']},
+ {id:'saas',img:null,tg:'Key Account & Customer Success · May 2023 – 2025',t:'Ringover & OnOff Business',p:'B2B SaaS, including the AXA account: onboarding, training sessions and demos, HubSpot, Salesforce and API integrations, and weekly feature requests passed to product.',r:['strat','product','creators','brand','comms']}
+];
+const EPS=[['80jbUTUrZl0','What If You Loved Yourself More?'],['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+// Portfolios sur mesure : chaque nouvelle offre s'ajoute EN TÊTE de ce tableau : [dossier o/, entreprise, poste, lieu, [cartes : strat|social|brand|comms|creators|product]]
+const TM=[
+ ['vision-ecommerce-junior-creative-strategist-remote-2112','Vision Ecommerce','Junior Creative Strategist','Remote',['strat']],
+ ['milan-charge-projet-web-toulouse-2012','Bayard Jeunesse & Milan','Chargé(e) de projet Web','Toulouse · Malakoff',['product','social']],
+ ['resident-advisor-marketing-executive-london-1912','Resident Advisor','Marketing Executive','London',['brand']],
+ ['insomniac-marketing-campaign-specialist-calabasas-1912','Insomniac Events','Marketing Campaign Specialist','Calabasas, CA',['brand','comms']],
+ ['2k-associate-manager-brand-marketing-sports-london-1912','2K','Associate Manager, Brand Marketing','London',['brand']],
+ ['hoyoverse-brand-marketing-specialist-genshin-la-1812','HoYoverse','Brand Marketing Specialist','Los Angeles, CA',['brand']],
+ ['fx-specialist-digital-marketing-burbank-1812','FX Networks','Specialist, Digital Marketing','Burbank, CA',['brand','social']],
+ ['ubisoft-junior-communications-creator-strategy-coordinator-1712','Ubisoft','Junior Communications & Creator Strategy Coordinator','Paris',['comms','creators']],
+ ['made-in-akiba-createur-contenu-community-manager-paris-1712','Made In Akiba','Créateur de contenu · Community Manager','Paris',['social','creators']],
+ ['esl-faceit-social-media-associate-festivals-stockholm-1712','ESL FACEIT Group','Social Media Associate, Festivals','Stockholm',['social']],
+ ['book-of-the-month-growth-creative-program-new-york-1712','Book of the Month','Growth & Creative Rotational Program','New York',['strat','brand']],
+ ['mediabound-sns-coordinator-kyoto-1712','Mediabound','SNS Coordinator','Kyoto · Osaka',['social']],
+ ['toon-boom-specialiste-marketing-montreal-1712','Toon Boom Animation','Spécialiste marketing (contenu)','Montréal',['brand','social']],
+ ['zuru-toys-social-content-executive-auckland-1712','ZURU Toys','Social and Content Executive','Auckland',['social']],
+ ['zuru-edge-social-content-coordinator-auckland-1712','ZURU Edge','Social and Content Coordinator','Auckland',['social']],
+ ['aka-uk-social-content-executive-graduate-theatre-1712','AKA','Social Media & Content Executive','London',['social']],
+ ['fellas-studios-creative-campaigns-podcasts-london-1712','The Fellas Studios','Creative Campaigns & Partnerships Coordinator','London',['creators','brand']],
+ ['jumpstart-creator-marketing-games-apps-london-1712','Jumpstart','Creator Marketing Manager','London',['creators']],
+ ['umg-umr-junior-marketing-manager-london-1612','Universal Music UK','Junior Marketing Manager','London',['brand']],
+ ['interference-charge-communication-junior-toulouse-1612','Interference','Chargé de communication junior','Toulouse',['comms','social']],
+ ['historica-canada-communications-social-media-assistant-1512','Historica Canada','Communications and Social Media Assistant','Toronto',['comms','social']],
+ ['hachette-boardgames-community-manager-game-park-1512','Hachette Boardgames','Community Manager · Game Park','Paris',['creators','social']],
+ ['growth-framed-creative-strategist-remote-1512','Growth Framed','Creative Strategist','Remote',['strat']],
+ ['elavate-junior-creative-strategist-remote-1412','Elavate','Junior Creative Strategist','Remote',['strat']],
+ ['elavate-social-media-manager-europe-remote-1712','Elavate','Social Media Manager','Remote · Europe',['social']],
+ ['hook-and-scale-creative-strategist-remote-1312','Hook & Scale','Creative Strategist','Remote',['strat']],
+ ['omnilojo-creative-marketing-mobile-game-ads-1212','Omnilojo','Creative Marketing (Mobile Game Ads)','Singapore',['strat']],
+ ['dtc-brand-junior-creative-strategist-worldwide-1012','DTC e-commerce brand','Junior Creative Strategist','Remote',['strat']],
+ ['linjer-junior-creative-strategist-hk-0812','Linjer','Junior Creative Strategist','Hong Kong',['strat']]
+];
+const C=id=>`var(--c-${id})`;const R=Object.fromEntries(ROLES.map(r=>[r.id,r]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// deck
+const deck=document.getElementById('deckgrid');
+deck.innerHTML=ROLES.map((r,i)=>`<button class="card" role="listitem" data-id="${r.id}" style="--c:${C(r.id)}" aria-pressed="false" aria-label="Face-down card ${i+1}. Flip to reveal.">
+ <span class="face back"><span class="sigil"><b>KK</b></span><span class="q">CARD ${String(i+1).padStart(2,'0')}</span></span>
+ <span class="face front"><span class="fh"><b>${esc(r.name)}</b><i>${String(i+1).padStart(2,'0')}</i></span>
+  <span class="art" style="background-image:url('${r.img}');background-position:${r.pos}"></span>
+  <span class="ty">${esc(r.type)}</span>
+  <span class="st">${r.stats.map(s=>`<span>${s[0]}</span><s style="--w:${s[1]}%"></s>`).join('')}</span></span></button>`).join('');
+const cards=[...deck.querySelectorAll('.card')];
+const cnt=document.getElementById('count'),hint=document.getElementById('hint'),hand=document.getElementById('hand');
+function upd(){const n=cards.filter(c=>c.classList.contains('up')).length;cnt.textContent=n;hint.textContent=n===0?'tap a card to flip it':n<6?'tap a revealed card to play it':'full hand: every card is yours'}
+function flip(c,on){c.classList.toggle('up',on);c.setAttribute('aria-pressed',on);const r=R[c.dataset.id];c.setAttribute('aria-label',on?r.name+'. Revealed. Press again to play this card.':'Face-down card. Flip to reveal.')}
+cards.forEach(c=>{
+ c.addEventListener('click',()=>{if(!c.classList.contains('up')){flip(c,true);upd();play(c.dataset.id,false)}else{play(c.dataset.id,true)}});
+ c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--hx',(100-((e.clientX-b.left)/b.width)*100)+'%')});
+});
+document.getElementById('all').onclick=()=>{cards.forEach((c,i)=>setTimeout(()=>{flip(c,true);upd()},i*120))};
+document.getElementById('reset').onclick=()=>{cards.forEach(c=>{flip(c,false);c.classList.remove('sel')});hand.className='hand';hand.innerHTML='';setRole(null);upd();try{history.replaceState(null,'',location.pathname)}catch(e){}};
+function play(id,scroll){
+ const r=R[id];cards.forEach(c=>c.classList.toggle('sel',c.dataset.id===id));
+ const w=Object.fromEntries(WORK.map(x=>[x.id,x]));
+ const tms=TM.filter(t=>t[4].includes(id));
+ hand.style.setProperty('--hc',C(id));
+ hand.innerHTML=`<div class="pic" style="background-image:url('${r.img}');background-position:${r.pos}" role="img" aria-label="Karl Hermann Kenfack"></div>
+ <div class="body"><p class="k" style="color:${C(id)}">Card played</p><h3>Hiring for <em>${esc(r.short)}</em>?</h3><p class="pitch">${esc(r.pitch)}</p>
+ <div class="hcols"><div><h4>What I bring</h4><ul>${r.abil.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
+ <div><h4>Proof</h4><div class="chips">${r.proof.map(p=>`<a href="#w-${p}">${esc(w[p].t)}</a>`).join('')}</div>
+ <h4 style="margin-top:16px">Tailored portfolios for this card · ${tms.length}</h4><div class="chips">${tms.slice(0,6).map(t=>`<a href="o/${t[0]}/">${esc(t[1])}</a>`).join('')}${tms.length>6?`<a href="#tailored">+${tms.length-6} more</a>`:''}</div></div></div>
+ <div class="hact"><a class="btn" href="cv.html?role=${r.cv}">CV for this role</a><a class="btn o" href="#work">See the proof</a><a class="btn o" href="#contact">Contact me</a></div></div>`;
+ hand.className='hand on';setRole(id);
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ if(scroll)hand.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+// work
+const wg=document.getElementById('workgrid');
+wg.innerHTML=WORK.map(x=>`<article class="w${x.big?' big':''}" id="w-${x.id}" data-r="${x.r.join(' ')}">${x.img?`<img src="${x.img}" alt="${esc(x.t)}" loading="lazy">`:`<div class="saasart" aria-hidden="true"><span>onboarding</span><span>demos</span><span>AXA</span><span>HubSpot</span><span>Salesforce</span><span>API</span><span>feature requests</span><span>training</span></div>`}<div class="tx"><div class="tg">${esc(x.tg)}</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p>${x.ul?`<ul>${x.ul.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:''}<div class="roles">${x.r.map(id=>`<span style="--c:${C(id)}">${esc(R[id].short)}</span>`).join('')}</div></div></article>`).join('');
+// tailored
+const tg=document.getElementById('tms'),fl=document.getElementById('filt');
+tg.innerHTML=TM.map(t=>`<a class="tm" href="o/${t[0]}/" data-r="${t[4].join(' ')}" style="--c:${C(t[4][0])}"><span class="l">${esc(t[3])}</span><b>${esc(t[1])}</b><small>${esc(t[2])}</small><span class="g">See the portfolio →</span></a>`).join('');
+fl.innerHTML=`<button type="button" data-f="" aria-pressed="true">All · ${TM.length}</button>`+ROLES.map(r=>`<button type="button" data-f="${r.id}" aria-pressed="false">${esc(r.short)} · ${TM.filter(t=>t[4].includes(r.id)).length}</button>`).join('');
+const fbs=[...fl.querySelectorAll('button')];
+function filt(f){fbs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===(f||'')));tg.querySelectorAll('.tm').forEach(a=>a.hidden=!!f&&!a.dataset.r.split(' ').includes(f))}
+fbs.forEach(b=>b.onclick=()=>filt(b.dataset.f));
+function setRole(id){
+ document.querySelectorAll('.w').forEach(a=>a.classList.toggle('dim',!!id&&!a.dataset.r.split(' ').includes(id)));
+ document.getElementById('worksub').textContent=id?`Lit up: the projects that prove the ${R[id].short} card. The others are dimmed, not gone.`:'Every project is tagged with the cards it proves. Play a card above and the matching ones light up.';
+ filt(id);
+ const l=document.getElementById('cvlink');l.href=id?'cv.html?role='+id:'cv.html';l.textContent=id?'Open the CV for '+R[id].short:'Open the interactive CV';
+}
+// podcast
+const pl=document.getElementById('player'),ep=document.getElementById('eps');
+function load(i,auto){const [id,t]=EPS[i];ep.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+ if(auto){pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}
+ else{pl.innerHTML=`<button type="button" aria-label="Play: ${esc(t)}" style="background-image:url('media/ypls-${id}.jpg')"></button>`;pl.querySelector('button').onclick=()=>load(i,true)}}
+ep.innerHTML=EPS.map((e,i)=>`<li><button type="button" data-i="${i}"><img src="media/ypls-${e[0]}.jpg" alt="" loading="lazy"><span>${esc(e[1])}</span></button></li>`).join('');
+ep.querySelectorAll('button').forEach(b=>b.onclick=()=>load(+b.dataset.i,true));
+load(0,false);
+// deep link #strat etc.
+const h=location.hash.slice(1);if(R[h]){const c=cards.find(x=>x.dataset.id===h);flip(c,true);upd();play(h,false)}
+upd();
 })();
 </script>
 </body>
