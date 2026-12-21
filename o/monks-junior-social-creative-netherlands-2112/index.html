@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karl Kenfack · Junior Social Creative · Monks</title>
+<meta name="description" content="Karl Kenfack's application page for the Junior Social Creative role at Monks (EMEA): a trend-to-idea machine, platform adaptations, three example ideas and an interactive CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0a0a0a;--wh:#ffffff;--g:#f2f2ef;--mute:#5f5f5f;--acc:#c6ff3d;--line:#dcdcd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--wh);color:var(--bk);font:16px/1.6 'Space Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.dis{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:400}
+nav{position:sticky;top:0;z-index:9;background:var(--bk);color:var(--wh)}
+nav .w{display:flex;align-items:center;gap:20px;min-height:56px}
+nav b{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.04em;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-size:14px;padding:8px 0}
+nav a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:0;background:var(--bk);color:var(--wh);text-decoration:none;font-weight:700;border:2px solid var(--bk);cursor:pointer;font-family:inherit;font-size:15px}
+.btn.l{background:var(--acc);color:var(--bk)}
+.btn.o{background:transparent;color:var(--bk)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2b59ff;outline-offset:3px}
+header{padding:56px 0 40px;border-bottom:2px solid var(--bk)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:30px;align-items:end}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(52px,9.5vw,132px);line-height:1;margin:16px 0 0}h1 .ln{display:block;margin-top:.06em}
+h1 .hl{display:inline-block;line-height:1.08;background:var(--acc);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2{font-size:clamp(40px,6vw,76px);line-height:.92;margin:10px 0 16px}
+h3{margin:0 0 6px;font-size:20px}
+p{margin:0 0 12px}
+.me img{flex:none;height:auto;width:220px;aspect-ratio:648/760;object-fit:cover;filter:grayscale(1) contrast(1.05);border:2px solid var(--bk);background:#eee}
+.me p{font-size:12px;color:var(--mute);margin-top:8px}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;margin-top:30px;align-items:start}
+.intro p{font-size:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.ticker{background:var(--bk);color:var(--wh);overflow:hidden;white-space:nowrap;border-block:2px solid var(--bk)}
+.ticker span{display:inline-block;padding:12px 0;font-family:'Anton',sans-serif;font-size:22px;letter-spacing:.04em;animation:tk 30s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+section{padding:72px 0;border-bottom:2px solid var(--bk)}
+.sub{color:var(--mute);max-width:700px}
+/* machine */
+.trends{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.trend{border:2px solid var(--bk);background:var(--wh);padding:18px;text-align:left;font-family:inherit;color:var(--bk);cursor:pointer;min-height:150px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.trend:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--bk)}
+.trend[aria-pressed=true]{background:var(--acc);box-shadow:6px 6px 0 var(--bk);transform:translate(-3px,-3px)}
+.trend small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.trend strong{font-size:19px;line-height:1.25}
+.out{margin-top:26px;border:2px solid var(--bk);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.out .l{background:var(--bk);color:var(--wh);padding:24px}
+.out .l .big{font-family:'Anton',sans-serif;font-size:clamp(30px,3.6vw,46px);line-height:1;text-transform:uppercase;margin:8px 0 12px;color:var(--acc)}
+.out .r{padding:24px}
+.tabs{display:flex;gap:0;border:2px solid var(--bk);width:max-content;max-width:100%;margin-bottom:16px;flex-wrap:wrap}
+.tab{min-height:44px;padding:8px 16px;border:0;background:var(--wh);font:700 14px 'Space Grotesk',sans-serif;cursor:pointer;color:var(--bk)}
+.tab+.tab{border-left:2px solid var(--bk)}
+.tab[aria-selected=true]{background:var(--bk);color:var(--wh)}
+.mood{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
+.mood i{display:block;aspect-ratio:1;border:2px solid #fff}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:22px;border-top:2px solid var(--bk);border-left:2px solid var(--bk)}
+.fit div{padding:20px;border-right:2px solid var(--bk);border-bottom:2px solid var(--bk)}
+.fit b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.fit .gap{background:var(--g)}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.idea{border:2px solid var(--bk);padding:22px;background:var(--wh)}
+.idea .n{font-family:'Anton',sans-serif;font-size:54px;line-height:1}
+.tag{display:inline-block;background:var(--acc);border:2px solid var(--bk);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;margin:6px 0 10px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.work figure{margin:0;border:2px solid var(--bk)}
+.work img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid var(--bk);background:#ddd}
+.work figcaption{padding:14px 16px 16px;font-size:14px;color:var(--mute)}
+.work figcaption b{display:block;color:var(--bk);font-size:16px;margin-bottom:4px}
+/* cv */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{min-height:44px;padding:8px 14px;border:2px solid var(--bk);background:var(--wh);font:700 14px 'Space Grotesk',sans-serif;cursor:pointer;color:var(--bk)}
+.chip[aria-pressed=true]{background:var(--bk);color:var(--wh)}
+.tl{list-style:none;margin:0;padding:0;border-top:2px solid var(--bk)}
+.tl>li{border-bottom:2px solid var(--bk);padding:8px 0}
+.tl>li[hidden]{display:none}
+summary{cursor:pointer;min-height:44px;list-style:none;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:18px}summary span{font-size:14px;color:var(--mute)}
+details ul{margin:4px 0 6px;padding-left:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.facts div{background:var(--g);padding:16px;font-size:15px}
+.facts b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+footer{background:var(--bk);color:var(--wh);padding:64px 0 30px}
+footer h2{color:var(--wh)}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}
+.cg div{border-top:3px solid var(--acc);padding-top:10px}
+.cg small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.cg a{font-weight:700;overflow-wrap:anywhere}
+.fine{font-size:13px;opacity:.65}
+@media(max-width:900px){.top,.intro,.out{grid-template-columns:minmax(0,1fr)}.trends,.ideas,.work{grid-template-columns:repeat(2,minmax(0,1fr))}.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.me{display:flex;gap:14px;align-items:end}.me img{width:130px}}
+@media(max-width:620px){nav a{display:none}nav a.k{display:inline}.trends,.ideas,.work,.fit,.facts,.cg{grid-template-columns:minmax(0,1fr)}header{padding:40px 0 30px}section{padding:54px 0}.tabs{width:100%}.tab{flex:1}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><div class="w"><b>KARL KENFACK</b><a href="#machine">Idea machine</a><a href="#ideas">Ideas</a><a class="k" href="#cv">CV</a><a href="#contact">Contact</a></div></nav>
+<header><div class="w">
+ <div class="top">
+  <div><p class="kick">Application · Junior Social Creative (11-month FTC) · Monks EMEA, Netherlands</p>
+  <h1 class="dis"><span class="ln">Notice it.</span><span class="ln"><span class="hl">Make it</span></span><span class="ln">a brand idea.</span></h1></div>
+  <div class="me"><img src="media/karl.jpg" alt="Portrait of Karl Kenfack" width="220" height="258"><p>Personal application page by Karl Kenfack. Not an official Monks page.</p></div>
+ </div>
+ <div class="intro">
+  <p>I'm Karl. I run digital and social content for Offstages, a live-music brand in Paris, and I host my own podcast. Ideas are what I'm best at: I notice what people share, explain why it connects, and turn it into something a brand can post.</p>
+  <div class="btns"><a class="btn l" href="#machine">Run the idea machine</a><a class="btn o" href="cv.pdf">Download CV (PDF)</a></div>
+ </div>
+</div></header>
+<div class="ticker" aria-hidden="true"><span>TRENDS · CREATORS · INTERNET CULTURE · GEN Z · MOODBOARDS · PITCHES · SCROLL-STOPPING · TRENDS · CREATORS · INTERNET CULTURE · GEN Z · MOODBOARDS · PITCHES · SCROLL-STOPPING ·&nbsp;</span></div>
+
+<section id="machine"><div class="w">
+ <p class="kick">01 · The idea machine</p>
+ <h2 class="dis">Trend in. Idea out.</h2>
+ <p class="sub">The role asks you to spot a trend or insight and explain how it becomes a brand idea. Pick a behaviour I've noticed online. The machine shows the insight, the idea for a fictional brand, and how it changes per platform.</p>
+ <div class="trends" id="trends"></div>
+ <div class="out" id="out" aria-live="polite"></div>
+ <p class="note">Ideas written for this page, for a fictional sneaker brand called "Pace". They are not Monks or client work.</p>
+</div></section>
+
+<section><div class="w">
+ <p class="kick">02 · What you ask, what I bring</p>
+ <h2 class="dis">Honest fit.</h2>
+ <div class="fit">
+  <div><b>Always coming up with ideas</b>Every Offstages event starts with my angle, then posts, emails and pages. I also come up with the concepts and hooks for my podcast, Your Private Little Spot.</div>
+  <div><b>Tapped into internet culture</b>Anime, music and creator culture are what I watch and post about every week. I built a Reels and UGC strategy for my podcast.</div>
+  <div><b>Ideas into proposals</b>I turn ideas into briefs for vendors, media and press at Offstages, and I build working prototypes with AI (Everhome, KIRA).</div>
+  <div><b>AI tools, a big plus for you</b>I use Claude every day, from research to building full products.</div>
+  <div class="gap"><b>Where I'll grow</b>My hands-on design work is in Canva and CapCut today. Figma and Adobe are what I'd learn first, with your designers and art directors.</div>
+  <div class="gap"><b>Practical</b>Based in Paris. Ready to move to the Netherlands for the contract; as a Cameroonian national I would need the employer's work permit.</div>
+ </div>
+</div></section>
+
+<section id="ideas"><div class="w">
+ <p class="kick">03 · Three ideas</p>
+ <h2 class="dis">Example ideas.</h2>
+ <p class="sub">Formats I'd bring to a first brainstorm. Written for this page, not for a real client.</p>
+ <div class="ideas">
+  <div class="idea"><span class="n dis">01</span><br><span class="tag">Example idea</span><h3>Comment-section casting</h3><p>Pick the funniest comment under a brand post and turn its author's idea into the next post, crediting them. The audience writes the brief.</p></div>
+  <div class="idea"><span class="n dis">02</span><br><span class="tag">Example idea</span><h3>Anime opening remake</h3><p>Rebuild a product launch as a 30-second anime-style opening: title cards, character poses, speed lines. A format Gen Z already knows by heart.</p></div>
+  <div class="idea"><span class="n dis">03</span><br><span class="tag">Example idea</span><h3>Creator relay</h3><p>Five creators, one object, one day: each adds a twist and passes it on. One campaign, five native posts, and a reason to follow the whole chain.</p></div>
+ </div>
+</div></section>
+
+<section style="background:var(--g)"><div class="w">
+ <p class="kick">04 · Work I can show</p>
+ <h2 class="dis">Real projects.</h2>
+ <div class="work">
+  <figure><img src="media/offstages-site.jpg" alt="Offstages website" loading="lazy"><figcaption><b>Offstages website</b>Squarespace site for a live-music brand: pages, SEO, journeys to Shotgun tickets.</figcaption></figure>
+  <figure><img src="media/nostalgia.jpg" alt="Nostalgia.16 event page" loading="lazy"><figcaption><b>Nostalgia.16</b>The angle, posts, emails and press for an archive film night.</figcaption></figure>
+  <figure><img src="media/ypls-2.jpg" alt="Your Private Little Spot podcast" loading="lazy"><figcaption><b>Your Private Little Spot</b>My podcast: concepts, hooks, thumbnails, Reels and UGC.</figcaption></figure>
+  <figure><img src="media/everhome.jpg" alt="Everhome personal site" loading="lazy"><figcaption><b>Everhome</b>My personal online space with a job-search world, built with Claude.</figcaption></figure>
+  <figure><img src="media/kira.jpg" alt="KIRA app icon" loading="lazy" style="object-fit:contain;background:#0a0a0a"><figcaption><b>KIRA</b>An AI assistant app, from concept to working product with Claude.</figcaption></figure>
+  <figure style="background:var(--acc);display:flex;align-items:center;padding:22px"><figcaption style="padding:0;color:var(--bk)"><b style="font-size:22px">Next: your brief</b>Personal projects count for you. Give me a test brief and I'll send ideas, moodboards and layouts.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="cv"><div class="w">
+ <p class="kick">05 · Interactive CV</p>
+ <h2 class="dis">Filter. Open. Read.</h2>
+ <div class="filters" id="filters">
+  <button class="chip" type="button" aria-pressed="true" data-k="all">Everything</button>
+  <button class="chip" type="button" aria-pressed="false" data-k="social">Social &amp; content</button>
+  <button class="chip" type="button" aria-pressed="false" data-k="ai">Built with AI</button>
+  <button class="chip" type="button" aria-pressed="false" data-k="people">Working with people</button>
+  <button class="chip" type="button" aria-pressed="false" data-k="edu">Education</button>
+ </div>
+ <ul class="tl" id="tl"></ul>
+ <div class="facts">
+  <div><b>Languages</b>French: native · English: bilingual · Spanish: intermediate (A2)</div>
+  <div><b>Tools</b>Canva, CapCut, Mailchimp, Squarespace, Claude, ChatGPT</div>
+  <div><b>Availability</b>Full-time, 11-month contract, hybrid (3 days in the office).</div>
+ </div>
+</div></section>
+
+<footer id="contact"><div class="w">
+ <p class="kick">06 · Contact</p>
+ <h2 class="dis">Let's make people stop scrolling.</h2>
+ <div class="cg">
+  <div><small>Email</small><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></div>
+  <div><small>Phone</small><a href="tel:+33760734716">+33 7 60 73 47 16</a></div>
+  <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn profile</a></div>
+  <div><small>CV</small><a href="cv.pdf">Download (PDF)</a> · <a href="https://kahashk.github.io/karl-kenfack/">Main portfolio</a></div>
+ </div>
+ <p class="fine">Karl Kenfack's personal application page. Not affiliated with Monks; its name is used only to describe the role.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=[
+ {id:"pov",tag:"Behaviour",t:"People post 'POV' videos to make others feel a moment, not see a product.",ins:"Gen Z shares feelings first and things second.",idea:"POV: your first step",line:"A series of first-person moments: the first run after exams, the first walk in a new city. The shoe is in every shot, never the subject.",mood:["#c6ff3d","#0a0a0a","#e8e3d8","#2b59ff"],pf:{TikTok:"15 s first-person clips, on-screen 'POV' text, trending sound.",Instagram:"Carousel: 5 first steps, one line each, last slide asks 'what's yours?'",YouTube:"Shorts compilation of the best community POVs, credited."}},
+ {id:"fit",tag:"Format",t:"'Rate my fit' threads where strangers score outfits out of 10.",ins:"People want honest, funny feedback from their peers.",idea:"Pace Court",line:"A weekly fake courtroom where creators 'judge' fans' outfits, with Pace pieces as evidence. Playful, never mean.",mood:["#0a0a0a","#ffffff","#ff5a36","#c6ff3d"],pf:{TikTok:"Stitch-based: fans submit, a creator delivers the verdict.",Instagram:"Story polls: the audience votes guilty or not guilty.",YouTube:"Monthly 'Supreme Court' episode with the best cases."}},
+ {id:"anime",tag:"Culture",t:"Anime 'training arc' edits used for real-life goals.",ins:"Progress feels better when it looks like a story.",idea:"Training Arc",line:"Fans document 30 days of a goal as an anime arc; Pace sends the 'final form' pair to the best arcs.",mood:["#2b59ff","#ffd23f","#0a0a0a","#ff5a36"],pf:{TikTok:"Day 1 / Day 30 edits with speed lines and arc title cards.",Instagram:"Arc tracker stickers in Stories, highlights per fan.",YouTube:"A short 'season recap' of the community's best arcs."}}
+];
+let cur="pov",pl="TikTok";
+function cards(){document.getElementById('trends').innerHTML=T.map(x=>`<button type="button" class="trend" data-id="${x.id}" aria-pressed="${x.id===cur}"><small>${esc(x.tag)}</small><strong>${esc(x.t)}</strong></button>`).join('');}
+function draw(){const x=T.find(o=>o.id===cur);
+ document.getElementById('out').innerHTML=`<div class="l"><span class="kick">Insight</span><p style="margin-top:6px">${esc(x.ins)}</p><span class="kick">Idea</span><div class="big">${esc(x.idea)}</div><p>${esc(x.line)}</p><span class="kick">Moodboard palette</span><div class="mood" aria-hidden="true">${x.mood.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>
+ <div class="r"><span class="kick">Adapt it per platform</span><div class="tabs" role="tablist" style="margin-top:10px">${Object.keys(x.pf).map(k=>`<button class="tab" role="tab" type="button" aria-selected="${k===pl}" data-p="${k}">${k}</button>`).join('')}</div><h3>${esc(pl)}</h3><p>${esc(x.pf[pl])}</p><p class="note">Next step: references and a quick layout, then feedback from the creative director before anything goes further.</p></div>`;}
+document.getElementById('trends').addEventListener('click',e=>{const b=e.target.closest('.trend');if(!b)return;cur=b.dataset.id;cards();draw();});
+document.getElementById('out').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;pl=b.dataset.p;draw();});
+cards();draw();
+const C=[
+ {k:"social",when:"Feb 2026 \u2013 now",role:"Digital & Content Manager",org:"Offstages, Paris (live music and events)",pts:["Social content, campaigns and emails with Canva, CapCut and Mailchimp","Squarespace website, SEO and journeys to Shotgun ticketing","Communication for the Nostalgia.16 event; coordination of vendors, media and press"]},
+ {k:"social",when:"Ongoing",role:"Creator",org:"Your Private Little Spot (YouTube, Spotify)",pts:["Concepts, hooks and hosting of my own podcast","Reels and a UGC content strategy"]},
+ {k:"ai",when:"2025 \u2013 2026",role:"Builder, with Claude",org:"Everhome \u00b7 KIRA",pts:["Everhome: my personal online space with a job-search world","KIRA: an AI assistant app, from concept to working product"]},
+ {k:"people",when:"2025",role:"Customer Success Manager",org:"OnOff Business (B2B software)",pts:["Turned customer conversations into feature requests for the product team"]},
+ {k:"people",when:"2023 \u2013 2025",role:"Key Account & Customer Success Manager",org:"Ringover (B2B SaaS)",pts:["Key accounts, including AXA","HubSpot, Salesforce and API integrations with technical teams"]},
+ {k:"edu",when:"2020 \u2013 2022",role:"Education",org:"INSEEC \u00b7 IAE Caen \u00b7 ESLSCA",pts:["MSc Business Development, INSEEC (2022)","M1 International Management, IAE Caen (2021), Erasmus in Oulu, Finland","Bachelor in Business Administration, ESLSCA (2020)"]}
+];
+const tl=document.getElementById('tl');
+tl.innerHTML=C.map(t=>`<li data-k="${t.k}"><details><summary><b>${esc(t.role)}</b><span>${esc(t.org)} \u00b7 ${esc(t.when)}</span></summary><ul>${t.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details></li>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));tl.querySelectorAll(':scope>li').forEach(li=>li.hidden=!(b.dataset.k==='all'||li.dataset.k===b.dataset.k));});
+}
+</script>
+</body></html>

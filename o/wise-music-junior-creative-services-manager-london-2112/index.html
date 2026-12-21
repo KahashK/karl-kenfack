@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karl Kenfack · Junior Creative Services Manager · Wise Music</title>
+<meta name="description" content="Karl Kenfack's application page for the Junior Creative Services Manager role at Wise Music Group, London: a catalogue milestone planner, three example ideas and an interactive CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b5121b;--deep:#3a0609;--ink:#1a1314;--paper:#fbf8f4;--line:#e4d9d0;--mute:#6b5d5a;--cream:#f3ece4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 'Raleway',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.it{font-family:'Playfair Display',serif;font-style:italic;font-weight:500}
+nav{position:sticky;top:0;z-index:9;background:rgba(26,19,20,.94);color:#fff}
+nav .w{display:flex;gap:20px;align-items:center;min-height:56px}
+nav .brand{display:flex;gap:10px;align-items:center;font-weight:800;margin-right:auto;white-space:nowrap}
+nav .amp{width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:500 19px/1 'Playfair Display',serif;font-style:italic}
+nav a{text-decoration:none;font-size:14px;opacity:.85;padding:8px 0}nav a:hover{opacity:1}
+header{background:radial-gradient(circle at 80% 20%,#6d0d13,transparent 55%),linear-gradient(160deg,var(--deep),#140405);color:#fff;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px);background-size:14px 14px;pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;padding:70px 0 80px;position:relative}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.8}
+h1{font-weight:300;font-size:clamp(38px,5.6vw,66px);line-height:1.05;margin:14px 0 18px}
+h1 b{font-weight:800}
+h2{font-weight:300;font-size:clamp(30px,3.8vw,46px);line-height:1.1;margin:8px 0 14px}
+h3{margin:0 0 6px;font-size:19px;font-weight:800}
+p{margin:0 0 12px}
+.lead{font-size:17px;max-width:560px;opacity:.92}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border:1px solid var(--red)}
+.btn.o{background:transparent;border-color:rgba(255,255,255,.55)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f0a7ab;outline-offset:3px}
+.portrait{justify-self:center;text-align:center}
+.portrait img{width:min(260px,70vw);aspect-ratio:648/760;object-fit:cover;border-radius:50% 50% 8px 8px;border:3px solid rgba(255,255,255,.85);background:#eee}
+.portrait p{font-size:13px;opacity:.75;margin-top:12px;max-width:280px}
+.staff{height:46px;background:repeating-linear-gradient(to bottom,transparent 0 8px,var(--line) 8px 9px);opacity:.9}
+section{padding:72px 0}
+.sub{color:var(--mute);max-width:700px}
+/* planner */
+.planner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;margin-top:26px}
+.ctrl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 15px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;font:600 14px 'Raleway',sans-serif;color:var(--ink);cursor:pointer}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.sheet{background:var(--deep);color:#fff;border-radius:14px;padding:26px;position:relative;overflow:hidden}
+.sheet:after{content:"&";position:absolute;right:-10px;bottom:-60px;font:italic 500 240px/1 'Playfair Display',serif;color:rgba(255,255,255,.05);pointer-events:none}
+.sheet .t{font:italic 500 28px/1.2 'Playfair Display',serif;margin:6px 0 16px}
+.bars{display:grid;gap:12px;position:relative;z-index:1}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;border-top:1px solid rgba(255,255,255,.16);padding-top:10px}
+.bar b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f0a7ab}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.fit div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.fit b{display:block;color:var(--red);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.idea{background:var(--cream);border-radius:14px;padding:22px;border-top:5px solid var(--red)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.work figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.work img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ddd}
+.work figcaption{padding:14px 16px 18px;font-size:14px;color:var(--mute)}
+.work figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* cv */
+.cvw{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:30px;margin-top:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{border-left:3px solid var(--red);padding:2px 0 14px 18px}
+.tl>li[hidden]{display:none}
+summary{cursor:pointer;min-height:44px;list-style:none;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:18px}summary span{font-size:14px;color:var(--mute)}
+details ul{margin:4px 0;padding-left:18px}
+.side{background:var(--cream);border-radius:14px;padding:20px;font-size:15px;align-self:start}
+.side h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.side ul{margin:0 0 14px;padding-left:18px}
+footer{background:var(--ink);color:#fff;padding:64px 0 30px}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0}
+.cg div{border-top:2px solid var(--red);padding-top:10px}
+.cg small{display:block;opacity:.7;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.cg a{font-weight:600;overflow-wrap:anywhere}
+.fine{font-size:13px;opacity:.65}
+@media(max-width:900px){.hero,.planner,.cvw{grid-template-columns:minmax(0,1fr)}.ideas,.work{grid-template-columns:repeat(2,minmax(0,1fr))}.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait{order:-1}}
+@media(max-width:620px){nav a{display:none}nav a.k{display:inline}.fit,.ideas,.work,.cg{grid-template-columns:minmax(0,1fr)}.hero{padding:44px 0 54px}section{padding:54px 0}.bar{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<nav><div class="w"><span class="brand"><span class="amp">&amp;</span>Karl Kenfack</span><a href="#planner">Milestone planner</a><a href="#ideas">Ideas</a><a class="k" href="#cv">CV</a><a href="#contact">Contact</a></div></nav>
+<header><div class="w hero">
+ <div>
+  <p class="kick">Application · Junior Creative Services Manager · Wise Music UK, London</p>
+  <h1>Old songs, <b>new</b> <span class="it">audiences.</span></h1>
+  <p class="lead">I'm Karl, Digital &amp; Content Manager at Offstages, a live-music brand in Paris. I come up with ideas all the time, I run social channels, and I'd love to help Wise Music's writers and catalogues find their next moment in the UK scene.</p>
+  <div class="btns"><a class="btn" href="#planner">Try the milestone planner</a><a class="btn o" href="cv.pdf">Download my CV (PDF)</a></div>
+ </div>
+ <div class="portrait"><img src="media/karl.jpg" alt="Portrait of Karl Kenfack" width="260" height="305"><p>Personal application page by Karl Kenfack. Not an official Wise Music page.</p></div>
+</div></header>
+<div class="staff" aria-hidden="true"></div>
+
+<section id="planner"><div class="w">
+ <p class="kick" style="color:var(--red)">01 · Catalogue milestone planner</p>
+ <h2>Every milestone is a <span class="it">reason to listen again.</span></h2>
+ <p class="sub">Your brief starts with strategies for catalogue milestones and third-party uses: covers, samples, mash-ups and re-works. Pick a milestone, a type of use and a platform. The sheet drafts a first activation plan.</p>
+ <div class="planner">
+  <div class="ctrl">
+   <fieldset><legend>Milestone</legend><div class="opts" id="m"></div></fieldset>
+   <fieldset><legend>Third-party use</legend><div class="opts" id="u"></div></fieldset>
+   <fieldset><legend>Platform</legend><div class="opts" id="p"></div></fieldset>
+  </div>
+  <article class="sheet" id="sheet" aria-live="polite"></article>
+ </div>
+ <p class="note">Example plans written for this page with no internal data. Any real activation would follow Wise Music's rights, licensing and clearance process.</p>
+</div></section>
+
+<section style="background:#fff;border-block:1px solid var(--line)"><div class="w">
+ <p class="kick" style="color:var(--red)">02 · What the role asks, what I bring</p>
+ <h2>Ideas, social, and <span class="it">people in music.</span></h2>
+ <div class="fit">
+  <div><b>A constant flow of content ideas</b>At Offstages I find the angle for each event and turn it into posts, emails and pages. I also come up with the concepts and hooks for my own podcast, Your Private Little Spot.</div>
+  <div><b>Social media: YouTube, Instagram, TikTok</b>I run Offstages' social media and campaigns (Canva, CapCut, Mailchimp), and I built the Reels and UGC strategy for my podcast on YouTube and Spotify.</div>
+  <div><b>Relationships with artists and creatives</b>I coordinate vendors, media and press for Offstages events such as Nostalgia.16. Before that, I spent two years working with clients and technical teams at Ringover and OnOff.</div>
+  <div><b>Organisation across several projects</b>Website (Squarespace, SEO), ticketing (Shotgun), campaigns and events, all at once. Updating DISCO and tracking clearances would suit someone who likes a tidy pipeline.</div>
+ </div>
+</div></section>
+
+<section id="ideas"><div class="w">
+ <p class="kick" style="color:var(--red)">03 · Three ideas for Wise Music UK</p>
+ <h2>Example ideas, <span class="it">to discuss.</span></h2>
+ <p class="sub">Written from the outside, to show how I think. Not plans based on internal information.</p>
+ <div class="ideas">
+  <div class="idea"><span class="tag">Example idea</span><h3>"Flip it" open calls</h3><p>Pick one catalogue song a month and invite UK producers to share their re-work idea on TikTok and Instagram. The best ideas become real co-writing or remix conversations, handled through the usual licensing route.</p></div>
+  <div class="idea"><span class="tag">Example idea</span><h3>Writer room diaries</h3><p>Short, low-cost videos from co-writing sessions you organise: one minute on how a hook was born. It gives the Wise Music Creative UK channels a regular series and shows the writers at work.</p></div>
+  <div class="idea"><span class="tag">Example idea</span><h3>Sample radar</h3><p>A shared weekly sheet of trending sounds and samples, flagging which ones come from your catalogues. It feeds both the social calendar and the unlicensed-sample checks.</p></div>
+ </div>
+</div></section>
+
+<section style="background:var(--cream)"><div class="w">
+ <p class="kick" style="color:var(--red)">04 · Work I can show</p>
+ <h2>Real projects, <span class="it">in music and beyond.</span></h2>
+ <div class="work">
+  <figure><img src="media/offstages-site.jpg" alt="Offstages website" loading="lazy"><figcaption><b>Offstages website</b>Squarespace site for a live-music brand: pages, SEO and journeys to Shotgun tickets.</figcaption></figure>
+  <figure><img src="media/nostalgia.jpg" alt="Nostalgia.16 event page" loading="lazy"><figcaption><b>Nostalgia.16</b>Event communication: the angle, the posts, the emails, and coordination of vendors and press.</figcaption></figure>
+  <figure><img src="media/ypls-2.jpg" alt="Your Private Little Spot podcast" loading="lazy"><figcaption><b>Your Private Little Spot</b>My podcast on YouTube and Spotify: concepts, hooks, thumbnails, Reels and a UGC strategy.</figcaption></figure>
+  <figure><img src="media/everhome.jpg" alt="Everhome personal site" loading="lazy"><figcaption><b>Everhome</b>My personal online space with a job-search world, built with Claude.</figcaption></figure>
+  <figure><img src="media/kira.jpg" alt="KIRA app icon" loading="lazy" style="object-fit:contain;background:#1a1314"><figcaption><b>KIRA</b>An AI assistant app, from concept to working product with Claude.</figcaption></figure>
+  <figure style="background:var(--deep);color:#fff;display:flex;align-items:center;padding:24px"><figcaption style="padding:0;color:#f3ece4"><b style="color:#fff;font-size:20px">Music first</b>Live sessions at Offstages, my podcast, anime and pop culture: where my references come from.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="cv"><div class="w">
+ <p class="kick" style="color:var(--red)">05 · Interactive CV</p>
+ <h2>Filter, then <span class="it">open a line.</span></h2>
+ <div class="cvw">
+  <div>
+   <div class="filters" id="filters">
+    <button class="opt" type="button" aria-pressed="true" data-k="all">Everything</button>
+    <button class="opt" type="button" aria-pressed="false" data-k="music">Music &amp; content</button>
+    <button class="opt" type="button" aria-pressed="false" data-k="people">Working with people</button>
+    <button class="opt" type="button" aria-pressed="false" data-k="ai">Built with AI</button>
+    <button class="opt" type="button" aria-pressed="false" data-k="edu">Education</button>
+   </div>
+   <ul class="tl" id="tl"></ul>
+  </div>
+  <aside class="side">
+   <h3>Languages</h3><ul><li>French: native</li><li>English: bilingual</li><li>Spanish: intermediate (A2)</li></ul>
+   <h3>Tools</h3><p>Canva, CapCut, Mailchimp, Squarespace, Shotgun, HubSpot, Salesforce, Claude</p>
+   <h3>Based in</h3><p style="margin:0">Paris, France. Happy to relocate to London; I would need a visa sponsored by the employer.</p>
+  </aside>
+ </div>
+</div></section>
+
+<footer id="contact"><div class="w">
+ <p class="kick">06 · Contact</p>
+ <h2 style="color:#fff">Let's give a song its <span class="it">next life.</span></h2>
+ <div class="cg">
+  <div><small>Email</small><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></div>
+  <div><small>Phone</small><a href="tel:+33760734716">+33 7 60 73 47 16</a></div>
+  <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn profile</a></div>
+  <div><small>CV</small><a href="cv.pdf">Download (PDF)</a> · <a href="https://kahashk.github.io/karl-kenfack/">Main portfolio</a></div>
+ </div>
+ <p class="fine">Karl Kenfack's personal application page. Not affiliated with Wise Music Group; its name is used only to describe the role.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D={
+ m:[{id:"anniv",n:"Song anniversary",t:"a 20th or 30th anniversary",why:"An anniversary gives press and fans a date to talk about."},
+    {id:"writer",n:"Writer's birthday",t:"a writer's birthday",why:"A birthday puts the person behind the songs in front of the audience."},
+    {id:"film",n:"Film or TV moment",t:"a film or series moment using the song",why:"A sync moment brings in viewers who never knew the song's story."},
+    {id:"trend",n:"Trend spotted",t:"a sound already trending on social",why:"The audience is already there; the job is to join quickly and well."}],
+ u:[{id:"cover",n:"Cover",a:"Invite emerging UK artists to record a cover",b:"Short clip of the original next to the best new version"},
+    {id:"sample",n:"Sample",a:"Point producers to the stems that could be cleared",b:"Behind-the-beat clip: from the original bar to the new track"},
+    {id:"remix",n:"Re-work / remix",a:"Brief two producers for contrasting re-works",b:"Side-by-side reel: same song, two genres"},
+    {id:"mash",n:"Mash-up",a:"Pair the song with a current hit in the same key",b:"Duet-style post asking fans which blend works"}],
+ p:[{id:"tt",n:"TikTok",f:"15-second sound + creator duet prompt"},
+    {id:"ig",n:"Instagram",f:"Carousel of the song's story + Reel"},
+    {id:"yt",n:"YouTube",f:"Short + a 3-minute 'story of the song' video"}]
+};
+const st={m:"anniv",u:"cover",p:"tt"};
+function chips(k){const b=document.getElementById(k);b.innerHTML=D[k].map(o=>`<button type="button" class="opt" data-id="${o.id}" aria-pressed="${o.id===st[k]}">${esc(o.n)}</button>`).join('');}
+const g=k=>D[k].find(o=>o.id===st[k]);
+function draw(){const m=g('m'),u=g('u'),p=g('p');
+ document.getElementById('sheet').innerHTML=`<p class="kick">Activation plan · example</p><div class="t">${esc(m.n)} \u00d7 ${esc(u.n)} on ${esc(p.n)}</div>
+ <div class="bars">
+ <div class="bar"><b>Why now</b><span>Built around ${esc(m.t)}. ${esc(m.why)}</span></div>
+ <div class="bar"><b>Week \u22124</b><span>${esc(u.a)}; check rights and clearance first.</span></div>
+ <div class="bar"><b>Week \u22121</b><span>Prepare the ${esc(p.n)} content: ${esc(p.f)}.</span></div>
+ <div class="bar"><b>Launch</b><span>${esc(u.b)}, posted on Wise Music Creative UK and shared with the writer.</span></div>
+ <div class="bar"><b>After</b><span>Track views, saves, new streams and new licence requests; keep what worked for the next milestone.</span></div>
+ </div>`;}
+['m','u','p'].forEach(k=>{chips(k);document.getElementById(k).addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;st[k]=b.dataset.id;chips(k);draw();});});
+draw();
+const T=[
+ {k:"music",when:"Feb 2026 \u2013 now",role:"Digital & Content Manager",org:"Offstages, Paris (live music and events)",pts:["Campaigns, social content and emails with Canva, CapCut and Mailchimp","Squarespace website, SEO and journeys to Shotgun ticketing","Communication for the Nostalgia.16 event; coordination of vendors, media and press"]},
+ {k:"music",when:"Ongoing",role:"Creator",org:"Your Private Little Spot (YouTube, Spotify)",pts:["Concepts, hooks and hosting of my own podcast","Reels and a UGC content strategy"]},
+ {k:"ai",when:"2025 \u2013 2026",role:"Builder, with Claude",org:"Everhome \u00b7 KIRA",pts:["Everhome: my personal online space with a job-search world","KIRA: an AI assistant app, from concept to working product"]},
+ {k:"people",when:"2025",role:"Customer Success Manager",org:"OnOff Business (B2B software)",pts:["Turned customer conversations into feature requests for the product team"]},
+ {k:"people",when:"2023 \u2013 2025",role:"Key Account & Customer Success Manager",org:"Ringover (B2B SaaS)",pts:["Key accounts, including AXA","HubSpot, Salesforce and API integrations with technical teams"]},
+ {k:"edu",when:"2020 \u2013 2022",role:"Education",org:"INSEEC \u00b7 IAE Caen \u00b7 ESLSCA",pts:["MSc Business Development, INSEEC (2022)","M1 International Management, IAE Caen (2021), Erasmus in Oulu, Finland","Bachelor in Business Administration, ESLSCA (2020)"]}
+];
+const tl=document.getElementById('tl');
+tl.innerHTML=T.map(t=>`<li data-k="${t.k}"><details><summary><b>${esc(t.role)}</b><span>${esc(t.org)} \u00b7 ${esc(t.when)}</span></summary><ul>${t.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details></li>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));tl.querySelectorAll(':scope>li').forEach(li=>li.hidden=!(b.dataset.k==='all'||li.dataset.k===b.dataset.k));});
+}
+</script>
+</body></html>
