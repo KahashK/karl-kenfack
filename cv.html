@@ -7,13 +7,13 @@
 <meta name="description" content="CV of Karl Hermann Kenfack, written for six types of role: creative strategy, social and content, brand marketing, communications and events, creators and community, web and product.">
 <link rel="preload" href="lib/saira.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Saira;src:url(lib/saira.woff2) format("woff2");font-weight:400 700;font-stretch:100% 125%;font-display:swap}
+@font-face{font-family:Saira;src:url(lib/saira.woff2) format("woff2");font-weight:400 900;font-stretch:100% 125%;font-display:swap}
 @page{size:A4;margin:0}
-:root{--bg:#060a14;--panel:#0d1424;--line:#25344f;--ink:#eaf0fa;--mute:#a3b3cb;--ion:#8cc8ff;--hot:#ff6a59;--pi:#101828;--pm:#4c5a72;--pa:#1f62cf;--pl:#dbe2ec}
+:root{--bg:#0d1033;--panel:#141845;--line:#333b85;--ink:#f6f5ff;--mute:#b3b8e2;--ion:#93d2ff;--hot:#ff5f6d;--pi:#101828;--pm:#4c5a72;--pa:#1f62cf;--pl:#dbe2ec}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(80% 60% at 50% 0,#0f1a30,var(--bg));background-color:var(--bg);color:var(--ink);font:400 16px/1.5 Saira,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Saira,system-ui,sans-serif}
 :focus-visible{outline:2px solid var(--hot);outline-offset:3px}
-.bar{position:sticky;top:0;z-index:5;background:rgba(6,10,20,.94);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;background:#0d1033;border-bottom:1px solid var(--line)}
 .bar .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 .bar a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .roles{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -24,9 +24,10 @@ body{margin:0;background:radial-gradient(80% 60% at 50% 0,#0f1a30,var(--bg));bac
 .bar .pdf{background:var(--hot);color:#16060a;font-weight:600;padding:8px 18px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .stage{padding:26px 12px 60px}
 .sheet{width:210mm;height:297mm;margin:0 auto;background:#fff;color:var(--pi);display:grid;grid-template-columns:62mm 1fr;overflow:hidden;font-size:9.1pt;line-height:1.46;box-shadow:0 30px 90px rgba(0,0,0,.6)}
-aside{background:#0a1120;color:#dfe8f6;padding:11mm 7mm 9mm 9mm;display:flex;flex-direction:column;gap:5.4mm}
+aside{background:#141845;color:#e6e8fb;padding:11mm 7mm 9mm 9mm;display:flex;flex-direction:column;gap:5.4mm}
 .ph{width:38mm;height:44mm;background:url(media/karl-studio.jpg) center 20%/cover;clip-path:polygon(5mm 0,100% 0,100% calc(100% - 5mm),calc(100% - 5mm) 100%,0 100%,0 5mm)}
-.nophoto .ph{display:none}
+.ph{background-color:#fff}
+@media print{.nophoto .ph{display:none}}
 .sheet h3{margin:0 0 1.6mm;font:600 10pt/1.2 Saira;font-stretch:112%}
 aside h3{color:#fff}
 .sheet ul{list-style:none;margin:0;padding:0}
@@ -36,7 +37,7 @@ aside h3{color:#fff}
 .sheet .ct li{padding-left:0}.sheet .ct li::before{display:none}
 aside a{color:var(--ion);text-underline-offset:2px}
 .sk{margin:1.3mm 0}
-.sk .t{height:.9mm;background:#24324c;margin-top:.7mm}
+.sk .t{height:.9mm;background:#343b86;margin-top:.7mm}
 .sk .t i{display:block;height:100%;background:var(--ion)}
 .nophoto .sk{position:relative;padding-left:3.6mm;margin:.75mm 0}.nophoto .sk .t{display:none}
 .nophoto .sk::before{content:"";position:absolute;left:0;top:.62em;width:1.35mm;height:1.35mm;border-radius:50%;background:var(--ion)}
@@ -106,7 +107,7 @@ function render(){const t=T[lang],D=CV[lang],d=D[role];document.documentElement.
  $('edu').innerHTML=t.ed.map(e=>`<p><b>${x(e[0])}</b>${x(e[1])}</p>`).join('');
  $('jobs').innerHTML=[...CV.order[role]].map(k=>{const j=t.j[k];return`<section class="job"><div class="t"><h4>${x(j[0])}</h4><span class="d">${x(j[1])}</span></div><p class="co">${x(j[2])}</p><ul>${d[k].map(b=>`<li>${x(b)}</li>`).join('')}</ul></section>`}).join('');
  $('prj').innerHTML=x((lang==='fr'?' : ':': ')+d.prj);
- $('sheet').classList.toggle('nophoto',lang==='en');
+ $('sheet').classList.toggle('nophoto',lang==='en');const ac={all:['#1f5fd6','#93d2ff'],strat:['#a86400','#ffd45e'],social:['#c9265a','#ff9ab0'],brand:['#5b3fd6','#c3b2ff'],comms:['#00786d','#6cf0dc'],creators:['#c2421c','#ffb591'],product:['#1f5fd6','#93d2ff']}[role];$('sheet').style.setProperty('--pa',ac[0]);$('sheet').style.setProperty('--ion',ac[1]);
  const h=role==='all'?'':'#'+role;$('home').href='./'+h;$('folio').href='https://kahashk.github.io/karl-kenfack/'+h;
  $('pdf').href=`cv/karl-kenfack-${role}-${lang}.pdf`;$('pdf').textContent=lang==='fr'?'Télécharger le PDF':'Download PDF';
  document.title='Karl Hermann Kenfack · CV · '+D.names[role];
