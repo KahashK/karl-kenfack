@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack for Insomniac</title>
+<meta name="claude:search" content="A one-page portfolio for a festival marketing application, styled like a music festival lineup poster. The interactive CV is a set-times grid: careers run as sets on stages across the years, with a playhead slider that shows what was playing in any month. A setlist maps the job's needs to evidence, and an aftermovie strip shows event, website, podcast and AI projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --sun:light-dark(#ff5a1f,#ff6a2c);--cream:light-dark(#fff3e2,#1a100b);--ink:light-dark(#1a120d,#fff1e0);
+ --soft:light-dark(#6b5446,#d4bba7);--card:light-dark(#ffffff,#24160f);--line:light-dark(#f0d9c3,#3a261b);--blue:#2b59ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.an{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* poster */
+.poster{background:var(--sun);color:#1a0b04;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;left:50%;bottom:-62vw;width:120vw;height:120vw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 30%,#ffb347 0 30%,transparent 31%),repeating-radial-gradient(circle at 50% 30%,rgba(255,240,220,.18) 0 18px,transparent 18px 44px);pointer-events:none}
+.pg{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);align-items:end}
+.presents{font-weight:700;font-size:17px;margin:0 0 10px}
+.poster h1{font-size:clamp(54px,10vw,132px);text-transform:uppercase;letter-spacing:.5px;color:#1a0b04}
+.tier2{font-family:Anton;font-size:clamp(22px,3.2vw,38px);text-transform:uppercase;margin:16px 0 4px;line-height:1.15}
+.tier3{font-family:Anton;font-size:clamp(16px,2vw,22px);text-transform:uppercase;line-height:1.35;margin:0;opacity:.92}
+.tier3 span:not(:last-child)::after{content:" · ";color:#fff3e2}
+.when{margin:22px 0 0;font-weight:700;font-size:17px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.when a{background:#1a0b04;color:#fff3e2;text-decoration:none;border-radius:999px;padding:12px 20px;min-height:46px;display:inline-flex;align-items:center}
+.photo{border-radius:200px 200px 16px 16px;overflow:hidden;aspect-ratio:3/4;background:#1a0b04;box-shadow:0 20px 40px rgba(60,20,0,.3)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.35) saturate(1.2) contrast(1.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .poster{color:#1a0b04}}
+
+h2{font-size:clamp(36px,5.5vw,58px);text-transform:uppercase}
+.kick{font-weight:700;color:var(--sun);margin:0 0 6px}
+.intro{color:var(--soft);max-width:64ch;margin:8px 0 24px}
+
+/* setlist */
+.setlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.setlist li{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.setlist .n{font-family:Anton;font-size:34px;color:var(--sun);line-height:1}
+.setlist h3{font-size:22px;text-transform:uppercase}
+.setlist .need{color:var(--soft);font-size:14.5px;margin:4px 0 0}
+.setlist p{margin:0;font-size:15.5px}
+.setlist .gap{color:var(--soft);font-size:14px;margin-top:6px}
+@media(max-width:700px){.setlist li{grid-template-columns:2.4em minmax(0,1fr)}.setlist li>div:last-child{grid-column:2}}
+
+/* set times */
+.times{background:#1a0b04;color:#fff1e0}
+.times .intro{color:#d4bba7}
+.grid{position:relative;border:1px solid #3d2518;border-radius:16px;padding:14px;background:#22110a;overflow-x:auto}
+.grid-in{min-width:680px;position:relative}
+.years{display:grid;grid-template-columns:140px repeat(7,minmax(0,1fr));font-family:Anton;font-size:18px;color:#ffb38a;padding-bottom:6px}
+.years span{border-left:1px solid #3d2518;padding-left:6px}
+.stage{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center;border-top:1px solid #3d2518;min-height:68px}
+.stage b{font-family:Anton;font-weight:400;font-size:17px;text-transform:uppercase;line-height:1.1;padding-right:8px}
+.lane{position:relative;height:54px}
+.set{position:absolute;top:7px;height:40px;border-radius:9px;border:0;background:var(--sun);color:#1a0b04;font:700 13.5px/1.1 Archivo,system-ui,sans-serif;text-align:left;padding:4px 8px;overflow:hidden;cursor:pointer}
+.set.alt{background:#ffd2b5;top:16px;height:34px;z-index:1;box-shadow:-3px 0 0 #22110a}
+.set[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.set.off{opacity:.35}
+.mark{position:absolute;top:13px;width:28px;height:28px;margin-left:-14px;border:0;border-radius:50%;background:#ffd2b5;color:#1a0b04;font:700 11px/28px Archivo,system-ui,sans-serif;text-align:center;cursor:pointer;padding:0}
+.mark[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--blue);pointer-events:none;box-shadow:0 0 0 2px rgba(43,89,255,.25)}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:16px 0 0}
+.scrub label{font-weight:700}
+.scrub input{width:100%;accent-color:var(--blue);height:44px}
+.scrub output{font-family:Anton;font-size:24px;color:#ffb38a;min-width:6.5em;text-align:right}
+.now{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin-top:16px}
+.panel{background:#22110a;border:1px solid #3d2518;border-radius:16px;padding:18px}
+.panel h3{font-size:28px;text-transform:uppercase}
+.panel .meta{color:#d4bba7;font-size:14.5px;margin:4px 0 10px}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:4px 0}
+.playing{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.playing button{width:100%;text-align:left;background:#2d170d;border:1px solid #4a2c1c;color:#fff1e0;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+.playing small{display:block;color:#d4bba7}
+.always{margin-top:12px;font-size:14.5px;color:#d4bba7}
+@media(max-width:760px){.pg,.now{grid-template-columns:minmax(0,1fr)}.photo{max-width:300px;border-radius:150px 150px 16px 16px}}
+
+/* aftermovies */
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.after{scroll-snap-align:start;flex:0 0 min(86%,420px);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.after img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#222}
+.after div{padding:14px 16px 18px}
+.after h3{font-size:24px;text-transform:uppercase}
+.after p{margin:6px 0 8px;font-size:15.5px}
+.after a{font-weight:700;color:var(--sun)}
+.nav{display:flex;gap:8px;margin-top:6px}
+.nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+
+.foot{background:var(--sun);color:#1a0b04}
+.foot .row{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:700;font-size:17px;margin-top:12px}
+.foot small{display:block;margin-top:22px;font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header class="poster band">
+ <div class="wrap pg">
+  <div>
+   <p class="presents">Applying for Marketing Campaign Specialist at Insomniac, December 2026</p>
+   <h1>Karl Hermann Kenfack</h1>
+   <p class="tier2">Live music marketing · campaigns that sell the night</p>
+   <p class="tier3"><span>Offstages</span><span>Nostalgia.16</span><span>Shotgun ticketing</span><span>Mailchimp</span><span>Squarespace</span><span>Canva</span><span>CapCut</span><span>Your Private Little Spot</span><span>Everhome</span><span>KIRA</span></p>
+   <div class="when"><a href="#times">See the set times</a><a href="#contact">Get in touch</a></div>
+  </div>
+  <div class="photo"><img src="media/karl-arcade.jpg" alt="Karl Hermann Kenfack in a Paris arcade"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <p class="kick">The setlist</p>
+  <h2>What the role asks, what I bring</h2>
+  <p class="intro">Six lines from the job post, each answered with something I have actually done, and one honest gap.</p>
+  <ol class="setlist" id="setlist"></ol>
+ </div>
+</section>
+
+<section class="times band" id="times">
+ <div class="wrap">
+  <p class="kick">Interactive CV</p>
+  <h2>Set times</h2>
+  <p class="intro">Each job is a set on a stage, drawn to its real dates. Drag the playhead to see what was playing that month, or tap a set to open it.</p>
+  <div class="grid"><div class="grid-in" id="gridin">
+   <div class="years" id="years"></div>
+   <div id="stages"></div>
+   <div class="head" id="head"></div>
+  </div></div>
+  <div class="scrub"><label for="ph">Playhead</label><input type="range" id="ph" min="0" max="83" step="1"><output id="when" for="ph"></output></div>
+  <div class="now">
+   <div class="panel"><h3>Now playing</h3><ul class="playing" id="playing"></ul><p class="always">Always on: my video podcast Your Private Little Spot and my AI side projects, Everhome and KIRA.</p></div>
+   <div class="panel" id="detail" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <p class="kick">Aftermovies</p>
+  <h2>Work you can open</h2>
+  <div class="strip" id="strip" tabindex="0" aria-label="Projects"></div>
+  <div class="nav"><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button></div>
+ </div>
+</section>
+
+<footer class="foot band" id="contact">
+ <div class="wrap">
+  <h2>See you at the front</h2>
+  <p>Available from January 2027, ready to relocate to Los Angeles.</p>
+  <div class="row">
+   <a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>
+   <span>+33 7 60 73 47 16</span>
+   <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn</a>
+   <a href="https://kahashk.github.io/karl-kenfack/">Full portfolio</a>
+  </div>
+  <small>Karl Hermann Kenfack · made for the Insomniac Marketing Campaign Specialist application, December 2026. Independent page, not affiliated with Insomniac or Live Nation.</small>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NEEDS=[
+ ['360° campaigns','Plan and run campaigns across ads, social, email, SMS and street.','At Offstages I run campaigns for music nights across social media, email and web, from rollout to event day.','SMS and street teams would be new to me.'],
+ ['Ticket sales','Drive ticket sales without losing the brand.','I manage Shotgun ticketing and reworked the Squarespace site to shorten the path to the ticket.','My events are far smaller than a festival.'],
+ ['Calendars and milestones','Rollout plans, campaign calendars, key milestones.','I own the Offstages content calendar and, for Nostalgia.16, lined up vendors, press and media to one date.',''],
+ ['Creative and copy','Clear briefs to design teams, sharp copy in each brand voice.','I write all the copy and make the visuals myself in Canva and CapCut, so I know what a usable brief needs.','I have not yet briefed an in-house design team.'],
+ ['Reading the data','Ticket sales, traffic, engagement and ad performance into decisions.','I follow sales, site traffic and engagement after each campaign to adjust the next one.',''],
+ ['Dance music culture','Deep knowledge of house, techno and Insomniac brands.','I market live music nights in Paris, built around listening to whole albums together, and I keep learning the scenes I promote.','I am not yet a house and techno specialist; I will do the homework before day one.']
+];
+$('setlist').innerHTML=NEEDS.map((n,i)=>`<li><span class="n">${i+1}</span><div><h3>${n[0]}</h3><p class="need">${n[1]}</p></div><div><p>${n[2]}</p>${n[3]?`<p class="gap">Gap: ${n[3]}</p>`:''}</div></li>`).join('');
+
+const Y0=2020,M=84; // Jan 2020 to Dec 2026
+const mi=(y,m)=>(y-Y0)*12+(m-1);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const lab=i=>`${MON[i%12]} ${Y0+Math.floor(i/12)}`;
+const STAGES=[['music','Live music stage'],['soft','Software stage'],['camp','Campus stage']];
+const SETS=[
+ {id:'off',st:'music',a:mi(2026,2),b:mi(2026,12),open:true,t:'Digital & Content Manager',co:'Offstages, live music and events, Paris',d:'Feb 2026 – present',p:['Run campaigns for listening nights across social media, email and web, from rollout to event day','Manage Shotgun ticketing; reworked the Squarespace site for SEO and a shorter path to the ticket','Write the copy and make the visuals in Canva and CapCut; Mailchimp newsletters','Led Nostalgia.16 communications: vendors, press and media lined up to one date','Follow sales, traffic and engagement to adjust the next campaign']},
+ {id:'swile',st:'soft',a:mi(2022,1),b:mi(2023,8),t:'Junior Customer Success Manager',co:'Swile (apprenticeship)',d:'Jan 2022 – Aug 2023',p:['Apprenticeship in customer success during my MSc']},
+ {id:'ring1',st:'soft',alt:1,a:mi(2023,5),b:mi(2023,12),t:'Customer Success Manager',co:'Ringover, Montrouge',d:'May – Dec 2023',p:['Coordinated HubSpot, Salesforce and API integrations with technical teams']},
+ {id:'ring2',st:'soft',a:mi(2024,1),b:mi(2025,3),t:'Key Account Manager, AXA account',co:'Ringover, Montrouge',d:'Jan 2024 – Mar 2025',p:['Managed strategic accounts including AXA','Kept projects, deadlines and stakeholders aligned','Passed customer feature requests to the product team']},
+ {id:'onoff',st:'soft',alt:1,a:mi(2025,8),b:mi(2026,10),t:'Customer Success Manager',co:'OnOff Business, Paris',d:'Aug 2025 – Oct 2026',p:['Turned customer conversations into insight and feature requests for the product team']}
+];
+const MARKS=[
+ {id:'eslsca',st:'camp',y:2020,t:'Bachelor of Business Administration',co:'ESLSCA, Paris',d:'2020',p:['Business administration degree']},
+ {id:'iae',st:'camp',y:2021,t:'Master’s Year 1, International Management',co:'IAE Caen',d:'2021',p:['Erasmus semester in Oulu, Finland']},
+ {id:'inseec',st:'camp',y:2022,t:'MSc Business Development',co:'INSEEC, Paris',d:'2022',p:['Completed alongside the Swile apprenticeship']}
+];
+const ALL=[...SETS,...MARKS];
+const pct=i=>i/M*100;
+$('years').innerHTML='<span style="border:0"></span>'+Array.from({length:7},(_,k)=>`<span>${Y0+k}</span>`).join('');
+$('stages').innerHTML=STAGES.map(([k,n])=>`<div class="stage"><b>${n}</b><div class="lane">${
+ SETS.filter(s=>s.st===k).map(s=>`<button class="set${s.alt?' alt':''}" data-id="${s.id}" style="left:${pct(s.a)}%;width:${pct(s.b-s.a+1)}%" aria-pressed="false" title="${s.t}, ${s.d}">${s.co.split(',')[0].replace(' (apprenticeship)','')}</button>`).join('')+
+ MARKS.filter(m=>m.st===k).map(m=>`<button class="mark" data-id="${m.id}" style="left:${pct(mi(m.y,7))}%" aria-pressed="false" title="${m.t}, ${m.d}">${String(m.y).slice(2)}</button>`).join('')
+}</div></div>`).join('');
+let at=M-1,sel='off';
+const ph=$('ph');ph.value=at;
+function place(){
+ const lane=document.querySelector('.lane'),g=$('gridin');
+ const x=lane.offsetLeft+lane.offsetWidth*(at+.5)/M;
+ $('head').style.left=x+'px';
+}
+function render(){
+ $('when').textContent=lab(at);
+ const live=SETS.filter(s=>s.a<=at&&s.b>=at),mk=MARKS.filter(m=>m.y===Y0+Math.floor(at/12));
+ document.querySelectorAll('.set').forEach(b=>{const s=SETS.find(x=>x.id===b.dataset.id);b.classList.toggle('off',!(s.a<=at&&s.b>=at));b.setAttribute('aria-pressed',b.dataset.id===sel)});
+ document.querySelectorAll('.mark').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel));
+ const items=[...live,...mk];
+ $('playing').innerHTML=items.length?items.map(s=>`<li><button data-id="${s.id}">${s.t}<small>${s.co} · ${s.d}</small></button></li>`).join(''):'<li>Between sets.</li>';
+ const s=ALL.find(x=>x.id===sel);
+ $('detail').innerHTML=`<h3>${s.t}</h3><p class="meta">${s.co} · ${s.d}</p><ul>${s.p.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ place();
+}
+ph.addEventListener('input',()=>{at=+ph.value;const live=SETS.filter(s=>s.a<=at&&s.b>=at);if(live.length&&!live.some(s=>s.id===sel))sel=live[live.length-1].id;render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const s=ALL.find(x=>x.id===b.dataset.id);if(!s)return;sel=s.id;if(s.a!==undefined&&!(s.a<=at&&s.b>=at)){at=s.a;ph.value=at}if(s.y&&Y0+Math.floor(at/12)!==s.y){at=mi(s.y,7);ph.value=at}render()});
+const ro=new ResizeObserver(place);ro.observe($('gridin'));
+render();
+{const g=document.querySelector('.grid');g.scrollLeft=g.scrollWidth;}
+
+const AFTER=[
+ ['media/nostalgia.jpg','Nostalgia.16','An Offstages night where I ran communications, with vendors, press and media lined up to one date.','',''],
+ ['media/offstages-site.jpg','Offstages website','The site I reworked for Offstages listening nights: the message in three seconds, a shorter path to the ticket.','https://offstages.org/fr/','Open the live site'],
+ ['media/ypls-1.jpg','Your Private Little Spot','My video podcast: topics, hooks, thumbnails and on-camera hosting.','https://www.youtube.com/watch?v=05-Dse9sMrk','Watch an episode'],
+ ['media/everhome.jpg','Everhome','A personal online world I designed and built with Claude.','',''],
+ ['media/karl-no-sekai.jpg','Karl no Sekai','My career told as an anime season, in English and French.','',''],
+ ['media/kira.jpg','KIRA','An AI assistant app taken from idea to working product.','','']
+];
+$('strip').innerHTML=AFTER.map(c=>`<article class="after"><img src="${c[0]}" alt="${c[1]}" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p>${c[3]?`<a href="${c[3]}">${c[4]} ↗</a>`:''}</div></article>`).join('');
+const step=d=>{const r=$('strip');r.scrollBy({left:d*(r.querySelector('.after').offsetWidth+16),behavior:'smooth'})};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('claude:export',e=>e.detail.setRows('#playing',ALL.map(s=>({Role:s.t,Company:s.co,Dates:s.d,Highlights:s.p.join(' | ')}))));
+}
+</script>
+</body>
+</html>

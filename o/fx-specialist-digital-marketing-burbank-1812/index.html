@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack · Specialist, Digital Marketing · FX Networks</title>
+<meta name="claude:search" content="A job application page styled as an electronic TV programme guide: channels by time slots, where each programme is a skill or project that opens an episode panel. It starts with a premiere countdown and ends with a season-by-season interactive CV and contact details. Saturated blue grid with off-white cells and a red-orange accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#1b2fd6;--deep:#101c8c;--cell:#f4f1ea;--ink:#0f1430;--hot:#ff4d2e;--lite:#ffffff;--mute:#c9d0ff;--line:#ffffff2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--blue);color:var(--lite);font:16px/1.55 Barlow,Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Liberation Sans Narrow",Roboto,sans-serif;font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:var(--deep);padding:10px max(5vw,16px);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top p{margin:0;font-size:14px;color:var(--mute)}.top b{color:#fff}
+.scroll{display:flex;gap:4px;overflow-x:auto}
+.scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:6px}
+.scroll a:hover{background:#ffffff1a}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.promo{background:var(--ink);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.promo img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.promo div{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.promo .k{color:var(--hot);font-weight:700;font-size:15px}
+.promo h1{font-size:clamp(40px,5.4vw,64px);text-transform:uppercase}
+.promo .r{font-size:20px;font-weight:700}
+.promo p{margin:0;font-size:17px;color:#e5e8ff}
+.cd{background:var(--cell);color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.cd h2{font-size:28px;text-transform:uppercase}
+.digits{display:flex;gap:10px}
+.digits span{flex:1;background:var(--ink);color:#fff;border-radius:10px;text-align:center;padding:14px 0 8px;font-family:"Barlow Condensed","Liberation Sans Narrow",sans-serif;font-weight:800;font-size:clamp(52px,7vw,84px);line-height:1}
+.digits small{display:block;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;color:var(--mute);margin-top:4px}
+.onair{font-weight:700;font-size:18px;min-height:28px}
+.onair i{font-style:normal;background:var(--hot);color:#fff;border-radius:4px;padding:2px 8px;margin-right:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.lt{border-color:#fff;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* guide */
+.sec h2{font-size:clamp(34px,4.4vw,52px);text-transform:uppercase;margin-bottom:8px}
+.sec .lead{margin:0 0 20px;color:var(--mute);max-width:70ch}
+.guide{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:20px;align-items:start}
+.gw{overflow-x:auto;border-radius:12px;background:var(--deep)}
+.grid{display:grid;grid-template-columns:120px repeat(4,minmax(110px,1fr));min-width:600px}
+.grid .hd{font-family:"Barlow Condensed","Liberation Sans Narrow",sans-serif;font-weight:700;font-size:18px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--mute)}
+.grid .hd:first-child{position:sticky;left:0;z-index:1;background:var(--deep)}
+.grid .hd.now{color:#fff;background:#ffffff14}
+.ch{position:sticky;left:0;z-index:1;background:var(--deep);padding:10px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.ch b{font-family:"Barlow Condensed","Liberation Sans Narrow",sans-serif;font-size:22px}
+.ch span{font-size:13px;color:var(--mute)}
+.pg{margin:4px;border:0;border-radius:8px;background:var(--cell);color:var(--ink);text-align:left;padding:10px 12px;min-height:66px;display:flex;flex-direction:column;justify-content:center;transition:background .2s,transform .2s}
+.pg b{font-size:16px;line-height:1.2}
+.pg span{font-size:13px;color:#4a5170}
+.pg:hover{background:#fff;transform:translateY(-1px)}
+.pg[aria-pressed=true]{background:var(--hot);color:#fff}
+.pg[aria-pressed=true] span{color:#fff}
+.ep{background:var(--cell);color:var(--ink);border-radius:12px;overflow:hidden;position:sticky;top:76px}
+.ep img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink)}
+.ep .t{display:grid;place-items:center;aspect-ratio:16/9;background:var(--ink);color:#fff;font-family:"Barlow Condensed","Liberation Sans Narrow",sans-serif;font-size:34px;font-weight:800;text-align:center;padding:20px}
+.ep div.b{padding:18px 20px 22px}
+.ep .m{font-size:14px;color:#4a5170;margin:0 0 6px}
+.ep h3{font-size:34px;margin-bottom:10px}
+.ep p{margin:0 0 10px}
+.ep .why{background:#fff;border-radius:8px;padding:10px 12px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+.tags li{font-size:13px;border:1px solid #0f143040;border-radius:4px;padding:2px 8px}
+/* needs */
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.need{background:var(--deep);border-radius:12px;padding:18px}
+.need b{display:block;font-family:"Barlow Condensed","Liberation Sans Narrow",sans-serif;font-size:22px;margin-bottom:6px}
+.need p{margin:0;color:#e5e8ff}
+.need.gap{background:var(--ink);border:2px dashed var(--hot)}
+.light{background:var(--cell);color:var(--ink)}
+.light .lead{color:#4a5170}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0;border-top:4px solid var(--ink)}
+.steps li{padding:16px 16px 0 0}
+.steps b{display:block;font-family:"Barlow Condensed","Liberation Sans Narrow",sans-serif;font-size:26px}
+.steps p{margin:6px 0 0}
+/* seasons CV */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700}
+.tab[aria-selected=true]{background:#fff;color:var(--ink)}
+.season{background:var(--deep);border-radius:12px;padding:clamp(18px,3vw,28px)}
+.season h3{font-size:30px;margin-bottom:12px}
+.eps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.eps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.eps i{font-style:normal;font-family:"Barlow Condensed","Liberation Sans Narrow",sans-serif;font-weight:700;font-size:20px;color:var(--hot)}
+.eps b{display:block}
+.eps span{color:#e5e8ff}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:18px}
+.contact dt{color:#4a5170}.contact dd{margin:0;overflow-wrap:anywhere}
+footer{background:var(--deep);color:var(--mute);font-size:14px;padding:18px max(5vw,16px)}
+@media (max-width:980px){.hero,.guide,.contact{grid-template-columns:minmax(0,1fr)}.ep{position:static}.needs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.top{position:static}.grid{grid-template-columns:86px repeat(4,minmax(130px,1fr))}.ch b{font-size:19px}.promo{grid-template-columns:minmax(0,1fr)}.promo img{min-height:0;aspect-ratio:4/3;object-position:50% 20%}.needs,.steps{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <p><b>Karl Kenfack</b> · application for Specialist, Digital Marketing at FX Networks, Burbank</p>
+  <nav class="scroll" aria-label="Sections"><a href="#guide">Guide</a><a href="#why">Why me</a><a href="#ai">With Claude</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="band">
+  <div class="wrap hero">
+    <div class="promo">
+      <img src="media/karl.jpg" alt="Portrait of Karl Kenfack" width="648" height="760">
+      <div>
+        <span class="k">Series premiere · a new specialist</span>
+        <h1>Karl Kenfack</h1>
+        <span class="r">Specialist, Digital Marketing</span>
+        <p>I already do the core of this job every week for a Paris live-music brand: email campaigns, CMS pages and SEO, and campaign visuals adapted for every channel. I want to do it for series people can’t stop talking about.</p>
+      </div>
+    </div>
+    <div class="cd" aria-labelledby="cdT">
+      <h2 id="cdT">Premiere countdown</h2>
+      <div class="digits" aria-hidden="true"><span id="d1">3<small>email</small></span><span id="d2">3<small>CMS</small></span><span id="d3">3<small>assets</small></span></div>
+      <p class="onair" id="onair" aria-live="polite">Press play to tune in.</p>
+      <div class="row"><button class="btn" type="button" id="play">Play the premiere</button><a class="btn alt" href="cv.pdf">Download CV (PDF)</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="guide" style="padding-top:0">
+  <div class="wrap">
+    <h2>Tonight’s guide</h2>
+    <p class="lead">Each channel is one part of the role, each programme is real work. Select a programme to open its episode. Arrow keys move through the grid.</p>
+    <div class="guide">
+      <div class="gw"><div class="grid" id="grid" role="grid" aria-label="Programme guide"></div></div>
+      <article class="ep" id="ep" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="why" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>The role, line by line</h2>
+    <p class="lead">What the posting asks for, and where I already do it.</p>
+    <div class="needs" id="needs"></div>
+  </div>
+</section>
+
+<section class="band sec light" id="ai">
+  <div class="wrap">
+    <h2>How I work with Claude</h2>
+    <p class="lead">The posting mentions AI tools and AI search. Here is how AI already sits in my week, honestly.</p>
+    <ol class="steps">
+      <li><b>Draft</b><p>Subject lines, preview text and page copy start as several options I write with Claude, then I pick and rewrite.</p></li>
+      <li><b>Check</b><p>I use it to proofread, spot broken logic in a page and list what a search engine or an AI answer would need to find.</p></li>
+      <li><b>Build</b><p>I built Everhome, the KIRA app, my animated series and this page with Claude, from idea to working version.</p></li>
+      <li><b>Hand off</b><p>I ship a first version fast and let the team refine it. Final judgement stays human.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sec" id="cv">
+  <div class="wrap">
+    <h2>Interactive CV, by season</h2>
+    <p class="lead">Pick a season to see its episodes. <a href="cv.pdf">Download CV (PDF)</a></p>
+    <div class="tabs" role="tablist" aria-label="Seasons" id="tabs"></div>
+    <div class="season" role="tabpanel" id="season" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band sec light" id="contact">
+  <div class="wrap contact">
+    <div><h2>Stay tuned</h2><p>Based in Paris, ready to relocate to Los Angeles. I would need a US work visa; happy to discuss the options.</p><a class="btn" href="cv.pdf">Download CV (PDF)</a></div>
+    <dl>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn</a></dd>
+      <dt>Email</dt><dd><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a></dd>
+      <dt>Phone</dt><dd><a href="tel:+33760734716">+33 7 60 73 47 16</a></dd>
+      <dt>Site</dt><dd><a href="https://kahashk.github.io/karl-kenfack/">Portfolio</a></dd>
+    </dl>
+  </div>
+</section>
+</main>
+<footer>Karl Kenfack’s own application page. Not affiliated with or endorsed by FX Networks or Disney.</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const times=['8:00 PM','9:00 PM','10:00 PM','11:00 PM'];
+const chans=[['KK1','Email & CRM'],['KK2','Web & CMS'],['KK3','Creative assets'],['KK4','Built with AI'],['KK5','Creator']];
+const P=[
+ {c:0,s:0,l:2,t:'The Newsletter Hour',g:'Email campaigns · Offstages',img:'offstages-site.jpg',alt:'Offstages website',syn:'Every listening session and event gets its own Mailchimp campaign. I write the copy, build the email, proof it and send it to the audience, then look at how it did before the next one.',why:'Same loop as FX CRM campaigns: build, QA, deploy, learn.',tags:['Mailchimp','Copywriting','QA']},
+ {c:0,s:2,l:2,t:'Accounts & Integrations',g:'B2B SaaS · Ringover, OnOff',img:'',title:'HubSpot · Salesforce · API',syn:'At Ringover (2023 to 2025) I handled key accounts including AXA and organised HubSpot, Salesforce and API integrations with technical teams. At OnOff Business (2025) I turned customer feedback into insight for product.',why:'I am at home in CRM tools and with technical teams.',tags:['HubSpot','Salesforce','Project management']},
+ {c:1,s:0,l:1,t:'Page Updates Live',g:'CMS · Offstages',img:'offstages-site.jpg',alt:'Offstages website pages',syn:'I publish and update the Offstages website in the Squarespace CMS: new event pages, line-ups, images and copy.',why:'Publishing and updating content in a CMS is a core duty of the role.',tags:['Squarespace','CMS','Content publishing']},
+ {c:1,s:1,l:2,t:'SEO After Dark',g:'Search · Offstages',img:'',title:'Titles · descriptions · structure',syn:'I look after the site’s SEO: page titles, descriptions, structure and the words people actually search for.',why:'Ready to learn FX’s SEO and AI search practice on day one.',tags:['SEO','Site structure']},
+ {c:1,s:3,l:1,t:'Ticket Path',g:'User journeys · Offstages',img:'',title:'From post to Shotgun ticket',syn:'I shape the user journey from a social post or an email to the page and the Shotgun ticketing.',why:'Every campaign ends in an action; I design for it.',tags:['User journey','Shotgun']},
+ {c:2,s:0,l:2,t:'Resize & Release',g:'Campaign assets · Offstages',img:'nostalgia.jpg',alt:'Nostalgia.16 event visual',syn:'I adapt one key visual into all the formats a campaign needs: posts, stories, email headers, web banners and short videos, in Canva and CapCut.',why:'Adapting campaign creative for digital activations is in the posting. Photoshop is the tool I would add next.',tags:['Canva','CapCut','Short video']},
+ {c:2,s:2,l:2,t:'Nostalgia.16: Special',g:'Event communications',img:'nostalgia.jpg',alt:'Nostalgia.16 event page',syn:'For Nostalgia.16, an archive-film event, I led the communications: calendar, assets, vendors, media and press, all on deadline.',why:'An event launch is a small premiere: many pieces, one date.',tags:['Communications','Press','Coordination']},
+ {c:3,s:0,l:1,t:'KIRA',g:'AI product',img:'kira.jpg',alt:'KIRA logo',syn:'An AI assistant app I took from concept to a working product with Claude.',why:'Comfortable with AI tools beyond chat.',tags:['AI','Product']},
+ {c:3,s:1,l:2,t:'Everhome',g:'Personal space, built with Claude',img:'everhome.jpg',alt:'Everhome Career World screen',syn:'My personal online space: a 3D floating island inspired by anime and games, with a Career World for my job search. Designed and built with Claude.',why:'I learn new tools by building something real.',tags:['Web','3D','Claude']},
+ {c:3,s:3,l:1,t:'Karl no Sekai',g:'Animated series',img:'karl-no-sekai.jpg',alt:'Karl no Sekai title card',syn:'An animated series about my own path, made with AI. Season one: The Path.',why:'I love stories told in seasons, mine included.',tags:['Storytelling','Animation']},
+ {c:4,s:0,l:2,t:'Your Private Little Spot',g:'Podcast · YouTube, Spotify',img:'ypls-2.jpg',alt:'Podcast thumbnail',syn:'A talk podcast in English that I host and produce: topics, recording, edit, thumbnails and publishing.',why:'I know what makes people click, watch and come back.',tags:['Podcast','Video']},
+ {c:4,s:2,l:2,t:'Reels & UGC',g:'Instagram @ka_ashk',img:'',title:'About 3,900 followers',syn:'Reels and UGC on my own Instagram, and content with Celsius in France through its creator app, Club.',why:'Fan of series and pop culture, I watch how audiences react and share.',tags:['Reels','UGC','Social media']}
+];
+const grid=document.getElementById('grid'),ep=document.getElementById('ep');
+let h='<div class="hd">Channel</div>'+times.map((t,i)=>`<div class="hd${i===0?' now':''}">${t}</div>`).join('');
+chans.forEach((c,ci)=>{h+=`<div class="ch" style="grid-row:${ci+2}"><b>${c[0]}</b><span>${esc(c[1])}</span></div>`;
+ P.forEach((p,i)=>{if(p.c===ci)h+=`<button class="pg" type="button" data-i="${i}" aria-pressed="false" aria-controls="ep" style="grid-row:${ci+2};grid-column:${p.s+2}/span ${p.l}"><b>${esc(p.t)}</b><span>${esc(p.g)}</span></button>`})});
+grid.innerHTML=h;
+const cells=[...grid.querySelectorAll('.pg')];
+function show(i){const p=P[i];cells.forEach(c=>c.setAttribute('aria-pressed',+c.dataset.i===i));
+ const vis=p.img?`<img src="media/${p.img}" alt="${esc(p.alt)}">`:`<div class="t">${esc(p.title)}</div>`;
+ ep.innerHTML=`${vis}<div class="b"><p class="m">${esc(chans[p.c][0])} · ${times[p.s]} · ${esc(p.g)}</p><h3>${esc(p.t)}</h3><p>${esc(p.syn)}</p><p class="why">${esc(p.why)}</p><ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`}
+grid.addEventListener('click',ev=>{const b=ev.target.closest('.pg');if(b){show(+b.dataset.i);if(innerWidth<980)ep.scrollIntoView({block:'nearest'})}});
+grid.addEventListener('keydown',ev=>{const b=ev.target.closest('.pg');if(!b)return;const p=P[+b.dataset.i];let t=null;
+ const at=(c,s)=>P.findIndex(q=>q.c===c&&s>=q.s&&s<q.s+q.l);
+ if(ev.key==='ArrowRight')t=at(p.c,p.s+p.l);if(ev.key==='ArrowLeft')t=at(p.c,p.s-1);if(ev.key==='ArrowDown')t=at(p.c+1,p.s);if(ev.key==='ArrowUp')t=at(p.c-1,p.s);
+ if(t!==null){ev.preventDefault();if(t>=0){cells.find(c=>+c.dataset.i===t).focus();show(t)}}});
+show(0);
+
+const play=document.getElementById('play'),on=document.getElementById('onair'),ds=['d1','d2','d3'].map(id=>document.getElementById(id));
+const labels=['email','CMS','assets'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setD(n){ds.forEach((d,i)=>d.innerHTML=`${n}<small>${labels[i]}</small>`)}
+play.addEventListener('click',()=>{play.disabled=true;let n=3;const tick=()=>{if(n>0){setD(n);on.textContent='Premiere in '+n+'…';n--;setTimeout(tick,reduce?0:700)}else{setD('✓');on.innerHTML='<i>On air</i>The Newsletter Hour, KK1. Explore the guide below.';play.disabled=false;play.textContent='Replay';show(0)}};tick()});
+
+const needs=[
+ ['CRM campaigns: email','I build, proof and send Mailchimp campaigns for every Offstages event.'],
+ ['Publish and update content in the CMS','I run the Offstages site in Squarespace: pages, updates, images, copy.'],
+ ['SEO and AI search','I handle the site’s SEO, and I use AI tools daily, so I know what makes content findable.'],
+ ['Adapt creative for digital activations','One visual, every format: posts, stories, email headers, banners, short video in Canva and CapCut.'],
+ ['Organised, project management','Key-account integrations at Ringover and event comms with vendors and press taught me to run timelines.'],
+ ['Interest in entertainment and AI','Series, anime and pop culture are my world; I built an app, a 3D site and a series with Claude.'],
+ ['Honest gaps','No SMS campaigns, Photoshop or Jira yet. I learn tools fast and would start on them right away.',1]
+];
+document.getElementById('needs').innerHTML=needs.map(n=>`<div class="need${n[2]?' gap':''}"><b>${esc(n[0])}</b><p>${esc(n[1])}</p></div>`).join('');
+
+const seasons=[
+ {k:'Season 4',y:'2026 – now',t:'Digital & Content Manager, Offstages, Paris',e:[['E1','Email campaigns','Mailchimp newsletters for every session and event'],['E2','CMS and SEO','Squarespace pages, SEO, user journeys to Shotgun ticketing'],['E3','Campaign assets','Visuals and short video in Canva and CapCut'],['E4','Nostalgia.16','Communications, vendors, media and press']]},
+ {k:'Season 3',y:'2023 – 2025',t:'Key Account & Customer Success, Ringover; Customer Success, OnOff Business',e:[['E1','Key accounts','Strategic accounts including AXA'],['E2','Integrations','HubSpot, Salesforce and API projects with technical teams'],['E3','Voice of the customer','Feature requests and insight relayed to product']]},
+ {k:'Specials',y:'ongoing',t:'Creator and AI projects',e:[['SP1','Your Private Little Spot','Talk podcast in English on YouTube and Spotify'],['SP2','Instagram @ka_ashk','Reels and UGC, about 3,900 followers; Celsius France creator program (Club)'],['SP3','Everhome, KIRA, Karl no Sekai','Built with Claude']]},
+ {k:'Seasons 1–2',y:'2020 – 2022',t:'Education',e:[['2022','MSc Business Development','INSEEC, Paris'],['2021','M1 International Management','IAE Caen, Erasmus at Oulu University of Applied Sciences, Finland'],['2020','Bachelor of Business Administration','ESLSCA, Paris'],['Lang','Languages','French (native), English (bilingual), Spanish (A2)']]}
+];
+const tabs=document.getElementById('tabs'),sea=document.getElementById('season');
+tabs.innerHTML=seasons.map((s,i)=>`<button class="tab" role="tab" type="button" id="tab${i}" aria-controls="season" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(s.k)}</button>`).join('');
+const tb=[...tabs.children];
+function pick(i){tb.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});const s=seasons[i];sea.setAttribute('aria-labelledby','tab'+i);
+ sea.innerHTML=`<h3>${esc(s.t)}</h3><p class="lead" style="margin-bottom:12px">${esc(s.y)}</p><ul class="eps">${s.e.map(x=>`<li><i>${esc(x[0])}</i><div><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div></li>`).join('')}</ul>`}
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('.tab');if(b)pick(tb.indexOf(b))});
+tabs.addEventListener('keydown',ev=>{const i=tb.indexOf(document.activeElement);if(i<0)return;let n=null;if(ev.key==='ArrowRight')n=(i+1)%tb.length;if(ev.key==='ArrowLeft')n=(i-1+tb.length)%tb.length;if(n!==null){ev.preventDefault();tb[n].focus();pick(n)}});
+pick(0);
+addEventListener('claude:export',ev=>ev.detail.setRows('#season',seasons.flatMap(s=>s.e.map(x=>({Season:s.k,Years:s.y,Role:s.t,Item:x[1],Details:x[2]})))));
+}
+</script>
+</body>
+</html>
