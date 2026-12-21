@@ -6,12 +6,12 @@
 <title>Karl Kenfack · Chargé de communication junior · Interference</title>
 <meta name="claude:search" content="Page de candidature de Karl Kenfack pour un poste de chargé de communication junior dans une salle de concerts de musiques électroniques. Une table de mixage avec deux platines, Com et réseaux d’un côté, Événements et billetterie de l’autre : le crossfader mélange ce qui s’affiche, et une forme d’onde fait défiler son parcours. Ambiance club bleu nuit, CV en setlist filtrable et contacts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0c1c;--panel:#141833;--panel2:#1c2147;--ink:#eef0ff;--mute:#a9aed6;--a:#4d5bff;--b:#ff5a36;--line:#2b3166}
+:root{color-scheme:dark;--bg:#0a0c1c;--panel:#141833;--panel2:#1c2147;--ink:#eef0ff;--mute:#a9aed6;--a:#5b4dff;--b:#ff5a36;--line:#2b3166}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:'Anton','Impact',sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.3px}
@@ -31,9 +31,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero h1{font-size:clamp(44px,7vw,84px);text-transform:uppercase}
 .hero .k{color:var(--mute);font-size:15px;margin-bottom:8px}
 .hero .pitch{font-size:clamp(18px,1.9vw,22px);max-width:40ch;margin:14px 0 0}
-.me{display:flex;gap:16px;align-items:center}
-.me img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #fff;box-shadow:0 0 0 6px var(--b)}
-.me .cta{display:grid;gap:10px}
+.me{display:flex;flex-direction:column;gap:14px;align-items:stretch;width:290px}
+.me img{width:100%;aspect-ratio:4/5;height:auto;border-radius:18px;object-fit:cover;object-position:50% 40%;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.me .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}.me .cta .btn{justify-content:center;text-align:center}
 /* mixer */
 .mixer{max-width:1240px;margin:0 auto;background:linear-gradient(180deg,#1a1f45,#11142e);border:1px solid var(--line);border-radius:28px;padding:clamp(14px,2.4vw,28px);box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .decks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:stretch}
@@ -118,8 +118,9 @@ input[type=range]::-moz-range-thumb{width:30px;height:36px;border-radius:6px;bac
 .cl{display:grid;gap:10px}.cl a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;min-height:44px}.cl em{font-style:normal;color:var(--mute)}
 footer{padding:18px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
 @media(max-width:900px){.decks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.center{grid-column:1/-1;order:-1}.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.decks{grid-template-columns:minmax(0,1fr)}.plat{width:130px}.mrow{grid-template-columns:minmax(0,1fr)}.segs{font-size:11.5px}.s .more{padding-left:18px}.top nav{display:none}.me img{width:96px;height:96px}}
+@media(max-width:600px){.decks{grid-template-columns:minmax(0,1fr)}.plat{width:130px}.mrow{grid-template-columns:minmax(0,1fr)}.segs{font-size:11.5px}.s .more{padding-left:18px}.top nav{display:none}.me{width:100%;max-width:300px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.cvh{display:flex;gap:20px;align-items:center;margin-bottom:6px}.cvh img{flex:none;width:110px;height:128px!important;object-fit:cover;object-position:50% 18%;border-radius:14px}
 </style>
 </head>
 <body>
@@ -130,7 +131,7 @@ footer{padding:18px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
   <div><div class="k">Candidature · Chargé·e de communication junior · Interference, Balma (Toulouse)</div>
    <h1>Karl Kenfack</h1>
    <p class="pitch">Je fais déjà ce métier pour des événements musicaux à Paris : réseaux, visuels, site, newsletters et billetterie. Je veux le faire pour les soirées d’Interference.</p></div>
-  <div class="me"><img src="media/karl.jpg" alt="Portrait de Karl Kenfack"><div class="cta"><a class="btn" href="cv.pdf">Télécharger le CV (PDF)</a><a class="btn ghost" href="#contact">Contact</a></div></div>
+  <div class="me"><img src="media/karl-arcade.jpg" alt="Karl Kenfack sous les arcades du Louvre, à Paris" width="900" height="1200"><div class="cta"><a class="btn" href="cv.pdf">Télécharger le CV (PDF)</a><a class="btn ghost" href="#contact">Contact</a></div></div>
  </div>
  <div class="mixer" role="region" aria-label="Table de mixage interactive">
   <div class="decks">
@@ -183,7 +184,7 @@ footer{padding:18px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 </div></section>
 
 <section class="band light" id="cv"><div class="wrap">
- <h2>Mon CV en setlist</h2>
+ <div class="cvh"><img src="media/karl.jpg" alt="Portrait de Karl Kenfack" width="648" height="760"><div><h2>Mon CV en setlist</h2><p style="margin:6px 0 0;opacity:.75">Expériences, projets et formation. Mobile : prêt à m’installer à Toulouse.</p></div></div>
  <div class="tabs" role="group" aria-label="Filtrer" id="tabs"></div>
  <div class="set" id="set"></div>
  <div class="cvfoot"><a class="btn" href="cv.pdf">Télécharger le CV (PDF)</a><span class="pill">Français natif</span><span class="pill">Anglais bilingue</span><span class="pill">Espagnol A2</span></div>
