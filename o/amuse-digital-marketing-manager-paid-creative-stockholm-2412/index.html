@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack · Digital Marketing Manager (Paid & Creative) · for Amuse</title>
+<meta name="description" content="Karl Hermann Kenfack's application page for the Digital Marketing Manager (Paid & Creative) role at Amuse, Stockholm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffe51f;--y2:#fff27a;--k:#0d0d0d;--k2:#1c1c1c;--w:#fffdf2;--g:#6d6a55;--line:#0d0d0d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--y);color:var(--k);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.disp{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:.92;text-transform:lowercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:30;background:var(--y);border-bottom:2px solid var(--k)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:62px}
+.logo{font:700 22px/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;text-decoration:none}
+.logo small{font-weight:500;font-size:12px;letter-spacing:0;margin-left:8px;opacity:.7}
+.top nav{display:flex;gap:18px;margin-left:auto}
+.top nav a{text-decoration:none;font-weight:500;font-size:14px}
+.top nav a:hover{text-decoration:underline}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--k);font:700 14px/1 "Space Grotesk",sans-serif;text-decoration:none;cursor:pointer;background:transparent;color:var(--k)}
+.pill.dark{background:var(--k);color:var(--y)}
+.pill:hover{transform:translateY(-1px)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-bottom:2px solid var(--k)}
+.hero .ph{background:var(--k);position:relative;min-height:520px;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05)}
+.hero .ph:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--y);clip-path:polygon(0 60%,4% 30%,9% 70%,14% 35%,20% 75%,26% 40%,31% 80%,37% 45%,43% 70%,49% 30%,55% 65%,61% 35%,67% 75%,73% 40%,79% 70%,85% 35%,91% 72%,96% 40%,100% 65%,100% 100%,0 100%)}
+.hero .ph .tag{position:absolute;left:18px;top:18px;background:var(--y);border:2px solid var(--k);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}
+.hero .tx{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(54px,8vw,104px);margin:0 0 18px}
+.hero p.lead{font-size:18px;max-width:30em;margin:0 0 22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--k)}
+.stats div{padding:22px 24px;border-right:2px solid var(--k)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 30px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.stats span{font-size:13px}
+section{padding:72px 0;border-bottom:2px solid var(--k)}
+section.dark{background:var(--k);color:var(--w)}
+.kicker{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px}
+h2{font-size:clamp(40px,5.4vw,68px);margin:0 0 16px}
+.intro{max-width:44em;font-size:17px;margin:0 0 30px}
+/* hook lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.reels{display:grid;gap:14px}
+.reel{background:var(--k2);border:2px solid var(--y);border-radius:18px;padding:14px 16px}
+.reel .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--y);font-weight:700}
+.reel .val{font-size:19px;font-weight:600;min-height:3em;margin-top:6px;transition:opacity .15s}
+.reel .val.spin{opacity:.25}
+.reel .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chip{border:1.5px solid #555;border-radius:999px;background:transparent;color:var(--w);font:500 13px/1 "Space Grotesk",sans-serif;padding:8px 12px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--y);color:var(--k);border-color:var(--y)}
+.labctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.labctl .pill{border-color:var(--y);color:var(--y)}
+.labctl .pill.dark{background:var(--y);color:var(--k)}
+.ad{background:var(--w);color:var(--k);border-radius:22px;overflow:hidden;border:2px solid var(--y)}
+.ad .bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1.5px solid #ddd}
+.ad .av{width:34px;height:34px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:700 13px/1 "Space Grotesk",sans-serif;border:1.5px solid var(--k)}
+.ad .bar small{display:block;color:#777;font-size:12px}
+.ad .vis{background:var(--y);aspect-ratio:4/5;max-height:360px;width:100%;display:flex;flex-direction:column;justify-content:space-between;padding:22px;position:relative}
+.ad .vis .hk{font-family:"Bowlby One",Impact,sans-serif;text-transform:lowercase;font-size:clamp(26px,3.2vw,38px);line-height:.95}
+.ad .vis .fm{align-self:flex-start;background:var(--k);color:var(--y);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.ad .copy{padding:14px 16px 18px;font-size:15px}
+.ad .copy .why{margin-top:10px;font-size:13px;color:#555;border-top:1px dashed #bbb;padding-top:10px}
+.board{margin-top:26px}
+.board h3{font-size:16px;margin:0 0 10px;color:var(--y)}
+.board ol{margin:0;padding-left:20px;color:#ddd;font-size:14px}
+.board li{margin:4px 0}
+.note{font-size:12.5px;color:#bdb9a0;margin-top:12px}
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--w);border:2px solid var(--k);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:2px solid var(--k)}
+.card .in{padding:18px 18px 20px}
+.card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+.card .w{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
+.card p{margin:0;font-size:15px}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.idea{border:2px solid var(--w);border-radius:20px;padding:22px;position:relative}
+.idea .n{font-family:"Bowlby One",Impact,sans-serif;font-size:54px;color:var(--y);line-height:1}
+.idea h3{font-size:20px;margin:8px 0 8px}
+.idea p{margin:0 0 10px;color:#e8e5d4;font-size:15px}
+.idea .ex{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--y);color:var(--y);border-radius:999px;padding:4px 10px}
+/* cv tracklist */
+.cvgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:start}
+.side{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:22px 0 8px}
+.track{border-top:2px solid var(--k)}
+.track:last-child{border-bottom:2px solid var(--k)}
+.track button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:14px 4px;cursor:pointer;min-height:44px}
+.track button:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+.track .no{font-weight:700;font-size:14px}
+.track .t{font-weight:600;font-size:17px}
+.track .t small{display:block;font-weight:400;font-size:13.5px;opacity:.75}
+.track .d{font-size:13px;white-space:nowrap}
+.track .body{display:none;padding:0 4px 16px 58px;font-size:15px}
+.track.open .body{display:block}
+.track.open{background:var(--y2)}
+.track .body ul{margin:0;padding-left:18px}
+.facts{background:var(--w);border:2px solid var(--k);border-radius:20px;padding:22px}
+.facts img{width:120px;height:140px;object-fit:cover;border-radius:14px;border:2px solid var(--k);margin-bottom:14px}
+.facts h3{margin:0 0 4px;font-size:22px}
+.facts ul{list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.facts li{padding:6px 0;border-top:1px solid #ddd}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.skills span{border:1.5px solid var(--k);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500}
+/* honest */
+.honest{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.honest div{background:var(--w);border:2px solid var(--k);border-radius:20px;padding:22px}
+.honest h3{margin:0 0 8px;font-size:19px}
+.honest p{margin:0;font-size:15px}
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(46px,7vw,90px)}
+.contact .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+footer{padding:22px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .hero .ph{min-height:380px}
+ .hero .tx{padding:34px 24px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stats div:nth-child(2){border-right:0}
+ .stats div:nth-child(-n+2){border-bottom:2px solid var(--k)}
+ .lab,.cvgrid,.honest{grid-template-columns:1fr}
+ .work,.ideas{grid-template-columns:1fr}
+ .top nav{display:none}
+ .top .pill{margin-left:auto}
+ section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="../../">karl kenfack<small>for Amuse</small></a>
+ <nav><a href="#lab">Hook Lab</a><a href="#work">Work</a><a href="#ideas">Ideas</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+ <a class="pill dark" href="cv.pdf" download>CV (PDF)</a>
+</div></header>
+
+<div class="hero" id="top">
+ <div class="ph"><img src="media/karl.jpg" alt="Portrait of Karl Kenfack"><span class="tag">Paris → Stockholm</span></div>
+ <div class="tx">
+  <p class="kicker">Digital Marketing Manager (Paid &amp; Creative)</p>
+  <h1 class="disp">ten scrappy ideas beat one polished one</h1>
+  <p class="lead">I'm Karl, Digital &amp; Content Manager at Offstages, a music and events brand in Paris. I come up with angles all day, turn them into posts, emails and pages, and watch what lands. I'd love to do that for the artists and labels who haven't heard of Amuse yet.</p>
+  <div class="cta"><a class="pill dark" href="#lab">Try the Hook Lab</a><a class="pill" href="#contact">Get in touch</a></div>
+ </div>
+</div>
+<div class="stats">
+ <div><b>Music</b><span>Offstages, live music and events, since Feb 2026</span></div>
+ <div><b>Podcast</b><span>Your Private Little Spot, on YouTube and Spotify</span></div>
+ <div><b>2 yrs</b><span>B2B SaaS key accounts: why people say yes</span></div>
+ <div><b>FR · EN</b><span>French native, English bilingual</span></div>
+</div>
+
+<section class="dark" id="lab"><div class="wrap">
+ <p class="kicker" style="color:var(--y)">Interactive · how I think about a cold ad</p>
+ <h2 class="disp">the hook lab</h2>
+ <p class="intro">The ad has to make the case for Amuse to an artist who doesn't know you exist. Pick a hook, an angle and a format (or spin), and the lab builds a test concept. Every concept here is an example I wrote for this page, not a live Amuse ad.</p>
+ <div class="lab">
+  <div>
+   <div class="reels">
+    <div class="reel"><div class="lbl">1 · Hook (first second)</div><div class="val" id="vHook"></div><div class="row" id="cHook"></div></div>
+    <div class="reel"><div class="lbl">2 · Angle (why care)</div><div class="val" id="vAngle"></div><div class="row" id="cAngle"></div></div>
+    <div class="reel"><div class="lbl">3 · Format (where it runs)</div><div class="val" id="vFormat"></div><div class="row" id="cFormat"></div></div>
+   </div>
+   <div class="labctl" style="margin-top:14px"><button class="pill dark" id="spin" type="button">Spin all three</button><button class="pill" id="ship" type="button">Add to test board</button></div>
+   <div class="board"><h3>Test board (this session)</h3><ol id="board"><li>Spin or pick, then add a concept to compare it.</li></ol></div>
+  </div>
+  <div>
+   <div class="ad" aria-live="polite">
+    <div class="bar"><div class="av">a</div><div><strong>amuse</strong><small id="adPlace">Sponsored · example concept</small></div></div>
+    <div class="vis"><span class="fm" id="adFormat"></span><div class="hk" id="adHook"></div></div>
+    <div class="copy"><div id="adCopy"></div><div class="why" id="adWhy"></div></div>
+   </div>
+   <p class="note">Example concept for this application. Claims would follow Amuse's real offer and guidelines.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <p class="kicker">Selected work</p>
+ <h2 class="disp">things i've actually shipped</h2>
+ <div class="work">
+  <div class="card"><img src="media/offstages-site.jpg" alt="Offstages website" loading="lazy"><div class="in"><div class="w">Offstages · since Feb 2026</div><h3>Website, SEO and ticketing</h3><p>I run the Squarespace site, its SEO and the visitor journey up to the Shotgun ticketing page, so a fan who lands on an event can buy in a few clicks.</p></div></div>
+  <div class="card"><img src="media/nostalgia.jpg" alt="Nostalgia.16 event page" loading="lazy"><div class="in"><div class="w">Offstages · campaigns</div><h3>Nostalgia.16</h3><p>Communication for the event: the angle, social posts, Mailchimp emails, Canva visuals and CapCut edits, plus coordination with suppliers, media and press.</p></div></div>
+  <div class="card"><img src="media/ypls-2.jpg" alt="Your Private Little Spot podcast" loading="lazy"><div class="in"><div class="w">Creator · podcast</div><h3>Your Private Little Spot</h3><p>My podcast on YouTube and Spotify. I write the concepts and hooks, and built its Reels and UGC strategy. The titles are the questions people ask themselves.</p></div></div>
+  <div class="card"><img src="media/everhome.jpg" alt="Everhome dashboard" loading="lazy"><div class="in"><div class="w">Built with AI</div><h3>Everhome</h3><p>My own online space, imagined and built with AI. I use AI every day for research, drafts and iterations, then keep the human judgment for the final call.</p></div></div>
+  <div class="card"><img src="media/kira.jpg" alt="KIRA app icon" loading="lazy" style="object-fit:contain;background:#111"><div class="in"><div class="w">Built with AI</div><h3>KIRA</h3><p>An AI assistant app I designed and built with AI. Useful for one question in this role: what should an ad say inside a conversation?</p></div></div>
+  <div class="card"><div class="in" style="padding-top:22px"><div class="w">Ringover · OnOff Business · 2023-2025</div><h3>Why people say yes</h3><p>Two years in B2B SaaS key accounts, including AXA: demos, HubSpot, Salesforce and API integrations, and the feature requests I passed to product. That's where I learned what makes a stranger care.</p></div></div>
+ </div>
+</div></section>
+
+<section class="dark" id="ideas"><div class="wrap">
+ <p class="kicker" style="color:var(--y)">Three ideas for Amuse · examples</p>
+ <h2 class="disp">day-one ideas</h2>
+ <p class="intro">Starting points I'd want to test, written from the outside. They're examples, not plans: the real work would start from Amuse's data and the team.</p>
+ <div class="ideas">
+  <div class="idea"><div class="n">01</div><h3>The answer, not the ad</h3><p>For ads inside AI assistants: when an artist asks "how do I release my first song?", show the three steps they actually need, with Amuse as step two. Test it against a classic feature list.</p><span class="ex">Example</span></div>
+  <div class="idea"><div class="n">02</div><h3>Release Day Diaries</h3><p>An always-on series with short-form creators: one artist, one release, filmed on their own phone from upload to the first stream count. Creators brief from a one-page template so it feels native.</p><span class="ex">Example</span></div>
+  <div class="idea"><div class="n">03</div><h3>Real artists stay</h3><p>Turn the stance against slop, fraud and bots into a cold-audience angle: "your song is reviewed by people". One static, one 6-second cut, one search ad, read side by side.</p><span class="ex">Example</span></div>
+ </div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+ <p class="kicker">Interactive CV · click a track</p>
+ <h2 class="disp">the tracklist</h2>
+ <div class="cvgrid">
+  <div class="facts">
+   <img src="media/karl.jpg" alt="Karl Kenfack">
+   <h3>Karl Hermann Kenfack</h3>
+   <div>Digital &amp; Content Manager · based in France</div>
+   <ul>
+    <li>French: native</li>
+    <li>English: bilingual</li>
+    <li>Spanish: intermediate (A2)</li>
+    <li>kenfackkarl@gmail.com</li>
+    <li>+33 7 60 73 47 16</li>
+   </ul>
+   <div class="skills"><span>Creative concepts</span><span>Hooks &amp; copy</span><span>Social media</span><span>Email (Mailchimp)</span><span>Canva</span><span>CapCut</span><span>Squarespace</span><span>SEO</span><span>HubSpot</span><span>Salesforce</span><span>AI workflows</span><span>Creators &amp; UGC</span></div>
+   <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a class="pill dark" href="cv.pdf" download>Download CV</a><a class="pill" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div>
+   <div class="side">Side A · Experience</div>
+   <div id="sideA"></div>
+   <div class="side">Side B · Education &amp; projects</div>
+   <div id="sideB"></div>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <p class="kicker">Straight talk</p>
+ <h2 class="disp">what i bring, what i'll learn</h2>
+ <div class="honest">
+  <div><h3>What I bring</h3><p>A steady flow of angles and hooks, music culture from the inside (Offstages, my podcast), simple assets made myself in Canva and CapCut, daily AI workflows, and a habit of reading results and moving to the next idea.</p></div>
+  <div><h3>What I'll learn fast</h3><p>My campaigns so far are organic social and email. I haven't yet owned budgets in Meta or TikTok Ads Manager, and I'd ramp up on paid buying with the Head of Commercial Development and Commercial Analysis.</p></div>
+ </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <p class="kicker">Contact</p>
+ <h2 class="disp">let's make music work</h2>
+ <p class="intro" style="margin:0 auto">Based in France, happy to relocate to Stockholm. As a Cameroonian citizen I would need a Swedish work permit sponsored by the employer.</p>
+ <div class="cta">
+  <a class="pill dark" href="mailto:kenfackkarl@gmail.com?subject=Digital%20Marketing%20Manager%20(Paid%20%26%20Creative)">kenfackkarl@gmail.com</a>
+  <a class="pill" href="tel:+33760734716">+33 7 60 73 47 16</a>
+  <a class="pill" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="pill" href="cv.pdf" download>CV (PDF)</a>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>Karl Hermann Kenfack · application page for Amuse, December 2026</span><a href="../../">Main portfolio</a></div></footer>
+
+<script>
+const HOOKS=[
+ {s:'Your song is finished. Now what?',a:'Question',why:'Names the exact moment the artist is in.'},
+ {s:'Released in 24 hours. Owned forever.',a:'Promise',why:'Two short claims, speed then ownership.'},
+ {s:'I uploaded my first song at 2am.',a:'First person',why:'A creator voice stops the scroll better than a brand voice.'},
+ {s:'Stop asking your cousin how distribution works.',a:'Humour',why:'A small joke that every new artist recognises.'}
+];
+const ANGLES=[
+ {s:'You keep your rights and your creative control.',k:'Ownership'},
+ {s:'Real people review every release, not just bots.',k:'Trust'},
+ {s:'Your music on the stores and streaming services your fans use.',k:'Reach'},
+ {s:'Artists like you are already releasing here.',k:'Belonging'}
+];
+const FORMATS=[
+ {s:'9:16 short-form video with on-screen text',k:'TikTok / Reels'},
+ {s:'Static 4:5 with one bold line',k:'Meta feed'},
+ {s:'Answer card inside an AI assistant',k:'AI assistant ad'},
+ {s:'Creator POV, filmed on a phone',k:'Creator collab'}
+];
+const st={h:0,a:0,f:0};const board=[];
+function chips(id,list,key){const el=document.getElementById(id);el.innerHTML='';list.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(st[key]===i?' on':'');b.textContent=x.a||x.k;b.addEventListener('click',()=>{st[key]=i;render()});el.appendChild(b)})}
+function render(){
+ const h=HOOKS[st.h],a=ANGLES[st.a],f=FORMATS[st.f];
+ document.getElementById('vHook').textContent='“'+h.s+'”';
+ document.getElementById('vAngle').textContent=a.s;
+ document.getElementById('vFormat').textContent=f.s;
+ chips('cHook',HOOKS,'h');chips('cAngle',ANGLES,'a');chips('cFormat',FORMATS,'f');
+ document.getElementById('adHook').textContent=h.s;
+ document.getElementById('adFormat').textContent=f.k;
+ document.getElementById('adCopy').textContent=a.s+' Release with Amuse.';
+ document.getElementById('adWhy').textContent='Test idea: '+h.why+' Angle: '+a.k.toLowerCase()+'. Read hook rate first, then cost per sign-up.';
+}
+function spin(){const els=['vHook','vAngle','vFormat'].map(i=>document.getElementById(i));els.forEach(e=>e.classList.add('spin'));let n=0;const t=setInterval(()=>{st.h=Math.floor(Math.random()*HOOKS.length);st.a=Math.floor(Math.random()*ANGLES.length);st.f=Math.floor(Math.random()*FORMATS.length);render();if(++n>6){clearInterval(t);els.forEach(e=>e.classList.remove('spin'))}},80)}
+document.getElementById('spin').addEventListener('click',spin);
+document.getElementById('ship').addEventListener('click',()=>{const key=st.h+'-'+st.a+'-'+st.f;if(board.some(b=>b.key===key))return;board.unshift({key,t:HOOKS[st.h].a+' × '+ANGLES[st.a].k+' × '+FORMATS[st.f].k});const ol=document.getElementById('board');ol.innerHTML=board.slice(0,6).map((b,i)=>'<li>Concept '+String.fromCharCode(65+board.length-1-i)+': '+b.t+'</li>').join('')});
+render();
+const A=[
+ {t:'Digital & Content Manager',c:'Offstages · music and events, Paris',d:'Feb 2026 – now',b:['Run the Squarespace site, SEO and the journey to Shotgun ticketing','Plan and run communication campaigns and social media (Mailchimp, Canva, CapCut)','Communication for the Nostalgia.16 event','Coordinate suppliers, media and press']},
+ {t:'Customer Success · Key Accounts',c:'OnOff Business · B2B SaaS',d:'2025',b:['Supported business accounts and passed feature requests to the product team']},
+ {t:'Customer Success · Key Accounts',c:'Ringover · B2B SaaS',d:'2023 – 2025',b:['Managed key accounts including AXA','HubSpot, Salesforce and API integrations','Collected user feedback and feature requests for product']}
+];
+const B=[
+ {t:'Your Private Little Spot',c:'Podcast on YouTube and Spotify',d:'Creator',b:['Concepts, titles and hooks for each episode','Reels and UGC strategy']},
+ {t:'Everhome and KIRA',c:'Personal projects built with AI',d:'Builder',b:['My own online space and an AI assistant app, designed and built with AI tools']},
+ {t:'MSc Business Development',c:'INSEEC',d:'2022',b:['Business development and marketing']},
+ {t:'M1 International Management',c:'IAE Caen · Erasmus at the University of Oulu, Finland',d:'2021',b:['International management, one semester in Finland']},
+ {t:'Bachelor Business Administration',c:'ESLSCA',d:'2020',b:['Business administration']}
+];
+function tracks(id,list,start){const el=document.getElementById(id);list.forEach((x,i)=>{const d=document.createElement('div');d.className='track'+(i===0&&start===1?' open':'');d.innerHTML='<button type="button" aria-expanded="'+(i===0&&start===1)+'"><span class="no">'+String(start+i).padStart(2,'0')+'</span><span class="t">'+x.t+'<small>'+x.c+'</small></span><span class="d">'+x.d+'</span></button><div class="body"><ul>'+x.b.map(y=>'<li>'+y+'</li>').join('')+'</ul></div>';d.querySelector('button').addEventListener('click',e=>{const o=d.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});el.appendChild(d)})}
+tracks('sideA',A,1);tracks('sideB',B,A.length+1);
+</script>
+</body>
+</html>
