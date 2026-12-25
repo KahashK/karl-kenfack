@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karl Kenfack · Junior Creative Strategist · Application for Jimmy Rang</title>
+<meta name="description" content="Karl Kenfack's application page for the Junior Creative Strategist role posted by Jimmy Rang: a hook slot machine, a winner ledger, three example ideas and an interactive CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0d0f10;--card2:#16181c;--ink:#e7e9ea;--mute:#8b98a5;--line:#2f3336;--blue:#1d9bf0;--win:#00ba7c;--win2:#7dffc4;--hot:#f91880}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+nav .logo{font-weight:900;letter-spacing:-.02em;font-size:18px;margin-right:auto;white-space:nowrap}
+nav .logo b{color:var(--win)}
+nav a.l{text-decoration:none;font-size:14px;color:var(--mute);padding:8px 0}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#000;text-decoration:none;font:700 15px 'Inter Tight',sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#536471}
+.btn.win{background:var(--win);border-color:var(--win);color:#001a10}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+header{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.post{border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:var(--card)}
+.post .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.post .who img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.post .who b{display:block;font-size:16px}.post .who span{color:var(--mute);font-size:14px}
+h1{font-size:clamp(38px,6vw,72px);line-height:.98;letter-spacing:-.035em;margin:0 0 18px;font-weight:900}
+h1 em{font-style:normal;color:var(--win)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#cfd6dc;max-width:60ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.post p{margin:0 0 10px;font-size:17px}
+.post .meta{display:flex;gap:18px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;flex-wrap:wrap}
+.disc{font-size:13px;color:var(--mute);margin-top:22px}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.03em;line-height:1.05;margin:8px 0 14px;font-weight:800}
+h2 em{font-style:normal;color:var(--win)}
+.sub{color:var(--mute);max-width:66ch;margin:0 0 30px}
+/* slot machine */
+.machine{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#0b0d0e,#050606);padding:22px}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.reel{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:14px;min-height:150px;display:flex;flex-direction:column}
+.reel .mono{margin-bottom:8px}
+.reel .val{font-weight:800;font-size:19px;line-height:1.2;transition:transform .25s,opacity .25s}
+.reel .val.spin{transform:translateY(-14px);opacity:0}
+.reel .hint{margin-top:auto;font-size:13px;color:var(--mute);padding-top:10px}
+.reel button{margin-top:10px;align-self:flex-start;background:none;border:1px solid #536471;color:var(--ink);border-radius:99px;min-height:36px;padding:4px 14px;font:600 13px 'Inter Tight',system-ui,sans-serif;cursor:pointer}
+.lever{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.brief{border:1px dashed #3a4046;border-radius:14px;padding:18px;background:#060707}
+.brief h3{margin:0 0 8px;font-size:20px}
+.brief ol{margin:8px 0 0;padding-left:20px}.brief li{margin:4px 0}
+.brief .hook{font-size:22px;font-weight:800;color:var(--win2);margin:6px 0 10px;letter-spacing:-.01em}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* ledger */
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px}
+input[type=range]{width:100%;accent-color:var(--win);height:28px}
+.big{font-size:clamp(34px,4.5vw,54px);font-weight:900;letter-spacing:-.03em;color:var(--win)}
+.rows{display:grid;gap:10px;margin-top:6px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.row span:last-child{font-family:'JetBrains Mono',monospace;color:#cfd6dc;text-align:right}
+/* match */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px}
+.card h3{margin:6px 0 8px;font-size:20px;letter-spacing:-.01em}
+.card p{margin:0;color:#c4ccd3;font-size:15px}
+.tag{display:inline-block;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--win);border:1px solid #0f4a33;background:#03170f;border-radius:99px;padding:4px 10px}
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.w{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.w .im{aspect-ratio:16/9;overflow:hidden;background:#111}
+.w .im img{width:100%;height:100%;object-fit:cover}
+.w .im.kira{display:flex;align-items:center;justify-content:center;background:#0e1116}
+.w .im.kira img{width:96px;height:96px;object-fit:contain;border-radius:22px}
+.w div.t{padding:16px 18px}
+.w h3{margin:0 0 6px;font-size:18px}.w p{margin:0;color:#c4ccd3;font-size:14.5px}
+/* cv */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:99px;min-height:40px;padding:6px 16px;font:600 14px 'Inter Tight',system-ui,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+details.job{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+details.job summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:baseline}
+details.job summary::-webkit-details-marker{display:none}
+details.job summary .d{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--mute)}
+details.job summary b{font-size:17px}
+details.job summary small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+details.job summary .pm{font-size:20px;color:var(--win)}
+details.job[open] summary .pm{transform:rotate(45deg)}
+details.job ul{margin:0;padding:0 18px 16px 182px}
+details.job li{margin:5px 0;color:#c4ccd3;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.facts ul{margin:6px 0 0;padding-left:18px}.facts li{margin:3px 0;font-size:15px;color:#c4ccd3}
+.contact{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.contact a,.contact div{border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;background:var(--card);display:block}
+.contact b{display:block;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
+footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
+@media (max-width:900px){.hero,.ledger{grid-template-columns:1fr}.grid3,.work{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}nav a.l.h{display:none}}
+@media (max-width:640px){.reels,.grid3,.work,.contact{grid-template-columns:1fr}nav a.l{display:none}details.job summary{grid-template-columns:1fr auto}details.job summary .d{grid-column:1/-1}details.job ul{padding:0 18px 16px 34px}header{padding:40px 0}section{padding:52px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><div class="wrap"><span class="logo">karl<b>.</b>kenfack</span><a class="l h" href="#slots">Hook slots</a><a class="l h" href="#ledger">Winner ledger</a><a class="l" href="#ideas">Ideas</a><a class="l" href="#cv">CV</a><a class="btn ghost" href="#contact" style="min-height:38px;padding:6px 16px;font-size:14px">Contact</a></div></nav>
+
+<header><div class="wrap hero">
+<div>
+<p class="mono">Application · Junior Creative Strategist · Fully remote from France (CET)</p>
+<h1>Show me you can think.<br><em>Here's how I do.</em></h1>
+<p class="lead">I'm Karl. I run content and campaigns for a Paris live-music brand, and before that I spent two years on customer calls in B2B SaaS. I collect the exact words people use, then I turn them into angles and hooks. I want to make ads that spend real money, and get paid when they win.</p>
+<div class="cta"><a class="btn win" href="#slots">Pull the lever</a><a class="btn ghost" href="cv.pdf" download>Download my CV (PDF)</a></div>
+<p class="disc">Karl Hermann Kenfack · French native, English bilingual · Digital &amp; Content Manager at Offstages. Personal application page, not affiliated with Jimmy Rang or his brands.</p>
+</div>
+<div class="post" aria-label="My reply, written like a post">
+<div class="who"><img src="media/karl.jpg" alt="Portrait of Karl Kenfack"><div><b>Karl Kenfack</b><span>replying to the junior creative strategist post</span></div></div>
+<p>No big resume needed? Good. Here is a working page instead:</p>
+<p>→ a slot machine that builds ad briefs<br>→ a ledger that shows how I'd chase winners<br>→ three ideas, a CV, and my real work.</p>
+<div class="meta"><span>Based in France</span><span>Full-time</span><span>English &amp; French</span></div>
+</div>
+</div></header>
+
+<section id="slots"><div class="wrap">
+<p class="mono">01 · Hook slots</p>
+<h2>An ad is an <em>angle</em>, a <em>hook</em> and a <em>format</em>.</h2>
+<p class="sub">Spin all three reels, or lock the one you like and re-spin the others. Each combination turns into a short brief: the first line on screen, what the viewer sees, and what we would learn from the test.</p>
+<div class="machine">
+<div class="reels">
+<div class="reel"><span class="mono">Angle</span><div class="val" id="v0"></div><span class="hint" id="h0"></span><button type="button" data-lock="0" aria-pressed="false">Lock</button></div>
+<div class="reel"><span class="mono">Hook type</span><div class="val" id="v1"></div><span class="hint" id="h1"></span><button type="button" data-lock="1" aria-pressed="false">Lock</button></div>
+<div class="reel"><span class="mono">Format</span><div class="val" id="v2"></div><span class="hint" id="h2"></span><button type="button" data-lock="2" aria-pressed="false">Lock</button></div>
+</div>
+<div class="lever"><button class="btn win" id="spin" type="button">Spin</button><span class="mono" id="count">0 briefs generated</span></div>
+<div class="brief" aria-live="polite"><span class="tag">Test brief</span><h3 id="bt"></h3><div class="hook" id="bh"></div><ol id="bl"></ol></div>
+<p class="note">The product here is an invented example (a generic travel water bottle), written for this page. It is not one of Jimmy Rang's brands, and the hooks are drafts to be tested, not claims.</p>
+</div>
+</div></section>
+
+<section id="ledger"><div class="wrap">
+<p class="mono">02 · Winner ledger</p>
+<h2>Your pay model, <em>read like a creative strategist</em>.</h2>
+<p class="sub">Your post: a small base, plus 5% of the ad spend on every winning ad. Move the slider to see what that means, and how I would plan the work so winners actually happen.</p>
+<div class="ledger">
+<div class="box">
+<label class="mono" for="spend">Spend behind one winning ad</label>
+<input id="spend" type="range" min="5000" max="200000" step="5000" value="100000">
+<div class="big" id="bonus"></div>
+<p style="margin:4px 0 0;color:var(--mute)" id="bsub"></p>
+</div>
+<div class="box">
+<span class="mono">My weekly loop</span>
+<div class="rows">
+<div class="row"><span>Mon · read comments, reviews, ad library</span><span>angles</span></div>
+<div class="row"><span>Tue · write hooks and scripts</span><span>10+ variants</span></div>
+<div class="row"><span>Wed · brief and ship</span><span>launch</span></div>
+<div class="row"><span>Thu · read the first numbers</span><span>hook rate, CTR</span></div>
+<div class="row"><span>Fri · iterate on what moved</span><span>next batch</span></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="match"><div class="wrap">
+<p class="mono">03 · Why me</p>
+<h2>What I can already <em>do on day one</em>.</h2>
+<div class="grid3">
+<div class="card"><span class="tag">Customer words</span><h3>Two years of listening</h3><p>Customer Success and key accounts at Ringover (including AXA) and OnOff Business. I logged what customers asked for and passed feature requests to product. Objections are my raw material.</p></div>
+<div class="card"><span class="tag">Hooks &amp; copy</span><h3>Campaigns every week</h3><p>At Offstages I write the campaign copy, social posts and emails (Canva, CapCut, Mailchimp), including the communication for the Nostalgia.16 event. I also script my own podcast.</p></div>
+<div class="card"><span class="tag">AI fluent</span><h3>I build with AI daily</h3><p>Everhome (my personal site with a job-search world) and KIRA (an AI assistant app) went from idea to working product with Claude. AI is how I turn ten ideas into ten drafts fast.</p></div>
+</div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+<p class="mono">04 · Three ideas for your brands</p>
+<h2>Example ideas, <em>to be tested</em>.</h2>
+<p class="sub">Written from the outside, with no data on your brands. They show how I think, not what would win.</p>
+<div class="grid3">
+<div class="card"><span class="tag">Example idea i</span><h3>The reply-guy ad</h3><p>Take the sharpest comment under a running ad and make it the first frame: a screenshot-style static where the brand "replies". Native look, and the objection gets answered in public.</p></div>
+<div class="card"><span class="tag">Example idea ii</span><h3>Founder post → Meta static</h3><p>Your X posts already carry a voice that people engage with. Turn the best-performing ones into plain text-on-white statics and test them against polished creatives.</p></div>
+<div class="card"><span class="tag">Example idea iii</span><h3>One winner, five scenes</h3><p>When an ad wins, keep the promise and rewrite the hook for five moments of the buyer's day. Five fast variants to extend the winner's life before it fatigues.</p></div>
+</div>
+</div></section>
+
+<section id="work"><div class="wrap">
+<p class="mono">05 · Real work</p>
+<h2>Things I have <em>actually shipped</em>.</h2>
+<div class="work">
+<div class="w"><div class="im"><img src="media/offstages-site.jpg" alt="Offstages website" loading="lazy"></div><div class="t"><h3>Offstages website</h3><p>Squarespace site for a Paris live-music brand: pages, user journeys to Shotgun tickets, SEO.</p></div></div>
+<div class="w"><div class="im"><img src="media/nostalgia.jpg" alt="Nostalgia.16 event visual" loading="lazy"></div><div class="t"><h3>Nostalgia.16</h3><p>Event communication: the angle, the posts, the emails and the briefs for vendors and press.</p></div></div>
+<div class="w"><div class="im"><img src="media/ypls-2.jpg" alt="Your Private Little Spot podcast" loading="lazy"></div><div class="t"><h3>Your Private Little Spot</h3><p>My podcast on YouTube and Spotify: concepts, hooks, Reels and a UGC strategy.</p></div></div>
+<div class="w"><div class="im"><img src="media/everhome.jpg" alt="Everhome personal site" loading="lazy"></div><div class="t"><h3>Everhome</h3><p>My personal online space with a job-search Career World. Built with Claude.</p></div></div>
+<div class="w"><div class="im kira"><img src="media/kira.jpg" alt="KIRA app icon" loading="lazy"></div><div class="t"><h3>KIRA</h3><p>An AI assistant app, taken from a concept to a working product with Claude.</p></div></div>
+<div class="w"><div class="t" style="padding:22px"><span class="tag">Next</span><h3 style="margin-top:10px">Your test brief</h3><p>The ad work I most want to show you is the first batch I make for your brands. Send the brief and I'll ship it.</p></div></div>
+</div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+<p class="mono">06 · Interactive CV</p>
+<h2>Filter, then <em>open a line</em>.</h2>
+<div class="filters" role="group" aria-label="Filter CV">
+<button type="button" data-f="all" aria-pressed="true">Everything</button>
+<button type="button" data-f="content" aria-pressed="false">Content &amp; campaigns</button>
+<button type="button" data-f="insight" aria-pressed="false">Customer insight</button>
+<button type="button" data-f="ai" aria-pressed="false">Built with AI</button>
+<button type="button" data-f="edu" aria-pressed="false">Education</button>
+</div>
+<div id="jobs">
+<details class="job" data-t="content" open><summary><span class="d">Feb 2026 – now</span><span><b>Digital &amp; Content Manager</b><small>Offstages · music &amp; live events · Paris</small></span><span class="pm">+</span></summary><ul><li>Runs the Squarespace website: SEO and user journeys to Shotgun ticketing.</li><li>Plans and writes campaigns, social posts and emails (Mailchimp, Canva, CapCut).</li><li>Led the communication for the Nostalgia.16 event; coordinates vendors, media and press.</li></ul></details>
+<details class="job" data-t="content ai"><summary><span class="d">Side projects</span><span><b>Creator &amp; builder</b><small>Your Private Little Spot · Everhome · KIRA</small></span><span class="pm">+</span></summary><ul><li>Podcast on YouTube and Spotify: concepts, hooks, Reels and a UGC strategy.</li><li>Built Everhome, a personal site with a job-search world, using Claude.</li><li>Built KIRA, an AI assistant app, from concept to working product.</li></ul></details>
+<details class="job" data-t="insight"><summary><span class="d">2025</span><span><b>Customer Success Manager</b><small>OnOff Business · B2B SaaS</small></span><span class="pm">+</span></summary><ul><li>Onboarded and followed business customers; turned their questions into clear answers.</li><li>Passed recurring requests to the product team.</li></ul></details>
+<details class="job" data-t="insight"><summary><span class="d">2023 – 2025</span><span><b>Customer Success · Key Account</b><small>Ringover · B2B SaaS · including the AXA key account</small></span><span class="pm">+</span></summary><ul><li>Daily conversations with customers, from small teams to the AXA key account.</li><li>HubSpot, Salesforce and API integrations; logged and escalated feature requests.</li></ul></details>
+<details class="job" data-t="edu"><summary><span class="d">2020 – 2022</span><span><b>MSc Business Development</b><small>INSEEC (2022) · M1 International Management, IAE Caen, Erasmus in Oulu, Finland (2021) · Bachelor, ESLSCA (2020)</small></span><span class="pm">+</span></summary><ul><li>Business development, international management and business administration.</li></ul></details>
+</div>
+<div class="facts">
+<div class="box"><span class="mono">Languages</span><ul><li>French: native</li><li>English: bilingual</li><li>Spanish: intermediate (A2)</li></ul></div>
+<div class="box"><span class="mono">Tools</span><ul><li>Canva, CapCut, Mailchimp</li><li>Squarespace, Shotgun</li><li>HubSpot, Salesforce, Claude, ChatGPT</li></ul></div>
+<div class="box"><span class="mono">Where</span><ul><li>Based in France (Paris, CET)</li><li>Full-time, fully remote</li><li>Works in English and French</li></ul></div>
+</div>
+</div></section>
+
+<section id="contact" style="border-bottom:0"><div class="wrap">
+<p class="mono">07 · Contact</p>
+<h2>Send me the <em>first brief</em>.</h2>
+<div class="contact">
+<a href="mailto:kenfackkarl@gmail.com"><span class="mono">Email</span><b>kenfackkarl@gmail.com</b></a>
+<a href="tel:+33760734716"><span class="mono">Phone</span><b>+33 7 60 73 47 16</b></a>
+<a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><b>LinkedIn profile</b></a>
+<a href="cv.pdf" download><span class="mono">CV</span><b>Download (PDF)</b></a>
+</div>
+</div></section>
+<footer><div class="wrap">Karl Kenfack's personal application page · <a href="https://kahashk.github.io/karl-kenfack/">Main portfolio</a>. Not affiliated with Jimmy Rang or his brands; the name is used only to describe the role.</div></footer>
+
+<script>
+const R=[
+[["Tried everything else","She already bought three bottles that leaked."],["Hidden cost","Single-use bottles add up over a year."],["Identity","For people who never leave without their bag packed."],["Gift moment","The thing you buy for the friend who is always travelling."],["Social proof","What a hundred reviews keep repeating."]],
+[["Callout","Name the viewer in the first line."],["Confession","Start with a mistake the buyer made."],["Number","Lead with a specific, checkable figure."],["Question","Ask the thing they already ask themselves."],["Us vs them","Put the old habit next to the new one."]],
+[["Text-on-white static","One sentence, no visual noise."],["Comment reply","Screenshot of a real-looking comment, answered."],["Founder-voice post","Plain post styling, first person."],["Side-by-side","Before and after in one frame."],["Listicle carousel","Five reasons, one per card."]]];
+const H={"Callout":"Packing for a trip this weekend?","Confession":"I threw away three bottles before this one.","Number":"I counted what bottled water cost me in 12 months.","Question":"Why does every travel bottle leak in the bag?","Us vs them":"Your old bottle vs. the one that stays dry."};
+let cur=[0,0,0],lock=[0,0,0],n=0;
+const pick=i=>{let k;do{k=Math.floor(Math.random()*R[i].length)}while(k===cur[i]&&R[i].length>1);return k};
+function render(){for(let i=0;i<3;i++){document.getElementById('v'+i).textContent=R[i][cur[i]][0];document.getElementById('h'+i).textContent=R[i][cur[i]][1]}
+const a=R[0][cur[0]][0],h=R[1][cur[1]][0],f=R[2][cur[2]][0];
+document.getElementById('bt').textContent=a+' × '+h+' × '+f;
+document.getElementById('bh').textContent='"'+H[h]+'"';
+document.getElementById('bl').innerHTML='<li>Format: '+f.toLowerCase()+'. '+R[2][cur[2]][1]+'</li><li>Angle to prove: '+R[0][cur[0]][1].toLowerCase()+'</li><li>Test: this hook against the current control; read hook rate and CTR after the first spend window.</li><li>If it wins: keep the angle, write five new hooks. If it loses: keep the hook, swap the angle.</li>'}
+function spin(){const v=[0,1,2].filter(i=>!lock[i]);v.forEach(i=>document.getElementById('v'+i).classList.add('spin'));setTimeout(()=>{v.forEach(i=>{cur[i]=pick(i);document.getElementById('v'+i).classList.remove('spin')});render();n++;document.getElementById('count').textContent=n+(n===1?' brief':' briefs')+' generated'},220)}
+document.getElementById('spin').onclick=spin;
+document.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>{const i=+b.dataset.lock;lock[i]=!lock[i];b.setAttribute('aria-pressed',lock[i]);b.textContent=lock[i]?'Locked':'Lock';b.style.borderColor=lock[i]?'#00ba7c':''});
+cur=[0,1,1];render();
+const s=document.getElementById('spend');
+function led(){const v=+s.value,b=v*0.05;document.getElementById('bonus').textContent='$'+b.toLocaleString('en-US')+' bonus';document.getElementById('bsub').textContent='on $'+v.toLocaleString('en-US')+' of spend, on top of the base. Five such winners a quarter = $'+(b*5).toLocaleString('en-US')+'.'}
+s.oninput=led;led();
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#jobs details').forEach(d=>{d.style.display=(f==='all'||d.dataset.t.split(' ').includes(f))?'':'none'})});
+</script>
+</body></html>
