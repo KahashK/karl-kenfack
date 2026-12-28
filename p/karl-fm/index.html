@@ -374,7 +374,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:8px;bac
         <ul>
           <li><span><b>Role:</b> Creative Strategist · Product Marketing</span></li>
           <li><span><b>Work:</b> Offstages (digital & content) · 3 yrs B2B SaaS (Ringover, OnOff) · Everhome & KIRA</span></li>
-          <li><span><b>Creator:</b> podcast <i>Your Private Little Spot</i> · @ka_ashk</span></li>
+          <li><span><b>Creator:</b> podcast <i>Your Private Little Spot</i> · short video</span></li>
           <li><span><b>Move:</b> New York · Canada · London · Australia · New Zealand</span></li>
         </ul>
         <div class="row"><a class="btn p" href="../../cv.html?v=creative">Interactive CV</a><a class="btn" href="#talk">Watch the podcast</a></div>
@@ -383,7 +383,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:8px;bac
 
     <div class="radio" id="radio">
       <div class="rgrid">
-        <div class="grille" id="grille"><img src="../../media/pv-057.jpg" alt="Karl, the host, in a black tank top against a warm wall"><span class="cap">YOUR HOST</span></div>
+        <div class="grille" id="grille"><img src="../../media/pv-057.jpg" alt="Karl, the host, in a white zip sweater at a café"><span class="cap">YOUR HOST</span></div>
         <div class="center">
           <div class="dial" id="dial" aria-hidden="true">
             <canvas id="static" width="200" height="60"></canvas>
@@ -518,7 +518,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:8px;bac
     </div>
     <div class="notes">
       <div class="note rv"><p class="kick">Producer's notes</p><p>Concepts, hooks, thumbnails and animation are mine. Titles are written as questions people already ask themselves at 1 a.m.</p></div>
-      <div class="note rv"><p class="kick">Instagram · @ka_ashk</p><p>~3.9K followers (Nov 2026) · 2–3 Reels a week · a Celsius collaboration in France via the Club app. <a href="https://www.instagram.com/ka_ashk/" rel="noopener" target="_blank">See the feed →</a></p></div>
+      <div class="note rv"><p class="kick">Short video</p><p>2–3 a week, styled, shot and edited by me, plus brand content for Celsius in France via a creator app.</p></div>
       <div class="note rv"><p class="kick">For your brand</p><p>The same muscles a creative strategist uses: a hook in the first second, a thumbnail that earns the click, a story that earns the minute.</p></div>
     </div>
   </div>
@@ -582,7 +582,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:8px;bac
       <div class="slotc rv"><span class="when">May 2023 – Mar 2025</span><b>Ringover</b><span>Key Account / Customer Success, incl. the AXA account.</span></div>
       <div class="slotc rv"><span class="when">2025 – 2026</span><b>OnOff Business</b><span>Customer Success: onboarding, demos, upsell, feature requests.</span></div>
       <div class="slotc rv"><span class="when">Feb 2026 – now</span><b>Offstages</b><span>Digital & Content Manager.</span></div>
-      <div class="slotc rv"><span class="when">On air, ongoing</span><b>YPLS · @ka_ashk · Everhome</b><span>Podcast, Reels, and a product built with Claude.</span></div>
+      <div class="slotc rv"><span class="when">On air, ongoing</span><b>YPLS · Everhome</b><span>Podcast, short videos, and a product built with Claude.</span></div>
       <div class="slotc next rv"><span class="when">From January</span><b>Your team</b><span>Creative Strategist / Product Marketing. Paris or relocating.</span></div>
     </div>
     <div class="offair rv"><span class="kick">Off air</span><span>Music</span><span>Anime</span><span>Cooking</span><span>Sport</span><span>Travel</span><span>Makeup</span></div>
@@ -630,7 +630,7 @@ const MIN = 88, MAX = 108;
 const ST = [
   { f: 88.1, k: 'NEWS', n: 'KFM News', d: 'Three projects read as tonight\'s top stories.', h: '#news', alt: 0 },
   { f: 91.7, k: 'ID', n: 'Station ID', d: 'Who\'s on the mic, in 30 seconds.', h: '#id', alt: 1 },
-  { f: 95.3, k: 'TALK', n: 'Talk · Your Private Little Spot', d: '7 podcast episodes you can play right here.', h: '#talk', alt: 0 },
+  { f: 95.3, k: 'TALK', n: 'Talk · Your Private Little Spot', d: '5 podcast episodes you can play right here.', h: '#talk', alt: 0 },
   { f: 99.9, k: 'ADS', n: 'Ad break · spec spots', d: '5 radio spots that play line by line.', h: '#ads', alt: 1 },
   { f: 103.6, k: 'CHART', n: 'The Karl Top 10', d: 'Skills counted down + a mixing desk for your role.', h: '#chart', alt: 0 },
   { f: 107.9, k: 'REQUEST', n: 'Request line', d: 'Contact, phone, LinkedIn and the interactive CV.', h: '#request', alt: 1 }
@@ -754,7 +754,7 @@ const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecti
 $$('.rv').forEach(e => RM ? e.classList.add('in') : ro.observe(e));
 
 /* ---------- news ticker + tabs ---------- */
-const heads = ['Offstages launches Nostalgia.16 in Paris', 'Three years of B2B SaaS: Ringover & OnOff Business', 'Key account experience incl. AXA', 'Weekly feature requests reached product, every week', 'Everhome: 24 dashboards built with Claude', 'KIRA, an AI assistant, in progress', 'YPLS: 7 episodes on YouTube', '@ka_ashk ~3.9K (Nov 2026)', 'Available from January · open to relocation'];
+const heads = ['Offstages launches Nostalgia.16 in Paris', 'Three years of B2B SaaS: Ringover & OnOff Business', 'Key account experience incl. AXA', 'Weekly feature requests reached product, every week', 'Everhome: 24 dashboards built with Claude', 'KIRA, an AI assistant, in progress', 'YPLS: 7 episodes on YouTube', 'Two to three short videos a week', 'Available from January · open to relocation'];
 const tk = $('#tk'); const tkH = heads.map(h => `<span>${h}</span>`).join(''); tk.innerHTML = tkH + tkH;
 const tabs = $$('.tab');
 function selTab(t) { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); }
@@ -779,9 +779,7 @@ const EPS = [
   ['c9xmSR-78gQ', 'Life Fatigue: Overstimulated, Bored & Lowkey Over It'],
   ['80jbUTUrZl0', 'What If You Loved Yourself More?'],
   ['agwMKAcca2I', 'Not Knowing The Answer Is Completely Okay'],
-  ['8wGVkqUk44I', 'The Dating Life and the Ghosting'],
   ['jjfkGCbmPu0', 'This Isn\'t Really a Podcast Anymore'],
-  ['3PvwvOUFJMk', 'Storytime']
 ];
 const mon = $('#monitor'), sched = $('#sched');
 let cur = 0;
@@ -823,7 +821,7 @@ SPOTS.forEach((s, i) => {
 /* ---------- chart ---------- */
 const CH = [
   [10, 'Spanish, A2', 'Still learning — and saying so.', 'New entry'],
-  [9, 'Canva & CapCut', 'Socials for Offstages, Reels for @ka_ashk.', 'Steady'],
+  [9, 'Canva & CapCut', 'Socials for Offstages, short videos of my own.', 'Steady'],
   [8, 'SEO & site UX', 'Offstages\' Squarespace site.', 'Climbing'],
   [7, 'Salesforce · HubSpot · API', 'Integrations at Ringover & OnOff.', 'Steady'],
   [6, 'Onboarding & training', 'Customer Success, 3 years.', 'Steady'],
@@ -846,7 +844,7 @@ if (RM) { /* still interactive, but nothing hidden behind motion */ }
 const MIX = {
   CS: { k: 'Creative strategy', h: 'The idea person who reads the room.', p: 'Lots of ideas, a nose for the untried angle, and the habit of challenging the brief — grounded in three years of hearing what customers actually say.', l: ['Spec ads in this station\'s ad break', 'Hooks & thumbnails for Your Private Little Spot', 'Nostalgia.16 launch at Offstages'] },
   PM: { k: 'Product marketing', h: 'The marketer who sat next to the users.', p: 'Three years in B2B SaaS: onboarding, demos, integrations, upsell campaigns and a weekly line from customers to product. Plus a product I built myself.', l: ['Key Account / CS at Ringover, incl. AXA', 'Customer Success at OnOff Business', 'Everhome: 24 dashboards built with Claude'] },
-  CR: { k: 'Creator & content', h: 'The host who makes the thing himself.', p: 'A video podcast I concept, write, film on Osmo and animate; an Instagram I post to 2–3 times a week; a brand collaboration done in France.', l: ['Your Private Little Spot · 7 episodes', '@ka_ashk · ~3.9K (Nov 2026)', 'Celsius collaboration via the Club app'] }
+  CR: { k: 'Creator & content', h: 'The host who makes the thing himself.', p: 'A video podcast I concept, write, film on Osmo and animate; two to three short videos a week; brand content delivered for Celsius in France.', l: ['Your Private Little Spot · 7 episodes', 'Short video · 2–3 a week', 'Celsius France, via a creator app'] }
 };
 const vu = $('#vu'); vu.innerHTML = '<i></i>'.repeat(18); const vus = [...vu.children];
 function mix() {

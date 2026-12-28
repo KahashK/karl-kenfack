@@ -464,20 +464,20 @@ body.house #last h2{color:var(--cyan);text-shadow:none}
       <img alt="Karl, photo 1" src="../../media/pv-016.jpg">
       <img alt="Karl, photo 2" src="../../media/pv-024.jpg">
       <img alt="Karl, photo 3" src="../../media/pv-051.jpg">
-      <figcaption>@ka_ashk · Paris</figcaption>
+      <figcaption>Karl · Paris</figcaption>
     </figure>
     <div>
       <p class="k rv">06 · Photo booth</p>
-      <h2 class="rv">The creator <em>side.</em></h2>
-      <p class="sub rv">On Instagram as @ka_ashk I post 2 to 3 Reels a week, and I've worked with Celsius in France through the Club app. Take a strip to shuffle the shoot.</p>
+      <h2 class="rv">The camera <em>side.</em></h2>
+      <p class="sub rv">I style, shoot and edit my own visuals, and I've made brand content for Celsius in France through a creator app. Take a strip to shuffle the shoot.</p>
       <div class="stats rv">
-        <div class="stat"><b>~3.9K</b><span>followers · Nov 2026</span></div>
-        <div class="stat"><b>2–3</b><span>Reels a week</span></div>
-        <div class="stat"><b>Celsius</b><span>collab · via Club app</span></div>
+        <div class="stat"><b>7</b><span>podcast episodes, thumbnails included</span></div>
+        <div class="stat"><b>2–3</b><span>short videos a week</span></div>
+        <div class="stat"><b>Celsius</b><span>brand content · France</span></div>
       </div>
       <div class="rv" style="display:flex;flex-wrap:wrap;gap:10px">
         <button class="btn hot" id="snap">Take a strip</button>
-        <a class="btn" href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">@ka_ashk ↗</a>
+        <a class="btn" href="#screen">See the videos</a>
       </div>
     </div>
   </div>
@@ -546,7 +546,7 @@ body.house #last h2{color:var(--cyan);text-shadow:none}
 
   /* floor */
   const SK = [
-    ['Concepts & hooks', 'Your Private Little Spot', 'I come up with each episode concept and write the hooks that open it, and I post 2–3 Reels a week on @ka_ashk.'],
+    ['Concepts & hooks', 'Your Private Little Spot', 'I come up with each episode concept and write the hooks that open it, and I make two to three short videos a week.'],
     ['Challenging the brief', 'How I work', 'I look for the angle nobody has tried yet. Questioning a brief early is cheaper than fixing a campaign late.'],
     ['Customer insight', 'Ringover · OnOff Business', 'Every week I collected and reported feature requests from customer calls back to the product team.'],
     ['Onboarding & demos', 'Ringover · OnOff Business', 'Onboarding, trainings and product demos for B2B clients, including the AXA account at Ringover.'],
@@ -556,7 +556,7 @@ body.house #last h2{color:var(--cyan);text-shadow:none}
     ['Launches', 'Offstages', 'Launched Nostalgia.16, with ticketing on Shotgun, plus press and vendor coordination.'],
     ['Newsletter & social', 'Offstages', 'Newsletter and social media, produced in Canva and CapCut.'],
     ['Video & thumbnails', 'Your Private Little Spot', 'Filmed on Osmo; I design the thumbnails and do the animation.'],
-    ['Brand partnerships', '@ka_ashk', 'Collaboration with Celsius in France through the Club app.'],
+    ['Brand content', 'Celsius France', 'Content made to a brief, through a creator app.'],
     ['Building with AI', 'Everhome · KIRA', 'Built Everhome with Claude: 24 dashboards, a Career World and a 3D island. KIRA, an AI assistant, is in progress.']
   ];
   const tiles = $('#tiles');
@@ -602,7 +602,7 @@ body.house #last h2{color:var(--cyan);text-shadow:none}
     ['May 2023 – Mar 2025', 'Ringover', 'Key Account / Customer Success', 'Onboarding, trainings, demos and Salesforce/HubSpot/API integrations for B2B clients, including the AXA account. Reactivation and upsell campaigns; weekly feature-request reports to product.'],
     ['2025 – 2026', 'OnOff Business', 'Customer Success', 'Same craft, new product: onboarding, trainings, integrations, upsell campaigns and the voice of the customer sent back to product every week.'],
     ['Feb 2026 – now', 'Offstages', 'Digital & Content Manager', 'Squarespace site, SEO, UX, Shotgun ticketing, the launch of Nostalgia.16, newsletter, social media (Canva, CapCut), vendors and press.', 1],
-    ['All night', 'Side stage', 'Your Private Little Spot · @ka_ashk · Everhome · KIRA', 'A video podcast in English, 2–3 Reels a week, a Celsius collaboration via the Club app, and products I build with AI.', 1],
+    ['All night', 'Side stage', 'Your Private Little Spot · Everhome · KIRA', 'A video podcast in English, short videos every week, brand content for Celsius France, and products I imagine and build.', 1],
     ['From January', 'Headliner slot', 'Your team', 'Creative Strategist or Product Marketing. Paris, New York, Canada, London, Australia or New Zealand.']
   ];
   $('#setlist').innerHTML = SETS.map((s, i) => `<div class="set rv${s[4] ? ' live' : ''}"><button aria-expanded="false" aria-controls="sm${i}"><span class="when">${esc(s[0])}</span><span class="act">${esc(s[1])}<small>${esc(s[2])}</small></span><span class="pm" aria-hidden="true">+</span></button><div class="more" id="sm${i}"><div><p>${esc(s[3])}</p></div></div></div>`).join('');
@@ -642,9 +642,7 @@ body.house #last h2{color:var(--cyan);text-shadow:none}
     ['c9xmSR-78gQ', 'Life Fatigue: Overstimulated, Bored & Lowkey Over It'],
     ['80jbUTUrZl0', 'What If You Loved Yourself More?'],
     ['agwMKAcca2I', 'Not Knowing The Answer Is Completely Okay'],
-    ['8wGVkqUk44I', 'The Dating Life and the Ghosting'],
     ['jjfkGCbmPu0', 'This Isn’t Really a Podcast Anymore'],
-    ['3PvwvOUFJMk', 'Storytime']
   ];
   let cur = 0;
   const big = $('#big');

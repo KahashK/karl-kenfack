@@ -364,7 +364,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     <h2 id="finT" class="rv">Three finishes. <span class="grad">One Karl.</span></h2>
     <p class="lead rv">Pick the role you are hiring for. The page re-colours itself and shows the proof that matters for that job.</p>
     <div class="fin">
-      <div class="finimg rv"><img src="../../media/pv-051.jpg" alt="Karl in a green cardigan" data-f="cs"><img class="hide" src="../../media/pv-016.jpg" alt="Karl in a white sweater at a café table" data-f="pm"><img class="hide" src="../../media/pv-024.jpg" alt="Karl smiling, making hand signs, in a white knit top" data-f="cr"><span class="badge" id="finBadge">Ember · Creative Strategist</span></div>
+      <div class="finimg rv"><img src="../../media/pv-051.jpg" alt="Karl in a green cardigan" data-f="cs"><img class="hide" src="../../media/pv-016.jpg" alt="Karl in a white sweater at a café table" data-f="pm"><img class="hide" src="../../media/pv-024.jpg" alt="Karl in a black turtleneck and glasses, smiling" data-f="cr"><span class="badge" id="finBadge">Ember · Creative Strategist</span></div>
       <div>
         <div class="swatches rv" role="group" aria-label="Choose a finish">
           <button class="sw" aria-pressed="true" data-f="cs"><i style="background:linear-gradient(135deg,#ff6a3d,#ffb03d)"></i>Ember</button>
@@ -417,8 +417,8 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
       <div class="n rv"><div class="v grad" data-to="3">0</div><p>years in B2B SaaS, customer-facing</p></div>
       <div class="n rv"><div class="v grad" data-to="7">0</div><p>podcast episodes on YouTube</p></div>
       <div class="n rv"><div class="v grad" data-to="24">0</div><p>dashboards in Everhome, built with Claude</p></div>
-      <div class="n rv"><div class="v grad" data-txt="2–3">2–3</div><p>Reels a week on @ka_ashk</p></div>
-      <div class="n rv"><div class="v grad" data-txt="~3.9K">~3.9K</div><p>Instagram followers</p><small>as of Nov 2026 · it moves</small></div>
+      <div class="n rv"><div class="v grad" data-txt="2–3">2–3</div><p>short videos a week</p></div>
+      <div class="n rv"><div class="v grad" data-to="7">0</div><p>podcast episodes</p><small>concepts, titles and thumbnails by me</small></div>
       <div class="n rv"><div class="v grad" data-to="3">0</div><p>languages: FR, EN, ES (A2)</p></div>
     </div>
   </div>
@@ -491,7 +491,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 <footer><div class="wrap">
   <span>© 2026 Karl Hermann Kenfack · Paris · Off the clock: music, anime, cooking, sport, travel, makeup.</span>
-  <span><a href="../../#more">More portfolios</a> · <a href="../../">Main portfolio</a></span>
+  <span><a href="../../">More portfolios</a> · <a href="../../">Main portfolio</a></span>
 </div></footer>
 
 <div class="remote" role="toolbar" aria-label="Presenter remote">
@@ -550,16 +550,16 @@ if(!RM&&matchMedia('(hover:hover)').matches){
 const FIN={
   cs:{name:'Ember',role:'Creative Strategist',img:'pv-051',proofs:[
     'Finds the angle nobody tried, then challenges the brief before writing to it.',
-    'Writes hooks every week: podcast titles, thumbnails and 2–3 Reels on @ka_ashk.',
+    'Writes hooks every week: podcast titles, thumbnails and 2–3 short videos.',
     'Launched Nostalgia.16 for Offstages, from ticketing page to newsletter and social.']},
   pm:{name:'Glacier',role:'Product Marketing',img:'pv-016',proofs:[
     'Three years in B2B SaaS: onboarding, trainings and demos at Ringover (incl. AXA) and OnOff Business.',
     'Reported customer feature requests to product every week: knows what users actually ask for.',
     'Wrote win-back and upsell campaigns, and built Everhome as a product of his own with Claude.']},
-  cr:{name:'Golden hour',role:'Creator & Content',img:'pv-024',proofs:[
+  cr:{name:'Studio black',role:'Creator & Content',img:'pv-024',proofs:[
     'Hosts Your Private Little Spot, a video podcast in English filmed on Osmo.',
-    'Instagram @ka_ashk, ~3.9K followers (Nov 2026), Reels 2–3 times a week.',
-    'Brand collaboration with Celsius in France via the Club app; edits in CapCut and Canva.']}
+    'Styles, shoots and edits two to three short videos a week.',
+    'Brand collaboration with Celsius in France via a creator app; edits in CapCut and Canva.']}
 };
 function setFinish(f){
   const d=FIN[f];document.body.dataset.finish=f;
@@ -579,7 +579,7 @@ const PARTS=[
   ['Idea engine','Always on','Generates a lot of ideas, fast. Likes finding the angle nobody has tried yet, and challenging a brief before writing to it.'],
   ['Customer ear','3 yrs SaaS','Key Account & Customer Success at Ringover (May 2023 – Mar 2025, incl. the AXA account), then OnOff Business: onboarding, trainings, demos, Salesforce / HubSpot / API integrations, weekly feature-request reports.'],
   ['Lifecycle module','Campaigns','Win-back and upsell campaigns for SaaS customers. Newsletter, social posts and press coordination for Offstages.'],
-  ['Camera module','Creator','Your Private Little Spot: concepts, hooks, thumbnails and animation for a talk podcast in English. Reels 2–3 times a week on @ka_ashk.'],
+  ['Camera module','Creator','Your Private Little Spot: concepts, hooks, thumbnails and animation for a talk podcast in English. Short videos 2–3 times a week.'],
   ['Builder core','With Claude','Everhome, a personal product built with Claude: 24 dashboards, a Career World and a 3D island. KIRA, an AI assistant, in progress.'],
   ['Language pack','FR · EN · ES','French native, English bilingual, Spanish A2. Studied at ESLSCA (BBA 2020), IAE Caen (M1 2021, Erasmus in Oulu, Finland) and INSEEC Paris (MSc 2022).']
 ];
@@ -624,7 +624,7 @@ const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)ret
 $$('[data-to]').forEach(el=>cio.observe(el));
 
 /* films */
-const EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0',"This Isn't Really a Podcast Anymore"],['3PvwvOUFJMk','Storytime']];
+const EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0',"This Isn't Really a Podcast Anymore"],];
 const scr=$('#screen'),eps=$('#eps');
 function load(i,play){const [id,t]=EP[i];
   $$('#eps button').forEach((b,k)=>b.setAttribute('aria-current',k===i));

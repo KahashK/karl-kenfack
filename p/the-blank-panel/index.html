@@ -269,7 +269,7 @@ dialog::backdrop{background:rgba(29,26,74,.78)}
   <div><h2>Karl Hermann Kenfack</h2><p>Creative Strategist and Product Marketing. Based in Paris, ready to relocate, available from January. Three years in B2B SaaS, then content, a podcast and a whole product of his own.</p></div>
   <ul aria-label="Three projects">
    <li><a href="#c2"><b>Offstages</b><span>Site, tickets and launch for immersive listening sessions</span></a></li>
-   <li><a href="#c4"><b>Your Private Little Spot</b><span>His video podcast, seven episodes to play</span></a></li>
+   <li><a href="#c4"><b>Your Private Little Spot</b><span>His video podcast, five episodes to play</span></a></li>
    <li><a href="#c3"><b>Everhome</b><span>A personal product with 24 dashboards and a 3D island</span></a></li>
   </ul>
   <div class="acts"><button class="btn y" id="gstart">Read panel by panel</button><a class="btn" href="../../cv.html?v=creative">Open the CV</a><a class="btn" href="mailto:kenfackkarl@gmail.com?subject=Interview%20request">Email Karl</a></div>
@@ -332,7 +332,7 @@ dialog::backdrop{background:rgba(29,26,74,.78)}
  <div class="page">
   <header class="hd"><span class="n" aria-hidden="true">4</span><div><h2 id="h4">The colour pages</h2><p>Your Private Little Spot is Karl's video podcast, in English. He does the concepts, the hooks, the thumbnails, the animation and the talking.</p></div></header>
   <div class="tv beat" id="tv"></div>
-  <div class="notes beat"><h3>Shot on an Osmo, from a sofa, on purpose</h3><p>A talk format with nowhere to hide: one person, one question, no tricks.</p><p>On Instagram, <a href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">@ka_ashk</a> runs at two to three Reels a week for ~3.9K followers (Nov 2026), with a Celsius collaboration in France through the Club app.</p></div>
+  <div class="notes beat"><h3>Shot on an Osmo, from a sofa, on purpose</h3><p>A talk format with nowhere to hide: one person, one question, no tricks.</p><p>Off the sofa, two to three short videos a week, styled, shot and edited alone, plus brand content for Celsius in France through a creator app.</p></div>
   <div class="eps beat" id="eps"></div>
  </div>
 </section>
@@ -376,10 +376,10 @@ dialog::backdrop{background:rgba(29,26,74,.78)}
  </div>
 </section>
 </main>
-<footer><span>© 2026 Karl Hermann Kenfack. An original story, inked from his own photos. Built with Claude, directed by Karl.</span><a href="../../index.html#mps">See his other portfolios</a></footer>
+<footer><span>© 2026 Karl Hermann Kenfack. An original story, inked from his own photos. Built with Claude, directed by Karl.</span><a href="../../">See his other portfolios</a></footer>
 
 <div class="gd" role="group" aria-label="Panel by panel reading"><button class="ex" id="gx">Exit</button><button id="gp">Back</button><span id="gc"></span><button class="nx" id="gn">Next panel</button></div>
-<dialog id="toc" aria-labelledby="toch"><h2 id="toch">Chapters</h2><nav><a href="#c1"><b>1</b>Three years of picking up the phone (Ringover, OnOff)</a><a href="#c2"><b>2</b>The loudest quiet room in Paris (Offstages)</a><a href="#c3"><b>3</b>He needed a tool. He built an island. (Everhome, KIRA)</a><a href="#c4"><b>4</b>The colour pages (podcast, Instagram)</a><a href="#c5"><b>5</b>Karl versus the Bland Brief (ad ideas)</a><a href="#c6"><b>+</b>Notes from the author (studies, languages)</a><a href="#next"><b>?</b>Your panel (contact)</a></nav><div class="row"><a class="btn y" href="../../cv.html?v=creative">Interactive CV</a><button class="btn" data-x>Close</button></div></dialog>
+<dialog id="toc" aria-labelledby="toch"><h2 id="toch">Chapters</h2><nav><a href="#c1"><b>1</b>Three years of picking up the phone (Ringover, OnOff)</a><a href="#c2"><b>2</b>The loudest quiet room in Paris (Offstages)</a><a href="#c3"><b>3</b>He needed a tool. He built an island. (Everhome, KIRA)</a><a href="#c4"><b>4</b>The colour pages (podcast, short video)</a><a href="#c5"><b>5</b>Karl versus the Bland Brief (ad ideas)</a><a href="#c6"><b>+</b>Notes from the author (studies, languages)</a><a href="#next"><b>?</b>Your panel (contact)</a></nav><div class="row"><a class="btn y" href="../../cv.html?v=creative">Interactive CV</a><button class="btn" data-x>Close</button></div></dialog>
 <dialog id="look" aria-label="Screenshot"><img alt=""><div class="ft"><span></span><button class="btn" data-x>Close</button></div></dialog>
 
 <script>
@@ -442,7 +442,7 @@ function setV(){var v=+V.value;V.style.setProperty('--p',v+'%');$$('#jobs li').f
 var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!RM)requestAnimationFrame(lp)}).observe(W);function lp(t){if(!vis)return;wave(t);requestAnimationFrame(lp)}V.oninput=setV;setV();
 
 /* podcast */
-var EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0',"This Isn't Really a Podcast Anymore"],['3PvwvOUFJMk','Storytime']];
+var EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0',"This Isn't Really a Podcast Anymore"],];
 function tv(i,play){var t=$('#tv');t.innerHTML='';if(play){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+EP[i][0]+'?autoplay=1&rel=0';f.title=EP[i][1];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';t.append(f)}
  else{var m=new Image();m.src='../../media/ypls-'+EP[i][0]+'.jpg';m.alt='';var b=document.createElement('button');b.setAttribute('aria-label','Play '+EP[i][1]);b.innerHTML='<span class="btn y">Play the latest chapter</span>';b.firstChild.textContent='Play this episode';b.onclick=function(){tv(i,true)};t.append(m,b)}
  $$('.ep').forEach(function(e,j){e.setAttribute('aria-pressed',j===i)})}

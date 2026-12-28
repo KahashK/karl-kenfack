@@ -368,7 +368,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
       <p class="sub">Move your cursor or drag your finger over the card to catch the foil. Every number below is real, not a game stat.</p>
       <div class="stats">
         <div class="stat"><b>3 yrs</b><span>B2B SaaS: key accounts &amp; customer success</span></div>
-        <div class="stat"><b>~3.9K</b><span>followers on @ka_ashk (Nov 2026)</span></div>
+        <div class="stat"><b>2–3</b><span>short videos made every week</span></div>
         <div class="stat"><b>7</b><span>podcast episodes you can play on this page</span></div>
         <div class="stat"><b>24</b><span>dashboards in Everhome, built with Claude</span></div>
       </div>
@@ -396,7 +396,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 <section id="episodes" aria-labelledby="h-ep">
   <div class="wrap">
     <p class="kick">Episode cards · Your Private Little Spot</p>
-    <h2 id="h-ep">Seven cards that <i>talk back.</i></h2>
+    <h2 id="h-ep">Five cards that <i>talk back.</i></h2>
     <p class="sub">My video podcast: an English talk format filmed on an Osmo. I write the concepts and hooks, design the thumbnails and animate. Tap a card to play it here.</p>
     <div class="eps" id="eps"></div>
   </div>
@@ -474,7 +474,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
   const CARDS = [
     { id: 'karl', set: 'legend', r: 'l', t: 'Karl H. Kenfack', s: 'Creative Strategist · Product Marketing', art: { img: 'pv-024.jpg', pos: '50% 22%' },
       ab: ['Angle Finder', 'Generates a lot of ideas, finds the angle nobody tried and challenges the brief.'],
-      f: ['Paris-based, open to relocation: New York, Canada, Australia, New Zealand, London', 'Available from January', '3 years in B2B SaaS, now Digital & Content Manager at Offstages', 'Creator: video podcast and @ka_ashk on Instagram', 'French native · English bilingual · Spanish A2'],
+      f: ['Paris-based, open to relocation: New York, Canada, Australia, New Zealand, London', 'Available from January', '3 years in B2B SaaS, now Digital & Content Manager at Offstages', 'Creator: video podcast and short video', 'French native · English bilingual · Spanish A2'],
       links: [['Interactive CV', '../../cv.html?v=creative'], ['Contact', '#trade']] },
     { id: 'offstages', set: 'work', r: 'h', t: 'Offstages', s: 'Digital & Content Manager · since Feb 2026', art: { img: 'offstages-home.jpg', pos: '30% 50%' },
       ab: ['Room to Screen', 'Turns an immersive listening night into a site, a ticket and a feed.'],
@@ -493,13 +493,13 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
       f: ['Weekly report of customer feature requests to the product team (Ringover, OnOff)', 'Customer insight that feeds messaging, launches and onboarding'] },
     { id: 'ypls', set: 'creator', r: 'h', t: 'Your Private Little Spot', s: 'Video podcast · English talk format', art: { img: 'ypls-05-Dse9sMrk.jpg', pos: '50% 50%' },
       ab: ['Hook First', 'Concept, hook, thumbnail, animation: the whole package, by me.'],
-      f: ['Video podcast in English, talk format', 'Filmed on an Osmo', 'I write the concepts and hooks, design thumbnails and animate', '7 episodes playable on this page'], links: [['Play the episodes', '#episodes']] },
-    { id: 'insta', set: 'creator', r: 'r', t: '@ka_ashk', s: 'Instagram · ~3.9K followers (Nov 2026)', art: { img: 'pv-061.jpg', pos: '50% 25%' },
-      ab: ['Steady Rhythm', '2 to 3 Reels a week, shot, cut and posted by me.'],
-      f: ['About 3,900 followers in November 2026 (the number moves)', '2 to 3 Reels per week', 'Lifestyle, fitness and style content'], links: [['Open Instagram ↗', 'https://www.instagram.com/ka_ashk/']] },
+      f: ['Video podcast in English, talk format', 'Filmed on an Osmo', 'I write the concepts and hooks, design thumbnails and animate', '5 episodes playable on this page'], links: [['Play the episodes', '#episodes']] },
+    { id: 'insta', set: 'creator', r: 'r', t: 'Art Direction', s: 'Photos and short video', art: { img: 'pv-061.jpg', pos: '50% 25%' },
+      ab: ['Steady Rhythm', '2 to 3 short videos a week, shot and cut by me.'],
+      f: ['I style, frame and grade my own pictures', '2 to 3 short videos per week, edited in CapCut', 'Light, colour and the first frame, tested on myself first'], links: [['Play the episodes', '#episodes']] },
     { id: 'celsius', set: 'creator', r: 'r', t: 'Celsius × Club', s: 'Brand collaboration · France', art: { img: 'pv-057.jpg', pos: '50% 25%' },
       ab: ['Brand-Safe', 'Makes branded content that still sounds like me.'],
-      f: ['Collaboration with Celsius in France', 'Run through the Club app', 'Created as part of my Instagram content'] },
+      f: ['Collaboration with Celsius in France', 'Run through a creator app', 'Made to a brief, in my own tone'] },
     { id: 'hooks', set: 'creator', r: 'c', t: 'Hook Lab', s: 'Concepts · hooks · thumbnails', art: { img: 'ypls-c9xmSR-78gQ.jpg', pos: '50% 50%' },
       ab: ['First Three Seconds', 'Writes the line that makes people stay.'],
       f: ['Episode concepts and titles for Your Private Little Spot', 'Hooks and thumbnails for every episode', 'Example title: “Life Fatigue: Overstimulated, Bored & Lowkey Over It”'] },
@@ -542,9 +542,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     ['c9xmSR-78gQ', 'Life Fatigue: Overstimulated, Bored & Lowkey Over It'],
     ['80jbUTUrZl0', 'What If You Loved Yourself More?'],
     ['agwMKAcca2I', 'Not Knowing The Answer Is Completely Okay'],
-    ['8wGVkqUk44I', 'The Dating Life and the Ghosting'],
     ['jjfkGCbmPu0', 'This Isn’t Really a Podcast Anymore'],
-    ['3PvwvOUFJMk', 'Storytime']
   ];
   const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
 
@@ -797,8 +795,8 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     loop: 'Sent customer feature requests to product every week at Ringover and OnOff.',
     ringover: 'Key Account at Ringover incl. AXA: onboarding, demos, Salesforce/HubSpot/API, upsell campaigns.',
     onoff: 'Customer Success at OnOff Business: onboarding, trainings, re-engagement campaigns.',
-    insta: '@ka_ashk: ~3.9K followers (Nov 2026), 2–3 Reels a week.',
-    celsius: 'Collaboration with Celsius in France through the Club app.',
+    insta: 'Art direction and short video: 2–3 pieces a week, styled, shot and edited by me.',
+    celsius: 'Collaboration with Celsius in France through a creator app.',
     everhome: 'Built Everhome with Claude: 24 dashboards, Career World, 3D island.',
     kira: 'Building KIRA, an AI assistant (in progress).',
     tools: 'Toolkit spans Squarespace, Shotgun, Canva, CapCut, Salesforce, HubSpot and Claude.',

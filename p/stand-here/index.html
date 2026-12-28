@@ -159,7 +159,7 @@ body{font-size:17px}
     <div><dt>Ringover, OnOff Business</dt><dd>Three years in B2B SaaS, key accounts (AXA included) and customer success: onboarding, training, demos, Salesforce and HubSpot integrations, win-back and upsell campaigns.</dd></div>
     <div><dt>Everhome and KIRA</dt><dd>My own product, built with Claude: 24 dashboards, a Career World and a 3D island. KIRA, the AI assistant, is in progress.</dd></div>
     <div><dt>Your Private Little Spot</dt><dd>My video podcast in English. Concepts, hooks, thumbnails and animation are mine. <a href="https://www.youtube.com/watch?v=05-Dse9sMrk">Watch an episode</a></dd></div>
-    <div><dt>@ka_ashk</dt><dd>~3.9K followers on Instagram (November 2026), two or three Reels a week, a Celsius collaboration in France through the Club app.</dd></div>
+    <div><dt>Short video</dt><dd>Two to three short videos a week, and brand content for Celsius in France through a creator app.</dd></div>
   </dl>
   <div class="row"><a class="b f" href="../../cv.html?v=creative">Interactive CV</a><a class="b" href="../../#contact">Contact page</a><a class="b" href="tel:+33760734716">+33 7 60 73 47 16</a><a class="b" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/">LinkedIn</a></div>
   <h3>Where I come from</h3>
@@ -178,7 +178,7 @@ const FONT="'Anybody','Arial Black',sans-serif",BODY="'Instrument Sans',sans-ser
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 
 /* ---------- content ---------- */
-const EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+const EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],];
 const ADS=[
  {who:'Offstages',a:'Immersive listening events in Paris.',b:'Remember the song you had on repeat at 16? We’ll play it back. Loud.',why:'Nobody misses a sound system. Everybody misses being sixteen with one song.'},
  {who:'A business phone app',a:'Cloud telephony for modern teams.',b:'That call you missed at 12:47? It was your biggest client.',why:'The exact minute does the work. It stops being a feature and becomes a bad afternoon.'},
@@ -186,7 +186,7 @@ const ADS=[
  {who:'A language app',a:'Learn Spanish in 15 minutes a day.',b:'Your in-laws have been talking about you for six years. Find out what they say.',why:'Fluency is far away. Curiosity about your own name is immediate.'},
  {who:'Earplugs',a:'Blocks up to 30 decibels.',b:'He snores. You love him. Both can stay true.',why:'Decibels mean nothing in bed. The product saves a couple, so I sell that.'},
  {who:'A second-hand clothes app',a:'Sell the clothes you don’t wear.',b:'That dress has only been to one wedding. Let it meet someone.',why:'Clearing out feels like a chore. Finding the dress a new date doesn’t.'}];
-const PH=[['024','Rings, shades, narrow street'],['027','The painting matched the jumper'],['026','Arms crossed, red door'],['051','Cardigan season'],['061','Black tank top, Paris'],['017','Under the arcades']];
+const PH=[['024','Black turtleneck, studio light'],['027','The painting matched the jumper'],['026','Arms crossed, red door'],['051','Cardigan season'],['061','White zip, morning sun'],['017','Under the arcades']];
 const SLABS=[['Onboarding and training','I ran onboardings, training sessions and demos.'],['Integrations','I set customers up with Salesforce, HubSpot and API integrations.'],['Win-back and upsell','I built campaigns to bring quiet accounts back and grow active ones.'],['Feature requests','Every week I carried customer requests back to the product team.']];
 const shot=(f,c)=>`<button type="button" data-pic="${M+f}" data-cap="${c}" aria-label="Enlarge: ${c}"><img src="${M+f}" alt="${c}" loading="lazy"></button>`;
 
@@ -352,7 +352,7 @@ const DEF=[
  spots:[[0,0],[-.62,.1],[.5,.2],[-.3,.36],[.74,.02],[.24,-.08],[-.8,.26]],
  async pic(r){const k=r.k,[y,p]=this.spots[k];r.yaw=y;r.pitch=p;const pw=15,ph=pw*9/16,i=await img(M+'ypls-'+EP[k][0]+'.jpg');if(room!==r||k!==r.k)return;setTex('A',tex(pw,ph,(g,w,h)=>{if(i)g.drawImage(i,0,0,w,h);else{g.fillStyle='#06302d';g.fillRect(0,0,w,h);g.fillStyle='#fff';fitText(g,EP[k][1],w*.08,h*.1,w*.84,h*.8,FONT)}}));aim('A',r,y,p,pw,ph);U.uAo.value=1;return[pw*1.03,ph*1.2]},
  async act(r,i){r.k=i;U.uAo.value=0;dirty=3;press(i);leave();await this.pic(r);if(room!==r||r.k!==i)return;P.auto=true;target(r.yaw,r.pitch,true);tock()},
- html:r=>`<h2>Your Private Little Spot has seven good places to stand</h2><p class="lead">My video podcast, a talk format in English, filmed on an Osmo. The concepts, hooks, thumbnails and animation are mine.</p><p>Pick an episode and walk to its spot.</p><div class="pick">${EP.map((e,i)=>`<button type="button" data-act="${i}" aria-pressed="${i===(r?r.k:0)}">${e[1]}</button>`).join('')}</div>`,
+ html:r=>`<h2>Your Private Little Spot has five good places to stand</h2><p class="lead">My video podcast, a talk format in English, filmed on an Osmo. The concepts, hooks, thumbnails and animation are mine.</p><p>Pick an episode and walk to its spot.</p><div class="pick">${EP.map((e,i)=>`<button type="button" data-act="${i}" aria-pressed="${i===(r?r.k:0)}">${e[1]}</button>`).join('')}</div>`,
  extra:r=>['Play episode',()=>video(r.k)],poke(r){if(P.found)video(r.k)},say:'Now it’s a picture. Press play.',tap:'Pick an episode, or drag'},
 { // 6 ads
  wall:'#1a45ff',ink:'#ffffff',sky:'#dfe4ea',plaster:'#ffffff',R:30,t:[0,4.9,0],start:[0,.12],ymax:1.1,pmax:.3,pmin:-.06,sk:17,fog:[60,130],sun:[0,20,18],hemi:2.1,sunI:1.5,
@@ -379,7 +379,7 @@ const DEF=[
  tick(r){if(!P.auto&&Math.abs(ang(P.yaw-r.k*Math.PI/3))>Math.PI/6+.03){r.k=((Math.round(P.yaw/(Math.PI/3))%6)+6)%6;r.busy=true;this.pic(r);this.cap(r)}
    const v=r.busy?0:ss(.5,.34,Math.abs(ang(P.yaw-r.k*Math.PI/3))),ch=U.uAo.value!==v;U.uAo.value=v;return ch},
  async act(r,i){const d=ang(i*Math.PI/3-P.yaw);r.k=i;r.busy=true;leave();P.auto=true;this.cap(r);target(P.yaw+d,0,true);tock();await this.pic(r);dirty=3},
- html:r=>`<h2>@ka_ashk, in six directions</h2><p class="lead">~3.9K followers on Instagram (November 2026) and two or three Reels a week.</p><p>That account got me a Celsius collaboration in France, through the Club app.</p><p>Walk around the pillars. There’s a photo every sixty degrees.</p><div class="row">${PH.map((e,i)=>`<button class="b" type="button" data-act="${i}" aria-pressed="${i===(r?r.k:0)}" aria-label="Photo ${i+1}: ${e[1]}">${i*60}°</button>`).join('')}</div><p id="cap" aria-live="polite">${PH[r?r.k:0][1]}</p>`,
+ html:r=>`<h2>One subject, six directions</h2><p class="lead">I style and frame my own visuals, and I make two or three short videos a week.</p><p>It also led to brand content for Celsius in France, through a creator app.</p><p>Walk around the pillars. There’s a photo every sixty degrees.</p><div class="row">${PH.map((e,i)=>`<button class="b" type="button" data-act="${i}" aria-pressed="${i===(r?r.k:0)}" aria-label="Photo ${i+1}: ${e[1]}">${i*60}°</button>`).join('')}</div><p id="cap" aria-live="polite">${PH[r?r.k:0][1]}</p>`,
  extra:r=>['Open photo',()=>picture(M+'pv-'+PH[r.k][0]+'.jpg',PH[r.k][1])],say:'There he is. Keep going round.',tap:'Walk around the pillars'},
 { // 8 contact
  wall:'#ffffff',ink:'#4a0d05',sky:'#e2361b',plaster:'#f6553a',ground:'#e2361b',start:[-.55,.3],hemi:1.8,
@@ -454,7 +454,7 @@ const ding=()=>{note(659.3);note(880,.09);note(1108.7,.18,.12,1.2)},tock=()=>not
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
 /* ---------- rooms ---------- */
-const nav=$('#nav'),NAMES=['Karl','Offstages','B2B SaaS','Everhome and KIRA','Podcast','Ad ideas','Instagram','Contact'];
+const nav=$('#nav'),NAMES=['Karl','Offstages','B2B SaaS','Everhome and KIRA','Podcast','Ad ideas','Art direction','Contact'];
 DEF.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.title=NAMES[i];b.setAttribute('aria-label','Room '+(i+1)+': '+NAMES[i]);b.onclick=()=>go(i);nav.append(b)});
 async function go(i,first){if(i===cur)return;cur=i;const d=DEF[i],st=document.documentElement.style;for(const k of['wall','ink','sky'])st.setProperty('--'+k,d[k]);$('meta[name=theme-color]').content=d.wall;
  [].forEach.call(nav.children,(b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));

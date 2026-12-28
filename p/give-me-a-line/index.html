@@ -210,10 +210,10 @@ dialog .x{position:sticky;top:0;float:right;background:#fff;margin:10px 10px 0 0
 
 <section id="creator"><div>
  <h2>Lift the tracing paper.</h2>
- <p class="lead">The sketch is one line. The person is @ka_ashk, about 3.9K followers on Instagram in November 2026.</p>
+ <p class="lead">The sketch is one line. The photo underneath is the real me, styled and framed by myself.</p>
  <ul class="facts">
-  <li><b>Rhythm.</b> Two to three Reels a week.</li>
-  <li><b>Brand work.</b> A Celsius collaboration in France, through the Club app.</li>
+  <li><b>Rhythm.</b> Two to three short videos a week.</li>
+  <li><b>Brand work.</b> Brand content for Celsius in France, through a creator app.</li>
   <li><b>Off camera.</b> Music, anime, cooking, sport, travel and make-up.</li>
  </ul>
  <div class="row" id="looks" role="group" aria-label="Choose a drawing"></div>
@@ -258,7 +258,7 @@ dialog .x{position:sticky;top:0;float:right;background:#fff;margin:10px 10px 0 0
   <li><b>Three years in B2B SaaS.</b> Key Account and Customer Success at Ringover (including AXA), then OnOff Business.</li>
   <li><b>Everhome.</b> My own product, built with Claude: 24 dashboards and a 3D island.</li>
   <li><b>Your Private Little Spot.</b> My video podcast in English. <a href="#podcast" id="dpod">Watch an episode</a></li>
-  <li><b>@ka_ashk.</b> About 3.9K followers in November 2026, and a Celsius collaboration in France.</li>
+  <li><b>Short video.</b> Two to three a week, and brand content for Celsius in France.</li>
  </ul>
  <div class="row"><a class="btn main" href="mailto:kenfackkarl@gmail.com?subject=Interview%20with%20Karl">Email Karl</a><a class="btn" href="../../cv.html?v=creative">Interactive CV</a><a class="btn" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></dialog>
@@ -424,7 +424,7 @@ const S=[
  up(){const k=pts.length>2&&read(pts);if(k)this.set(k);else this.k?this.obj(600):this.enter()},draws:true},
 
 {id:'creator',paper:'#cfdcdd',ink:1,k:'p024',x:.5,
- ph:{p024:['024',.8,'Two hands'],p051:['051',.8,'Profile'],p027:['027',.6,'Stripes']},
+ ph:{p024:['024',.8,'Studio'],p051:['051',.8,'Profile'],p027:['027',.6,'Stripes']},
  enter(){this.lay();this.draw(1700);this.peel()},
  lay(){const o=DATA[this.k];this.f=fit(o[0],o[1],{x:st.x,y:st.y+10,w:st.w,h:st.h-10},1,true);const F=this.f,e=$('#photo');Object.assign(e.style,{left:F.x+'px',top:F.y+'px',width:o[0]*F.s+'px',height:o[1]*F.s+'px',visibility:'visible'});const im=$('img',e),src='../the-blank-panel/ink/'+this.ph[this.k][0]+'-col.webp';if(im.getAttribute('src')!==src)im.src=src;Object.assign($('#cut').style,{top:st.y+6+'px',height:st.h-12+'px'})},
  draw(ms){put(this.k,{x:st.x,y:st.y+10,w:st.w,h:st.h-10},1,true);go(ms,dense(this.f.s))},
@@ -442,7 +442,7 @@ const S=[
  up(){const s=this.sig;if(s[s.length-1].length<4){s.pop();return}later(()=>{if(S[cur]!==this)return;const f=put('p024',{x:st.x,y:st.y,w:st.w,h:st.h*.76},1,true);go(2000,dense(f.s));$('#signed').textContent='Signed. One click on the button above and the email is ready to send.';mail(this.city,true)},1300)}}
 ];
 const hr=new Float32Array(4096);{let s=7;for(let i=0;i<4096;i++){s=(s*16807)%2147483647;hr[i]=s/1073741823.5-1}}const h1=i=>hr[i&4095];
-const EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+const EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],];
 
 /* ---------- controls ---------- */
 $('#eps').innerHTML=EP.map(e=>`<li><button data-id="${e[0]}" aria-pressed="false"><img src="../../media/ypls-${e[0]}.jpg" alt="" loading="lazy"><span>${e[1]}</span></button></li>`).join('');

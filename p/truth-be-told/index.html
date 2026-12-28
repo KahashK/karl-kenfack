@@ -112,7 +112,7 @@ dl{margin:14px 0 0}dt{font-weight:800;font-size:19px;margin-top:14px}dd{margin:0
  <dt>Three years in B2B SaaS</dt><dd>Ringover, Key Account and Customer Success, May 2023 to March 2025, including the AXA account. OnOff Business, Customer Success, 2025 to 2026. Onboarding, training, demos, integrations, upsell campaigns, weekly feature requests.</dd>
  <dt>Everhome and KIRA</dt><dd>My own product, built with Claude: 24 dashboards, a Career World and a 3D island. KIRA, an AI assistant, is in progress.</dd>
  <dt>Your Private Little Spot</dt><dd>My video podcast in English. Concepts, hooks, thumbnails and animation are mine. <button class="b" data-v="0" style="margin-top:8px">Watch an episode</button></dd>
- <dt>@ka_ashk</dt><dd>~3.9K followers on Instagram (November 2026), two to three Reels a week, a Celsius collaboration in France through the Club app.</dd>
+ <dt>Short video</dt><dd>Two to three short videos a week, and brand content for Celsius in France through a creator app.</dd>
  <dt>Studies and languages</dt><dd>MSc INSEEC Paris 2022. M1 IAE Caen 2021, with an Erasmus in Oulu, Finland. BBA ESLSCA 2020. French native, English bilingual, Spanish A2.</dd>
  </dl>
  <div class="row"><a class="b f" href="../../cv.html?v=creative">Interactive CV</a><a class="b" href="mailto:kenfackkarl@gmail.com">Email Karl</a><a class="b" href="../../">More portfolios</a></div>
@@ -134,7 +134,7 @@ try{const c=document.createElement('canvas');if(!c.getContext('webgl2'))throw 0;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
 
 /* ---------- content ---------- */
-const EPS=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+const EPS=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],];
 const CH=['Squarespace site','SEO','UX','Shotgun ticketing','Nostalgia.16 launch','Newsletter','Social content','Partners and press'];
 const ADS=[
  {n:'Listening session',d:'cassette',o:'Immersive music events in Paris. Book now.',k:'Remember the song you had on repeat at 16? We’ll play it back. Loud.',w:'Nobody misses an event. Everybody misses being sixteen.'},
@@ -160,7 +160,7 @@ const Q=[
   t:()=>`<b>Pick an episode and the needles draw it.</b><div class="row" style="margin:0 0 12px"><button class="b f" id="play">Watch this episode</button></div><div class="eps">${EPS.map((e,i)=>`<button class="b" data-ep="${i}" aria-pressed="${i==3}">${esc(e[1])}</button>`).join('')}</div>`},
  {c:'The ads I’m about to show you ran for real clients.',a:0,h:'Nobody has paid for them. Yet.',p:'They’re spec ads, written to show how I think. Pick one, then compare what the needles do with the obvious version.',
   t:()=>`<b>Which ad makes the needles jump?</b><div class="pick">${ADS.map((a,i)=>`<button class="b" data-ad="${i}" aria-pressed="${!i}">${a.n}</button>`).join('')}</div><p class="quote" id="qt"></p><div class="pick"><button class="b" data-ve="0" aria-pressed="false">The obvious ad</button><button class="b" data-ve="1" aria-pressed="true">My ad</button></div><p class="out" id="o"></p>`},
- {c:'I have a hundred thousand followers.',a:0,h:'It’s about 3.9K.',p:'That’s <a href="https://www.instagram.com/ka_ashk/">@ka_ashk</a> on Instagram, counted in November 2026. I post two to three Reels a week, and I’ve done a Celsius collaboration in France through the Club app.',
+ {c:'I have a stylist, a photographer and an editor.',a:0,h:'It’s just me.',p:'I style, frame and edit my own visuals. Two to three short videos a week, and brand content for Celsius in France through a creator app.',
   t:()=>`<b>Rub the paper. There’s a photo under the ink.</b><div class="pick">${PH.map((p,i)=>`<button class="ph" data-ph="${i}" aria-pressed="${!i}" aria-label="Photo ${i+1}" style="background-image:url(../../media/pv-${p}.jpg)"></button>`).join('')}</div><div class="row"><button class="b f" id="dev">Show the whole photo</button></div>`},
  {c:'I speak three languages perfectly.',a:0,h:'Two. My Spanish is an honest A2.',p:'French is my native language and I’m bilingual in English.',
   t:()=>`<b id="qn">Quick round, five left</b><p class="quote" id="qt" style="margin-top:0"></p><div class="tf" id="qf"><button class="l" data-q="0">Lie</button><button class="t" data-q="1">True</button></div><p class="out" id="o"></p>`}

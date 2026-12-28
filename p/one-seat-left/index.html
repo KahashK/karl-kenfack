@@ -331,10 +331,10 @@ dialog::backdrop{background:#26060fcc}
   <div class="strip" id="strip"></div>
  </section>
 
- <section class="reel" id="silent" aria-label="The silent film: @ka_ashk on Instagram">
+ <section class="reel" id="silent" aria-label="The silent film: short video">
   <div class="sl"><div class="frame" id="frame"><img id="slImg" alt=""><div class="inter" id="inter"><p></p><small></small></div></div>
   <div class="cr"><h2>The Silent Film</h2><button id="crank" aria-label="Turn the crank to the next frame"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#2c251c"/><circle cx="100" cy="100" r="92" fill="none" stroke="#b79b62" stroke-width="5" stroke-dasharray="4 10.45"/><g id="arm"><circle cx="100" cy="100" r="64" fill="#3c3225"/><g fill="#1b1712"><circle cx="100" cy="62" r="15"/><circle cx="133" cy="119" r="15"/><circle cx="67" cy="119" r="15"/></g><rect x="92" y="22" width="16" height="82" rx="8" fill="#d8bd82"/><circle cx="100" cy="28" r="20" fill="#B81F40"/><circle cx="100" cy="28" r="20" fill="none" stroke="#ffd9a8" stroke-width="3"/></g><circle cx="100" cy="100" r="11" fill="#f1dcab"/></svg></button>
-  <p id="slN">Turn the crank.</p><a class="pill" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">See @ka_ashk</a></div></div>
+  <p id="slN">Turn the crank.</p></div></div>
  </section>
 
  <section class="reel" id="trailers" aria-label="Trailers: spec ad ideas">
@@ -478,14 +478,14 @@ addEventListener('hashchange',()=>goTo(location.hash.slice(1)));
  enter.scifi=kick}
 
 /* 5 documentary */
-{const E=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+{const E=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],];
  const P=$('#player');function cue(i,play){const [id,t]=E[i];P.innerHTML='';if(play){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=t;P.append(f)}else{const m=new Image;m.src=`../../media/ypls-${id}.jpg`;m.alt='';const b=document.createElement('button');b.textContent='Play episode';b.setAttribute('aria-label','Play '+t);b.onclick=()=>cue(i,true);P.append(m,b)}
  $('#epT').textContent=t;$('#epL').href='https://www.youtube.com/watch?v='+id;[...$('#strip').children].forEach((b,k)=>b.setAttribute('aria-current',k===i))}
  E.forEach((e,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',e[1]);b.innerHTML=`<img src="../../media/ypls-${e[0]}.jpg" alt="" loading="lazy">`;b.onclick=()=>{cue(i);note(300+i*30,.2)};$('#strip').append(b)});cue(0);
  leave.documentary=()=>{if(P.querySelector('iframe'))cue([...$('#strip').children].findIndex(b=>b.getAttribute('aria-current')==='true'))}}
 
 /* 6 silent film */
-{const F=[['c','Plenty of people watch with the sound off.','So the first frame has to do the talking. That’s how I treat every Reel.'],['p','014'],['c','Our hero makes two or three Reels a week.','@ka_ashk on Instagram: style, sport and everyday life.'],['p','061'],['p','051'],['c','About 3.9K people follow the plot.','Instagram followers, November 2026. The number moves.'],['p','027'],['c','Enter a drinks brand.','A collaboration with Celsius in France, through the Club app.'],['p','026'],['p','017'],['c','The end. Or a loop, if the cut is good.','Keep turning.']];
+{const F=[['c','Plenty of people watch with the sound off.','So the first frame has to do the talking. That’s how I treat every short video.'],['p','014'],['c','Our hero makes two or three short videos a week.','Styled, shot and edited on his own.'],['p','061'],['p','051'],['c','No sound, no excuses.','Light, colour and framing have to tell the story.'],['p','027'],['c','Enter a drinks brand.','Brand content for Celsius in France, through a creator app.'],['p','026'],['p','017'],['c','The end. Or a loop, if the cut is good.','Keep turning.']];
  let i=0,ang=0,acc=0,drag=null;const A=$('#arm');['014','061','051','027','026','017'].forEach(n=>{const m=new Image;enter._p=enter._p||[];enter._p.push(m);m.dataset.s=`../../media/pv-${n}.jpg`});
  function draw(){const f=F[i],c=f[0]==='c';$('#inter').hidden=!c;if(c){$('#inter p').textContent=f[1];$('#inter small').textContent=f[2]}else{$('#slImg').src=`../../media/pv-${f[1]}.jpg`;$('#slImg').alt='Karl, frame from the silent film'}$('#slN').textContent=i?`Frame ${i+1} of ${F.length}`:'Turn the crank.';const r=$('#frame');r.classList.remove('flick');void r.offsetWidth;r.classList.add('flick')}
  const rot=()=>A.setAttribute('transform',`rotate(${ang} 100 100)`),step=d=>{i=(i+d+F.length)%F.length;draw();noise(.03,.16);note(i%2?392:330,.14,'square',.03)};

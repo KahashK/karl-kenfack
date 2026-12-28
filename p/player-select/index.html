@@ -369,7 +369,7 @@ footer a{color:var(--mute)}
 <section id="select" aria-labelledby="selH">
   <div class="brief panel">
     <span class="tag">30-SEC<br>BRIEF</span>
-    <p><b>Karl Hermann Kenfack</b> — Creative Strategist / Product Marketing. <b>3 years in B2B SaaS</b> (Ringover, incl. the AXA account; OnOff Business), <b>Digital &amp; Content Manager at Offstages</b> since Feb 2026, and a creator (video podcast + Instagram). Based in <b>Paris</b>, open to relocation: New York, Canada, Australia, New Zealand, London. <b>Available from January 2027.</b></p>
+    <p><b>Karl Hermann Kenfack</b> — Creative Strategist / Product Marketing. <b>3 years in B2B SaaS</b> (Ringover, incl. the AXA account; OnOff Business), <b>Digital &amp; Content Manager at Offstages</b> since Feb 2026, and a creator (video podcast and short video). Based in <b>Paris</b>, open to relocation: New York, Canada, Australia, New Zealand, London. <b>Available from January 2027.</b></p>
     <a class="btn" href="../../cv.html?v=creative">Interactive CV</a>
   </div>
   <p class="kick">// SELECT YOUR PLAYER</p>
@@ -443,7 +443,7 @@ footer a{color:var(--mute)}
   <div class="cine">
     <div>
       <div class="screen" id="screen"></div>
-      <p class="cnote">Instagram <a href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">@ka_ashk</a> · ~3.9K followers (Nov 2026) · 2–3 Reels a week · Celsius collaboration in France via the Club app.</p>
+      <p class="cnote">2–3 short videos a week · brand content for Celsius in France via a creator app.</p>
     </div>
     <div class="eps" id="eps" aria-label="Episodes"></div>
   </div>
@@ -536,11 +536,11 @@ const BUILDS=[
   load:['Salesforce','HubSpot','APIs','Demos','Upsell campaigns'],fit:'Product Marketing Manager · Customer & Lifecycle Marketing',quest:'saas',lv:27},
  {id:'creator',key:'3',cls:'Content Creator',nick:'The Hook Maker',c:'#ff4fa3',img:'pv-024',
   tag:'Writes the first second before the rest of the video.',
-  stats:[['Hooks',9,'Concepts, hooks and thumbnails for every episode of Your Private Little Spot.'],['On camera',8,'Talk format in English, filmed on Osmo.'],['Consistency',8,'2–3 Reels a week on @ka_ashk (~3.9K followers, Nov 2026).'],['Editing',7,'CapCut for Reels, plus the podcast animation. Canva for visuals.'],['Brand collabs',7,'Celsius in France, through the Club app.']],
+  stats:[['Hooks',9,'Concepts, hooks and thumbnails for every episode of Your Private Little Spot.'],['On camera',8,'Talk format in English, filmed on Osmo.'],['Consistency',8,'2–3 short videos a week, on top of the podcast.'],['Editing',7,'CapCut for short video, plus the podcast animation. Canva for visuals.'],['Brand collabs',7,'Celsius in France, through a creator app.']],
   move:['First-Second Hook','Wins the scroll in the opening second: a line, a look, or a question you have to answer.'],
-  load:['Osmo','CapCut','Canva','Instagram','YouTube'],fit:'Social / Content Lead · Creator & UGC partnerships',quest:'offstages',lv:27}
+  load:['Osmo','CapCut','Canva','YouTube'],fit:'Social / Content Lead · Creator & UGC partnerships',quest:'offstages',lv:27}
 ];
-const SKINS=[['pv-051','Glasses'],['pv-026','Red door'],['pv-024','Good mood'],['pv-014','Street'],['pv-017','Gallery'],['pv-027','Stripes'],['pv-016','Café'],['pv-061','Sunday']];
+const SKINS=[['pv-051','Glasses'],['pv-026','Red door'],['pv-024','Studio'],['pv-014','Street'],['pv-017','Gallery'],['pv-027','Stripes'],['pv-016','Café'],['pv-061','Arcades']];
 const bwrap=$('.builds'), swrap=$('.skins');
 BUILDS.forEach((b,i)=>{ const el=document.createElement('button'); el.className='bd'; el.style.setProperty('--c',b.c); el.dataset.i=i; el.setAttribute('aria-pressed','false');
   el.innerHTML=`<img src="${M}${b.img}.jpg" alt=""><span><b>${esc(b.cls)}</b><small>${esc(b.nick)}</small></span><span class="key" aria-hidden="true">${b.key}</span>`;
@@ -604,7 +604,7 @@ const LV=[
  ['04','Ringover','2023–25','Key Account / Customer Success',['May 2023 – March 2025, B2B SaaS (cloud telephony).','Key accounts including AXA.','Onboarding, trainings, demos; Salesforce / HubSpot / API integrations.','Re-engagement and upsell campaigns; weekly feature-request reports to product.']],
  ['05','OnOff Business','2025–26','Customer Success',['Customer Success in B2B SaaS.','Onboarding, training and demos; feature requests fed back to product every week.']],
  ['06','Offstages','2026 →','Digital & Content Manager',['Since February 2026, at a Parisian brand of immersive music-listening sessions.','Squarespace site, SEO and UX; Shotgun ticketing.','Launch of Nostalgia.16; newsletter; social media (Canva, CapCut); vendors and press.']],
- ['07','Creator + Builder','ongoing','YPLS · @ka_ashk · Everhome · KIRA',['Video podcast Your Private Little Spot (English talk format, filmed on Osmo).','Instagram @ka_ashk, ~3.9K followers (Nov 2026); Celsius collab in France via the Club app.','Everhome: personal product built with Claude. KIRA: AI assistant in progress.']],
+ ['07','Creator + Builder','ongoing','YPLS · Everhome · KIRA',['Video podcast Your Private Little Spot (English talk format, filmed on Osmo).','Two to three short videos a week; brand content for Celsius in France via a creator app.','Everhome: personal product built with Claude. KIRA: AI assistant in progress.']],
  ['??','Your team','Jan 2027','Locked · needs Player 2',['Creative Strategist or Product Marketing.','Paris, or relocating to New York, Canada, Australia, New Zealand or London.','Unlock: say hi at kenfackkarl@gmail.com.']]
 ];
 const path=$('#path'), lvl=$('#lvl');
@@ -656,7 +656,7 @@ openQuest('offstages');
 const TREE=[
  ['Strategy','#3df5ff',[['Idea generation','Dozens of concepts per brief; Everhome and KIRA started as side ideas.'],['Challenging a brief','Asks what the brief is really for before answering it.'],['Finding the angle','Looks for the take nobody has tried. See the special moves.'],['Concept to plan','Takes an idea to a launch plan, as with Nostalgia.16 at Offstages.']]],
  ['Product Marketing','#ffd23f',[['Customer insight','Three years of B2B SaaS customer success, incl. the AXA account at Ringover.'],['Demos & enablement','Onboarding, trainings and demos for client teams.'],['Voice of customer','A weekly feature-request report sent to product.'],['Lifecycle campaigns','Re-engagement and upsell campaigns; newsletter at Offstages.']]],
- ['Content','#ff4fa3',[['Hooks & thumbnails','Written for every episode of Your Private Little Spot.'],['On camera, in English','Talk-format video podcast filmed on Osmo.'],['Short-form video','2–3 Reels a week on @ka_ashk; CapCut and Canva.'],['Web & SEO','Squarespace site, SEO and UX at Offstages; Shotgun ticketing.']]]
+ ['Content','#ff4fa3',[['Hooks & thumbnails','Written for every episode of Your Private Little Spot.'],['On camera, in English','Talk-format video podcast filmed on Osmo.'],['Short-form video','2–3 a week, with CapCut and Canva.'],['Web & SEO','Squarespace site, SEO and UX at Offstages; Shotgun ticketing.']]]
 ];
 const tree=$('#tree'), sdesc=$('#sdesc'); let seen=new Set();
 TREE.forEach(([n,c,sk],bi)=>{ const br=document.createElement('div'); br.className='br panel'; br.style.setProperty('--c',c);
@@ -666,7 +666,7 @@ $$('.sn').forEach(b=>b.addEventListener('click',()=>{ const [n,c,sk]=TREE[b.data
   sdesc.querySelector('p').innerHTML=`<b>${esc(s[0])}</b> <span style="color:${c}">· ${esc(n)}</span><br>${esc(s[1])}${seen.size===12?'<br><b>All 12 skills inspected. Full tree unlocked.</b>':''}`; beep(600+seen.size*40,.06); }));
 
 /* ---------- cutscenes ---------- */
-const EPS=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+const EPS=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],];
 const scr=$('#screen'), eps=$('#eps'); let epi=0;
 function poster(i){ epi=i; const [id,t]=EPS[i]; scr.innerHTML=`<img src="${M}ypls-${id}.jpg" alt=""><button class="play" aria-label="Play: ${esc(t)}"><span aria-hidden="true">▶</span><b>${esc(t)}</b></button>`; scr.querySelector('.play').addEventListener('click',()=>play(i)); $$('.ep').forEach((e,j)=>e.setAttribute('aria-current',j===i)); }
 function play(i){ const [id,t]=EPS[i]; beep(330,.12,'triangle'); const f=document.createElement('iframe'); f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`; f.title=t; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; scr.innerHTML=''; scr.appendChild(f); $$('.ep').forEach((e,j)=>e.setAttribute('aria-current',j===i)); }
