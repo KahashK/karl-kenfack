@@ -313,12 +313,12 @@ dialog::backdrop{background:#26060fcc}
  <section class="reel" id="scifi" aria-label="The science fiction film: Everhome and KIRA">
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="tunnel" id="tunnel">
-   <figure class="ship"><img src="../../media/everhome-home.jpg" alt="Career World, a room of Everhome, with a globe"></figure>
-   <figure class="ship"><img src="../../media/everhome-atlas.jpg" alt="Portfolio Atlas, a room of Everhome"></figure>
+   <figure class="ship"><img src="../../media/everhome-home.jpg" alt="Everhome, the 3D island seen from above"></figure>
+   <figure class="ship"><img src="../../media/everhome-atlas.jpg" alt="Everhome, the village with its coloured houses"></figure>
    <figure class="ship"><div class="dash24" id="d24" role="img" aria-label="Twenty-four small dashboard tiles"></div></figure>
    <figure class="ship kira"><img src="../../media/kira-mark.jpg" alt="The KIRA logo"></figure>
   </div>
-  <div class="sf"><div><p class="genre">The sci-fi. Everhome and KIRA</p><h2 id="sfH">Career World</h2><p id="sfcap" aria-live="polite"></p></div>
+  <div class="sf"><div><p class="genre">The sci-fi. Everhome and KIRA</p><h2 id="sfH">The island</h2><p id="sfcap" aria-live="polite"></p></div>
   <label class="lens"><span><i style="font-style:normal">Throttle</i><i style="font-style:normal" id="thV">Stop 1 of 4</i></span><input type="range" id="throttle" min="0" max="300" value="0" aria-label="Fly through Everhome"></label></div>
  </section>
 
@@ -463,7 +463,7 @@ addEventListener('hashchange',()=>goTo(location.hash.slice(1)));
  enter.thriller=()=>{const r=room.getBoundingClientRect();beam(r.x+r.width*.2,r.y+r.height*.3);if(!RM&&!touched)raf=requestAnimationFrame(sweep)}}
 
 /* 4 sci-fi */
-{const S=[['Career World','Everhome is the personal product I built with Claude. This room runs my international job search.'],['Portfolio Atlas','The workshop where all my portfolios live. If you like this one, there are plenty of other worlds.'],['24 dashboards, one 3D island','A home for everything I do, from work to training to ideas. You can also walk around it as a 3D island.'],['KIRA','An AI assistant, in progress. Building it teaches me how to explain a product people can’t picture yet.']];
+{const S=[['The island','Everhome is the personal product I built with Claude. You enter it by walking.'],['The village','One coloured house per dashboard. You knock, it opens.'],['24 dashboards, one 3D island','A home for everything I do, from work to training to ideas. You can also walk around it as a 3D island.'],['KIRA','An AI assistant, in progress. Building it teaches me how to explain a product people can’t picture yet.']];
  for(let i=0;i<24;i++){const t=document.createElement('i');t.style.setProperty('--h',22+((i*37)%50)+'%');$('#d24').append(t)}
  const sh=$$('.ship'),cv=$('#stars'),cx=cv.getContext('2d'),T=$('#throttle');let p=0,tp=0,v=0,run=false,last=-1,st=[...Array(260)].map(()=>[Math.random()*2-1,Math.random()*2-1,Math.random()]);
  function frame(){if(cur!==3){run=false;return}const o=p;p+=(tp-p)*(RM?1:.09);v=p-o;

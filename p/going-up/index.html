@@ -326,11 +326,11 @@ dialog button{min-height:48px;padding:0 22px;border-radius:30px;border:0;backgro
  <button class="next" data-go="f5">Up to the ad wall</button></section>
 
 <section class="floor" id="f3" hidden><div class="scene"><div class="txt"><h2 tabindex="-1">The workshop</h2>
-  <p class="lede">When the tool I need doesn't exist, I brief it into existence. Everhome is my personal product, built with Claude: 24 dashboards, a job-search space called Career World, and a 3D island you can walk around.</p>
+  <p class="lede">When the tool I need doesn't exist, I brief it into existence. Everhome is my personal product, built with Claude: 24 dashboards, a content studio, and a 3D island you can walk around.</p>
   <p class="lede">I set the goal, the constraints and the tone. Then I test, push back and ask for better.</p></div>
   <div class="stage"><svg class="sg"></svg><div class="num" aria-hidden="true">3</div><img class="me" src="../the-blank-panel/ink/027-col.webp" alt="Karl, arms crossed, in a striped knit"></div><div class="skirt"></div></div>
- <div class="more"><h3>Drag from the brief to the build</h3><div class="tabs" id="wtabs"><button aria-pressed="true">Career World</button><button aria-pressed="false">Portfolio Atlas</button></div>
-  <div class="cmp" id="cmp"><img id="wimg" src="../../media/everhome-home.jpg" alt="Everhome screen: Career World with an interactive globe"><div class="paper"><h4 id="wt"></h4><dl id="wd"></dl></div><div class="grip"></div><input type="range" min="4" max="96" value="56" aria-label="Reveal the brief or the finished screen"></div>
+ <div class="more"><h3>Drag from the brief to the build</h3><div class="tabs" id="wtabs"><button aria-pressed="true">The island</button><button aria-pressed="false">The village</button></div>
+  <div class="cmp" id="cmp"><img id="wimg" src="../../media/everhome-home.jpg" alt="Everhome: the 3D island seen from above"><div class="paper"><h4 id="wt"></h4><dl id="wd"></dl></div><div class="grip"></div><input type="range" min="4" max="96" value="56" aria-label="Reveal the brief or the finished screen"></div>
   <div class="kira"><img src="../../media/kira-mark.jpg" alt="KIRA logo, a curved bird-like mark"><div><h3>KIRA, in progress</h3><p>My AI assistant, the next thing on the bench. Still being built, so I show it as exactly that.</p></div></div></div>
  <button class="next" data-go="f4">Up to the studio</button></section>
 
@@ -449,7 +449,7 @@ sb.onclick=function(e){var b=e.target.closest('button');if(!b)return;var i=+b.da
 addEventListener('resize',function(){if(cur==='f2')cables()});if(document.fonts)document.fonts.ready.then(function(){if(cur==='f2')cables()});
 
 /* 3: brief to build */
-var W=[['Brief: Career World','everhome-home','Everhome screen: Career World with an interactive globe',[['Goal','Run an international job search from one place.'],['Shape','The world first, then roles, then the right CV.'],['Built with','Claude. I direct, test and push back.'],['Check','Works on a Mac, an iPad and an iPhone.']]],['Brief: Portfolio Atlas','everhome-atlas','Everhome screen: every portfolio gathered in one studio',[['Goal','Every portfolio I make, in one studio.'],['Shape','Web, PDF and video versions side by side.'],['Built with','Claude. I direct, test and push back.'],['Check','Works on a Mac, an iPad and an iPhone.']]]];
+var W=[['Brief: The island','everhome-home','Everhome: the 3D island seen from above',[['Goal','Make a dashboard you want to walk into.'],['Shape','The island first, then the village, then each house.'],['Built with','Claude. I direct, test and push back.'],['Check','Works on a Mac, an iPad and an iPhone.']]],['Brief: The village','everhome-atlas','Everhome: the village, with one coloured house per dashboard',[['Goal','Twenty-four dashboards, without a single boring menu.'],['Shape','Web, PDF and video versions side by side.'],['Built with','Claude. I direct, test and push back.'],['Check','Works on a Mac, an iPad and an iPhone.']]]];
 function ws(i){$$('#wtabs button').forEach(function(b,j){b.setAttribute('aria-pressed',i===j)});$('#wt').textContent=W[i][0];$('#wimg').src='../../media/'+W[i][1]+'.jpg';$('#wimg').alt=W[i][2];$('#wd').innerHTML=W[i][3].map(function(r){return'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')}
 $$('#wtabs button').forEach(function(b,i){b.onclick=function(){ws(i)}});ws(0);
 if(innerWidth<=900){$('#cmp').style.setProperty('--x','78%');$('#cmp input').value=78}

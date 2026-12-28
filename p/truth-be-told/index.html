@@ -110,7 +110,7 @@ dl{margin:14px 0 0}dt{font-weight:800;font-size:19px;margin-top:14px}dd{margin:0
  <dl>
  <dt>Offstages, Digital &amp; Content Manager</dt><dd>Since February 2026. Website, SEO, UX, Shotgun ticketing, the Nostalgia.16 launch, newsletter, social content, partners and press for a Paris brand of immersive listening sessions.</dd>
  <dt>Three years in B2B SaaS</dt><dd>Ringover, Key Account and Customer Success, May 2023 to March 2025, including the AXA account. OnOff Business, Customer Success, 2025 to 2026. Onboarding, training, demos, integrations, upsell campaigns, weekly feature requests.</dd>
- <dt>Everhome and KIRA</dt><dd>My own product, built with Claude: 24 dashboards, a Career World and a 3D island. KIRA, an AI assistant, is in progress.</dd>
+ <dt>Everhome and KIRA</dt><dd>My own product, built with Claude: 24 dashboards, a content studio and a 3D island. KIRA, an AI assistant, is in progress.</dd>
  <dt>Your Private Little Spot</dt><dd>My video podcast in English. Concepts, hooks, thumbnails and animation are mine. <button class="b" data-v="0" style="margin-top:8px">Watch an episode</button></dd>
  <dt>Short video</dt><dd>Two to three short videos a week, and brand content for Celsius in France through a creator app.</dd>
  <dt>Studies and languages</dt><dd>MSc INSEEC Paris 2022. M1 IAE Caen 2021, with an Erasmus in Oulu, Finland. BBA ESLSCA 2020. French native, English bilingual, Spanish A2.</dd>
@@ -154,7 +154,7 @@ const Q=[
   t:()=>`<b>Switch my channels on. Each one drives its own needles.</b><div class="chs">${CH.map((c,i)=>`<button class="b" data-ch="${i}" aria-pressed="${!i}">${c}</button>`).join('')}</div><div class="row"><button class="b f" id="allch">Switch them all on</button></div>`},
  {c:'In customer success, you only call when something is broken.',a:0,h:'The good calls happen before that.',p:'Three years in B2B SaaS taught me that. Ringover, Key Account and Customer Success, May 2023 to March 2025, including the AXA account. Then OnOff Business, 2025 to 2026.',
   t:()=>`<b>This customer is shaky. Stay on the line.</b><button class="b" id="hold"><i></i><span>Press and hold</span></button><ul class="steps">${LINE.map(l=>`<li>${l}</li>`).join('')}</ul>`},
- {c:'I built an island.',a:1,h:'It’s in 3D, and it has villagers.',p:'Everhome is my own product, built with Claude: 24 dashboards, a Career World and that island. I imagined it for myself and I keep adding to it.',
+ {c:'I built an island.',a:1,h:'It’s in 3D, and it has villagers.',p:'Everhome is my own product, built with Claude: 24 dashboards, a content studio and that island. I imagined it for myself and I keep adding to it.',
   t:()=>`<b>Pull the paper to see the rest.</b><input type="range" id="tape" min="0" max="100" value="0" aria-label="Pull the paper"><p class="out" id="o">${TAPE[0]}</p><img class="shot" src="../../media/everhome-home.jpg" alt="Everhome home screen">`},
  {c:'One of my podcast episodes says not knowing the answer is completely okay.',a:1,h:'Which is handy during a lie detector test.',p:'Your Private Little Spot is my video talk show, in English, filmed on an Osmo. I do the concepts, the hooks, the thumbnails and the animation.',
   t:()=>`<b>Pick an episode and the needles draw it.</b><div class="row" style="margin:0 0 12px"><button class="b f" id="play">Watch this episode</button></div><div class="eps">${EPS.map((e,i)=>`<button class="b" data-ep="${i}" aria-pressed="${i==3}">${esc(e[1])}</button>`).join('')}</div>`},
