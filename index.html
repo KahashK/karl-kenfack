@@ -59,6 +59,7 @@ h2{font-size:clamp(38px,6.2vw,96px);font-stretch:88%;line-height:.96}
 .back{transform:rotateY(180deg);background:#fff}.back img{width:100%;height:100%;object-fit:cover;object-position:top}
 .lk:focus-visible{outline-offset:2px;outline-color:var(--ink)}
 .info{padding:clamp(26px,3vw,46px) var(--pad) 0;display:grid;grid-template-columns:1.25fr 1fr;gap:28px clamp(28px,6vw,110px);align-items:start}
+.info .job{font-weight:700;margin-bottom:10px}
 .info h3{font-size:clamp(28px,3.3vw,52px);font-stretch:84%}
 .info .pitch{font-size:20px;line-height:1.48;margin:14px 0 22px;max-width:58ch}
 .info .btn{background:var(--ink)}.info .btn:hover{background:var(--pop);color:#fff}
@@ -138,11 +139,11 @@ footer{padding:20px var(--pad);display:flex;flex-wrap:wrap;gap:4px 24px;justify-
 (()=>{
 const ROLES=[
  {id:'strat',w:'Strategy',k:.312,img:'zip.webp',c:'#e5301c',t:'#ffd6e2',bg:'#ffd6e2',ink:'#3c0a14',pop:'#d42513',ih:'80%',stats:[['Ideas',95],['Insight',90],['Hooks',85]],proof:['ypls','saas','everhome']},
- {id:'social',w:'Content',k:.348,img:'jersey.webp',c:'#2b2bff',t:'#ff9ab5',bg:'#dcd8ff',ink:'#12124d',pop:'#2b2bff',ih:'86%',stats:[['Content',90],['Visuals',85],['Trends',85]],proof:['offstages','ypls','nostalgia']},
+ {id:'social',w:'Content',k:.348,img:'jersey.webp',ix:'13cqw',c:'#2b2bff',t:'#ff9ab5',bg:'#dcd8ff',ink:'#12124d',pop:'#2b2bff',ih:'86%',stats:[['Content',90],['Visuals',85],['Trends',85]],proof:['offstages','ypls','nostalgia']},
  {id:'brand',w:'Brand',k:.455,img:'louvre.jpg',full:1,c:'#4a0f2e',t:'#ffe98a',bg:'#ffe98a',ink:'#4a0f2e',pop:'#8a1f4c',stats:[['Launches',85],['Copy',85],['Order',85]],proof:['nostalgia','offstages','saas']},
- {id:'comms',w:'Events',k:.405,img:'leather.webp',c:'#0f5b3f',t:'#d5ec8f',bg:'#d5ec8f',ink:'#0d3325',pop:'#0f5b3f',ih:'84%',stats:[['Planning',90],['Writing',85],['Calm',90]],proof:['nostalgia','offstages','saas']},
- {id:'creators',w:'Creators',k:.31,img:'studio.webp',c:'#ff8636',t:'#5a1022',bg:'#ffd2b0',ink:'#3f0915',pop:'#a82a0c',ih:'78%',stats:[['Empathy',95],['UGC',85],['Follow-up',85]],proof:['ypls','offstages','saas']},
- {id:'product',w:'Web',k:.66,img:'cardigan.webp',c:'#ffc93f',t:'#2463ff',bg:'#bfe0ff',ink:'#0b1f52',pop:'#1f55e0',ih:'78%',stats:[['Web',85],['Product',90],['Training',85]],proof:['everhome','offstages','saas']}
+ {id:'comms',w:'Events',k:.405,img:'studio.webp',c:'#0f5b3f',t:'#d5ec8f',bg:'#d5ec8f',ink:'#0d3325',pop:'#0f5b3f',ih:'84%',stats:[['Planning',90],['Writing',85],['Calm',90]],proof:['nostalgia','offstages','saas']},
+ {id:'creators',w:'Creators',k:.31,img:'arms.webp',c:'#ff8636',t:'#5a1022',bg:'#ffd2b0',ink:'#3f0915',pop:'#a82a0c',ih:'78%',stats:[['Empathy',95],['UGC',85],['Follow-up',85]],proof:['ypls','offstages','saas']},
+ {id:'product',w:'Web',k:.66,img:'cardigan.webp',ix:'-10cqw',c:'#ffc93f',t:'#2463ff',bg:'#bfe0ff',ink:'#0b1f52',pop:'#1f55e0',ih:'78%',stats:[['Web',85],['Product',90],['Training',85]],proof:['everhome','offstages','saas']}
 ];
 const WORK=[
  {id:'offstages',img:'media/offstages-home.jpg',t:'Offstages',p:'Offstages runs immersive listening sessions in Paris. I look after the website, the ticketing, the newsletters and the social posts, so that people book an experience they have never lived.',w:'Digital and Content Manager, since February 2026'},
@@ -151,7 +152,7 @@ const WORK=[
  {id:'everhome',img:'media/everhome-home.jpg',t:'Everhome and KIRA',p:'Everhome is my own online space: I imagined it, sketched it, then refined it into 24 dashboards and a 3D island. KIRA is the assistant app I am designing next.',w:'Personal projects'},
  {id:'saas',t:'Ringover and OnOff Business',p:'Two B2B software companies, from 2023 to 2025. Key accounts including AXA, training and demos, integrations, and what users asked for, passed to the product team every week. It is where I learned why people say yes.',w:'Key accounts and customer success'}
 ];
-const EPS=[['80jbUTUrZl0','What If You Loved Yourself More?'],['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']];
+const EPS=[['80jbUTUrZl0','What If You Loved Yourself More?'],['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore']];
 // Portfolios sur mesure : chaque nouvelle offre s'ajoute EN TÊTE de ce tableau : [dossier o/, entreprise, poste, lieu, [cartes : strat|social|brand|comms|creators|product]]
 const TM=[
  ['stak-junior-creative-strategist-remote-2812','Stak','Junior Creative Strategist','Remote (Europe)',['strat']],
@@ -194,6 +195,7 @@ const TM=[
  ['linjer-junior-creative-strategist-hk-0812','Linjer','Junior Creative Strategist','Hong Kong',['strat']]
 ];
 const D=CV.en,R=Object.fromEntries(ROLES.map(r=>[r.id,r])),W=Object.fromEntries(WORK.map(w=>[w.id,w])),$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=()=>innerWidth<=860;
+const dl=(id,l,np)=>`download="CV_Karl_Hermann_Kenfack_${CV.en.names[id].replace(/[^A-Za-z]+/g,'_')}_${l}${np?'_no_photo':''}.pdf"`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* the name : each letter has a width of its own, the four always fill the line */
 (()=>{const el=$('word'),L=[...el.children],K=[50,75,100,125,150];let M=[],cur=[70,60,60,96],goal=[...cur],raf=0,fs=0;
@@ -207,13 +209,13 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
  const z=el.closest('.open');z.addEventListener('pointermove',e=>calm||at(e.clientX));z.addEventListener('pointerdown',e=>calm||at(e.clientX));z.addEventListener('pointerleave',()=>{goal=[70,60,60,96];M.length&&kick()});addEventListener('resize',()=>M.length&&lay())})();
 /* the looks */
 const rail=$('rail'),box=rail.closest('.looks');
-rail.innerHTML=ROLES.map(r=>`<button type="button" class="lk" data-id="${r.id}" style="--c:${r.c};--t:${r.t};--k:${r.k};${r.ih?`--ih:${r.ih}`:''}"><span class="turn"><span class="side front">${r.full?`<img class="full" src="media/cut/${r.img}" alt="">`:''}<b>${r.w}</b>${r.full?'':`<img src="media/cut/${r.img}" alt="">`}</span><span class="side back"><img src="cv/look-${r.id}.webp" loading="lazy" alt=""></span></span></button>`).join('');
+rail.innerHTML=ROLES.map(r=>`<button type="button" class="lk" data-id="${r.id}" style="--c:${r.c};--t:${r.t};--k:${r.k};${r.ih?`--ih:${r.ih};`:''}${r.ix?`--ix:${r.ix}`:''}"><span class="turn"><span class="side front">${r.full?`<img class="full" src="media/cut/${r.img}" alt="">`:''}<b>${r.w}</b>${r.full?'':`<img src="media/cut/${r.img}" alt="">`}</span><span class="side back"><img src="cv/look-${r.id}.webp" loading="lazy" alt=""></span></span></button>`).join('');
 const lks=[...rail.children];let now=null,ft=0;
 function name(l){const r=R[l.dataset.id];l.setAttribute('aria-label',l.classList.contains('flip')?`${D[r.id].title}: CV shown. Turn back to the photo.`:`${r.w}: ${D[r.id].title}. Turn over to see the CV.`)}
 function flood(r,x,y){const f=$('flood'),b=box.getBoundingClientRect();clearTimeout(ft);if(calm||x==null){box.style.setProperty('--bg',r.bg)}else{f.className='flood';f.style.setProperty('--next',r.bg);f.style.setProperty('--x',x-b.left+'px');f.style.setProperty('--y',y-b.top+'px');void f.offsetWidth;f.classList.add('go');ft=setTimeout(()=>{box.style.setProperty('--bg',r.bg);f.className='flood'},780)}box.style.setProperty('--ink',r.ink);box.style.setProperty('--pop',r.pop)}
 function pick(id,x,y){const r=R[id];if(now===id)return;now=id;lks.forEach(l=>{const on=l.dataset.id===id;l.classList.toggle('on',on);if(!on)l.classList.remove('flip');name(l)});flood(r,x,y);info(r)}
 function info(r){const d=D[r.id],tm=TM.filter(t=>t[4].includes(r.id));
- $('info').innerHTML=`<div><h3>${esc(d.title)}</h3><p class="pitch">${esc(d.sum)}</p><div class="act"><a class="btn" href="cv.html?role=${r.id}&lang=en">Read this CV</a><a class="txt" href="cv/karl-kenfack-${r.id}-en.pdf" download>PDF in English</a><a class="txt" href="cv/karl-kenfack-${r.id}-fr.pdf" download>PDF en français</a></div></div><div><div class="nums">${r.stats.map(s=>`<p><span>${s[0]}</span><b data-n="${s[1]}">0</b></p>`).join('')}</div><p class="also">See it in ${r.proof.map((p,i,a)=>`${i?(i===a.length-1?' and ':', '):''}<a href="#w-${p}">${esc(W[p].t)}</a>`).join('')}.${tm.length?` Portfolios made for this kind of role: ${tm.slice(0,3).map(t=>`<a href="o/${t[0]}/">${esc(t[1])}</a>`).join(', ')}${tm.length>3?`, <a href="#made" data-f="${r.id}">and ${tm.length-3} more</a>`:''}.`:''}</p></div>`;
+ $('info').innerHTML=`<div><p class="job">${esc(d.title)}</p><h3>${esc(d.hk)}</h3><p class="pitch">${esc(d.sum)}</p><div class="act"><a class="btn" href="cv.html?role=${r.id}&lang=en">Read this CV</a><a class="txt" href="cv/karl-kenfack-${r.id}-en.pdf" ${dl(r.id,'EN')}>PDF in English</a><a class="txt" href="cv/karl-kenfack-${r.id}-fr.pdf" ${dl(r.id,'FR')}>PDF en français</a></div></div><div><div class="nums">${r.stats.map(s=>`<p><span>${s[0]}</span><b data-n="${s[1]}">0</b></p>`).join('')}</div><p class="also">See it in ${r.proof.map((p,i,a)=>`${i?(i===a.length-1?' and ':', '):''}<a href="#w-${p}">${esc(W[p].t)}</a>`).join('')}.${tm.length?` Portfolios made for this kind of role: ${tm.slice(0,3).map(t=>`<a href="o/${t[0]}/">${esc(t[1])}</a>`).join(', ')}${tm.length>3?`, <a href="#made" data-f="${r.id}">and ${tm.length-3} more</a>`:''}.`:''}</p></div>`;
  roll()}
 /* the scores swell as they count */
 function roll(){const B=[...$('info').querySelectorAll('.nums b')],set=(b,v)=>{b.textContent=v;b.style.fontStretch=50+Math.max(0,v-60)*2.4+'%'};if(calm)return B.forEach(b=>set(b,+b.dataset.n));const t0=performance.now(),run=now;(function f(t){if(now!==run)return;let more=false;B.forEach((b,i)=>{const k=Math.max(0,Math.min(1,(t-t0-i*130)/900));if(k<1)more=true;set(b,Math.round(b.dataset.n*(1-Math.pow(1-k,4))))});if(more)requestAnimationFrame(f)})(t0)}
@@ -229,7 +231,7 @@ const base=`${TM.length} portfolios so far. Pick a name to open the one I made f
 $('fl').innerHTML=`<button type="button" data-f="" aria-pressed="true">All</button>`+ROLES.map(r=>`<button type="button" data-f="${r.id}" aria-pressed="false">${esc(D.names[r.id])}</button>`).join('');
 function filt(f){$('fl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));$('nm').querySelectorAll('li').forEach(l=>l.classList.toggle('off',!!f&&!l.dataset.r.split(' ').includes(f)))}
 $('fl').onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.f)};$('info').addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)filt(a.dataset.f)});
-$('tk').innerHTML=[...ROLES.map(r=>r.id),'all'].map(id=>`<li><b>${esc(id==='all'?'The overview':D.names[id])}</b><a class="txt" href="cv.html?role=${id}&lang=en">Read online</a><a class="txt" href="cv/karl-kenfack-${id}-en.pdf" download>English</a><a class="txt" href="cv/karl-kenfack-${id}-fr.pdf" download>Français</a><a class="txt" href="cv/karl-kenfack-${id}-en-nophoto.pdf" download>English, no photo</a></li>`).join('');
+$('tk').innerHTML=[...ROLES.map(r=>r.id),'all'].map(id=>`<li><b>${esc(id==='all'?'The overview':D.names[id])}</b><a class="txt" href="cv.html?role=${id}&lang=en">Read online</a><a class="txt" href="cv/karl-kenfack-${id}-en.pdf" ${dl(id,'EN')}>English</a><a class="txt" href="cv/karl-kenfack-${id}-fr.pdf" ${dl(id,'FR')}>Français</a><a class="txt" href="cv/karl-kenfack-${id}-en-nophoto.pdf" ${dl(id,'EN',1)}>English, no photo</a></li>`).join('');
 const h=location.hash.slice(1);pick(R[h]?h:'strat');if(R[h]){const l=lks.find(x=>x.dataset.id===h);l.classList.add('flip');name(l);box.scrollIntoView({behavior:'auto'});if(phone())rail.scrollLeft=l.offsetLeft-(rail.clientWidth-l.offsetWidth)/2}
 })();
 </script>
