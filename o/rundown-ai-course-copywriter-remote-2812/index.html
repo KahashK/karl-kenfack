@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack · Course Copywriter · The Rundown</title>
+<meta name="description" content="Karl Kenfack’s application page for the Course Copywriter role at The Rundown: a sample three-lesson course and a sample launch email.">
+<meta name="theme-color" content="#171717">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171717;--bg2:#1f1f1f;--bg3:#262626;--line:#343434;--tx:#f1eee6;--mute:#a8a49b;--g:#6fe3a1;--paper:#f5f2ea;--ink:#171717;--pmute:#5d5a53;--pline:#dcd7ca;--gd:#0c6b3b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+.serif{font-family:Fraunces,Gelasio,Lora,Georgia,"Times New Roman",serif}
+.mono{font-family:"DM Mono","DejaVu Sans Mono",ui-monospace,Menlo,monospace}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);gap:64px;max-width:1200px;margin:0 auto;padding:0 32px}
+/* rail */
+.rail{position:sticky;top:0;height:100vh;padding:30px 0 26px;display:flex;flex-direction:column;border-right:1px solid var(--line);padding-right:24px}
+.brand{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-weight:700;font-size:21px;letter-spacing:-.01em;text-decoration:none;line-height:1.15}
+.brand i{color:var(--g);font-style:normal}
+.rail .sub{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.45}
+.toc{margin-top:34px;display:grid;gap:2px}
+.toc p{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;font-size:14px;color:var(--mute);padding:7px 0;border-bottom:1px solid transparent}
+.toc a span{font-size:11px;color:#77736b;min-width:18px}
+.toc a:hover,.toc a.on{color:var(--tx)}
+.toc a.on span{color:var(--g)}
+.rail .btn{margin-top:auto}
+.btn{display:inline-block;text-align:center;background:var(--g);color:#0d1a12;font-weight:700;font-size:14px;padding:12px 16px;border-radius:8px;text-decoration:none;border:0}
+.btn.line{background:none;color:var(--tx);border:1px solid #5a5a5a}
+.btn:hover{filter:brightness(1.07)}
+.topbar{display:none}
+/* main */
+main{padding:0 0 40px;min-width:0}
+.mast{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;padding:34px 0 14px;border-bottom:3px double #4a4a4a}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;padding:44px 0 56px;align-items:start}
+h1{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.04;letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--g)}
+.hello{font-size:18px;color:#d9d5cb;margin-top:22px;max-width:580px}
+.tldr{margin-top:26px;border-left:2px solid var(--g);padding:2px 0 2px 18px;max-width:600px}
+.tldr p{margin-bottom:10px;color:#d3cfc5;font-size:15.5px}
+.tldr p:last-child{margin-bottom:0}
+.tldr b{color:var(--tx)}
+.tldr ul{margin:0 0 10px 18px;color:#d3cfc5;font-size:15.5px}
+.tldr li{margin-bottom:3px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.portrait{border-radius:14px;overflow:hidden;background:var(--bg3);aspect-ratio:648/760}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.5}
+section{padding:60px 0;border-top:1px solid var(--line);scroll-margin-top:10px}
+.kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+h2{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.intro{color:#cfcbc1;max-width:680px;margin-bottom:28px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:5px;padding:3px 8px;opacity:.85}
+/* paper */
+.paper{background:var(--paper);color:var(--ink);border-radius:16px;overflow:hidden}
+.paper .ph{padding:22px 26px 18px;border-bottom:1px solid var(--pline)}
+.paper .ph .tag{color:var(--gd)}
+.paper h3{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-weight:600;font-size:clamp(23px,2.6vw,30px);line-height:1.15;letter-spacing:-.015em;margin:12px 0 6px}
+.paper .for{font-size:14.5px;color:var(--pmute)}
+.bar{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:12.5px;color:var(--pmute)}
+.bar .track{flex:1;height:6px;background:#e3ded1;border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;width:0;background:var(--gd);border-radius:3px;transition:width .3s}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--pline)}
+.tab{background:none;border:0;border-right:1px solid var(--pline);padding:14px 16px;text-align:left;display:grid;gap:2px}
+.tab:last-child{border-right:0}
+.tab .n{font-size:11.5px;color:var(--pmute);letter-spacing:.06em;text-transform:uppercase}
+.tab .t{font-weight:700;font-size:14.5px;line-height:1.25}
+.tab.on{background:#fff;box-shadow:inset 0 -3px 0 var(--gd)}
+.tab.done .n:after{content:" ✓";color:var(--gd);font-weight:700}
+.lesson{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0}
+.lmain{padding:24px 26px 26px;background:#fff}
+.lmain .meta{font-size:12px;color:var(--pmute);letter-spacing:.06em;text-transform:uppercase}
+.lmain h4{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-weight:600;font-size:24px;line-height:1.2;margin:6px 0 14px;letter-spacing:-.01em}
+.lab{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gd);font-weight:700;margin:18px 0 6px}
+.lmain p{font-size:15.5px}
+.lmain ol{margin:0 0 0 20px;font-size:15.5px}
+.lmain ol li{margin-bottom:5px;padding-left:2px}
+.turn{background:#eef6ef;border:1px solid #cfe3d3;border-radius:10px;padding:12px 14px;font-size:15px}
+.quiz{margin-top:6px;display:grid;gap:8px}
+.opt{background:#fff;border:1px solid var(--pline);border-radius:9px;padding:10px 13px;text-align:left;font-size:14.5px;line-height:1.4}
+.opt:hover{border-color:#8c877b}
+.opt.ok{border-color:var(--gd);background:#eef6ef}
+.opt.no{border-color:#b9452d;background:#fbeeea}
+.fb{font-size:14.5px;min-height:22px;margin-top:8px;color:#2b2925}
+.next{margin-top:18px;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:700;font-size:14px}
+.lside{padding:24px 24px 26px;border-left:1px solid var(--pline);background:var(--paper)}
+.lside .lab{margin-top:0}
+.lside p{font-size:14.5px;color:#33312c;margin-bottom:12px}
+.lside .stuck{border-top:1px dashed #bdb7a8;padding-top:14px;margin-top:14px}
+/* email */
+.subs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:none;border:1px solid #555;border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--tx)}
+.chip:hover{border-color:#8a8a8a}
+.chip.on{background:var(--g);border-color:var(--g);color:#0d1a12;font-weight:700}
+.mail{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.inbox{background:#fff;border-bottom:1px solid var(--pline);padding:14px 22px;display:grid;gap:2px}
+.inbox .from{font-size:12.5px;color:var(--pmute)}
+.inbox .sj{font-weight:700;font-size:17px;line-height:1.3}
+.inbox .pv{font-size:14px;color:var(--pmute)}
+.body{padding:22px 22px 24px;font-size:15.5px}
+.body p{margin-bottom:12px}
+.body ul{margin:0 0 12px 20px}
+.body li{margin-bottom:4px}
+.body .cbtn{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:11px 16px;font-weight:700;font-size:14.5px;margin:4px 0 14px}
+.hl{transition:background .2s,box-shadow .2s;border-radius:4px}
+.hl.lit{background:#d8f2e0;box-shadow:0 0 0 4px #d8f2e0}
+.notes{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.notes .nb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.notes .chip{padding:6px 12px;font-size:13px}
+.notes h4{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-size:20px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.notes p{font-size:14.5px;color:#d3cfc5;margin-bottom:10px}
+.notes .test{border-top:1px dashed #4a4a4a;padding-top:12px;margin-top:4px}
+.notes .test b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g);font-weight:500;margin-bottom:4px}
+/* fit */
+.fit{border-top:1px solid var(--line)}
+.fr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fr .q{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-style:italic;font-size:19px;line-height:1.3;color:#e7e3d9}
+.fr .q small{display:block;font-family:"DM Mono","DejaVu Sans Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.fr h4{font-size:17px;font-weight:700;margin-bottom:5px}
+.fr p{color:#cfcbc1;font-size:15.5px}
+/* ideas */
+.ideas{display:grid;gap:14px}
+.idea{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px}
+.idea .big{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-size:46px;line-height:1;color:var(--g);font-weight:500}
+.idea .tag{color:var(--mute);margin-bottom:8px}
+.idea h4{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-weight:600;font-size:22px;line-height:1.2;margin-bottom:6px}
+.idea p{color:#cfcbc1;font-size:15.5px}
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.card .im{aspect-ratio:16/9;background:var(--bg3);overflow:hidden}
+.card.wide .im{aspect-ratio:auto;min-height:230px}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im.icon{display:flex;align-items:center;justify-content:center}
+.card .im.icon img{width:104px;height:104px;border-radius:24px}
+.card .bd{padding:18px 20px 20px}
+.card.wide .bd{align-self:center;padding:24px}
+.card .yr{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.card h4{font-family:Fraunces,Gelasio,Lora,Georgia,serif;font-weight:600;font-size:21px;margin:4px 0 6px;line-height:1.2}
+.card p{font-size:14.5px;color:#cfcbc1}
+/* cv */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cv{border-top:1px solid var(--line)}
+.it{border-bottom:1px solid var(--line)}
+.it.hide{display:none}
+.it>button{width:100%;display:grid;grid-template-columns:140px minmax(0,1fr) 26px;gap:14px;align-items:baseline;background:none;border:0;padding:17px 0;text-align:left}
+.it .when{font-size:12.5px;color:var(--mute)}
+.it .what b{font-weight:700}
+.it .what span{color:var(--mute)}
+.it .pl{font-size:22px;line-height:1;text-align:right;color:var(--g);transition:transform .2s}
+.it.open .pl{transform:rotate(45deg)}
+.it .more{display:none;padding:0 0 18px 154px;color:#d3cfc5;font-size:15.5px}
+.it.open .more{display:block}
+.it .more li{margin:0 0 6px 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.facts div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14.5px;color:#d9d5cb}
+.facts b{display:block;font-family:"DM Mono","DejaVu Sans Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--g);font-weight:500;margin-bottom:8px}
+.facts ul{margin-left:17px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.cl a{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:15px 0;text-decoration:none;font-size:16.5px}
+.cl a span:first-child{color:var(--mute);font-size:13.5px}
+.cl a:hover span:last-child{color:var(--g)}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;font-size:12.5px;color:var(--mute);max-width:760px}
+@media (max-width:980px){
+ .shell{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px}
+ .rail{display:none}
+ .topbar{display:flex;position:sticky;top:0;z-index:20;background:rgba(23,23,23,.94);backdrop-filter:blur(8px);justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;margin:0 -20px;border-bottom:1px solid var(--line)}
+ .topbar .brand{font-size:18px}
+ .topbar .btn{padding:9px 13px;font-size:13px}
+ .mast{padding-top:20px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:30px 0 44px}
+ .heroside{max-width:230px}
+ section{padding:46px 0}
+ .lesson,.mail,.contact,.card.wide{grid-template-columns:minmax(0,1fr)}
+ .lside{border-left:0;border-top:1px solid var(--pline)}
+ .card.wide .im{aspect-ratio:16/9;min-height:0}
+ .work{grid-template-columns:minmax(0,1fr)}
+ .fr{grid-template-columns:minmax(0,1fr);gap:8px}
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .it>button{grid-template-columns:minmax(0,1fr) 26px}
+ .it .when{grid-column:1/-1}
+ .it .more{padding-left:0}
+}
+@media (max-width:520px){
+ .paper .ph,.lmain,.lside{padding-left:18px;padding-right:18px}
+ .tab{padding:11px 10px}
+ .tab .t{font-size:13px}
+ .inbox,.body{padding-left:18px;padding-right:18px}
+ .idea{grid-template-columns:minmax(0,1fr);gap:6px}
+ .idea .big{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="rail">
+ <a class="brand" href="#top">Karl Kenfack<i>.</i></a>
+ <p class="sub">Application for Course Copywriter, The Rundown. Remote from Paris (CET).</p>
+ <nav class="toc mono" id="toc">
+  <p>In this issue</p>
+  <a href="#course"><span>01</span>Sample course</a>
+  <a href="#email"><span>02</span>Launch email</a>
+  <a href="#fit"><span>03</span>You ask, I bring</a>
+  <a href="#ideas"><span>04</span>Three ideas</a>
+  <a href="#work"><span>05</span>Work</a>
+  <a href="#cv"><span>06</span>CV</a>
+  <a href="#contact"><span>07</span>Contact</a>
+ </nav>
+ <a class="btn" href="cv.pdf" download>Download CV (PDF)</a>
+</aside>
+
+<main id="top">
+<div class="topbar"><a class="brand" href="#top">Karl Kenfack<i>.</i></a><a class="btn" href="cv.pdf" download>CV (PDF)</a></div>
+
+<div class="mast mono"><span>Application issue · Course Copywriter</span><span>Read time: about 5 minutes</span></div>
+
+<div class="hero">
+ <div>
+  <h1>Teach it in three lessons. <em>Sell it in one email.</em></h1>
+  <p class="hello">Good morning, Rundown team. I’m Karl. Instead of telling you I can write a course and the email that launches it, I wrote a small one of each for this page.</p>
+  <div class="tldr">
+   <p><b>The rundown:</b> I write for a Paris live-music brand by day, script my own podcast in English, and built a site and an app with AI from my own ideas.</p>
+   <p><b>The details:</b></p>
+   <ul>
+    <li>A sample three-lesson course you can click through, with my design notes.</li>
+    <li>A sample launch email with three subject lines to switch between.</li>
+    <li>What you ask for, matched with what I have really done.</li>
+   </ul>
+   <p><b>Why it matters:</b> you asked for someone who has written things people learn from and copy that sells. Here is how I think about both.</p>
+  </div>
+  <div class="cta"><a class="btn" href="#course">Start the sample course</a><a class="btn line" href="#email">Read the launch email</a></div>
+ </div>
+ <div class="heroside">
+  <div class="portrait"><img src="media/karl.jpg" alt="Portrait of Karl Kenfack" width="648" height="760"></div>
+  <p class="cap">Karl Hermann Kenfack · Digital &amp; Content Manager at Offstages · French native, English bilingual · Paris, CET</p>
+ </div>
+</div>
+
+<section id="course">
+ <p class="kick mono">01 · Sample course</p>
+ <h2>A course you can click through</h2>
+ <p class="intro">Three short lessons on a topic I know from the inside: I built Everhome, my personal site, with AI. Open a lesson, answer the quick check, mark it complete. On the right, my notes on why the lesson is built that way.</p>
+ <div class="paper">
+  <div class="ph">
+   <span class="tag mono">Sample · written for this page · not a Rundown University course</span>
+   <h3>Build a personal site with AI in a weekend</h3>
+   <p class="for">For a professional who has never shipped a website. Outcome: a live one-page site that started from your own brief.</p>
+   <div class="bar"><div class="track"><div class="fill" id="fill"></div></div><span id="count" aria-live="polite">0 of 3 lessons complete</span></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="lesson">
+   <div class="lmain" aria-live="polite">
+    <p class="meta mono" id="lMeta"></p>
+    <h4 id="lTitle"></h4>
+    <p class="lab">By the end, you can</p><p id="lOut"></p>
+    <p class="lab">The lesson in four steps</p><ol id="lSteps"></ol>
+    <p class="lab">Your turn</p><p class="turn" id="lTurn"></p>
+    <p class="lab">Quick check</p><p id="lQ"></p>
+    <div class="quiz" id="lOpts"></div>
+    <p class="fb" id="lFb"></p>
+    <button class="next" id="lNext"></button>
+   </div>
+   <div class="lside">
+    <p class="lab">Course design note</p>
+    <p id="lNote"></p>
+    <div class="stuck"><p class="lab">Where people get stuck</p><p id="lStuck"></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="email">
+ <p class="kick mono">02 · Sample launch email</p>
+ <h2>The email that would sell it</h2>
+ <p class="intro">One launch email for the sample course. Switch the subject line and watch the preview text and the opening change with it. Then click a part of the email to read why I wrote it that way and what I would test.</p>
+ <div class="subs" id="subs"></div>
+ <div class="mail">
+  <div class="paper">
+   <div class="inbox">
+    <span class="from mono">From: Course team (sample sender)</span>
+    <span class="sj hl" data-p="subject" id="eSj"></span>
+    <span class="pv hl" data-p="subject" id="ePv"></span>
+   </div>
+   <div class="body">
+    <p>Hi there,</p>
+    <p class="hl" data-p="opening" id="eOpen"></p>
+    <div class="hl" data-p="body">
+     <p>The course is short on purpose:</p>
+     <ul>
+      <li><b>Friday:</b> you write a one-page brief. No tool yet.</li>
+      <li><b>Saturday:</b> you build it one section at a time.</li>
+      <li><b>Sunday:</b> you test it on a real person and publish.</li>
+     </ul>
+     <p>By Sunday night your site is live, and you know how to change it yourself.</p>
+    </div>
+    <div class="hl" data-p="cta">
+     <span class="cbtn">Start lesson 1</span>
+     <p style="margin-bottom:0"><b>P.S.</b> You don’t need to be technical. You need an idea you care about. The AI helps you sharpen it. It doesn’t have the idea for you.</p>
+    </div>
+   </div>
+  </div>
+  <div class="notes" aria-live="polite">
+   <span class="tag mono" style="color:var(--mute)">Sample email · no real results</span>
+   <div class="nb" id="nb"></div>
+   <h4 id="nT"></h4>
+   <p id="nW"></p>
+   <div class="test"><b class="mono">What I’d test and measure</b><p id="nX" style="margin-bottom:0"></p></div>
+  </div>
+ </div>
+</section>
+
+<section id="fit">
+ <p class="kick mono">03 · You ask, I bring</p>
+ <h2>What you ask for, what I’ve really done</h2>
+ <div class="fit">
+  <div class="fr"><p class="q"><small>You ask</small>Genuine passion for learning AI</p><div><h4>I built two things with it</h4><p>Everhome, my personal online space in 3D, inspired by anime and games, and KIRA, an AI assistant app taken from concept to working product. Both built with Claude. The ideas and first drafts were mine; the AI helped me perfect them. That is also what I would teach.</p></div></div>
+  <div class="fr"><p class="q"><small>You ask</small>Something people learned from. Personal projects count.</p><div><h4>A podcast, and two years of explaining software</h4><p>I script and host my own podcast, Your Private Little Spot, in English. At Ringover (key accounts, including AXA) and OnOff Business, my job was to make a B2B product clear to the people using it. I haven’t published a full course yet: the sample above is how I would start.</p></div></div>
+  <div class="fr"><p class="q"><small>You ask</small>Copy that sells, and why it worked</p><div><h4>Emails and pages that lead to a ticket</h4><p>At Offstages I write the Mailchimp newsletters, the campaigns and the site pages that take people to Shotgun ticketing, and I ran the communication of the Nostalgia.16 event. I’m happy to walk you through one of those emails line by line.</p></div></div>
+  <div class="fr"><p class="q"><small>You ask</small>Learns fast, pitches early, owns weekly deliverables</p><div><h4>Lots of ideas, shared raw</h4><p>I moved from customer success to running a website, SEO, newsletters and social media for a live-music brand. I come up with a lot of ideas and I like putting them on the table early, then letting the team cut them down.</p></div></div>
+  <div class="fr"><p class="q"><small>Nice to have</small>An email platform, slides or lesson scripts</p><div><h4>Mailchimp, Canva and episode scripts</h4><p>Mailchimp is my email platform today. I build visuals in Canva and write a script for every podcast episode. A course platform would be new to me, and I learn tools quickly.</p></div></div>
+ </div>
+</section>
+
+<section id="ideas">
+ <p class="kick mono">04 · Three ideas</p>
+ <h2>Three ideas for The Rundown University</h2>
+ <p class="intro">Written from the outside, with no access to your data or your roadmap. They show how I think, not what would work.</p>
+ <div class="ideas">
+  <div class="idea"><span class="big">1</span><div><span class="tag mono">Example idea</span><h4>The five-minute first win</h4><p>Open every course with a lesson a student can finish in five minutes and leave with something to show, in the spirit of “learn AI in 5 minutes a day”. Then check whether students who finish lesson one go on to complete the course.</p></div></div>
+  <div class="idea"><span class="big">2</span><div><span class="tag mono">Example idea</span><h4>The reply P.S.</h4><p>End a launch email with one question: “What would you build first?” The replies give you the students’ own words for the next subject lines, and a list of course ideas to pitch in the weekly meeting. Two years in customer success taught me that the best wording comes from the customer.</p></div></div>
+  <div class="idea"><span class="big">3</span><div><span class="tag mono">Example idea</span><h4>From guide to mini-course</h4><p>Take a daily guide readers keep coming back to and pitch it as a three-lesson course. The guide becomes the free sample, and the launch email almost writes itself: “You read the guide. Here is the weekend version.”</p></div></div>
+ </div>
+</section>
+
+<section id="work">
+ <p class="kick mono">05 · Work</p>
+ <h2>Work I can show</h2>
+ <div class="work">
+  <div class="card wide"><div class="im"><img src="media/offstages-site.jpg" alt="Homepage of the Offstages website" loading="lazy" width="1400" height="683"></div><div class="bd"><p class="yr mono">Since February 2026</p><h4>Offstages</h4><p>Digital &amp; Content Manager for immersive listening sessions and live music in Paris. I run the Squarespace site, SEO and the journey to Shotgun ticketing, and I write the campaigns, newsletters and social posts.</p></div></div>
+  <div class="card"><div class="im"><img src="media/nostalgia.jpg" alt="Nostalgia.16 event page" loading="lazy" width="1400" height="682"></div><div class="bd"><p class="yr mono">Event</p><h4>Nostalgia.16</h4><p>The communication of the event: angle, emails, posts, and coordination with vendors, media and press.</p></div></div>
+  <div class="card"><div class="im"><img src="media/ypls-1.jpg" alt="Your Private Little Spot podcast" loading="lazy" width="800" height="450"></div><div class="bd"><p class="yr mono">Podcast</p><h4>Your Private Little Spot</h4><p>My podcast on YouTube and Spotify. I come up with the concepts and hooks and write every episode script.</p></div></div>
+  <div class="card"><div class="im"><img src="media/everhome.jpg" alt="Everhome, Karl’s personal online space" loading="lazy" width="1200" height="585"></div><div class="bd"><p class="yr mono">Built with AI</p><h4>Everhome</h4><p>My personal online space in 3D. My concept and my words, built with Claude. The sample course above comes from that experience.</p></div></div>
+  <div class="card"><div class="im icon"><img src="media/kira.jpg" alt="KIRA app icon" loading="lazy" width="256" height="256"></div><div class="bd"><p class="yr mono">Built with AI</p><h4>KIRA</h4><p>An AI assistant app, taken from a concept to a working product.</p></div></div>
+ </div>
+</section>
+
+<section id="cv">
+ <p class="kick mono">06 · CV</p>
+ <h2>Interactive CV</h2>
+ <p class="intro">Filter, then open a line.</p>
+ <div class="filters" id="cvf"></div>
+ <div class="cv" id="cvl"></div>
+ <div class="facts">
+  <div><b>LANGUAGES</b><ul><li>French: native</li><li>English: bilingual</li><li>Spanish: intermediate (A2)</li></ul></div>
+  <div><b>TOOLS</b>Mailchimp, Squarespace, Canva, CapCut, Shotgun, HubSpot, Salesforce, Claude, ChatGPT</div>
+  <div><b>WHERE</b>Based in France (Paris, CET). Fully remote, flexible hours.</div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="contact">
+  <div><p class="kick mono">07 · Contact</p><h2>Send me a topic. I’ll send back a lesson.</h2><p class="intro" style="margin-bottom:20px">Give me any subject from your course list and I will come back with an outline and a first email.</p><a class="btn" href="cv.pdf" download>Download my CV (PDF)</a></div>
+  <div class="cl">
+   <a href="mailto:kenfackkarl@gmail.com"><span>Email</span><span>kenfackkarl@gmail.com</span></a>
+   <a href="tel:+33760734716"><span>Phone</span><span>+33 7 60 73 47 16</span></a>
+   <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span>LinkedIn</span><span>LinkedIn profile ↗</span></a>
+   <a href="cv.pdf" download><span>CV</span><span>Download (PDF)</span></a>
+   <a href="https://kahashk.github.io/karl-kenfack/"><span>Main portfolio</span><span>Open ↗</span></a>
+  </div>
+ </div>
+</section>
+
+<footer>Karl Kenfack’s personal application page. Not affiliated with The Rundown, The Rundown University or Electrify; the names are used only to describe the role. The sample course, the sample email and the three ideas were written for this page and contain no real results.</footer>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- sample course ---------- */
+const LES=[
+ {day:'Friday evening',tab:'Your idea first',title:'Your idea first, the tool second',
+  out:'Write a one-page brief that says who the site is for, what a visitor should do, and how it should feel.',
+  steps:['Write one sentence: “This site helps [who] do [what].”','List the three sections a visitor needs, in the order they need them.','Pick three sites you like and write one line on why for each.','Only now, open your AI tool and paste the brief.'],
+  turn:'Write your one-sentence promise on paper. If it needs the word “and”, cut it in two and keep one half.',
+  q:'What do you give the AI first?',
+  opts:[['“Build me a nice personal website.”',0,'Too open. The AI has to guess, and guesses look like everybody else’s site.'],['Your one-page brief.',1,'Yes. Your idea, in your words. The AI’s job is to sharpen it.'],['A screenshot of a site to copy.',0,'A reference helps, but without your brief you only get a copy of someone else’s idea.']],
+  note:'Lesson one has no AI tool in it, on purpose. In my experience a first AI project looks generic when the brief is missing, so the first win is a page of the student’s own thinking.',
+  stuck:'Opening the tool and typing “make me a website”. The fix is not a better prompt. It is knowing what you want before you ask.'},
+ {day:'Saturday',tab:'One section at a time',title:'Build one section at a time',
+  out:'Turn your brief into a working page by asking for one section, testing it, then moving to the next.',
+  steps:['Ask for the first section only, and describe what a visitor should see.','Open the result and try it yourself before you ask for anything else.','When something breaks, describe what you see, not the fix you imagine.','Save a version every time a section works.'],
+  turn:'Build your first section. Then write down the one thing that surprised you.',
+  q:'A button doesn’t work. What do you write?',
+  opts:[['“Fix it.”',0,'Fix what? The AI can’t see your screen. It needs what you see.'],['“On my phone, tapping Contact does nothing. On my laptop it opens the form.”',1,'Exactly. What you did, what happened, and where. That is enough to find the problem.'],['Nothing. Start again from zero.',0,'You would lose everything that already works. Small steps mean small problems.']],
+  note:'This is the loop I used to build Everhome: test, read what broke, fix it. The lesson teaches the loop and not one specific tool, so it stays useful when the tools change.',
+  stuck:'Asking for the whole site in one go, then not knowing which part broke.'},
+ {day:'Sunday',tab:'Test, then publish',title:'Test it on a real person, then publish',
+  out:'Put the site in front of someone, fix what confused them, and put it online.',
+  steps:['Open the site on your phone, not only on your laptop.','Hand it to a friend and stay silent for one minute. Note where they hesitate.','Fix the top three things only.','Publish, then send the link to one person today.'],
+  turn:'Send the link to one person with a single question: “What do you think this site is for?”',
+  q:'Your friend doesn’t see the main button. You…',
+  opts:[['Show them where it is.',0,'You won’t be standing next to your real visitors.'],['Move or rename the button, then test again.',1,'Yes. If one person missed it, change the page, not the person.'],['Add a pop-up that points to it.',0,'That adds noise on top of the problem instead of removing it.']],
+  note:'The course ends on something shipped and shared. A student who has a live link is a student who finished, and a finished project is the best thing they can say about a course.',
+  stuck:'Polishing forever. A published site you can improve beats a perfect one nobody sees.'}
+];
+let cur=0;const done=[false,false,false];
+const tabs=$('tabs');
+LES.forEach((l,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.innerHTML='<span class="n mono">Lesson '+(i+1)+'</span><span class="t">'+l.tab+'</span>';b.onclick=()=>lesson(i);tabs.appendChild(b)});
+function prog(){const n=done.filter(Boolean).length;$('fill').style.width=(n/3*100)+'%';$('count').textContent=n+' of 3 lessons complete';[...tabs.children].forEach((b,j)=>b.classList.toggle('done',done[j]))}
+function lesson(i){cur=i;const l=LES[i];[...tabs.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+ $('lMeta').textContent='Lesson '+(i+1)+' of 3 · '+l.day;$('lTitle').textContent=l.title;$('lOut').textContent=l.out;
+ $('lSteps').innerHTML=l.steps.map(s=>'<li>'+s+'</li>').join('');$('lTurn').textContent=l.turn;$('lQ').textContent=l.q;$('lFb').textContent='';
+ const o=$('lOpts');o.innerHTML='';l.opts.forEach(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op[0];b.onclick=()=>{[...o.children].forEach(x=>x.classList.remove('ok','no'));b.classList.add(op[1]?'ok':'no');$('lFb').textContent=op[2]};o.appendChild(b)});
+ $('lNote').textContent=l.note;$('lStuck').textContent=l.stuck;btn()}
+function btn(){const n=$('lNext');if(!done[cur])n.textContent=cur<2?'Mark complete and go to lesson '+(cur+2):'Mark complete';else n.textContent=done.every(Boolean)?'Course complete. Next: the email that sells it ↓':'Completed ✓ · open the next lesson'}
+$('lNext').onclick=()=>{if(!done[cur]){done[cur]=true;prog();if(cur<2){lesson(cur+1)}else btn()}else if(done.every(Boolean)){$('email').scrollIntoView()}else{lesson(done.indexOf(false))}};
+lesson(0);prog();
+
+/* ---------- sample launch email ---------- */
+const SUB={
+ Outcome:{sj:'Your own website, live by Sunday night',pv:'Three lessons. No code. You bring the idea.',open:'What if the personal site you keep postponing was online by the end of this weekend?',
+  t:'Outcome first',w:'It says what you get and by when. No clever wording: a reader scanning an inbox should understand the offer without opening the email.',x:'My baseline. I would compare its open rate with the two others on a small share of the list before sending the winner to everyone.'},
+ Curiosity:{sj:'The first lesson has no AI in it',pv:'It’s the reason the other two work.',open:'Our new course on building a site with AI starts with a pen and a sheet of paper. That is not a mistake.',
+  t:'A gap to close',w:'For readers of an AI newsletter, “no AI” is the unexpected part. The preview text promises the reason, so the click is the only way to get it.',x:'Curiosity can win the open and lose the click. I would read click rate next to open rate, not open rate alone.'},
+ Objection:{sj:'“I’m not technical” is the point',pv:'If you can describe what you want, you can build this.',open:'If “I’m not technical” is why you never built your own site, this weekend is for you.',
+  t:'Answer the objection',w:'It quotes the sentence I would expect a hesitant reader to say, then turns it around. It speaks to the people who usually don’t click on a course email.',x:'I would send this one to subscribers who opened earlier course emails without enrolling, then check lesson one completion to see if they stay.'}
+};
+const NOTE={
+ subject:null,
+ opening:{t:'The opening continues the subject',w:'The first line pays off the promise of the subject line straight away. If the subject and the opening tell two different stories, the reader feels tricked and stops.',x:'Whether readers reach the button: click rate on the main link.'},
+ body:{t:'Three days, three lines',w:'The body is the course outline, nothing more. Each line starts with a day so the reader can picture the weekend. “No tool yet” is there to surprise.',x:'A shorter version with no list against this one, to see if the outline helps or slows the click.'},
+ cta:{t:'One button, one P.S.',w:'One action only, named after what happens next: “Start lesson 1”, not “Learn more”. The P.S. answers the last doubt and repeats the idea of the whole course: your idea first, the AI to sharpen it.',x:'Button wording, and whether students who click also finish lesson one: completion rate, then student feedback.'}
+};
+let sub='Outcome',part='subject';
+const subs=$('subs'),nb=$('nb');
+Object.keys(SUB).forEach((k,i)=>{const c=document.createElement('button');c.className='chip';c.textContent='Subject '+'ABC'[i]+' · '+k;c.onclick=()=>{sub=k;part='subject';mail()};subs.appendChild(c)});
+[['subject','Subject'],['opening','Opening'],['body','Body'],['cta','Button and P.S.']].forEach(p=>{const c=document.createElement('button');c.className='chip';c.textContent=p[1];c.dataset.p=p[0];c.onclick=()=>{part=p[0];mail()};nb.appendChild(c)});
+document.querySelectorAll('.hl').forEach(h=>{h.style.cursor='pointer';h.onclick=()=>{part=h.dataset.p;mail()}});
+function mail(){const s=SUB[sub];[...subs.children].forEach((c,i)=>c.classList.toggle('on',Object.keys(SUB)[i]===sub));
+ $('eSj').textContent=s.sj;$('ePv').textContent=s.pv;$('eOpen').textContent=s.open;
+ [...nb.children].forEach(c=>c.classList.toggle('on',c.dataset.p===part));
+ document.querySelectorAll('.hl').forEach(h=>h.classList.toggle('lit',h.dataset.p===part));
+ const n=part==='subject'?s:NOTE[part];$('nT').textContent=n.t;$('nW').textContent=n.w;$('nX').textContent=n.x}
+mail();
+
+/* ---------- interactive CV ---------- */
+const CV=[
+ {c:'write',when:'Feb 2026 – now',r:'Digital & Content Manager',o:'Offstages · immersive listening sessions and live music, Paris',p:['Campaigns, newsletters and social media with Mailchimp, Canva and CapCut.','Communication of the Nostalgia.16 event; coordination of vendors, media and press.','Website on Squarespace: pages, SEO and the journey to Shotgun ticketing.']},
+ {c:'write',when:'Ongoing',r:'Creator · Your Private Little Spot',o:'Podcast on YouTube and Spotify',p:['Concepts, hooks and episode scripts, in English.','Reels and a UGC strategy.']},
+ {c:'explain',when:'2025',r:'Customer Success · Key Accounts (B2B SaaS)',o:'OnOff Business',p:['Daily customer conversations and written replies to users.','Feedback passed on to the product team.']},
+ {c:'explain',when:'2023 – 2025',r:'Customer Success · Key Accounts (B2B SaaS)',o:'Ringover',p:['Key accounts including AXA.','HubSpot, Salesforce and API integrations.','Feature requests written up for the product team.']},
+ {c:'ai',when:'Personal projects',r:'Everhome and KIRA',o:'Built with Claude',p:['Everhome: my personal online space in 3D, inspired by anime and games.','KIRA: an AI assistant app, from concept to working product.']},
+ {c:'edu',when:'2022',r:'MSc Business Development',o:'INSEEC',p:[]},
+ {c:'edu',when:'2021',r:'M1 International Management',o:'IAE Caen · Erasmus at the University of Oulu, Finland',p:[]},
+ {c:'edu',when:'2020',r:'Bachelor in Business Administration',o:'ESLSCA',p:[]}
+];
+const CF={all:'Everything',write:'Writing & campaigns',explain:'Explaining products',ai:'Built with AI',edu:'Education'};
+const cvf=$('cvf'),cvl=$('cvl');
+Object.entries(CF).forEach(([k,v])=>{const c=document.createElement('button');c.className='chip'+(k==='all'?' on':'');c.textContent=v;c.onclick=()=>{[...cvf.children].forEach(x=>x.classList.toggle('on',x===c));[...cvl.children].forEach(it=>it.classList.toggle('hide',k!=='all'&&it.dataset.c!==k))};cvf.appendChild(c)});
+CV.forEach(e=>{const d=document.createElement('div');d.className='it';d.dataset.c=e.c;d.innerHTML='<button><span class="when mono">'+e.when+'</span><span class="what"><b>'+e.r.replace('&','&amp;')+'</b> <span>· '+e.o+'</span></span><span class="pl">+</span></button>'+(e.p.length?'<div class="more"><ul>'+e.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'');const b=d.querySelector('button');if(e.p.length){b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',d.classList.toggle('open'))}else{d.querySelector('.pl').textContent='';b.style.cursor='default'}cvl.appendChild(d)});
+
+/* ---------- rail highlight ---------- */
+const links=[...document.querySelectorAll('#toc a')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});document.querySelectorAll('main section').forEach(s=>io.observe(s))}
+</script>
+</body>
+</html>

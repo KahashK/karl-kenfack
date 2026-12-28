@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack · Communications Coordinator · MacLaren Art Centre</title>
+<meta name="description" content="Karl Kenfack’s personal application page for the Communications Coordinator role at the MacLaren Art Centre, Barrie, Ontario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#f3f0e8;--paper:#fcfbf7;--ink:#161514;--mute:#625e55;--line:#d8d2c4;--blue:#1e3fae;--blue-soft:#e4e8f6;--rail:236px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans","Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--wall);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.serif{font-family:"Lora","Gelasio",Georgia,"Times New Roman",serif}
+.cap{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* floor-plan rail */
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;align-self:start;height:100vh;padding:34px 26px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:26px;background:var(--wall)}
+.rail .name{font-family:"Lora",Georgia,serif;font-size:21px;line-height:1.2;text-decoration:none;font-weight:500}
+.rail .name small{display:block;font-family:"DM Sans",Arial,sans-serif;font-size:12px;color:var(--mute);margin-top:8px;line-height:1.45;font-weight:400}
+.plan{list-style:none;display:flex;flex-direction:column;gap:2px}
+.plan a{display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:7px 0;font-size:14.5px;color:var(--mute);border-bottom:1px solid transparent}
+.plan a:hover,.plan a.here{color:var(--ink)}
+.plan a.here b{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plan b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border:1px solid var(--line);font-size:11px;font-weight:500;color:var(--mute);background:var(--paper)}
+.rail .cvbtn{margin-top:auto}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;font-size:14px;padding:12px 18px;border:1px solid var(--ink);cursor:pointer;text-align:center}
+.btn.line{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+main{min-width:0}
+.room{padding:84px clamp(22px,5vw,72px);border-bottom:1px solid var(--line);max-width:1120px}
+.room-h{margin-bottom:30px;max-width:760px}
+.room-h .cap{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.room-h .cap:before{content:"";width:26px;height:1px;background:var(--ink)}
+h2{font-family:"Lora",Georgia,serif;font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.01em}
+.wall-text{color:#3b3832;margin-top:14px;font-size:16.5px}
+
+/* title wall */
+.title-wall{padding-top:64px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:start}
+h1{font-family:"Lora",Georgia,serif;font-weight:500;font-size:clamp(40px,5.4vw,72px);line-height:1.04;letter-spacing:-.02em;margin:18px 0 26px}
+h1 em{font-style:italic;color:var(--blue)}
+.lede{font-size:18px;color:#34312b;max-width:580px}
+.lede + .lede{margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.framed{background:#fff;padding:16px;border:1px solid var(--ink);box-shadow:0 18px 30px -22px rgba(0,0,0,.45)}
+.framed img{width:100%;height:auto;aspect-ratio:648/760;object-fit:cover}
+.cartel{background:var(--paper);border:1px solid var(--line);padding:14px 16px;margin-top:16px;font-size:13.5px;line-height:1.5;max-width:300px}
+.cartel b{display:block;font-family:"Lora",Georgia,serif;font-weight:500;font-size:16px}
+.cartel i{font-family:"Lora",Georgia,serif}
+.cartel span{color:var(--mute);display:block}
+
+/* opening plan */
+.show-label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;background:var(--paper);border:1px solid var(--line);padding:20px 22px;margin-bottom:26px}
+.show-label h3{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;font-size:28px;line-height:1.15}
+.show-label p{font-size:14.5px;color:var(--mute);margin-top:6px;max-width:560px}
+.tag-ex{display:inline-block;justify-self:start;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--blue);color:var(--blue);padding:4px 8px;font-weight:500;white-space:nowrap;background:var(--paper)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper);padding:8px 13px;font-size:13.5px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lang{display:inline-flex;border:1px solid var(--ink)}
+.lang button{border:0;background:transparent;padding:8px 13px;font-size:13px;cursor:pointer;letter-spacing:.06em}
+.lang button.on{background:var(--blue);color:#fff}
+.frieze{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:26px}
+.stop{background:none;border:0;border-top:2px solid var(--ink);padding:18px 10px 6px 0;text-align:left;cursor:pointer;position:relative;min-width:0}
+.stop:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--wall);border:2px solid var(--ink);transition:background .15s,transform .15s}
+.stop.on:before{background:var(--blue);border-color:var(--blue);transform:scale(1.25)}
+.stop.dim{opacity:.38}
+.stop .when{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stop .what{display:block;font-family:"Lora",Georgia,serif;font-size:19px;line-height:1.2;margin-top:4px}
+.stop.on .what{color:var(--blue)}
+.stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:26px;align-items:start}
+.stage-note h3{font-family:"Lora",Georgia,serif;font-weight:500;font-size:26px;line-height:1.15;margin:6px 0 10px}
+.stage-note p{color:#3b3832;font-size:15.5px}
+.check{margin-top:18px;border-left:2px solid var(--blue);padding:2px 0 2px 14px;font-size:14.5px;color:#3b3832}
+.check b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:500;margin-bottom:3px}
+.steps{display:flex;gap:10px;margin-top:22px}
+.steps button{border:1px solid var(--ink);background:transparent;padding:9px 14px;font-size:13.5px;cursor:pointer}
+.steps button:hover:not(:disabled){background:var(--ink);color:#fff}
+.steps button:disabled{opacity:.3;cursor:default}
+.acts{display:grid;gap:16px}
+.act{background:#fff;border:1px solid var(--line);box-shadow:0 14px 24px -22px rgba(0,0,0,.5)}
+.act-h{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--paper);flex-wrap:wrap}
+.act-h .ch{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+.act-h .tl{font-size:12.5px;color:var(--mute)}
+.act-b{padding:18px 18px 20px}
+.act-b h4{font-size:16px;font-weight:700;margin-bottom:4px}
+.act-b .why{font-size:14.5px;color:var(--mute);margin-bottom:14px}
+.subj{font-size:13.5px;border-bottom:1px dashed var(--line);padding-bottom:9px;margin-bottom:11px;color:#3b3832}
+.subj b{font-weight:700}
+.excerpt{font-family:"Lora",Georgia,serif;font-size:17px;line-height:1.55;color:#1d1c1a}
+.none{padding:22px;border:1px dashed var(--line);color:var(--mute);font-size:15px;background:var(--paper)}
+.before{margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--paper)}
+.before div{padding:16px 18px;border-right:1px solid var(--line);font-size:14px;color:#3b3832}
+.before div:last-child{border-right:0}
+.before b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink);margin-bottom:5px}
+.fine{font-size:13px;color:var(--mute);margin-top:14px;max-width:760px}
+
+/* ask / bring */
+.pairs{border-top:1px solid var(--ink)}
+.pair{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);gap:clamp(18px,4vw,48px);padding:22px 0;border-bottom:1px solid var(--line)}
+.pair .ask{font-family:"Lora",Georgia,serif;font-style:italic;font-size:18.5px;line-height:1.35;color:#34312b}
+.pair .ask small{display:block;font-family:"DM Sans",Arial,sans-serif;font-style:normal;margin-bottom:6px}
+.pair h4{font-size:17px;font-weight:700;margin-bottom:5px}
+.pair p{color:#3b3832;font-size:15.5px}
+.honest{margin-top:8px;font-size:14px;color:var(--mute);border-left:2px solid var(--line);padding-left:12px}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.idea{background:var(--paper);border:1px solid var(--line);padding:24px 22px 26px;display:flex;flex-direction:column;gap:12px}
+.idea .n{font-family:"Lora",Georgia,serif;font-size:40px;line-height:1;color:var(--blue);font-style:italic}
+.idea h4{font-family:"Lora",Georgia,serif;font-weight:500;font-size:22px;line-height:1.2}
+.idea p{font-size:15px;color:#3b3832}
+.idea .tag-ex{align-self:flex-start}
+
+/* works */
+.hang{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px 26px;align-items:end}
+.work{min-width:0}
+.work.w7{grid-column:span 7}.work.w5{grid-column:span 5}.work.w3{grid-column:span 3}.work.w9{grid-column:span 9}
+.work .framed{padding:12px}
+.work .framed img{aspect-ratio:auto;width:100%;height:auto}
+.work.icon .framed{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:22%}
+.work.icon .framed img{border-radius:22%}
+.work .cartel{max-width:none;margin-top:12px}
+.aside-note{align-self:center;font-family:"Lora",Georgia,serif;font-size:19px;line-height:1.45;color:#34312b;border-left:2px solid var(--blue);padding-left:20px}
+
+/* resumé */
+.cvl{border-top:1px solid var(--ink);margin-top:18px}
+.it{border-bottom:1px solid var(--line)}
+.it.hide{display:none}
+.it > button{width:100%;display:grid;grid-template-columns:150px minmax(0,1fr) 26px;gap:16px;align-items:baseline;background:none;border:0;padding:17px 0;text-align:left;cursor:pointer}
+.it .when{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.it .what b{font-family:"Lora",Georgia,serif;font-weight:500;font-size:19px}
+.it .what span{display:block;color:var(--mute);font-size:14.5px}
+.it .pl{font-size:22px;line-height:1;text-align:right;color:var(--blue);transition:transform .2s}
+.it.open .pl{transform:rotate(45deg)}
+.it .more{display:none;padding:0 26px 18px 166px;color:#34312b;font-size:15.5px}
+.it.open .more{display:block}
+.it .more li{margin:0 0 6px 18px}
+.it.static > button{cursor:default}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border:1px solid var(--line);background:var(--paper)}
+.facts div{padding:18px 20px;font-size:14.5px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--mute);margin-bottom:6px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.cl{border-top:1px solid var(--ink)}
+.cl a{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:15px 0;text-decoration:none;font-size:16.5px;flex-wrap:wrap}
+.cl a span:first-child{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:4px}
+.cl a:hover span:last-child{color:var(--blue)}
+footer{padding:26px clamp(22px,5vw,72px) 44px;font-size:13px;color:var(--mute);max-width:1120px}
+
+@media (max-width:980px){
+ .shell{display:block}
+ .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 22px;gap:14px}
+ .rail .name small{display:none}
+ .rail-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .plan{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+ .plan a{padding:3px 0;font-size:13.5px;gap:7px}
+ .rail .cvbtn{display:none}
+ .room{padding:56px 22px}
+ .title-wall{grid-template-columns:1fr;padding-top:40px}
+ .title-wall .portrait{max-width:280px}
+ .frieze{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+ .stage,.contact{grid-template-columns:1fr}
+ .before{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .before div:nth-child(2){border-right:0}
+ .before div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .ideas{grid-template-columns:1fr}
+}
+@media (min-width:981px){.rail-top .btn{display:none}}
+@media (max-width:640px){
+ .frieze{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .show-label{grid-template-columns:1fr}
+ .pair{grid-template-columns:1fr;gap:10px}
+ .hang{grid-template-columns:1fr;gap:28px}
+ .work.w7,.work.w5,.work.w3,.work.w9{grid-column:auto}
+ .work.icon .framed{max-width:190px;padding:18%}
+ .aside-note{font-size:17px}
+ .it > button{grid-template-columns:minmax(0,1fr) 26px;gap:4px 12px}
+ .it .when{grid-column:1/-1}
+ .it .more{padding:0 0 18px}
+ .facts{grid-template-columns:1fr}
+ .facts div{border-right:0;border-bottom:1px solid var(--line)}
+ .facts div:last-child{border-bottom:0}
+ .before{grid-template-columns:1fr}
+ .before div{border-right:0;border-bottom:1px solid var(--line)}
+ .before div:last-child{border-bottom:0}
+ .stop .what{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="rail" aria-label="Floor plan">
+ <div class="rail-top">
+  <a class="name" href="#top">Karl Kenfack<small>Application · Communications Coordinator<br>MacLaren Art Centre, Barrie</small></a>
+  <a class="btn" href="cv.pdf" download>Resumé</a>
+ </div>
+ <nav><ul class="plan" id="plan">
+  <li><a href="#opening"><b>1</b>The opening plan</a></li>
+  <li><a href="#fit"><b>2</b>You ask, I bring</a></li>
+  <li><a href="#ideas"><b>3</b>Three ideas</a></li>
+  <li><a href="#works"><b>4</b>Selected works</a></li>
+  <li><a href="#resume"><b>5</b>Resumé</a></li>
+  <li><a href="#contact"><b>6</b>Contact</a></li>
+ </ul></nav>
+ <a class="btn cvbtn" href="cv.pdf" download>Download resumé (PDF)</a>
+</aside>
+
+<main id="top">
+
+<section class="room title-wall">
+ <div>
+  <p class="cap">Application · Communications Coordinator · Barrie, Ontario</p>
+  <h1>Getting people through the door is my <em>favourite</em> kind of writing.</h1>
+  <p class="lede">I’m Karl. In Paris, I run the website, newsletters, social media and press for Offstages, a live-music organization that fills rooms with people who came to listen. I’d love to do the same for a public gallery: plain, warm words that make contemporary art feel like an invitation.</p>
+  <p class="lede">French is my first language, English my second home. This page shows how I’d plan one opening for you, from six weeks out to the week after.</p>
+  <div class="cta"><a class="btn" href="#opening">Walk through the plan</a><a class="btn line" href="cv.pdf" download>Download my resumé</a></div>
+ </div>
+ <div class="portrait">
+  <div class="framed"><img src="media/karl.jpg" alt="Studio portrait of Karl Kenfack" width="648" height="760"></div>
+  <div class="cartel"><b>Karl Hermann Kenfack</b><i>Digital &amp; Content Manager</i>, Offstages, Paris<span>French (native), English (bilingual)<br>Website, newsletters, social media, press</span></div>
+ </div>
+</section>
+
+<section class="room" id="opening">
+ <div class="room-h">
+  <p class="cap">Room 1 · Interactive</p>
+  <h2>One opening, six weeks, four channels</h2>
+  <p class="wall-text">Your posting asks for someone who can build a communications plan and carry it out. Here is a sample one. Click a moment on the frieze to see what I’d do and a short piece of copy I wrote for it. Filter by channel, or switch the copy to French.</p>
+ </div>
+
+ <div class="show-label">
+  <div><h3>Soft Signal</h3><p>A group exhibition about listening: radios tuned between stations, a film with no picture, a bench for doing nothing but hearing. I chose sound because listening sessions are what I promote today.</p></div>
+  <span class="tag-ex">Invented exhibition · example copy</span>
+ </div>
+
+ <div class="controls">
+  <div class="chips" id="chFilter" role="group" aria-label="Filter by channel"></div>
+  <div class="lang" role="group" aria-label="Language of the sample copy"><button type="button" id="lEN" class="on">EN</button><button type="button" id="lFR">FR</button></div>
+ </div>
+
+ <div class="frieze" id="frieze"></div>
+
+ <div class="stage" aria-live="polite">
+  <div class="stage-note">
+   <p class="cap" id="sWhen"></p>
+   <h3 id="sTitle"></h3>
+   <p id="sGoal"></p>
+   <div class="check"><b>What I’d look at</b><span id="sCheck"></span></div>
+   <div class="steps"><button type="button" id="prev">← Earlier</button><button type="button" id="next">Later →</button></div>
+  </div>
+  <div class="acts" id="acts"></div>
+ </div>
+
+ <div class="before">
+  <div><b>Accessibility</b>Alt text on every image, captions on every video, plain language first.</div>
+  <div><b>Credits &amp; copyright</b>Artist and photo credits checked, image permissions confirmed before posting.</div>
+  <div><b>Privacy</b>Emails only to people who asked for them, with an easy way out.</div>
+  <div><b>Your AI Policy</b>Ideas and drafts are mine. Tools only polish, inside the rules you set.</div>
+ </div>
+ <p class="fine">Everything in this room is invented for this page: the exhibition, the reception and every line of copy. No results are promised and no real artist is quoted.</p>
+</section>
+
+<section class="room" id="fit">
+ <div class="room-h">
+  <p class="cap">Room 2</p>
+  <h2>What you ask, what I bring</h2>
+  <p class="wall-text">Your words on the left, my real experience on the right, including the parts I still have to learn.</p>
+ </div>
+ <div class="pairs">
+  <div class="pair"><p class="ask"><small class="cap">You ask</small>Develop and carry out marketing and communications plans</p><div><h4>I planned and ran the communication of a full event</h4><p>For Nostalgia.16 at Offstages, I handled the communication from the first plan to the night itself: calendar, posts, emails, and the coordination of vendors, media and press.</p></div></div>
+  <div class="pair"><p class="ask"><small class="cap">You ask</small>Write and edit for web, press, newsletters and social media</p><div><h4>It’s what I do every day</h4><p>Website pages, Mailchimp newsletters, campaign copy and social posts for Offstages. I also write and host my own podcast, Your Private Little Spot, in English.</p></div></div>
+  <div class="pair"><p class="ask"><small class="cap">You ask</small>Manage the website and email marketing</p><div><h4>A live site and a live mailing list, today</h4><p>I run the Offstages website on Squarespace (pages, SEO, the visitor’s path to Shotgun ticketing) and send its newsletters with Mailchimp, the tool you use.</p><p class="honest">Honest note: my site experience is on Squarespace, not WordPress. The logic is the same (pages, menus, media, SEO fields) and I pick up neighbouring tools quickly.</p></div></div>
+  <div class="pair"><p class="ask"><small class="cap">You ask</small>Social media, design, photo and video</p><div><h4>Canva for visuals, CapCut for short video</h4><p>I plan and make the social content for Offstages and for my podcast: visuals in Canva, Reels and short clips edited in CapCut.</p><p class="honest">Honest note: I haven’t worked in Adobe Creative Cloud or run Meta ad campaigns yet, and I’m not a trained photographer. I’d learn your templates and set-up fast, and say so when a job needs a specialist.</p></div></div>
+  <div class="pair"><p class="ask"><small class="cap">You ask</small>Analyze results and make recommendations</p><div><h4>Two years of turning what people do into a clear note</h4><p>At Ringover and OnOff Business, I listened to B2B customers (key accounts including AXA) and wrote up what they needed so the product team could act. A monthly report with two recommendations is the same habit.</p></div></div>
+  <div class="pair"><p class="ask"><small class="cap">An asset</small>Another language, especially French</p><div><h4>French native, English bilingual</h4><p>I can write the gallery’s story in both languages, as the French copy in Room 1 shows. It also makes me eligible for the Francophone Mobility work permit (LMIA-exempt, outside Quebec).</p></div></div>
+  <div class="pair"><p class="ask"><small class="cap">You ask</small>Responsible use of AI, within the Gallery’s AI Policy</p><div><h4>I know these tools from the inside</h4><p>I built Everhome and KIRA myself, so I know what AI does well and where it gets things wrong. My ideas, hooks and first drafts are my own; a tool can help polish a sentence, never speak for an artist.</p></div></div>
+ </div>
+</section>
+
+<section class="room" id="ideas">
+ <div class="room-h">
+  <p class="cap">Room 3</p>
+  <h2>Three ideas for the MacLaren</h2>
+  <p class="wall-text">Written from the outside, without your data or your calendar. They show how I think, not what would work.</p>
+ </div>
+ <div class="ideas">
+  <div class="idea"><span class="n">i</span><span class="tag-ex">Example idea</span><h4>Thursday, after work</h4><p>You’re open late on Thursdays. One short post and one line in the newsletter each week: a single work, a single sentence, a reason to drop in on the way home. A small ritual people can count on.</p></div>
+  <div class="idea"><span class="n">ii</span><span class="tag-ex">Example idea</span><h4>Bienvenue à la MacLaren</h4><p>A French welcome: one visit page, a seasonal newsletter and French captions on key posts, for Francophone families, schools and newcomers in Simcoe County. I’d write and proofread it myself.</p></div>
+  <div class="idea"><span class="n">iii</span><span class="tag-ex">Example idea</span><h4>One work, one voice</h4><p>A recurring series from the permanent collection: a neighbour, a student or a staff member picks one work and says why in under a minute, as audio with a transcript. I’d bring my podcast habits to the recording.</p></div>
+ </div>
+</section>
+
+<section class="room" id="works">
+ <div class="room-h">
+  <p class="cap">Room 4</p>
+  <h2>Selected works</h2>
+  <p class="wall-text">The posting says to be ready to share work. Here is what I’ve made, labelled the way you’d label it.</p>
+ </div>
+ <div class="hang">
+  <div class="work w7"><div class="framed"><img src="media/offstages-site.jpg" alt="Home page of the Offstages website" width="1400" height="683" loading="lazy"></div><div class="cartel"><b>Offstages website</b><i>Squarespace, SEO, web copy</i>, 2026 to today<span>Pages, updates and the visitor’s path to Shotgun ticketing for a Paris live-music organization.</span></div></div>
+  <div class="work w5"><div class="framed"><img src="media/nostalgia.jpg" alt="Nostalgia.16 event page on the Offstages website" width="1400" height="682" loading="lazy"></div><div class="cartel"><b>Nostalgia.16</b><i>Event communication</i>, Offstages<span>Plan, posts, emails, and coordination of vendors, media and press.</span></div></div>
+  <div class="work w5"><div class="framed"><img src="media/ypls-1.jpg" alt="Still from the podcast Your Private Little Spot" width="800" height="450" loading="lazy"></div><div class="cartel"><b>Your Private Little Spot</b><i>Podcast, YouTube and Spotify</i>, ongoing<span>Concepts, hooks and scripts for each episode, Reels and a UGC strategy.</span></div></div>
+  <div class="work w7"><div class="framed"><img src="media/everhome.jpg" alt="Screen from Everhome, Karl’s personal online space" width="1200" height="585" loading="lazy"></div><div class="cartel"><b>Everhome</b><i>Personal online space</i>, personal project<span>Designed and built by me, with AI as a tool, through constant testing.</span></div></div>
+  <div class="work w3 icon"><div class="framed"><img src="media/kira.jpg" alt="KIRA app icon" width="256" height="256" loading="lazy"></div><div class="cartel"><b>KIRA</b><i>AI assistant app</i><span>From a concept to a working product.</span></div></div>
+  <p class="work w9 aside-note">If you shortlist me, I’d be glad to present the opening plan from Room 1 as the case study, adapted to a real exhibition from your program.</p>
+ </div>
+</section>
+
+<section class="room" id="resume">
+ <div class="room-h">
+  <p class="cap">Room 5 · Interactive</p>
+  <h2>Resumé</h2>
+  <p class="wall-text">Filter by theme, then open a line.</p>
+ </div>
+ <div class="chips" id="cvf" role="group" aria-label="Filter the resumé"></div>
+ <div class="cvl" id="cvl"></div>
+ <div class="facts">
+  <div><b>Languages</b>French: native<br>English: bilingual<br>Spanish: intermediate (A2)</div>
+  <div><b>Tools I use</b>Squarespace, Mailchimp, Canva, CapCut, Shotgun, HubSpot, Salesforce. Quick to learn their neighbours.</div>
+  <div><b>Where &amp; work permit</b>Based in Paris, applying for the on-site role in Barrie. Eligible for the Francophone Mobility work permit (LMIA-exempt, outside Quebec).</div>
+ </div>
+</section>
+
+<section class="room" id="contact">
+ <div class="contact">
+  <div class="room-h" style="margin-bottom:0">
+   <p class="cap">Room 6</p>
+   <h2>Let’s talk about your next opening</h2>
+   <p class="wall-text">My application (cover letter, resumé and references) goes to the gallery by email, as the posting asks. This page is here if you’d like more context, in English or en français.</p>
+  </div>
+  <div class="cl">
+   <a href="mailto:kenfackkarl@gmail.com"><span>Email</span><span>kenfackkarl@gmail.com</span></a>
+   <a href="tel:+33760734716"><span>Phone</span><span>+33 7 60 73 47 16</span></a>
+   <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span>LinkedIn</span><span>LinkedIn profile ↗</span></a>
+   <a href="cv.pdf" download><span>Resumé</span><span>Download (PDF)</span></a>
+   <a href="https://kahashk.github.io/karl-kenfack/"><span>Main portfolio</span><span>Open ↗</span></a>
+  </div>
+ </div>
+</section>
+
+<footer>Karl Kenfack’s personal application page. Not affiliated with the MacLaren Art Centre; the gallery’s name is used only to describe the role. The exhibition “Soft Signal”, its copy and the three ideas are invented examples for this page.</footer>
+</main>
+</div>
+
+<script>
+/* All sample copy below is invented for this page. Typographic apostrophes only. */
+const CH={press:'Press',news:'Newsletter',social:'Social',web:'Web page'};
+const TOOL={press:'Media relations',news:'Mailchimp',social:'Gallery social accounts',web:'Website'};
+const S=[
+ {when:'6 weeks out',what:'Set the story',title:'Agree on one story before anything goes out',
+  goal:'One page everyone signs off on: the key message, who we want in the room, the calendar. Then the exhibition page goes live, so every later post has somewhere to land.',
+  check:'Whether the page can be found: page title, description and image alt text written for search before anything is promoted.',
+  acts:[
+   {ch:'web',h:'Exhibition page goes live',why:'First, because every email and post will link here.',
+    en:'Soft Signal gathers works made for the ear as much as the eye: a room of radios tuned between stations, a film with no picture, a bench where you’re invited to sit and do nothing but listen. Come in from the noise. Stay as long as you like.',
+    fr:'Soft Signal réunit des œuvres pensées pour l’oreille autant que pour l’œil : une salle de radios réglées entre deux stations, un film sans image, un banc où l’on vous invite à vous asseoir et à ne rien faire d’autre qu’écouter. Laissez le bruit dehors. Restez aussi longtemps que vous le souhaitez.'},
+   {ch:'press',h:'Save-the-date note to regional media and listings',why:'Calendars and monthly outlets close early; a short, friendly note gets the date in.',
+    en:'Hello, a quick note for your listings: the gallery opens Soft Signal, a group exhibition about listening, with a public reception on a Thursday evening. The full release and images follow in two weeks. I’d be happy to set up a preview or an interview with the curator before then.',
+    fr:'Bonjour, un mot rapide pour vos agendas : la galerie inaugure Soft Signal, une exposition collective sur l’écoute, avec un vernissage public un jeudi soir. Le communiqué complet et les images suivent dans deux semaines. Je peux organiser d’ici là une visite en avant-première ou un entretien avec la commissaire.'}
+  ]},
+ {when:'4 weeks out',what:'Announce',title:'Tell the press, then tell everyone',
+  goal:'The press release goes out with images and credits attached, and the first public post follows the same day so the story reads the same everywhere.',
+  check:'A simple media tracker: who replied, who asked for images, who needs a follow-up call. Kept up to date, shared with the team.',
+  acts:[
+   {ch:'press',h:'Press release',why:'One clear idea in the first sentence; the practical details right after.',
+    subj:{en:'For immediate release · example',fr:'Pour diffusion immédiate · exemple'},
+    en:'Soft Signal asks visitors to do something rare in a gallery: close their eyes. Opening with a public reception on a Thursday evening, the group exhibition brings together works built around sound, radio and silence, and invites Barrie and Simcoe County to spend an hour listening.',
+    fr:'Soft Signal propose aux visiteurs un geste rare dans une galerie : fermer les yeux. Inaugurée par un vernissage public un jeudi soir, cette exposition collective réunit des œuvres construites autour du son, de la radio et du silence, et invite Barrie et le comté de Simcoe à passer une heure à écouter.'},
+   {ch:'social',h:'Announcement post',why:'A question people can answer in their head, then one thing to do.',
+    en:'What does a gallery sound like when nobody’s talking? Soft Signal opens soon: a show you listen to. Save the Thursday and bring someone who never comes to openings. Details at the link in our profile.',
+    fr:'À quoi ressemble le son d’une galerie quand personne ne parle ? Soft Signal ouvre bientôt : une exposition qui s’écoute. Réservez votre jeudi et venez avec quelqu’un qui ne va jamais aux vernissages. Détails via le lien dans notre profil.'}
+  ]},
+ {when:'2 weeks out',what:'Invite',title:'A real invitation, and a look behind the wall',
+  goal:'Members and subscribers hear it from the gallery first. On social, the install week shows the people and the work behind the show.',
+  check:'Opens and clicks in Mailchimp, and which link people chose. If the invitation is opened but not clicked, the reminder gets a clearer button.',
+  acts:[
+   {ch:'news',h:'Invitation email',why:'Written like a note from a person, with one button.',
+    subj:{en:'Subject: You’re invited to listen',fr:'Objet : Vous êtes invités à écouter'},
+    en:'Dear friends, on Thursday evening we open Soft Signal, and we’d love you to be among the first to hear it. Come for the works, stay for a conversation with the artists. Admission is pay-what-you-can, as always.',
+    fr:'Chers amis, jeudi soir nous inaugurons Soft Signal et nous aimerions que vous soyez parmi les premiers à l’entendre. Venez pour les œuvres, restez pour échanger avec les artistes. Entrée à contribution volontaire, comme toujours.'},
+   {ch:'social',h:'Install-week series, three short posts',why:'Process is the most human thing a gallery can show.',
+    en:'Install week, day two. A lot of speaker cable, one very patient crew, and a room that’s starting to hum. Soft Signal opens Thursday.',
+    fr:'Semaine de montage, jour deux. Beaucoup de câble, une équipe très patiente et une salle qui commence à bourdonner. Soft Signal ouvre jeudi.'}
+  ]},
+ {when:'Opening week',what:'Remind',title:'Make it easy to say yes',
+  goal:'A short reminder, and a visit block that answers the practical questions before anyone has to ask them.',
+  check:'Visits to the exhibition page and where they come from (email, social, search), to know which channel deserves the last push.',
+  acts:[
+   {ch:'news',h:'Reminder to people who haven’t opened the invitation',why:'Shorter than the first email. One line, one button.',
+    subj:{en:'Subject: This Thursday, come and listen',fr:'Objet : Ce jeudi, venez écouter'},
+    en:'Soft Signal opens this Thursday evening. Everything you need for your visit is on one page: how to get here, what to expect, who to ask.',
+    fr:'Soft Signal ouvre ce jeudi soir. Tout ce qu’il faut pour préparer votre visite tient sur une page : comment venir, à quoi s’attendre, à qui s’adresser.'},
+   {ch:'web',h:'“Plan your visit” block on the exhibition page',why:'Accessibility information belongs up front, not in a footnote.',
+    en:'Doors open with the reception on Thursday evening. Getting here, accessibility information and what to expect in the sound rooms are below. Some works are quiet, some are loud: please ask at the front desk if you’d like a calmer route through the show.',
+    fr:'Les portes ouvrent jeudi soir avec le vernissage. Accès, informations d’accessibilité et déroulé des salles sonores ci-dessous. Certaines œuvres sont discrètes, d’autres fortes : demandez à l’accueil si vous préférez un parcours plus calme.'}
+  ]},
+ {when:'Opening night',what:'Be in the room',title:'Show the night as it happens',
+  goal:'Stories and short clips from the floor, shot on a phone and edited in CapCut the way I do for Offstages. The next morning, media get a tidy set of images.',
+  check:'Not numbers tonight: who came, what people photographed, the questions they asked at the desk. Notes for the next opening.',
+  acts:[
+   {ch:'social',h:'Live stories and a first-look carousel',why:'Present tense, short sentences, one invitation.',
+    en:'Doors are open. The radios are whispering. Come find the bench at the back and give it five minutes. Soft Signal, tonight.',
+    fr:'Les portes sont ouvertes. Les radios chuchotent. Trouvez le banc au fond et offrez-lui cinq minutes. Soft Signal, ce soir.'},
+   {ch:'press',h:'Images to media the next morning',why:'Journalists who came get what they need without asking twice.',
+    en:'Good morning, and thank you for coming last night. Here is a selection of images from the opening, with captions and photo credits. The curator is available for interviews this week.',
+    fr:'Bonjour, et merci d’être venus hier soir. Voici une sélection d’images du vernissage, avec légendes et crédits photo. La commissaire est disponible pour des entretiens cette semaine.'}
+  ]},
+ {when:'Week after',what:'Thank & report',title:'Say thank you, then learn from it',
+  goal:'The opening is one night; the exhibition runs for weeks. A thank-you email gives reasons to come back, the page gets its installation photos, and the team gets a short report.',
+  check:'A one-page report for the Artistic Director and the Operations Director: what we sent, what people did, and two recommendations for the next opening.',
+  acts:[
+   {ch:'news',h:'Thank-you email with reasons to come back',why:'People who came are the best ambassadors for the weeks that follow.',
+    subj:{en:'Subject: Thank you for listening',fr:'Objet : Merci d’avoir écouté'},
+    en:'You came, you sat on the bench, some of you stayed until closing. Soft Signal is on view for the coming weeks; here are three ways to come back, including a slow-listening morning for families.',
+    fr:'Vous êtes venus, vous vous êtes assis sur le banc, certains sont restés jusqu’à la fermeture. Soft Signal reste à l’affiche ces prochaines semaines ; voici trois façons de revenir, dont une matinée d’écoute lente pour les familles.'},
+   {ch:'web',h:'Page refreshed with installation views',why:'The page becomes the record of the show, properly credited.',
+    en:'Installation view, Soft Signal. Each image carries the artist’s credit, the photographer’s credit and alt text describing what a visitor would see and hear.',
+    fr:'Vue d’installation, Soft Signal. Chaque image porte le crédit de l’artiste, celui du photographe et un texte alternatif décrivant ce que le visiteur voit et entend.'}
+  ]}
+];
+let cur=0,flt='all',lng='en';
+const $=id=>document.getElementById(id);
+const frieze=$('frieze'),chF=$('chFilter'),acts=$('acts');
+S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='stop';b.innerHTML='<span class="when">'+s.when+'</span><span class="what">'+s.what+'</span>';b.onclick=()=>{cur=i;draw()};frieze.appendChild(b)});
+[['all','All channels']].concat(Object.entries(CH)).forEach(([k,v])=>{const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=v;c.dataset.k=k;c.onclick=()=>{flt=k;if(k!=='all'&&!S[cur].acts.some(a=>a.ch===k)){cur=S.findIndex(s=>s.acts.some(a=>a.ch===k))}draw()};chF.appendChild(c)});
+$('lEN').onclick=()=>{lng='en';draw()};$('lFR').onclick=()=>{lng='fr';draw()};
+$('prev').onclick=()=>{if(cur>0){cur--;draw()}};$('next').onclick=()=>{if(cur<S.length-1){cur++;draw()}};
+function draw(){
+ const s=S[cur];
+ [...frieze.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-pressed',i===cur);b.classList.toggle('dim',flt!=='all'&&!S[i].acts.some(a=>a.ch===flt))});
+ [...chF.children].forEach(c=>c.classList.toggle('on',c.dataset.k===flt));
+ $('lEN').classList.toggle('on',lng==='en');$('lFR').classList.toggle('on',lng==='fr');
+ $('sWhen').textContent=s.when;$('sTitle').textContent=s.title;$('sGoal').textContent=s.goal;$('sCheck').textContent=s.check;
+ $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
+ const list=s.acts.filter(a=>flt==='all'||a.ch===flt);
+ acts.innerHTML=list.length?list.map(a=>'<article class="act"><div class="act-h"><span class="ch">'+CH[a.ch]+'</span><span class="tl">'+TOOL[a.ch]+' · example copy</span></div><div class="act-b"><h4>'+a.h+'</h4><p class="why">'+a.why+'</p>'+(a.subj?'<p class="subj"><b>'+a.subj[lng]+'</b></p>':'')+'<p class="excerpt" lang="'+(lng==='fr'?'fr-CA':'en-CA')+'">'+a[lng]+'</p></div></article>').join(''):'<p class="none">Nothing on this channel at this moment of the plan. Pick a highlighted moment on the frieze.</p>';
+}
+draw();
+
+/* resumé */
+const CV=[
+ {c:'comms',when:'Feb 2026 – today',r:'Digital & Content Manager',o:'Offstages · immersive listening sessions and live music, Paris',p:['Website on Squarespace: pages, SEO and the visitor’s path to Shotgun ticketing.','Campaigns, newsletters and social media with Mailchimp, Canva and CapCut.','Full communication of the Nostalgia.16 event; coordination of vendors, media and press.']},
+ {c:'comms',when:'Ongoing',r:'Creator and host · Your Private Little Spot',o:'Podcast on YouTube and Spotify',p:['Concepts, hooks and scripts for each episode, written and hosted in English.','Reels and a UGC strategy around the show.']},
+ {c:'client',when:'2025',r:'Customer Success Manager',o:'OnOff Business · B2B software, Paris',p:['Daily conversations with business customers.','Their feedback written up and passed on to the product team.']},
+ {c:'client',when:'May 2023 – Mar 2025',r:'Key Account & Customer Success Manager',o:'Ringover · B2B SaaS, Paris',p:['Key accounts, including AXA.','HubSpot, Salesforce and API integrations.','What customers asked for, written up as feature requests for the product team.']},
+ {c:'built',when:'Personal projects',r:'Everhome and KIRA',o:'Designed and built by me, with AI as a tool',p:['Everhome: my personal online space.','KIRA: an AI assistant app, from a concept to a working product.']},
+ {c:'edu',when:'2022',r:'MSc Business Development',o:'INSEEC',p:[]},
+ {c:'edu',when:'2021',r:'M1 International Management',o:'IAE Caen · Erasmus exchange in Oulu, Finland',p:[]},
+ {c:'edu',when:'2020',r:'Bachelor in Business Administration',o:'ESLSCA',p:[]}
+];
+const CF={all:'Everything',comms:'Communications & content',client:'Client-facing',built:'Built projects',edu:'Education'};
+const cvf=$('cvf'),cvl=$('cvl');
+Object.entries(CF).forEach(([k,v])=>{const c=document.createElement('button');c.type='button';c.className='chip'+(k==='all'?' on':'');c.textContent=v;c.onclick=()=>{[...cvf.children].forEach(x=>x.classList.toggle('on',x===c));[...cvl.children].forEach(it=>it.classList.toggle('hide',k!=='all'&&it.dataset.c!==k))};cvf.appendChild(c)});
+CV.forEach(e=>{const d=document.createElement('div');d.className='it'+(e.p.length?'':' static');d.dataset.c=e.c;d.innerHTML='<button type="button"'+(e.p.length?' aria-expanded="false"':' tabindex="-1"')+'><span class="when">'+e.when+'</span><span class="what"><b>'+e.r+'</b><span>'+e.o+'</span></span><span class="pl">'+(e.p.length?'+':'')+'</span></button>'+(e.p.length?'<div class="more"><ul>'+e.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'');if(e.p.length){const b=d.querySelector('button');b.onclick=()=>{b.setAttribute('aria-expanded',d.classList.toggle('open'))}}cvl.appendChild(d)});
+cvl.firstChild.classList.add('open');cvl.firstChild.querySelector('button').setAttribute('aria-expanded','true');
+
+/* floor plan: mark the room in view */
+const links=[...document.querySelectorAll('#plan a')];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('here',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id]').forEach(s=>io.observe(s))}
+</script>
+</body>
+</html>

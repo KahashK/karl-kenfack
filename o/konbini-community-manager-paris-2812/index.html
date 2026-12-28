@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack · Community Manager · Konbini</title>
+<meta name="description" content="Page de candidature de Karl Kenfack au poste de Community Manager chez Konbini : un planning éditorial cliquable, ses idées et son CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--k:#0b0b0b;--y:#ffe600;--p:#ff5c93;--b:#3d5afe;--paper:#f6f3ea;--mute:#5c5c5c;--line:#0b0b0b;--w:1160px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--k);background:var(--paper);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.disp{font-family:"Archivo Black","Arial Black",Impact,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.02}
+.hl{background:var(--y);color:var(--k);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* barre */
+.bar{position:sticky;top:0;z-index:30;background:var(--k);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.bar .me{font-family:"Archivo Black","Arial Black",sans-serif;font-size:15px;text-decoration:none;white-space:nowrap}
+.bar .me i{color:var(--y);font-style:normal}
+.bar nav{display:flex;gap:22px;font-size:14px}
+.bar nav a{text-decoration:none;color:#cfcfcf}
+.bar nav a:hover{color:var(--y)}
+.pill{display:inline-block;background:var(--y);color:var(--k);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;text-decoration:none;border:2px solid var(--k);cursor:pointer;font-family:inherit}
+.pill.dark{background:var(--k);color:#fff;border-color:#fff}
+.pill.line{background:transparent;color:#fff;border-color:#fff}
+/* accroche */
+.hero{background:var(--k);color:#fff;padding:64px 0 72px}
+.hero-g{display:grid;grid-template-columns:1.45fr .8fr;gap:56px;align-items:center}
+.kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid #fff;border-radius:999px;padding:6px 14px;margin-bottom:26px}
+h1{font-size:clamp(38px,5.6vw,76px)}
+h1 span{display:block}
+.lede{font-size:18px;color:#e2e2e2;max-width:600px;margin-top:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.sub{font-size:13px;color:#a9a9a9;margin-top:20px;max-width:600px}
+.photo{position:relative;justify-self:end;width:100%;max-width:330px}
+.photo:before{content:"";position:absolute;inset:0;background:var(--y);transform:rotate(4deg) translate(10px,8px);border-radius:18px}
+.photo img{position:relative;width:100%;aspect-ratio:648/760;object-fit:cover;border-radius:18px;border:3px solid #fff}
+.tag{position:absolute;left:-14px;bottom:26px;background:var(--p);color:var(--k);font-weight:700;font-size:13px;padding:7px 12px;border-radius:8px;border:2px solid var(--k);transform:rotate(-5deg)}
+/* bandeau défilant */
+.tick{background:var(--y);border-top:3px solid var(--k);border-bottom:3px solid var(--k);overflow:hidden;white-space:nowrap}
+.tick div{display:inline-block;padding:11px 0;animation:roll 38s linear infinite;font-family:"Archivo Black","Arial Black",sans-serif;font-size:15px;letter-spacing:.02em}
+.tick span{margin:0 16px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tick div{animation:none}}
+/* sections */
+section{padding:76px 0}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.no{font-family:"Archivo Black","Arial Black",sans-serif;font-size:14px;background:var(--k);color:var(--y);border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex:none}
+h2{font-size:clamp(30px,4.6vw,54px)}
+.intro{max-width:760px;color:#333;margin-bottom:30px;font-size:17px}
+/* planning */
+#planning{background:#fff;border-bottom:3px solid var(--k)}
+.news{display:flex;gap:14px;align-items:flex-start;background:var(--k);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.news b{flex:none;background:var(--p);color:var(--k);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:6px;margin-top:2px}
+.news p{font-size:17px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;border:2px solid var(--k);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{font:inherit;font-weight:700;font-size:14px;padding:9px 16px;border:0;background:#fff;color:var(--k);cursor:pointer}
+.seg button.on{background:var(--k);color:var(--y)}
+.seg-l{font-size:14px;font-weight:700;margin-right:10px}
+.count{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.meter{width:150px;height:10px;border:2px solid var(--k);border-radius:999px;overflow:hidden;background:#fff}
+.meter i{display:block;height:100%;width:0;background:var(--b);transition:width .25s}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.slots{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;background:var(--paper);border:2px solid var(--k);border-radius:14px;padding:13px 14px;font:inherit;color:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}
+.slot:hover{background:#fff}
+.slot.on{background:var(--y);box-shadow:5px 5px 0 var(--k);transform:translate(-2px,-2px)}
+.slot .hr{font-family:"Archivo Black","Arial Black",sans-serif;font-size:17px}
+.slot .pf{font-weight:700;font-size:16px;display:block}
+.slot .fm{font-size:13.5px;color:#444;display:block}
+.slot .st{font-size:12px;font-weight:700;border:1.5px solid var(--k);border-radius:999px;padding:3px 9px;background:#fff;white-space:nowrap}
+.slot .st.ok{background:var(--b);color:#fff;border-color:var(--b)}
+.view{border:2px solid var(--k);border-radius:20px;background:var(--paper);padding:20px;box-shadow:8px 8px 0 var(--k)}
+.vh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.vh b{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:22px}
+.vh span{font-size:13.5px;color:#444}
+.post{background:#fff;border:2px solid var(--k);border-radius:14px;overflow:hidden}
+.post .vis{height:92px;display:flex;align-items:center;justify-content:center;font-family:"Archivo Black","Arial Black",sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--k);text-align:center;padding:0 12px}
+.post .cap{padding:16px 18px;font-size:17px;white-space:pre-line}
+.post .ft{display:flex;justify-content:space-between;gap:10px;padding:9px 18px;border-top:1.5px dashed #999;font-size:12.5px;color:#444;flex-wrap:wrap}
+.why{margin-top:16px}
+.why h3{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.why p{font-size:15.5px;color:#2b2b2b}
+.vf{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.vf small{font-size:12.5px;color:#555;max-width:300px}
+.done{margin-top:18px;font-weight:700;min-height:1.5em}
+/* demande / apporte */
+#match{background:var(--paper)}
+.rows{border:2px solid var(--k);border-radius:18px;overflow:hidden;background:#fff}
+.r{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);border-bottom:2px solid var(--k)}
+.r:last-child{border-bottom:0}
+.r>div{padding:20px 22px}
+.r .q{background:var(--y);border-right:2px solid var(--k);font-weight:700;font-size:16.5px}
+.r .q small,.r .a small{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:6px;opacity:.75}
+.r .a h3{font-size:18px;font-weight:700;margin-bottom:5px}
+.r .a p{color:#2f2f2f;font-size:15.5px}
+/* idées */
+#idees{background:var(--k);color:#fff}
+#idees .intro{color:#d6d6d6}
+#idees .no{background:var(--y);color:var(--k)}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.idea{background:#fff;color:var(--k);border-radius:18px;padding:24px;position:relative}
+.idea:nth-child(1){transform:rotate(-1.2deg)}
+.idea:nth-child(3){transform:rotate(1.2deg)}
+.idea .ex{display:inline-block;background:var(--p);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:6px;border:1.5px solid var(--k);margin-bottom:14px}
+.idea:nth-child(2) .ex{background:var(--y)}
+.idea:nth-child(3) .ex{background:#b9c4ff}
+.idea h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;font-size:22px;line-height:1.1;margin-bottom:10px}
+.idea p{font-size:15.5px;color:#2f2f2f}
+/* réalisations */
+#real{background:#fff;border-bottom:3px solid var(--k)}
+.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.wc{border:2px solid var(--k);border-radius:16px;overflow:hidden;background:var(--paper);grid-column:span 2;display:flex;flex-direction:column}
+.wc.big{grid-column:span 3}
+.wc .im{aspect-ratio:16/9;overflow:hidden;border-bottom:2px solid var(--k);background:#ddd}
+.wc .im img{width:100%;height:100%;object-fit:cover}
+.wc .im.ic{display:flex;align-items:center;justify-content:center;background:var(--y)}
+.wc .im.ic img{width:104px;height:104px;border-radius:24px;border:2px solid var(--k)}
+.wc .bd{padding:16px 18px}
+.wc .lb{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#444}
+.wc h3{font-size:19px;font-weight:700;margin:3px 0 5px}
+.wc p{font-size:15px;color:#333}
+/* cv */
+#cv{background:var(--paper)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:2px solid var(--k);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--k)}
+.chip.on{background:var(--k);color:var(--y)}
+.it{border:2px solid var(--k);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.it.hide{display:none}
+.it button{width:100%;display:grid;grid-template-columns:150px 1fr 30px;gap:14px;align-items:center;background:none;border:0;padding:16px 18px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.it.flat button{cursor:default}
+.it .wn{font-size:13.5px;font-weight:700;color:#444}
+.it .wt b{font-weight:700;font-size:16.5px}
+.it .wt span{color:#444;display:block;font-size:14.5px}
+.it .pl{font-family:"Archivo Black","Arial Black",sans-serif;font-size:20px;text-align:center;width:30px;height:30px;line-height:28px;border-radius:50%;background:var(--y);border:2px solid var(--k);transition:transform .2s}
+.it.open .pl{transform:rotate(45deg)}
+.it .more{display:none;padding:0 18px 18px 182px;color:#2f2f2f}
+.it.open .more{display:block}
+.it .more li{margin:0 0 6px 18px;font-size:15.5px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.facts div{background:var(--k);color:#fff;border-radius:14px;padding:18px;font-size:15px}
+.facts b{display:block;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--y);margin-bottom:8px}
+.facts ul{list-style:none}
+/* contact */
+#contact{background:var(--y);border-top:3px solid var(--k)}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.ct .intro{color:#222}
+.cl a{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:2px solid var(--k);border-radius:14px;padding:15px 18px;margin-bottom:10px;text-decoration:none;font-weight:700;font-size:16.5px;transition:transform .12s,box-shadow .12s}
+.cl a:hover{box-shadow:4px 4px 0 var(--k);transform:translate(-2px,-2px)}
+.cl a span:first-child{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#444}
+.cl a span:last-child{text-align:right;overflow-wrap:anywhere}
+footer{background:var(--k);color:#b5b5b5;font-size:13px;padding:26px 0 38px}
+@media (max-width:900px){
+ .bar nav{display:none}
+ .hero{padding:44px 0 56px}
+ .hero-g,.plan,.ct{grid-template-columns:minmax(0,1fr)}
+ .photo{justify-self:start;max-width:230px;margin-left:6px}
+ .news{flex-direction:column;gap:10px}
+ .tag{left:auto;right:-18px}
+ section{padding:56px 0}
+ .ideas,.facts{grid-template-columns:minmax(0,1fr)}
+ .idea:nth-child(n){transform:none}
+ .r{grid-template-columns:minmax(0,1fr)}
+ .r .q{border-right:0;border-bottom:2px solid var(--k)}
+ .wc,.wc.big{grid-column:span 6}
+ .it button{grid-template-columns:1fr 30px;gap:4px 12px}
+ .it .wn{grid-column:1/-1}
+ .it .more{padding-left:18px}
+ .view{box-shadow:5px 5px 0 var(--k);padding:16px}
+ .slot{grid-template-columns:54px 1fr auto;padding:12px}
+ .meter{width:110px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+ <a class="me" href="#top">KARL KENFACK <i>★</i></a>
+ <nav><a href="#planning">Planning</a><a href="#match">Vous / moi</a><a href="#idees">Idées</a><a href="#real">Réalisations</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+ <a class="pill" href="cv.pdf" download>CV (PDF)</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hero-g">
+ <div>
+  <p class="kick">Candidature · Community Manager · Konbini · Paris</p>
+  <h1 class="disp"><span>Une actu.</span><span><em class="hl" style="font-style:normal">Six plateformes.</em></span><span>Six façons de l’écrire.</span></h1>
+  <p class="lede">Moi, c’est Karl. Je gère le site, les campagnes et les réseaux sociaux d’Offstages, des sessions d’écoute immersives à Paris, et j’ai créé mon propre podcast. La culture web et la pop culture, je les regarde, je les commente et je les décortique tous les jours. J’aimerais le faire chez vous, avec de l’organisation et une plume soignée.</p>
+  <div class="cta"><a class="pill" href="#planning">Ouvrir le planning du jour</a><a class="pill line" href="cv.pdf" download>Télécharger mon CV</a></div>
+  <p class="sub">Karl Hermann Kenfack · Digital &amp; Content Manager chez Offstages · français natif, anglais bilingue · basé à Paris.</p>
+ </div>
+ <div class="photo"><img src="media/karl.jpg" alt="Portrait de Karl Kenfack" width="648" height="760"><span class="tag">Basé à Paris</span></div>
+</div></div>
+
+<div class="tick" aria-hidden="true"><div><span>INSTAGRAM</span>★<span>TIKTOK</span>★<span>YOUTUBE</span>★<span>SNAPCHAT</span>★<span>FACEBOOK</span>★<span>X</span>★<span>VEILLE</span>★<span>LÉGENDES</span>★<span>STORIES INTERACTIVES</span>★<span>COULISSES</span>★<span>INSTAGRAM</span>★<span>TIKTOK</span>★<span>YOUTUBE</span>★<span>SNAPCHAT</span>★<span>FACEBOOK</span>★<span>X</span>★<span>VEILLE</span>★<span>LÉGENDES</span>★<span>STORIES INTERACTIVES</span>★<span>COULISSES</span>★</div></div>
+
+<section id="planning"><div class="wrap">
+ <div class="sh"><span class="no">01</span><h2 class="disp">Le planning du jour</h2></div>
+ <p class="intro">Votre annonce demande d’organiser et de programmer les publications, et d’adapter chaque légende à son média. Voici comment je déclinerais une même actu sur une journée. Cliquez sur un créneau : vous verrez la légende que j’écrirais, le format et la raison de l’horaire. Changez le ton, puis programmez les posts un par un.</p>
+ <div class="news"><b>Actu d’exemple, inventée</b><p>9 h 02 : la bande-annonce surprise de la saison 2 de « Minuit Arcade » vient de tomber. La série n’existe pas, je l’ai inventée pour cette page ; les horaires sont des hypothèses de travail, pas des données Konbini.</p></div>
+ <div class="tools">
+  <div><span class="seg-l">Ton</span><span class="seg" id="tone"><button type="button" data-t="d" class="on">Décalé</button><button type="button" data-t="p">Posé</button></span></div>
+  <div class="count"><span id="cnt">0 / 6 programmés</span><span class="meter"><i id="bar"></i></span></div>
+ </div>
+ <div class="plan">
+  <div class="slots" id="slots"></div>
+  <div class="view" aria-live="polite">
+   <div class="vh"><b id="vP"></b><span id="vF"></span></div>
+   <div class="post">
+    <div class="vis" id="vV"></div>
+    <div class="cap" id="vC"></div>
+    <div class="ft"><span id="vN"></span><span>Légende d’exemple</span></div>
+   </div>
+   <div class="why"><h3>Pourquoi ce créneau, pourquoi ce ton</h3><p id="vW"></p></div>
+   <div class="vf"><button type="button" class="pill dark" id="sched"></button><small>Simulation : rien n’est publié. Avant de programmer pour de vrai, je relis à voix haute et je teste chaque lien.</small></div>
+  </div>
+ </div>
+ <p class="done" id="done"></p>
+</div></section>
+
+<section id="match"><div class="wrap">
+ <div class="sh"><span class="no">02</span><h2 class="disp">Vous demandez, j’apporte</h2></div>
+ <p class="intro">Vos mots à gauche, mon expérience à droite. Sans gonfler.</p>
+ <div class="rows">
+  <div class="r"><div class="q"><small>Vous demandez</small>Organiser et programmer les publications sur Instagram, TikTok, YouTube, Snapchat, Facebook et X</div><div class="a"><small>J’apporte</small><h3>Un calendrier éditorial que je tiens déjà</h3><p>Chez Offstages, je gère les réseaux sociaux et les campagnes : ce qui sort, quand, avec quel visuel (Canva) et quelle vidéo (CapCut), plus les e-mails Mailchimp. J’ai porté la communication de l’événement Nostalgia.16 avec les prestataires, les médias et la presse.</p></div></div>
+  <div class="r"><div class="q"><small>Vous demandez</small>Des légendes adaptées à chaque média et une veille des tendances</div><div class="a"><small>J’apporte</small><h3>J’écris tous les jours pour un public</h3><p>Posts, e-mails, pages du site Offstages (Squarespace, SEO). Pour mon podcast « Your Private Little Spot » (YouTube, Spotify), je trouve les concepts et les hooks de chaque épisode. La veille, je la fais déjà par plaisir : c’est mon fil d’actu.</p></div></div>
+  <div class="r"><div class="q"><small>Vous demandez</small>Stories interactives, contenus éphémères, coulisses des tournages en studio</div><div class="a"><small>J’apporte</small><h3>Un regard de créateur</h3><p>Je crée mes propres contenus : épisodes, Reels, stratégie UGC. Je sais ce qui se passe devant et derrière la caméra, et les coulisses sont souvent ce que je préfère raconter.</p></div></div>
+  <div class="r"><div class="q"><small>Vous demandez</small>Culture web et pop culture</div><div class="a"><small>J’apporte</small><h3>Musique live, anime, manga, jeux vidéo</h3><p>Je travaille dans la musique live avec Offstages, et le reste du temps je suis dans les anime, les mangas, les jeux vidéo et les podcasts. Les références, je n’ai pas besoin de les réviser.</p></div></div>
+  <div class="r"><div class="q"><small>Vous demandez</small>Sens de l’organisation et aisance avec Hootsuite, Later, Notion, Airtable ou NocoDB</div><div class="a"><small>J’apporte</small><h3>La rigueur du Customer Success</h3><p>Deux ans chez Ringover (comptes clés, dont AXA) puis OnOff Business : HubSpot, Salesforce, suivi précis et demandes des clients remontées à l’équipe produit. Vos outils de planification, je ne les ai pas encore pratiqués en équipe ; je prends un outil en main vite, et je préfère le dire franchement.</p></div></div>
+  <div class="r"><div class="q"><small>Vous demandez</small>Un usage quotidien de l’IA</div><div class="a"><small>J’apporte</small><h3>Tous les jours, comme un outil d’atelier</h3><p>Les idées, les hooks et les premières ébauches viennent de moi ; l’IA me sert à les mettre à l’épreuve et à les perfectionner. J’ai aussi construit Everhome, mon espace personnel, et KIRA, une app d’assistante IA.</p></div></div>
+ </div>
+</div></section>
+
+<section id="idees"><div class="wrap">
+ <div class="sh"><span class="no">03</span><h2 class="disp">Trois idées pour Konbini</h2></div>
+ <p class="intro">Écrites de l’extérieur, sans accès à vos chiffres ni à vos outils. Elles montrent comment je réfléchis, pas ce qui marcherait à coup sûr.</p>
+ <div class="ideas">
+  <div class="idea"><span class="ex">Idée d’exemple · 1</span><h3>La légende en trois versions</h3><p>Pour chaque vidéo phare, préparer trois légendes : une info, une décalée, une question. On note celle qui a été retenue et pourquoi. Au bout d’un mois, l’équipe a un guide de ton vivant, plateforme par plateforme.</p></div>
+  <div class="idea"><span class="ex">Idée d’exemple · 2</span><h3>Les coulisses en trois snaps</h3><p>À chaque tournage en studio, un mini-format éphémère toujours identique : l’arrivée, le moment raté, et la question que la communauté pose à l’invité·e grâce à un sticker. Facile à produire, reconnaissable tout de suite.</p></div>
+  <div class="idea"><span class="ex">Idée d’exemple · 3</span><h3>Le radar du lundi</h3><p>Une fiche de veille d’une page chaque lundi : cinq tendances repérées, une opportunité éditoriale par média, et ce qu’on laisse volontairement passer. Tout le monde part sur la même carte.</p></div>
+ </div>
+</div></section>
+
+<section id="real"><div class="wrap">
+ <div class="sh"><span class="no">04</span><h2 class="disp">Ce que j’ai déjà fait</h2></div>
+ <p class="intro">Cinq réalisations, du site d’une marque de musique live à mes projets personnels.</p>
+ <div class="work">
+  <div class="wc big"><div class="im"><img src="media/offstages-site.jpg" alt="Page d’accueil du site Offstages" loading="lazy" width="1400" height="683"></div><div class="bd"><span class="lb">Offstages · depuis février 2026</span><h3>Le site et les réseaux d’Offstages</h3><p>Site Squarespace, SEO et parcours vers la billetterie Shotgun ; campagnes et réseaux sociaux avec Mailchimp, Canva et CapCut.</p></div></div>
+  <div class="wc big"><div class="im"><img src="media/nostalgia.jpg" alt="Page de l’événement Nostalgia.16" loading="lazy" width="1400" height="682"></div><div class="bd"><span class="lb">Offstages · événement</span><h3>Nostalgia.16</h3><p>La communication de l’événement : contenus, coordination des prestataires, relations avec les médias et la presse.</p></div></div>
+  <div class="wc"><div class="im"><img src="media/ypls-1.jpg" alt="Visuel du podcast Your Private Little Spot" loading="lazy" width="800" height="450"></div><div class="bd"><span class="lb">Podcast · YouTube et Spotify</span><h3>Your Private Little Spot</h3><p>Mon podcast, de l’idée à la mise en ligne : concepts, hooks, Reels et stratégie UGC.</p></div></div>
+  <div class="wc"><div class="im"><img src="media/everhome.jpg" alt="Aperçu d’Everhome, l’espace personnel de Karl" loading="lazy" width="1200" height="585"></div><div class="bd"><span class="lb">Projet personnel</span><h3>Everhome</h3><p>Mon espace personnel en ligne, pensé et construit par mes soins, amélioré version après version.</p></div></div>
+  <div class="wc"><div class="im ic"><img src="media/kira.jpg" alt="Icône de l’application KIRA" loading="lazy" width="256" height="256"></div><div class="bd"><span class="lb">Projet personnel</span><h3>KIRA</h3><p>Une app d’assistante IA, menée du concept jusqu’au produit qui fonctionne.</p></div></div>
+ </div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+ <div class="sh"><span class="no">05</span><h2 class="disp">Mon CV, version cliquable</h2></div>
+ <p class="intro">Filtrez, puis dépliez une ligne.</p>
+ <div class="fl" id="cvf"></div>
+ <div id="cvl"></div>
+ <div class="facts">
+  <div><b>Langues</b><ul><li>Français : langue maternelle</li><li>Anglais : bilingue</li><li>Espagnol : intermédiaire (A2)</li></ul></div>
+  <div><b>Outils</b>Canva, CapCut, Mailchimp, Squarespace, Shotgun, HubSpot, Salesforce, outils d’IA</div>
+  <div><b>Où et quand</b>Basé à Paris, autorisé à travailler en France. À l’aise avec le rythme hybride de votre annonce.</div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap ct">
+ <div><div class="sh"><span class="no">06</span><h2 class="disp">On en parle ?</h2></div><p class="intro">Votre processus prévoit une étude de cas : je la ferai avec plaisir. En attendant, voici où me joindre.</p></div>
+ <div class="cl">
+  <a href="mailto:kenfackkarl@gmail.com"><span>E-mail</span><span>kenfackkarl@gmail.com</span></a>
+  <a href="tel:+33760734716"><span>Téléphone</span><span>+33 7 60 73 47 16</span></a>
+  <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span>LinkedIn</span><span>Voir mon profil ↗</span></a>
+  <a href="cv.pdf" download><span>CV</span><span>Télécharger le PDF</span></a>
+  <a href="https://kahashk.github.io/karl-kenfack/"><span>Portfolio principal</span><span>Ouvrir ↗</span></a>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">Page de candidature personnelle de Karl Kenfack, non affiliée à Konbini ; le nom n’est cité que pour décrire le poste visé. L’actu, les légendes, les horaires et les idées sont des exemples inventés pour cette page.</div></footer>
+
+<script>
+const S=[
+ {h:'09:15',p:'X',f:'Post à chaud',v:'Texte court + extrait de 10 s',c:'#0b0b0b',t:'#ffe600',
+  d:'La saison 2 de Minuit Arcade a une bande-annonce. On répète : UNE. BANDE-ANNONCE.\nPersonne ne bouge, on la regarde une 14e fois et on revient.',
+  s:'La bande-annonce de la saison 2 de Minuit Arcade est sortie ce matin. Premier constat : le générique a changé.\nOn vous détaille tout dans la journée.',
+  w:'X, c’est la réaction à chaud. Un post court, daté, sans lien pour commencer : on prend la parole avant d’expliquer, et on annonce la suite de la journée.'},
+ {h:'10:30',p:'Instagram',f:'Carrousel',v:'Carrousel · 5 images',c:'#ff5c93',t:'#0b0b0b',
+  d:'5 détails de la bande-annonce de Minuit Arcade que vous avez (sûrement) ratés. Le 4 nous empêche de dormir. 👀\nEt vous, vous avez vu quoi ? On lit tout en commentaire.',
+  s:'Minuit Arcade, saison 2 : 5 détails de la bande-annonce à retenir, image par image.\nDites-nous en commentaire celui qui vous intrigue le plus.',
+  w:'Le carrousel laisse le temps de regarder. La première image pose la promesse, la légende se termine par une question pour ouvrir les commentaires.'},
+ {h:'12:30',p:'TikTok',f:'Vidéo courte',v:'Vidéo verticale · 30 s',c:'#3d5afe',t:'#ffffff',
+  d:'POV : tu avais dit « juste un épisode » et la saison 2 arrive.\n#MinuitArcade #série #popculture',
+  s:'La saison 2 de Minuit Arcade en 30 secondes : ce qu’on sait, ce qu’on ne sait pas encore.\n#MinuitArcade #série',
+  w:'À la pause déjeuner, on scrolle. Sur TikTok, la légende reste courte : le hook se joue dans les deux premières secondes de la vidéo, pas dans le texte.'},
+ {h:'15:00',p:'Snapchat',f:'Story interactive',v:'Sondage + 2 snaps de coulisses',c:'#ffe600',t:'#0b0b0b',
+  d:'Sondage : la saison 2, vous la regardez d’un coup ou vous faites durer ? 🍿\nVotez, on affiche le résultat ce soir. Juste après : les coulisses du tournage de notre vidéo de 18 h.',
+  s:'Votre avis : la saison 2 en une soirée ou un épisode par semaine ?\nVotez dans la story, résultat à 20 h. Ensuite, on vous emmène dans les coulisses du tournage en studio.',
+  w:'Un contenu éphémère doit se comprendre en une seconde et donner quelque chose à faire. Le sondage crée le rendez-vous du soir, les coulisses du tournage préparent la vidéo de 18 h.'},
+ {h:'18:00',p:'YouTube',f:'Vidéo longue',v:'Titre + description',c:'#0b0b0b',t:'#ffffff',
+  d:'Titre : On a regardé la bande-annonce de Minuit Arcade 14 fois (voici tout ce qu’elle cache)\nDescription : La saison 2 arrive et la bande-annonce en dit plus qu’elle n’en a l’air. On la décortique plan par plan, chapitres juste en dessous.',
+  s:'Titre : Minuit Arcade, saison 2 : la bande-annonce expliquée plan par plan\nDescription : Personnages, décors, indices : tout ce que montre la bande-annonce de la saison 2, avec les chapitres pour aller droit au passage qui vous intéresse.',
+  w:'Sur YouTube, le titre fait le travail de la légende : il doit pouvoir se chercher (le nom de la série, « saison 2 », « bande-annonce ») et donner envie. La description reprend ces mots et les chapitres.'},
+ {h:'20:30',p:'Facebook',f:'Récap et débat',v:'Lien vidéo + question',c:'#ffffff',t:'#0b0b0b',
+  d:'Résumé de la journée : une bande-annonce, 5 détails, un sondage et beaucoup trop de théories.\nLa vôtre, c’est laquelle ? La vidéo complète est en premier commentaire.',
+  s:'Ce qu’il faut retenir de la bande-annonce de la saison 2 de Minuit Arcade, en une vidéo.\nQuelle est votre théorie pour la suite ?',
+  w:'Le soir, on récapitule pour celles et ceux qui ont raté la journée, et on termine par une question ouverte pour lancer la discussion.'}
+];
+let cur=0,tone='d';const ok=S.map(()=>false);
+const slots=document.getElementById('slots');
+S.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='slot';b.innerHTML='<span class="hr">'+x.h+'</span><span><span class="pf">'+x.p+'</span><span class="fm">'+x.f+'</span></span><span class="st">Brouillon</span>';b.onclick=()=>pick(i);slots.appendChild(b)});
+function pick(i){cur=i;paint()}
+function paint(){const x=S[cur];
+ [...slots.children].forEach((b,j)=>{b.classList.toggle('on',j===cur);b.setAttribute('aria-pressed',j===cur?'true':'false');const st=b.querySelector('.st');st.textContent=ok[j]?'Programmé':'Brouillon';st.classList.toggle('ok',ok[j])});
+ const cap=tone==='d'?x.d:x.s;
+ vP.textContent=x.p+' · '+x.h;vF.textContent=x.f;
+ vV.textContent=x.v;vV.style.background=x.c;vV.style.color=x.t;
+ vC.textContent=cap;
+ vN.textContent=cap.length+' caractères'+(x.p==='X'?' sur 280':'');
+ vW.textContent=x.w;
+ sched.textContent=ok[cur]?'Programmé à '+x.h+' ✓ (annuler)':'Programmer à '+x.h;
+ const n=ok.filter(Boolean).length;
+ cnt.textContent=n+' / '+S.length+' programmés';bar.style.width=(100*n/S.length)+'%';
+ done.textContent=n===S.length?'Journée bouclée : six posts, six légendes, une seule actu. Demain matin, on reprend par la veille.':'';
+}
+sched.onclick=()=>{ok[cur]=!ok[cur];paint()};
+[...document.querySelectorAll('#tone button')].forEach(b=>b.onclick=()=>{tone=b.dataset.t;[...document.querySelectorAll('#tone button')].forEach(o=>o.classList.toggle('on',o===b));paint()});
+paint();
+
+const CV=[
+ {c:'contenu',when:'Fév. 2026 – aujourd’hui',r:'Digital & Content Manager',o:'Offstages · sessions d’écoute immersives et musique live, Paris',p:['Réseaux sociaux et campagnes : calendrier éditorial, textes, visuels Canva, vidéos CapCut, e-mails Mailchimp.','Communication de l’événement Nostalgia.16 ; coordination des prestataires, des médias et de la presse.','Site Squarespace : contenus, SEO et parcours vers la billetterie Shotgun.']},
+ {c:'contenu',when:'En parallèle',r:'Créateur du podcast « Your Private Little Spot »',o:'YouTube et Spotify',p:['Concepts, hooks et préparation de chaque épisode.','Reels tirés des épisodes et stratégie UGC.']},
+ {c:'client',when:'2025',r:'Customer Success · Key Accounts (SaaS B2B)',o:'OnOff Business',p:['Échanges quotidiens avec les clients ; retours transmis à l’équipe produit.']},
+ {c:'client',when:'2023 – 2025',r:'Customer Success · Key Accounts (SaaS B2B)',o:'Ringover',p:['Suivi de comptes clés, dont AXA.','HubSpot, Salesforce et intégrations API ; feature requests remontées à l’équipe produit.']},
+ {c:'perso',when:'Projets personnels',r:'Everhome et KIRA',o:'Imaginés et construits par mes soins',p:['Everhome : mon espace personnel en ligne.','KIRA : une app d’assistante IA, du concept au produit.']},
+ {c:'formation',when:'2022',r:'MSc Business Development',o:'INSEEC',p:[]},
+ {c:'formation',when:'2021',r:'M1 Management international',o:'IAE Caen · Erasmus à Oulu, Finlande',p:[]},
+ {c:'formation',when:'2020',r:'Bachelor Business Administration',o:'ESLSCA',p:[]}
+];
+const CF={tout:'Tout',contenu:'Contenu et réseaux',client:'Relation client',perso:'Projets perso',formation:'Formation'};
+const cvf=document.getElementById('cvf'),cvl=document.getElementById('cvl');
+Object.entries(CF).forEach(([k,v])=>{const c=document.createElement('button');c.type='button';c.className='chip'+(k==='tout'?' on':'');c.textContent=v;c.onclick=()=>{[...cvf.children].forEach(x=>x.classList.toggle('on',x===c));[...cvl.children].forEach(it=>it.classList.toggle('hide',k!=='tout'&&it.dataset.c!==k))};cvf.appendChild(c)});
+CV.forEach(e=>{const d=document.createElement('div');d.className='it'+(e.p.length?'':' flat');d.dataset.c=e.c;d.innerHTML='<button type="button"'+(e.p.length?' aria-expanded="false"':' tabindex="-1"')+'><span class="wn">'+e.when+'</span><span class="wt"><b>'+e.r+'</b><span>'+e.o+'</span></span>'+(e.p.length?'<span class="pl">+</span>':'<span></span>')+'</button>'+(e.p.length?'<div class="more"><ul>'+e.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'');if(e.p.length){const b=d.querySelector('button');b.onclick=()=>{const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')}}cvl.appendChild(d)});
+</script>
+</body>
+</html>

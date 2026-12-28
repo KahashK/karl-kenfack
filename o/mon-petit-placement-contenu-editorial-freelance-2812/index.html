@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack · Chargé de contenu éditorial (freelance) · Mon Petit Placement</title>
+<meta name="description" content="Page de candidature de Karl Kenfack pour la mission freelance de chargé de contenu éditorial chez Mon Petit Placement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17134a;--violet:#4b3bff;--violet-soft:#e9e6ff;--sun:#ffd447;--cream:#fbf7ef;--paper:#ffffff;--mint:#cdf3df;--rose:#ffdbe5;--mute:#5d5a7c;--line:#e7e0d0;--w:1140px;--disp:"Bricolage Grotesque","DM Sans","Trebuchet MS","Segoe UI",Arial,sans-serif;--body:"DM Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
+
+/* barre du haut : pilule flottante */
+.bar{position:sticky;top:12px;z-index:30;margin:12px auto 0;max-width:calc(var(--w) - 48px);width:calc(100% - 32px);background:var(--ink);color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 8px 8px 22px}
+.bar .me{font-family:var(--disp);font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap}
+.bar .me i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sun);margin-left:6px}
+.bar nav{display:flex;gap:4px;font-size:14.5px}
+.bar nav a{text-decoration:none;padding:8px 12px;border-radius:999px;color:#d9d6f5}
+.bar nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:11px 18px;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.line{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.pill:hover{filter:brightness(1.08)}
+
+/* accroche */
+.hero{padding:70px 24px 40px}
+.hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.tagline{display:inline-flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tag{background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:500}
+.tag.y{background:var(--sun)}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(42px,6.3vw,84px);line-height:1;letter-spacing:-.035em}
+h1 .hl{background:linear-gradient(transparent 62%,var(--sun) 62%);padding:0 4px;margin:0 -4px}
+h1 s{text-decoration-thickness:5px;text-decoration-color:var(--violet);color:var(--mute);font-weight:500}
+.lede{font-size:19px;max-width:560px;margin-top:26px;color:#2b2760}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.who{font-size:14px;color:var(--mute);margin-top:20px;max-width:540px}
+.photo{position:relative;justify-self:center;width:min(100%,380px)}
+.photo:before{content:"";position:absolute;inset:-18px -18px auto auto;width:62%;aspect-ratio:1;background:var(--sun);border-radius:50%;z-index:0}
+.photo:after{content:"";position:absolute;left:-30px;bottom:34px;width:86px;height:86px;background:var(--violet);border-radius:26px;transform:rotate(-12deg);z-index:0}
+.photo .frame{position:relative;z-index:1;border-radius:200px 200px 34px 34px;overflow:hidden;border:3px solid var(--ink);background:#eee;aspect-ratio:648/760}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo .sticker{position:absolute;z-index:2;right:-10px;bottom:-14px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:9px 14px;font-size:14px;font-weight:700;transform:rotate(3deg);box-shadow:4px 4px 0 var(--ink)}
+
+section{padding:64px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--violet);margin-bottom:10px}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.03em;max-width:820px}
+.intro{max-width:720px;margin:16px 0 34px;color:#2f2b63}
+.fine{font-size:13.5px;color:var(--mute)}
+
+/* traducteur de jargon */
+.lab{background:var(--ink);color:#fff;border-radius:36px;padding:44px}
+.lab .eyebrow{color:var(--sun)}
+.lab .intro{color:#d8d5f3}
+.lab .fine{color:#b9b5e0}
+.trad{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:start}
+.jlist{display:grid;gap:12px}
+.jbtn{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;text-align:left;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);border-radius:20px;padding:16px 18px;cursor:pointer;transition:background .15s,transform .15s}
+.jbtn:hover{background:rgba(255,255,255,.13)}
+.jbtn .n{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800}
+.jbtn .k{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#b9b5e0;margin-bottom:4px}
+.jbtn .q{font-size:15.5px;line-height:1.45;color:#eceafd}
+.jbtn.on{background:var(--paper);border-color:var(--paper);transform:translateX(6px)}
+.jbtn.on .n{background:var(--sun);color:var(--ink)}
+.jbtn.on .k{color:var(--violet)}
+.jbtn.on .q{color:var(--ink)}
+.jbtn.on mark{background:var(--rose)}
+mark{background:rgba(255,212,71,.28);color:inherit;border-radius:4px;padding:0 3px}
+.out{background:var(--cream);color:var(--ink);border-radius:26px;padding:22px;position:sticky;top:84px}
+.tabs{display:flex;gap:6px;background:#efe8d8;border-radius:999px;padding:5px;margin-bottom:18px}
+.tab{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 8px;font-size:14.5px;font-weight:700;cursor:pointer;color:var(--mute)}
+.tab.on{background:var(--ink);color:#fff}
+.ex{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--violet-soft);color:var(--violet);border-radius:6px;padding:3px 8px}
+.mock{margin-top:12px;background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;min-height:250px}
+.mock .hd{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1.5px solid var(--line);font-size:13.5px;color:var(--mute)}
+.mock .hd b{color:var(--ink)}
+.mock .bd{padding:18px 18px 20px;font-size:16px}
+.mock .bd p{margin-bottom:10px}
+.mock .bd p:last-child{margin-bottom:0}
+.mock .subj{font-family:var(--disp);font-weight:700;font-size:20px;line-height:1.2;margin-bottom:12px}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.mock.notif{background:linear-gradient(160deg,#2a2478,#17134a);border-color:var(--ink);padding:22px 16px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.mock.notif .clock{font-family:var(--disp);font-weight:700;font-size:44px;color:#fff;text-align:center;line-height:1}
+.mock.notif .day{color:#c9c5ee;text-align:center;font-size:13.5px;margin-bottom:6px}
+.bubble{background:rgba(255,255,255,.94);border-radius:18px;padding:13px 15px;display:grid;grid-template-columns:36px 1fr;gap:11px;align-items:start}
+.bubble .app{width:36px;height:36px;border-radius:10px;background:var(--sun);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:15px}
+.bubble b{display:block;font-size:15px;line-height:1.3}
+.bubble span{font-size:14.5px;line-height:1.4;color:#34306a}
+.count{color:#c9c5ee;font-size:12.5px;text-align:right}
+.av{width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.gestes{margin-top:16px}
+.gestes h4{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.gestes ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.gestes li{background:var(--mint);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.next .fine{color:var(--mute)}
+
+/* demandes / apports */
+.pairs{display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:.8fr 1.2fr;background:var(--paper);border:1.5px solid var(--ink);border-radius:24px;overflow:hidden}
+.pair .ask{background:var(--violet-soft);padding:22px 24px;font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.25}
+.pair .ask small{display:block;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:8px}
+.pair .give{padding:22px 24px}
+.pair .give small{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.pair .give b{display:block;font-size:18px;margin-bottom:4px}
+.pair:nth-child(even) .ask{background:#fff3c4}
+.pair:nth-child(3n) .ask{background:var(--mint)}
+
+/* idées */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.idea{background:var(--paper);border:1.5px solid var(--ink);border-radius:26px;padding:26px;box-shadow:6px 6px 0 var(--ink)}
+.idea:nth-child(2){transform:translateY(18px);box-shadow:6px 6px 0 var(--violet)}
+.idea:nth-child(3){box-shadow:6px 6px 0 var(--sun)}
+.idea h3{font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.15;margin:14px 0 10px;letter-spacing:-.02em}
+.idea p{font-size:16px;color:#2f2b63}
+
+/* réalisations */
+.works{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.work{grid-column:span 2;background:var(--paper);border-radius:24px;overflow:hidden;border:1.5px solid var(--line)}
+.work.big{grid-column:span 3}
+.work .im{aspect-ratio:16/9;background:#ece6d8;overflow:hidden}
+.work .im img{width:100%;height:100%;object-fit:cover}
+.work .im.icon{display:flex;align-items:center;justify-content:center;background:var(--violet-soft)}
+.work .im.icon img{width:104px;height:104px;border-radius:26px}
+.work .tx{padding:18px 20px 22px}
+.work h3{font-family:var(--disp);font-weight:800;font-size:20px;margin-bottom:4px}
+.work p{font-size:15.5px;color:#34306a}
+
+/* CV interactif */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.f{border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 15px;font-size:14.5px;font-weight:500;cursor:pointer}
+.f.on{background:var(--ink);color:#fff}
+.cv{display:grid;gap:10px}
+.it{background:var(--paper);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.it.open{border-color:var(--ink)}
+.it>button{width:100%;display:grid;grid-template-columns:170px 1fr 34px;gap:14px;align-items:center;background:none;border:0;padding:18px 20px;text-align:left;cursor:pointer}
+.it .when{font-size:13.5px;font-weight:700;color:var(--violet)}
+.it .what b{font-family:var(--disp);font-weight:700;font-size:18.5px;display:block;line-height:1.25}
+.it .what span{font-size:14.5px;color:var(--mute)}
+.it .pl{width:34px;height:34px;border-radius:50%;background:var(--violet-soft);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;transition:transform .2s,background .2s}
+.it.open .pl{transform:rotate(45deg);background:var(--sun)}
+.it .more{display:none;padding:0 20px 20px 204px}
+.it.open .more{display:block}
+.it .more li{margin:0 0 6px 18px;font-size:16px}
+.it.hide{display:none}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.facts div{background:var(--paper);border-radius:20px;padding:18px 20px;font-size:15.5px;border:1.5px solid var(--line)}
+.facts b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--violet);margin-bottom:6px}
+.facts ul{list-style:none}
+
+/* contact */
+.contact{background:var(--sun);border-radius:36px;padding:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.contact h2{font-size:clamp(32px,4.6vw,58px)}
+.contact p{margin-top:14px;max-width:460px}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;padding:14px 18px;text-decoration:none;font-weight:700;font-size:16.5px;min-height:56px}
+.links a span:first-child{font-weight:500;font-size:13.5px;color:var(--mute);flex:none}
+.links a span:last-child{text-align:right;overflow-wrap:anywhere}
+.links a:hover{box-shadow:4px 4px 0 var(--ink)}
+footer{padding:30px 0 46px;font-size:13.5px;color:var(--mute)}
+footer p{max-width:860px}
+
+@media (max-width:920px){
+ body{font-size:16.5px}
+ .bar nav{display:none}
+ .hero{padding:44px 20px 24px}
+ .hero .grid,.trad,.contact{grid-template-columns:1fr}
+ .hero .grid{gap:44px}
+ .photo{width:min(78%,300px);justify-self:start;margin-left:22px}
+ .lab{padding:28px 18px;border-radius:28px}
+ .out{position:static;padding:16px}
+ .jbtn.on{transform:none}
+ .pair{grid-template-columns:1fr}
+ .ideas{grid-template-columns:1fr}
+ .idea:nth-child(2){transform:none}
+ .works{grid-template-columns:1fr}
+ .work,.work.big{grid-column:auto}
+ .it>button{grid-template-columns:1fr 34px;gap:4px 12px}
+ .it .when{grid-column:1/-1}
+ .it .more{padding:0 20px 18px}
+ .facts{grid-template-columns:1fr}
+ .contact{padding:30px 20px;border-radius:28px}
+ section{padding:46px 0}
+ .tab{font-size:13px;padding:10px 2px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<header class="bar">
+ <a class="me" href="#top">Karl Kenfack<i></i></a>
+ <nav aria-label="Sections">
+  <a href="#traducteur">Traducteur</a>
+  <a href="#apports">Vous / moi</a>
+  <a href="#idees">Idées</a>
+  <a href="#realisations">Réalisations</a>
+  <a href="#cv">CV</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <a class="pill" href="cv.pdf">CV (PDF)</a>
+</header>
+
+<main>
+<div class="wrap hero">
+ <div class="grid">
+  <div>
+   <div class="tagline">
+    <span class="tag y">Candidature</span>
+    <span class="tag">Chargé de contenu éditorial · freelance</span>
+    <span class="tag">Mon Petit Placement</span>
+   </div>
+   <h1>Je rends <span class="hl">simple</span> ce qui a l’air <s>abscons</s> compliqué.</h1>
+   <p class="lede">Moi, c’est Karl. J’écris des e-mails, des newsletters, des pages web et des posts pour Offstages, une marque parisienne de musique live. Avant ça, j’ai passé deux ans à expliquer un logiciel technique à des clients qui avaient autre chose à faire. Vous avez un dico anti-jargon : j’ai eu envie de jouer avec.</p>
+   <div class="cta">
+    <a class="pill dark" href="#traducteur">Essayer le traducteur de jargon ↓</a>
+    <a class="pill line" href="cv.pdf">Télécharger mon CV</a>
+   </div>
+   <p class="who">Karl Hermann Kenfack · Digital &amp; Content Manager chez Offstages · français natif, anglais bilingue · basé à Paris. Je ne suis pas expert en finance, et je préfère le dire tout de suite : ce que j’apporte, c’est la plume et l’envie de comprendre.</p>
+  </div>
+  <div class="photo">
+   <div class="frame"><img src="media/karl.jpg" alt="Portrait de Karl Kenfack, lunettes rondes et pull noir, sur fond clair" width="648" height="760"></div>
+   <div class="sticker">Zéro jargon, promis</div>
+  </div>
+ </div>
+</div>
+
+<section id="traducteur">
+ <div class="wrap">
+  <div class="lab">
+   <div class="eyebrow">Le concept de cette page</div>
+   <h2>Le traducteur de jargon</h2>
+   <p class="intro">Quatre phrases comme on en lit trop souvent dans la finance. Cliquez sur l’une d’elles, puis choisissez l’endroit où elle doit vivre : un e-mail, une notification d’appli ou un post LinkedIn. À droite, ma réécriture, et les gestes que j’ai faits pour y arriver.</p>
+   <div class="trad">
+    <div class="jlist" id="jlist" role="tablist" aria-label="Phrases à traduire"></div>
+    <div class="out" aria-live="polite">
+     <div class="tabs" id="tabs" role="tablist" aria-label="Format de la réécriture">
+      <button class="tab on" data-f="mail" type="button">E-mail</button>
+      <button class="tab" data-f="notif" type="button">Notification</button>
+      <button class="tab" data-f="post" type="button">Post LinkedIn</button>
+     </div>
+     <span class="ex">Exemple inventé pour cette page</span>
+     <div id="mock"></div>
+     <div class="gestes"><h4>Ce que j’ai fait</h4><ul id="gestes"></ul></div>
+     <div class="next">
+      <span class="fine" id="pos"></span>
+      <button class="pill dark" id="nextBtn" type="button">Phrase suivante →</button>
+     </div>
+    </div>
+   </div>
+   <p class="fine" style="margin-top:26px;max-width:820px">Les phrases de départ et les réécritures sont inventées pour cette page, sans accès à vos contenus ni à vos règles de conformité. Elles ne décrivent aucun produit réel, ne sont pas un conseil en investissement et ne promettent aucun rendement. Chez vous, chaque texte passerait évidemment par la Brand Manager et par la relecture réglementaire.</p>
+  </div>
+ </div>
+</section>
+
+<section id="apports">
+ <div class="wrap">
+  <div class="eyebrow">Vous / moi</div>
+  <h2>Ce que vous demandez, ce que j’apporte</h2>
+  <p class="intro">J’ai repris les mots de l’annonce, et j’ai mis en face ce que j’ai vraiment fait. Rien de plus.</p>
+  <div class="pairs">
+   <div class="pair">
+    <div class="ask"><small>Vous demandez</small>Une plume personnelle, avec du rythme et une voix reconnaissable</div>
+    <div class="give"><small>J’apporte</small><b>Une voix que j’entraîne tous les jours</b>J’écris les accroches et les textes de campagne d’Offstages, et j’ai créé mon podcast, « Your Private Little Spot » (YouTube, Spotify) : concepts, accroches et scripts de chaque épisode. Écrire pour être dit à voix haute, ça apprend le rythme.</div>
+   </div>
+   <div class="pair">
+    <div class="ask"><small>Vous demandez</small>Des e-mails, des newsletters, des articles, des posts, un site vitrine qui vit</div>
+    <div class="give"><small>J’apporte</small><b>C’est mon quotidien chez Offstages</b>E-mails et newsletters sur Mailchimp, pages du site Squarespace (avec le SEO et le parcours jusqu’à la billetterie Shotgun), posts pour les réseaux sociaux. Les textes d’application et les contenus de webinaires, je les apprendrai avec vous, et j’en ai très envie.</div>
+   </div>
+   <div class="pair">
+    <div class="ask"><small>Vous demandez</small>L’envie de comprendre la finance, sans expertise exigée</div>
+    <div class="give"><small>J’apporte</small><b>L’habitude de traduire un sujet technique</b>Chez Ringover puis OnOff Business (SaaS B2B), j’ai accompagné des clients, dont le grand compte AXA, sur des sujets comme les intégrations HubSpot, Salesforce ou API. Mon métier, c’était de rendre ça limpide. La finance, je la découvre avec la même curiosité, et je pose les questions que vos lecteurs n’osent pas poser.</div>
+   </div>
+   <div class="pair">
+    <div class="ask"><small>Vous demandez</small>L’IA pour gagner du temps, sans lui déléguer l’écriture</div>
+    <div class="give"><small>J’apporte</small><b>Les idées d’abord, l’IA ensuite</b>Les idées, les accroches et les premiers jets viennent de moi. L’IA me sert à les challenger, à les relire et à les décliner plus vite. J’ai aussi construit Everhome et KIRA avec Claude : écrire une consigne précise, je sais faire, et votre bibliothèque de consignes pour l’équipe me parle.</div>
+   </div>
+   <div class="pair">
+    <div class="ask"><small>Vous demandez</small>De l’organisation pour mener plusieurs sujets en parallèle</div>
+    <div class="give"><small>J’apporte</small><b>Un poste où tout arrive en même temps</b>Chez Offstages, je mène de front le site, les campagnes, les réseaux sociaux, la presse et les prestataires. Pour l’événement Nostalgia.16, j’ai tenu le planning de communication et rédigé les briefs. Briefer vos graphistes freelances, c’est le même muscle.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="idees">
+ <div class="wrap">
+  <div class="eyebrow">Trois pistes</div>
+  <h2>Trois idées pour Mon Petit Placement</h2>
+  <p class="intro">Écrites de l’extérieur, sans accès à vos chiffres ni à votre calendrier éditorial. Elles montrent comment je réfléchis, pas ce qui marcherait à coup sûr.</p>
+  <div class="ideas">
+   <article class="idea"><span class="ex">Idée d’exemple · 1</span><h3>Le mot de la semaine</h3><p>Un mot de jargon par semaine, traduit en trois lignes dans la newsletter, puis décliné en post LinkedIn et en fiche synthétique. Au bout de quelques mois, la série devient une brique toute prête pour le projet d’éducation financière Flouze.</p></article>
+   <article class="idea"><span class="ex">Idée d’exemple · 2</span><h3>Une phrase, trois endroits</h3><p>Pour chaque annonce importante, un gabarit maison : la version e-mail, la version notification, la version post. Avec, dans la bibliothèque de consignes IA, le ton, les mots à éviter et deux exemples validés. L’écriture reste humaine, la déclinaison va plus vite.</p></article>
+   <article class="idea"><span class="ex">Idée d’exemple · 3</span><h3>Les questions qu’on n’ose pas poser</h3><p>Une série d’articles, puis un webinaire, construits à partir des vraies questions qui reviennent au service client. C’est mon réflexe d’ancien Customer Success : la meilleure accroche est souvent déjà écrite par un client.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="realisations">
+ <div class="wrap">
+  <div class="eyebrow">Ce que je peux montrer</div>
+  <h2>Réalisations</h2>
+  <p class="intro">Pas de finance ici, mais le même métier : faire comprendre, donner envie, tenir une voix.</p>
+  <div class="works">
+   <article class="work big"><div class="im"><img src="media/offstages-site.jpg" alt="Page d’accueil du site Offstages" loading="lazy"></div><div class="tx"><h3>Site Offstages</h3><p>Le site vitrine Squarespace d’une marque de sessions d’écoute immersives à Paris : pages, SEO et parcours jusqu’à la billetterie Shotgun.</p></div></article>
+   <article class="work big"><div class="im"><img src="media/nostalgia.jpg" alt="Visuel de l’événement Nostalgia.16" loading="lazy"></div><div class="tx"><h3>Nostalgia.16</h3><p>La communication de l’événement : angle, e-mails, posts, briefs pour les prestataires, les médias et la presse.</p></div></article>
+   <article class="work"><div class="im"><img src="media/ypls-1.jpg" alt="Image d’un épisode du podcast Your Private Little Spot" loading="lazy"></div><div class="tx"><h3>Your Private Little Spot</h3><p>Mon podcast, sur YouTube et Spotify : concepts, accroches, scripts, Reels et stratégie UGC.</p></div></article>
+   <article class="work"><div class="im"><img src="media/everhome.jpg" alt="Aperçu d’Everhome, l’espace personnel en ligne de Karl" loading="lazy"></div><div class="tx"><h3>Everhome</h3><p>Mon espace personnel en ligne, que j’ai imaginé et construit avec Claude, test après test.</p></div></article>
+   <article class="work"><div class="im icon"><img src="media/kira.jpg" alt="Icône de l’application KIRA" width="104" height="104" loading="lazy"></div><div class="tx"><h3>KIRA</h3><p>Une application d’assistante IA, menée du concept au produit qui fonctionne.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="cv">
+ <div class="wrap">
+  <div class="eyebrow">Parcours</div>
+  <h2>CV interactif</h2>
+  <p class="intro">Filtrez, puis ouvrez une ligne. La version PDF est juste en dessous, dans le contact.</p>
+  <div class="filters" id="filters"></div>
+  <div class="cv" id="cvlist"></div>
+  <div class="facts">
+   <div><b>Langues</b><ul><li>Français : langue maternelle</li><li>Anglais : bilingue</li><li>Espagnol : intermédiaire (A2)</li></ul></div>
+   <div><b>Outils</b>Mailchimp, Squarespace, Canva, CapCut, Shotgun, HubSpot, Salesforce, Claude, ChatGPT</div>
+   <div><b>Où</b>Basé à Paris. À l’aise à distance, en mission freelance aux côtés de la Brand Manager.</div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="contact">
+   <div>
+    <h2>On en parle, sans jargon ?</h2>
+    <p>Donnez-moi une phrase qui vous résiste, un e-mail que personne n’ouvre ou une page que personne ne finit. Je vous renvoie une version claire.</p>
+   </div>
+   <div class="links">
+    <a href="mailto:kenfackkarl@gmail.com"><span>E-mail</span><span>kenfackkarl@gmail.com</span></a>
+    <a href="tel:+33760734716"><span>Téléphone</span><span>+33 7 60 73 47 16</span></a>
+    <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span>LinkedIn</span><span>Voir le profil ↗</span></a>
+    <a href="cv.pdf"><span>CV</span><span>Télécharger (PDF)</span></a>
+    <a href="https://kahashk.github.io/karl-kenfack/" target="_blank" rel="noopener"><span>Portfolio principal</span><span>Ouvrir ↗</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p>Page de candidature personnelle de Karl Kenfack, non affiliée à Mon Petit Placement : le nom est cité uniquement pour décrire la mission. Les phrases, e-mails, notifications, posts et idées présentés ici sont des exemples inventés pour cette page. Ils ne constituent ni un conseil en investissement ni une promesse de rendement.</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+var J=[
+ {k:"Vie du contrat",
+  q:"L’<mark>allocation</mark> de votre portefeuille fait l’objet d’un <mark>rééquilibrage périodique</mark> afin de maintenir son <mark>adéquation</mark> avec votre profil de risque.",
+  mail:{s:"On a remis de l’ordre dans votre épargne (rien à faire)",p:["Bonjour Camille,","De temps en temps, on remet chaque chose à sa place dans votre épargne, pour qu’elle ressemble toujours à ce que vous avez choisi au départ.","C’est un peu comme régler la selle d’un vélo : le vélo ne change pas, il est juste de nouveau à votre taille.","Vous n’avez rien à faire. Le détail vous attend dans votre espace."]},
+  notif:{t:"Petit rangement terminé",b:"Votre épargne ressemble de nouveau à ce que vous avez choisi. Rien à faire de votre côté."},
+  post:["« Rééquilibrage périodique de l’allocation. »","Quatre mots, zéro image dans la tête.","La version que j’aimerais lire : « On remet chaque chose à sa place pour que votre épargne ressemble toujours à ce que vous avez choisi. »","Quand une phrase a besoin d’un dictionnaire, le problème, c’est la phrase. Pas le lecteur."],
+  g:["Une image du quotidien","Le « on » à la place du passif","Dire tout de suite s’il y a quelque chose à faire"]},
+ {k:"Actualité",
+  q:"Les marchés actions traversent une phase de <mark>volatilité accrue</mark>, susceptible d’affecter temporairement la <mark>valorisation de vos supports</mark>.",
+  mail:{s:"Ça bouge sur les marchés : ce que ça veut dire",p:["Bonjour Camille,","En ce moment, les marchés montent et descendent plus que d’habitude. La valeur affichée dans votre espace peut donc bouger davantage, dans un sens comme dans l’autre.","On ne sait pas ce que fera la suite, et personne ne le sait. Ce qu’on peut faire, c’est vous expliquer ce qui se passe, avec des mots normaux.","L’article du jour le fait en trois minutes. Et si vous avez une question, on est là."]},
+  notif:{t:"Ça bouge sur les marchés",b:"La valeur affichée peut varier plus que d’habitude. On vous explique pourquoi en 3 minutes."},
+  post:["« Volatilité accrue. »","Deux mots qui font monter le stress avant même d’être compris.","La version humaine : ça monte et ça descend plus que d’habitude. Point.","Expliquer sans dramatiser et sans rien promettre, c’est déjà une forme de respect pour la personne qui lit."],
+  g:["Des verbes simples : monter, descendre","Aucune prédiction, aucune promesse","Une suite claire : l’article, puis une vraie personne"]},
+ {k:"Administratif",
+  q:"Conformément à la <mark>réglementation en vigueur</mark>, nous vous invitons à procéder à l’<mark>actualisation</mark> de vos <mark>informations de connaissance client</mark>.",
+  mail:{s:"3 minutes pour mettre votre profil à jour",p:["Bonjour Camille,","La loi nous demande de vérifier régulièrement que ce qu’on sait de vous est toujours vrai : votre adresse, votre situation, vos projets.","Ce n’est pas le moment le plus excitant de la journée, on est d’accord. Mais ça prend trois minutes, et c’est ce qui nous permet de continuer à bien vous accompagner.","Le bouton juste en dessous vous y emmène."]},
+  notif:{t:"Toujours à la même adresse ?",b:"3 minutes pour vérifier vos infos. C’est la loi qui le demande, et c’est vite fait."},
+  post:["« Nous vous invitons à procéder à l’actualisation de vos informations. »","Traduction : « Vos infos sont-elles toujours à jour ? »","Même demande, presque deux fois plus courte, et une chance que quelqu’un clique.","Le ton administratif n’est pas une obligation légale."],
+  g:["Le temps que ça prend, annoncé d’entrée","Le pourquoi, dit simplement","Un peu d’humour, sans se moquer de la règle"]},
+ {k:"Frais",
+  q:"Les frais de gestion sont prélevés <mark>au prorata temporis</mark> sur l’<mark>encours</mark> de votre contrat.",
+  mail:{s:"Vos frais de gestion, expliqués sans latin",p:["Bonjour Camille,","« Prorata temporis », ça veut simplement dire « en proportion du temps ».","Concrètement : les frais de gestion se calculent sur la somme réellement placée et sur la durée réelle. Un mois compte pour un mois, pas pour une année entière.","Le détail des frais est dans votre espace, ligne par ligne."]},
+  notif:{t:"Vos frais, sans latin",b:"« Prorata temporis » = en proportion du temps. Un mois compte pour un mois. Le détail est dans votre espace."},
+  post:["« Prorata temporis sur l’encours. »","Du latin et un mot que personne n’utilise à table.","En français de tous les jours : « calculé sur la somme placée et sur la durée réelle ».","Parler clairement des frais, c’est le premier test de confiance d’une marque."],
+  g:["Le mot savant traduit, pas caché","Un exemple concret : un mois compte pour un mois","L’endroit où trouver le détail"]}
+];
+var cur=0,fmt="mail";
+var jl=document.getElementById("jlist"),mock=document.getElementById("mock"),ge=document.getElementById("gestes"),pos=document.getElementById("pos");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+J.forEach(function(j,i){
+ var b=document.createElement("button");b.type="button";b.className="jbtn";b.setAttribute("data-i",i);
+ b.innerHTML="<span class=\"n\">"+(i+1)+"</span><span><span class=\"k\">"+j.k+" · phrase d’exemple</span><span class=\"q\">"+j.q+"</span></span>";
+ b.addEventListener("click",function(){cur=i;draw()});
+ jl.appendChild(b);
+});
+function draw(){
+ var j=J[cur],h="";
+ [].forEach.call(jl.children,function(b,i){b.classList.toggle("on",i===cur);b.setAttribute("aria-pressed",i===cur?"true":"false")});
+ [].forEach.call(document.querySelectorAll("#tabs .tab"),function(t){var on=t.getAttribute("data-f")===fmt;t.classList.toggle("on",on);t.setAttribute("aria-pressed",on?"true":"false")});
+ if(fmt==="mail"){
+  h="<div class=\"mock\"><div class=\"hd\"><span class=\"dots\"><i></i><i></i><i></i></span><span>E-mail · <b>version claire</b></span></div><div class=\"bd\"><div class=\"subj\">"+esc(j.mail.s)+"</div>"+j.mail.p.map(function(p){return "<p>"+esc(p)+"</p>"}).join("")+"</div></div>";
+ }else if(fmt==="notif"){
+  var n=(j.notif.t+" "+j.notif.b).length;
+  h="<div class=\"mock notif\"><div class=\"clock\">9:41</div><div class=\"day\">Écran verrouillé · exemple</div><div class=\"bubble\"><span class=\"app\">ex.</span><span><b>"+esc(j.notif.t)+"</b><span>"+esc(j.notif.b)+"</span></span></div><div class=\"count\">"+n+" caractères, titre compris</div></div>";
+ }else{
+  h="<div class=\"mock\"><div class=\"hd\"><span class=\"av\">ex.</span><span><b>Voix de la direction</b><br>Post LinkedIn · brouillon d’exemple</span></div><div class=\"bd\">"+j.post.map(function(p){return "<p>"+esc(p)+"</p>"}).join("")+"</div></div>";
+ }
+ mock.innerHTML=h;
+ ge.innerHTML=j.g.map(function(g){return "<li>"+esc(g)+"</li>"}).join("");
+ pos.textContent="Phrase "+(cur+1)+" sur "+J.length;
+}
+[].forEach.call(document.querySelectorAll("#tabs .tab"),function(t){t.addEventListener("click",function(){fmt=t.getAttribute("data-f");draw()})});
+document.getElementById("nextBtn").addEventListener("click",function(){cur=(cur+1)%J.length;draw()});
+draw();
+
+var CV=[
+ {c:"contenu",w:"Fév. 2026 – aujourd’hui",t:"Digital & Content Manager",o:"Offstages · sessions d’écoute immersives et musique live, Paris",d:["Je rédige les e-mails et newsletters (Mailchimp), les accroches de campagne et les posts pour les réseaux sociaux ; visuels sur Canva, montage sur CapCut.","Je fais vivre le site vitrine Squarespace : pages, SEO et parcours jusqu’à la billetterie Shotgun.","Communication de l’événement Nostalgia.16 : planning, briefs et coordination des prestataires, des médias et de la presse."]},
+ {c:"contenu",w:"En parallèle",t:"Créateur du podcast « Your Private Little Spot »",o:"YouTube et Spotify",d:["Concepts, accroches et scripts de chaque épisode.","Reels et stratégie UGC pour faire grandir l’audience."]},
+ {c:"client",w:"2025",t:"Customer Success Manager",o:"OnOff Business · SaaS B2B",d:["Réponses écrites et accompagnement des utilisateurs au quotidien.","Retours clients remontés à l’équipe produit."]},
+ {c:"client",w:"Mai 2023 – mars 2025",t:"Key Account & Customer Success Manager",o:"Ringover · SaaS B2B",d:["Suivi de grands comptes, dont AXA.","Intégrations HubSpot, Salesforce et API expliquées simplement aux clients.","Besoins des utilisateurs transformés en demandes de fonctionnalités pour l’équipe produit."]},
+ {c:"projets",w:"Projets personnels",t:"Everhome et KIRA",o:"Construits avec Claude",d:["Everhome : mon espace personnel en ligne.","KIRA : une application d’assistante IA, du concept au produit.","Les idées viennent de moi ; l’IA m’aide à les perfectionner et à aller plus vite."]},
+ {c:"formation",w:"2022",t:"MSc Business Development",o:"INSEEC",d:["Diplôme de niveau bac+5, obtenu en 2022."]},
+ {c:"formation",w:"2021",t:"M1 Management international",o:"IAE Caen · Erasmus à Oulu (Finlande)",d:["Première année de master, avec un échange Erasmus à Oulu, en Finlande."]},
+ {c:"formation",w:"2020",t:"Bachelor Business Administration",o:"ESLSCA",d:["Diplôme obtenu en 2020."]}
+];
+var F=[["tout","Tout"],["contenu","Rédaction et contenu"],["client","Relation client"],["projets","Projets"],["formation","Formation"]];
+var fl=document.getElementById("filters"),cl=document.getElementById("cvlist");
+CV.forEach(function(e,i){
+ var d=document.createElement("div");d.className="it"+(i===0?" open":"");d.setAttribute("data-c",e.c);
+ d.innerHTML="<button type=\"button\" aria-expanded=\""+(i===0?"true":"false")+"\"><span class=\"when\">"+esc(e.w)+"</span><span class=\"what\"><b>"+esc(e.t)+"</b><span>"+esc(e.o)+"</span></span><span class=\"pl\" aria-hidden=\"true\">+</span></button><div class=\"more\"><ul>"+e.d.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>";
+ d.firstChild.addEventListener("click",function(){var o=d.classList.toggle("open");d.firstChild.setAttribute("aria-expanded",o?"true":"false")});
+ cl.appendChild(d);
+});
+F.forEach(function(f,i){
+ var b=document.createElement("button");b.type="button";b.className="f"+(i===0?" on":"");b.textContent=f[1];b.setAttribute("data-c",f[0]);
+ b.addEventListener("click",function(){
+  [].forEach.call(fl.children,function(x){x.classList.toggle("on",x===b)});
+  [].forEach.call(cl.children,function(x){x.classList.toggle("hide",f[0]!=="tout"&&x.getAttribute("data-c")!==f[0])});
+ });
+ fl.appendChild(b);
+});
+})();
+</script>
+</body>
+</html>
