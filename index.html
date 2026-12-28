@@ -83,14 +83,6 @@ h2{font-size:clamp(38px,6.2vw,96px);font-stretch:88%;line-height:.96}
 .pl{aspect-ratio:16/9;background:#000}.pl button{all:unset;cursor:pointer;width:100%;height:100%;display:grid;place-items:center;background:center/cover}.pl button:focus-visible{outline:4px solid #fff;outline-offset:-8px}.pl span{background:var(--red);color:var(--navy);font:800 22px/1 Any;padding:18px 28px;border-radius:99px}.pl iframe{width:100%;height:100%;border:0;display:block}
 .eps button{width:100%;min-height:50px;padding:11px 0;border:0;border-top:1px solid #4d4f8c;background:none;color:#c9cbf0;font:400 18px/1.3 Ins;text-align:left;cursor:pointer}.eps button:hover,.eps [aria-current=true]{color:#fff}.eps [aria-current=true]{font-weight:700}
 @media(max-width:860px){.pg{grid-template-columns:1fr}}
-/* made to measure */
-.mtm{background:#ffc93f}
-.fl{display:flex;flex-wrap:wrap;gap:0 20px;margin:20px 0 24px}.fl button{min-height:44px;padding:4px 0;border:0;background:none;color:inherit;font:400 18px Ins;cursor:pointer}.fl button:hover,.fl [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}.fl [aria-pressed=true]{font-weight:700}
-.nm{font:800 clamp(27px,3.9vw,62px)/1.12 Any;font-stretch:72%;letter-spacing:-.01em}
-.nm li{display:inline}.nm a{text-decoration:none;transition:opacity .3s,font-stretch .3s;display:inline}
-.nm a:hover,.nm a:focus-visible{color:#c01c14;font-stretch:100%}.nm .off a{opacity:.22}
-.nm li:not(:last-child)::after{content:", "}
-.what{min-height:3.2em;margin-top:22px;font-size:19px}
 /* take away */
 .tk{display:grid;margin-top:26px}
 .tk li{display:grid;grid-template-columns:minmax(200px,1fr) repeat(4,auto);gap:0 34px;align-items:center;border-top:2px solid var(--navy);padding:9px 0}
@@ -107,7 +99,7 @@ footer{padding:20px var(--pad);display:flex;flex-wrap:wrap;gap:4px 24px;justify-
 </style>
 </head>
 <body>
-<header class="top"><a href="#top">Karl Hermann Kenfack</a><nav aria-label="Sections"><a href="#looks" class="k">Looks</a><a href="#work">Work</a><a href="#podcast">Podcast</a><a href="#made">Made to measure</a><a href="#cvs">CVs</a><a href="#contact" class="k">Contact</a></nav></header>
+<header class="top"><a href="#top">Karl Hermann Kenfack</a><nav aria-label="Sections"><a href="#looks" class="k">Looks</a><a href="#work">Work</a><a href="#podcast">Podcast</a><a href="#cvs">CVs</a><a href="#contact" class="k">Contact</a></nav></header>
 <main id="top">
 <section class="open">
  <div class="pic"><div class="word" id="word" aria-hidden="true"><i>K</i><i>A</i><i>R</i><i>L</i></div><img class="me" src="media/cut/arms.webp" width="700" height="1030" alt="Karl Hermann Kenfack, arms crossed, in a striped knit"></div>
@@ -126,8 +118,6 @@ footer{padding:20px var(--pad);display:flex;flex-wrap:wrap;gap:4px 24px;justify-
 <section class="sec" id="work"><h2>Things I have actually done</h2><div class="wk" id="wk"></div></section>
 
 <section class="sec pod" id="podcast"><h2>Hear me out</h2><p style="max-width:58ch;margin-top:18px">Your Private Little Spot is my video podcast in English. The concepts, titles and thumbnails are mine, and I host every episode.</p><div class="pg"><div class="pl" id="pl"></div><ul class="eps" id="eps"></ul></div></section>
-
-<section class="sec mtm" id="made"><h2>Made to measure</h2><p style="max-width:58ch;margin-top:18px">When I apply somewhere, I build a portfolio for that company. Pour chaque candidature, un portfolio pensé pour l’entreprise.</p><div class="fl" id="fl" role="group" aria-label="Filter by role"></div><ul class="nm" id="nm"></ul><p class="what" id="what"></p></section>
 
 <section class="sec" id="cvs"><h2>Take one with you</h2><ul class="tk" id="tk"></ul></section>
 
@@ -153,47 +143,7 @@ const WORK=[
  {id:'saas',t:'Ringover and OnOff Business',p:'Two B2B software companies, from 2023 to 2025. Key accounts including AXA, training and demos, integrations, and what users asked for, passed to the product team every week. It is where I learned why people say yes.',w:'Key accounts and customer success'}
 ];
 const EPS=[['80jbUTUrZl0','What If You Loved Yourself More?'],['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore']];
-// Portfolios sur mesure : chaque nouvelle offre s'ajoute EN TÊTE de ce tableau : [dossier o/, entreprise, poste, lieu, [cartes : strat|social|brand|comms|creators|product]]
-const TM=[
- ['stak-junior-creative-strategist-remote-2812','Stak','Junior Creative Strategist','Remote (Europe)',['strat']],
- ['voodoo-creative-strategist-paris-2512','Voodoo','Creative Strategist','Paris or remote',['strat','creators']],
- ['cloudtalk-product-education-manager-remote-eu-2512','CloudTalk','Product Education Manager (AI-Enabled)','Remote EU',['product']],
- ['tubescience-associate-creative-strategist-la-2512','TubeScience','Associate Creative Strategist','Los Angeles',['strat']],
- ['jimmy-rang-junior-creative-strategist-remote-2512','Jimmy Rang (ecom brands)','Junior Creative Strategist','Remote',['strat']],
- ['amuse-digital-marketing-manager-paid-creative-stockholm-2412','Amuse','Digital Marketing Manager (Paid & Creative)','Stockholm',['strat','creators','social']],
- ['apify-junior-pmm-ai-prague-2412','Apify','Junior Product Marketing Manager (AI)','Prague',['product','social','creators']],
- ['wise-music-junior-creative-services-manager-london-2112','Wise Music Group','Junior Creative Services Manager','London',['brand','social','creators']],
- ['monks-junior-social-creative-netherlands-2112','Monks','Junior Social Creative','Netherlands',['social','strat']],
- ['vision-ecommerce-junior-creative-strategist-remote-2112','Vision Ecommerce','Junior Creative Strategist','Remote',['strat']],
- ['milan-charge-projet-web-toulouse-2012','Bayard Jeunesse & Milan','Chargé(e) de projet Web','Toulouse · Malakoff',['product','social']],
- ['resident-advisor-marketing-executive-london-1912','Resident Advisor','Marketing Executive','London',['brand']],
- ['insomniac-marketing-campaign-specialist-calabasas-1912','Insomniac Events','Marketing Campaign Specialist','Calabasas, CA',['brand','comms']],
- ['2k-associate-manager-brand-marketing-sports-london-1912','2K','Associate Manager, Brand Marketing','London',['brand']],
- ['hoyoverse-brand-marketing-specialist-genshin-la-1812','HoYoverse','Brand Marketing Specialist','Los Angeles, CA',['brand']],
- ['fx-specialist-digital-marketing-burbank-1812','FX Networks','Specialist, Digital Marketing','Burbank, CA',['brand','social']],
- ['ubisoft-junior-communications-creator-strategy-coordinator-1712','Ubisoft','Junior Communications & Creator Strategy Coordinator','Paris',['comms','creators']],
- ['made-in-akiba-createur-contenu-community-manager-paris-1712','Made In Akiba','Créateur de contenu · Community Manager','Paris',['social','creators']],
- ['esl-faceit-social-media-associate-festivals-stockholm-1712','ESL FACEIT Group','Social Media Associate, Festivals','Stockholm',['social']],
- ['book-of-the-month-growth-creative-program-new-york-1712','Book of the Month','Growth & Creative Rotational Program','New York',['strat','brand']],
- ['mediabound-sns-coordinator-kyoto-1712','Mediabound','SNS Coordinator','Kyoto · Osaka',['social']],
- ['toon-boom-specialiste-marketing-montreal-1712','Toon Boom Animation','Spécialiste marketing (contenu)','Montréal',['brand','social']],
- ['zuru-toys-social-content-executive-auckland-1712','ZURU Toys','Social and Content Executive','Auckland',['social']],
- ['zuru-edge-social-content-coordinator-auckland-1712','ZURU Edge','Social and Content Coordinator','Auckland',['social']],
- ['aka-uk-social-content-executive-graduate-theatre-1712','AKA','Social Media & Content Executive','London',['social']],
- ['fellas-studios-creative-campaigns-podcasts-london-1712','The Fellas Studios','Creative Campaigns & Partnerships Coordinator','London',['creators','brand']],
- ['jumpstart-creator-marketing-games-apps-london-1712','Jumpstart','Creator Marketing Manager','London',['creators']],
- ['umg-umr-junior-marketing-manager-london-1612','Universal Music UK','Junior Marketing Manager','London',['brand']],
- ['interference-charge-communication-junior-toulouse-1612','Interference','Chargé de communication junior','Toulouse',['comms','social']],
- ['historica-canada-communications-social-media-assistant-1512','Historica Canada','Communications and Social Media Assistant','Toronto',['comms','social']],
- ['hachette-boardgames-community-manager-game-park-1512','Hachette Boardgames','Community Manager · Game Park','Paris',['creators','social']],
- ['growth-framed-creative-strategist-remote-1512','Growth Framed','Creative Strategist','Remote',['strat']],
- ['elavate-junior-creative-strategist-remote-1412','Elavate','Junior Creative Strategist','Remote',['strat']],
- ['elavate-social-media-manager-europe-remote-1712','Elavate','Social Media Manager','Remote · Europe',['social']],
- ['hook-and-scale-creative-strategist-remote-1312','Hook & Scale','Creative Strategist','Remote',['strat']],
- ['omnilojo-creative-marketing-mobile-game-ads-1212','Omnilojo','Creative Marketing (Mobile Game Ads)','Singapore',['strat']],
- ['dtc-brand-junior-creative-strategist-worldwide-1012','DTC e-commerce brand','Junior Creative Strategist','Remote',['strat']],
- ['linjer-junior-creative-strategist-hk-0812','Linjer','Junior Creative Strategist','Hong Kong',['strat']]
-];
+// Règle de Karl (28/12/2026) : ne JAMAIS lister ici les entreprises où il a postulé, ni créer de lien vers les pages o/. Chaque page o/ ne s'envoie qu'à l'entreprise concernée.
 const D=CV.en,R=Object.fromEntries(ROLES.map(r=>[r.id,r])),W=Object.fromEntries(WORK.map(w=>[w.id,w])),$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=()=>innerWidth<=860;
 const dl=(id,l,np)=>`download="CV_Karl_Hermann_Kenfack_${CV.en.names[id].replace(/[^A-Za-z]+/g,'_')}_${l}${np?'_no_photo':''}.pdf"`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -214,23 +164,18 @@ const lks=[...rail.children];let now=null,ft=0;
 function name(l){const r=R[l.dataset.id];l.setAttribute('aria-label',l.classList.contains('flip')?`${D[r.id].title}: CV shown. Turn back to the photo.`:`${r.w}: ${D[r.id].title}. Turn over to see the CV.`)}
 function flood(r,x,y){const f=$('flood'),b=box.getBoundingClientRect();clearTimeout(ft);if(calm||x==null){box.style.setProperty('--bg',r.bg)}else{f.className='flood';f.style.setProperty('--next',r.bg);f.style.setProperty('--x',x-b.left+'px');f.style.setProperty('--y',y-b.top+'px');void f.offsetWidth;f.classList.add('go');ft=setTimeout(()=>{box.style.setProperty('--bg',r.bg);f.className='flood'},780)}box.style.setProperty('--ink',r.ink);box.style.setProperty('--pop',r.pop)}
 function pick(id,x,y){const r=R[id];if(now===id)return;now=id;lks.forEach(l=>{const on=l.dataset.id===id;l.classList.toggle('on',on);if(!on)l.classList.remove('flip');name(l)});flood(r,x,y);info(r)}
-function info(r){const d=D[r.id],tm=TM.filter(t=>t[4].includes(r.id));
- $('info').innerHTML=`<div><p class="job">${esc(d.title)}</p><h3>${esc(d.hk)}</h3><p class="pitch">${esc(d.sum)}</p><div class="act"><a class="btn" href="cv.html?role=${r.id}&lang=en">Read this CV</a><a class="txt" href="cv/karl-kenfack-${r.id}-en.pdf" ${dl(r.id,'EN')}>PDF in English</a><a class="txt" href="cv/karl-kenfack-${r.id}-fr.pdf" ${dl(r.id,'FR')}>PDF en français</a></div></div><div><div class="nums">${r.stats.map(s=>`<p><span>${s[0]}</span><b data-n="${s[1]}">0</b></p>`).join('')}</div><p class="also">See it in ${r.proof.map((p,i,a)=>`${i?(i===a.length-1?' and ':', '):''}<a href="#w-${p}">${esc(W[p].t)}</a>`).join('')}.${tm.length?` Portfolios made for this kind of role: ${tm.slice(0,3).map(t=>`<a href="o/${t[0]}/">${esc(t[1])}</a>`).join(', ')}${tm.length>3?`, <a href="#made" data-f="${r.id}">and ${tm.length-3} more</a>`:''}.`:''}</p></div>`;
+function info(r){const d=D[r.id];
+ $('info').innerHTML=`<div><p class="job">${esc(d.title)}</p><h3>${esc(d.hk)}</h3><p class="pitch">${esc(d.sum)}</p><div class="act"><a class="btn" href="cv.html?role=${r.id}&lang=en">Read this CV</a><a class="txt" href="cv/karl-kenfack-${r.id}-en.pdf" ${dl(r.id,'EN')}>PDF in English</a><a class="txt" href="cv/karl-kenfack-${r.id}-fr.pdf" ${dl(r.id,'FR')}>PDF en français</a></div></div><div><div class="nums">${r.stats.map(s=>`<p><span>${s[0]}</span><b data-n="${s[1]}">0</b></p>`).join('')}</div><p class="also">See it in ${r.proof.map((p,i,a)=>`${i?(i===a.length-1?' and ':', '):''}<a href="#w-${p}">${esc(W[p].t)}</a>`).join('')}.</p></div>`;
  roll()}
 /* the scores swell as they count */
 function roll(){const B=[...$('info').querySelectorAll('.nums b')],set=(b,v)=>{b.textContent=v;b.style.fontStretch=50+Math.max(0,v-60)*2.4+'%'};if(calm)return B.forEach(b=>set(b,+b.dataset.n));const t0=performance.now(),run=now;(function f(t){if(now!==run)return;let more=false;B.forEach((b,i)=>{const k=Math.max(0,Math.min(1,(t-t0-i*130)/900));if(k<1)more=true;set(b,Math.round(b.dataset.n*(1-Math.pow(1-k,4))))});if(more)requestAnimationFrame(f)})(t0)}
 lks.forEach(l=>{l.onclick=e=>{const b=l.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientY||b.top+b.height/2;pick(l.dataset.id,x,y);l.classList.toggle('flip');name(l);$('tipl').textContent=l.classList.contains('flip')?'That’s the CV. Tap again for the photo.':'Tap a look to turn it over.';if(!phone())return;const c=l.offsetLeft-(rail.clientWidth-l.offsetWidth)/2;rail.scrollTo({left:c,behavior:calm?'auto':'smooth'})};
  let ht;l.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||phone()||rail.querySelector('.flip'))return;ht=setTimeout(()=>pick(l.dataset.id,e.clientX,e.clientY),130)});l.addEventListener('pointerleave',()=>clearTimeout(ht))});
 let st;rail.addEventListener('scroll',()=>{if(!phone())return;clearTimeout(st);st=setTimeout(()=>{const c=rail.getBoundingClientRect(),m=c.left+c.width/2;const l=lks.reduce((a,b)=>Math.abs(b.getBoundingClientRect().left+b.offsetWidth/2-m)<Math.abs(a.getBoundingClientRect().left+a.offsetWidth/2-m)?b:a);const y=l.getBoundingClientRect();pick(l.dataset.id,m,y.top+y.height/2)},90)},{passive:true});
-/* work, podcast, made to measure, cvs */
+/* work, podcast, cvs */
 $('wk').innerHTML=WORK.map(w=>`<article id="w-${w.id}">${w.img?`<img src="${w.img}" alt="${esc(w.t)}" loading="lazy">`:''}<h3>${esc(w.t)}</h3><div><p>${esc(w.p)}</p><p class="w">${esc(w.w)}</p></div></article>`).join('');
 const pl=$('pl'),ep=$('eps');function load(i,auto){const[id,t]=EPS[i];ep.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));if(auto)pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;else{pl.innerHTML=`<button type="button" aria-label="Play: ${esc(t)}" style="background-image:url('media/ypls-${id}.jpg')"><span>Play</span></button>`;pl.firstChild.onclick=()=>load(i,true)}}
 ep.innerHTML=EPS.map(e=>`<li><button type="button">${esc(e[1])}</button></li>`).join('');ep.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>load(i,true));load(0,false);
-$('nm').innerHTML=TM.map((t,i)=>`<li data-r="${t[4].join(' ')}"><a href="o/${t[0]}/" data-i="${i}" title="${esc(t[2]+', '+t[3])}">${esc(t[1])}</a></li>`).join('');
-const base=`${TM.length} portfolios so far. Pick a name to open the one I made for them.`;$('what').textContent=base;const say=e=>{const a=e.target.closest('a');if(a){const t=TM[a.dataset.i];$('what').textContent=`${t[1]}: ${t[2]}, ${t[3]}.`}};$('nm').addEventListener('pointerover',say);$('nm').addEventListener('focusin',say);$('nm').addEventListener('pointerleave',()=>$('what').textContent=base);
-$('fl').innerHTML=`<button type="button" data-f="" aria-pressed="true">All</button>`+ROLES.map(r=>`<button type="button" data-f="${r.id}" aria-pressed="false">${esc(D.names[r.id])}</button>`).join('');
-function filt(f){$('fl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));$('nm').querySelectorAll('li').forEach(l=>l.classList.toggle('off',!!f&&!l.dataset.r.split(' ').includes(f)))}
-$('fl').onclick=e=>{const b=e.target.closest('button');if(b)filt(b.dataset.f)};$('info').addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)filt(a.dataset.f)});
 $('tk').innerHTML=[...ROLES.map(r=>r.id),'all'].map(id=>`<li><b>${esc(id==='all'?'The overview':D.names[id])}</b><a class="txt" href="cv.html?role=${id}&lang=en">Read online</a><a class="txt" href="cv/karl-kenfack-${id}-en.pdf" ${dl(id,'EN')}>English</a><a class="txt" href="cv/karl-kenfack-${id}-fr.pdf" ${dl(id,'FR')}>Français</a><a class="txt" href="cv/karl-kenfack-${id}-en-nophoto.pdf" ${dl(id,'EN',1)}>English, no photo</a></li>`).join('');
 const h=location.hash.slice(1);pick(R[h]?h:'strat');if(R[h]){const l=lks.find(x=>x.dataset.id===h);l.classList.add('flip');name(l);box.scrollIntoView({behavior:'auto'});if(phone())rail.scrollLeft=l.offsetLeft-(rail.clientWidth-l.offsetWidth)/2}
 })();
