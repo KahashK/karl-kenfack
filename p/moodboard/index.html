@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Karl Kenfack — Moodboard</title>
-<meta name="description" content="Interactive moodboard of Karl Hermann Kenfack: photos, palette, type and references behind his creative direction.">
+<title>Moodboard · Karl, creator in Paris</title>
+<!-- Espace création de contenu : marques et agences -->
+<meta name="robots" content="noindex">
+<meta name="description" content="The look and feel of my content: light, colour, locations and rules. Drag anything.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Caveat:wght@600&display=swap">
 <style>
 :root{--cork:#C9A57A;--paper:#FBF7EF;--ink:#1E1A16}
@@ -38,30 +40,30 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--co
 </style>
 </head>
 <body>
-<div class="bar"><div class="title"><b>Moodboard · Karl Kenfack</b><span>Creative direction · Paris · 2026</span></div>
-<div class="tools"><button id="shuffle">🔀 Shuffle</button><button id="tidy" class="s">▦ Tidy up</button><a class="s" href="../../">Portfolio</a><a class="s" href="../../cv.html?v=creative">CV</a></div></div>
+<div class="bar"><div class="title"><b>Moodboard · Karl</b><span>The look of my content · Paris · 2026</span></div>
+<div class="tools"><button id="shuffle">🔀 Shuffle</button><button id="tidy" class="s">▦ Tidy up</button><a class="s" href="../media-kit/">Creator portfolio</a></div></div>
 <div id="board"></div>
 <div class="hint" id="hint">Drag anything · double-click a photo to zoom</div>
 <script>
 (function(){
-var R=matchMedia('(prefers-reduced-motion: reduce)').matches,M='../../media/';
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches,M='../media-kit/img/';
 var ITEMS=[
 {t:'ph',src:'pv-016.jpg',cap:'warm light, real places',w:220,h:270},
 {t:'ph',src:'pv-017.jpg',cap:'Paris architecture',w:200,h:250,tape:1},
-{t:'note',txt:'Customer insight first.<br>Clever second.',w:200},
+{t:'note',txt:'Real routine first.<br>Product second.',w:200},
 {t:'ph',src:'pv-026.jpg',cap:'one bold colour',w:190,h:240},
 {t:'sw',w:300},
 {t:'ph',src:'pv-027.jpg',cap:'art + attitude',w:210,h:250,tape:1},
 {t:'type',w:280},
 {t:'note',c:'pk',txt:'Hook in 2 seconds.<br>Face + emotion + few words.',w:210},
 {t:'ph',src:'pv-051.jpg',cap:'quiet confidence',w:180,h:230},
-{t:'ph',src:'offstages-nostalgia.jpg',cap:'Nostalgia.16 · Offstages',w:280,h:170},
+{t:'ph',src:'travel.jpg',cap:'out there, for real',w:280,h:180},
 {t:'ph',src:'pv-014.jpg',cap:'street, textures',w:190,h:240,tape:1},
 {t:'note',c:'bl',txt:'Raw > polished.<br>People trust real.',w:190},
-{t:'ph',src:'ypls-80jbUTUrZl0.jpg',cap:'my podcast thumbnails',w:250,h:150},
+{t:'ph',src:'talk.jpg',cap:'my sofa, my podcast',w:250,h:150},
 {t:'ph',src:'pv-024.jpg',cap:'smile, always',w:190,h:240},
 {t:'tk',w:260},
-{t:'ph',src:'everhome-home.jpg',cap:'Everhome, built with AI',w:260,h:160}
+{t:'ph',src:'skincare.jpg',cap:'Sunday reset',w:260,h:190}
 ];
 var B=document.getElementById('board'),els=[],z=10;
 function mk(o){var d=document.createElement('div');d.className='it';d.style.width=o.w+'px';
@@ -69,7 +71,7 @@ if(o.t==='ph'){d.className+=' ph';d.innerHTML='<img src="'+M+o.src+'" alt="'+o.c
 else if(o.t==='note'){d.className+=' note '+(o.c||'');d.innerHTML='<span class="pin"></span>'+o.txt}
 else if(o.t==='sw'){d.className+=' sw';d.innerHTML='<span class="tape"></span><div><i style="background:#0D0B0A"></i><i style="background:#FF5A1F"></i><i style="background:#FFB38A"></i><i style="background:#F4F1EA"></i><i style="background:#C7A6FF"></i></div><small>palette · warm black, tangerine, peach, cream, lilac</small>'}
 else if(o.t==='type'){d.className+=' type';d.innerHTML='<span class="pin"></span><b>Aa Gg</b><em>Editorial serif, <i>italic accents</i></em><small>Serif display + clean grotesk for body. Calm, confident, a little cinematic.</small>'}
-else if(o.t==='tk'){d.className+=' tk';d.innerHTML='<span class="pin"></span><b>Karl Hermann Kenfack</b>Junior Creative Strategist · Paris · open to relocation<br><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>'}
+else if(o.t==='tk'){d.className+=' tk';d.innerHTML='<span class="pin"></span><b>Karl · @ka_ashk</b>UGC creator and commercial model · Paris · EN/FR<br><a href="mailto:kenfackkarl@gmail.com">kenfackkarl@gmail.com</a>'}
 B.appendChild(d);return d}
 ITEMS.forEach(function(o){els.push(mk(o))});
 function place(rand){var W=innerWidth,H=innerHeight,cols=Math.max(2,Math.floor(W/260)),cw=(W-30)/cols,colY=[];for(var c0=0;c0<cols;c0++)colY.push(W<700?140:100);

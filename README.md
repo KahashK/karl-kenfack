@@ -1,5 +1,3 @@
-# Karl Hermann Kenfack — Portfolio & interactive resume
+# Karl Hermann Kenfack
 
-Creative Strategist · Product Marketing · Paris (open to relocation)
-
-Live site: https://kahashk.github.io/karl-kenfack/
+Portfolio and interactive resume: https://kahashk.github.io/karl-kenfack/
