@@ -347,7 +347,7 @@ img{max-width:100%;display:block}
                   <li><button type="button" data-go="2" data-tab="offstages"><span><b>Offstages: running digital for Paris's immersive listening nights</b><small>Site, SEO, ticketing, the Nostalgia.16 launch, social</small></span><i>CH 02</i></button></li>
                   <li><button type="button" data-go="2" data-tab="saas"><span><b>Three years in B2B SaaS, from the AXA account to feature requests</b><small>Ringover · OnOff Business</small></span><i>CH 02</i></button></li>
                   <li><button type="button" data-go="2" data-tab="everhome"><span><b>Built with Claude: a 24-dashboard personal OS and an AI assistant</b><small>Everhome · KIRA</small></span><i>CH 02</i></button></li>
-                  <li><button type="button" data-go="3"><span><b>The talk show he films, cuts and packages himself</b><small>Your Private Little Spot · 7 episodes</small></span><i>CH 03</i></button></li>
+                  <li><button type="button" data-go="3"><span><b>The talk show he films, cuts and packages himself</b><small>Your Private Little Spot · 9 episodes</small></span><i>CH 03</i></button></li>
                 </ol>
               </div>
             </div>
@@ -533,7 +533,7 @@ img{max-width:100%;display:block}
       <li><b>Offstages</b> — Digital &amp; Content Manager since Feb 2026: website, SEO, ticketing, Nostalgia.16 launch, newsletter, social.</li>
       <li><b>B2B SaaS, 3 years</b> — Ringover (incl. the AXA account) and OnOff Business: onboarding, demos, integrations, upsell campaigns, feature requests.</li>
       <li><b>Everhome &amp; KIRA</b> — products I build with Claude: 24 dashboards; an AI assistant in progress.</li>
-      <li><b>Creator</b> — video podcast <i>Your Private Little Spot</i> (7 episodes on YouTube) and short videos every week.</li>
+      <li><b>Creator</b> — video podcast <i>Your Private Little Spot</i> (9 episodes on YouTube) and short videos every week.</li>
     </ul>
     <p>MSc INSEEC Paris · French native, English bilingual.</p>
     <div class="acts">
@@ -565,7 +565,7 @@ img{max-width:100%;display:block}
   $('#listings').innerHTML = CH.map((c,i) => `<button type="button" data-go="${c[0]}"><span class="t">${['8:00','8:05','8:15','8:30','8:40','8:55'][i]}<br>CH ${String(c[0]).padStart(2,'0')}</span><b>${c[2]}</b><small>${c[3]}</small></button>`).join('');
 
   /* ticker */
-  const news = ['Karl Hermann Kenfack: Creative Strategist & Product Marketing, Paris','Available from January — open to New York, Canada, Australia, New Zealand, London','3 years in B2B SaaS: Ringover (AXA account) and OnOff Business','Digital & Content Manager at Offstages since Feb 2026','Launched Nostalgia.16','Video podcast “Your Private Little Spot”: 7 episodes on YouTube','Two to three short videos a week, styled, shot and edited by Karl','Everhome: 24 dashboards built with Claude','French native · English bilingual · Spanish A2'];
+  const news = ['Karl Hermann Kenfack: Creative Strategist & Product Marketing, Paris','Available from January — open to New York, Canada, Australia, New Zealand, London','3 years in B2B SaaS: Ringover (AXA account) and OnOff Business','Digital & Content Manager at Offstages since Feb 2026','Launched Nostalgia.16','Video podcast “Your Private Little Spot”: 9 episodes on YouTube','Two to three short videos a week, styled, shot and edited by Karl','Everhome: 24 dashboards built with Claude','French native · English bilingual · Spanish A2'];
   const t = news.map(n => `<span>${n}</span>`).join('');
   $('#track').innerHTML = t + news.map(n => `<span aria-hidden="true">${n}</span>`).join('');
   $('#belt').addEventListener('click', () => $('#ticker').classList.toggle('paused'));

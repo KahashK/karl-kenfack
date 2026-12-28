@@ -48,6 +48,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--co
 (function(){
 var R=matchMedia('(prefers-reduced-motion: reduce)').matches,M='../media-kit/img/';
 var ITEMS=[
+{t:'vd',k:'postxmas',a:29,b:36,cap:'this moves',w:290,h:163,tape:1},
 {t:'ph',src:'pv-016.jpg',cap:'warm light, real places',w:220,h:270},
 {t:'ph',src:'pv-017.jpg',cap:'Paris architecture',w:200,h:250,tape:1},
 {t:'note',txt:'Real routine first.<br>Product second.',w:200},
@@ -55,6 +56,7 @@ var ITEMS=[
 {t:'sw',w:300},
 {t:'ph',src:'pv-027.jpg',cap:'art + attitude',w:210,h:250,tape:1},
 {t:'type',w:280},
+{t:'vd',k:'ep1',a:9,b:15,cap:'faces before products',w:170,h:290},
 {t:'note',c:'pk',txt:'Hook in 2 seconds.<br>Face + emotion + few words.',w:210},
 {t:'ph',src:'pv-051.jpg',cap:'quiet confidence',w:180,h:230},
 {t:'ph',src:'travel.jpg',cap:'out there, for real',w:280,h:180},
@@ -68,6 +70,7 @@ var ITEMS=[
 var B=document.getElementById('board'),els=[],z=10;
 function mk(o){var d=document.createElement('div');d.className='it';d.style.width=o.w+'px';
 if(o.t==='ph'){d.className+=' ph';d.innerHTML='<img src="'+M+o.src+'" alt="'+o.cap+'" style="height:'+o.h+'px"><figcaption>'+o.cap+'</figcaption>'+(o.tape?'<span class="tape"></span>':'<span class="pin"></span>');d.ondblclick=function(){zoom(M+o.src)}}
+else if(o.t==='vd'){d.className+=' ph';d.innerHTML='<video muted playsinline poster="../media-kit/video/'+o.k+'.jpg" src="../media-kit/video/'+o.k+'.mp4#t='+o.a+'" style="display:block;width:100%;object-fit:cover;height:'+o.h+'px"></video><figcaption>'+o.cap+'</figcaption>'+(o.tape?'<span class="tape"></span>':'<span class="pin"></span>');var v=d.querySelector('video');v.muted=true;v.onloadedmetadata=function(){v.currentTime=o.a};v.ontimeupdate=function(){if(v.currentTime>o.b)v.currentTime=o.a};if(!R)v.play().catch(function(){})}
 else if(o.t==='note'){d.className+=' note '+(o.c||'');d.innerHTML='<span class="pin"></span>'+o.txt}
 else if(o.t==='sw'){d.className+=' sw';d.innerHTML='<span class="tape"></span><div><i style="background:#0D0B0A"></i><i style="background:#FF5A1F"></i><i style="background:#FFB38A"></i><i style="background:#F4F1EA"></i><i style="background:#C7A6FF"></i></div><small>palette · warm black, tangerine, peach, cream, lilac</small>'}
 else if(o.t==='type'){d.className+=' type';d.innerHTML='<span class="pin"></span><b>Aa Gg</b><em>Editorial serif, <i>italic accents</i></em><small>Serif display + clean grotesk for body. Calm, confident, a little cinematic.</small>'}

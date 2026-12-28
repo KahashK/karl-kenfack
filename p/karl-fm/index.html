@@ -754,7 +754,7 @@ const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecti
 $$('.rv').forEach(e => RM ? e.classList.add('in') : ro.observe(e));
 
 /* ---------- news ticker + tabs ---------- */
-const heads = ['Offstages launches Nostalgia.16 in Paris', 'Three years of B2B SaaS: Ringover & OnOff Business', 'Key account experience incl. AXA', 'Weekly feature requests reached product, every week', 'Everhome: 24 dashboards built with Claude', 'KIRA, an AI assistant, in progress', 'YPLS: 7 episodes on YouTube', 'Two to three short videos a week', 'Available from January · open to relocation'];
+const heads = ['Offstages launches Nostalgia.16 in Paris', 'Three years of B2B SaaS: Ringover & OnOff Business', 'Key account experience incl. AXA', 'Weekly feature requests reached product, every week', 'Everhome: 24 dashboards built with Claude', 'KIRA, an AI assistant, in progress', 'YPLS: 9 episodes on YouTube', 'Two to three short videos a week', 'Available from January · open to relocation'];
 const tk = $('#tk'); const tkH = heads.map(h => `<span>${h}</span>`).join(''); tk.innerHTML = tkH + tkH;
 const tabs = $$('.tab');
 function selTab(t) { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); }
@@ -844,7 +844,7 @@ if (RM) { /* still interactive, but nothing hidden behind motion */ }
 const MIX = {
   CS: { k: 'Creative strategy', h: 'The idea person who reads the room.', p: 'Lots of ideas, a nose for the untried angle, and the habit of challenging the brief — grounded in three years of hearing what customers actually say.', l: ['Spec ads in this station\'s ad break', 'Hooks & thumbnails for Your Private Little Spot', 'Nostalgia.16 launch at Offstages'] },
   PM: { k: 'Product marketing', h: 'The marketer who sat next to the users.', p: 'Three years in B2B SaaS: onboarding, demos, integrations, upsell campaigns and a weekly line from customers to product. Plus a product I built myself.', l: ['Key Account / CS at Ringover, incl. AXA', 'Customer Success at OnOff Business', 'Everhome: 24 dashboards built with Claude'] },
-  CR: { k: 'Creator & content', h: 'The host who makes the thing himself.', p: 'A video podcast I concept, write, film on Osmo and animate; two to three short videos a week; brand content delivered for Celsius in France.', l: ['Your Private Little Spot · 7 episodes', 'Short video · 2–3 a week', 'Celsius France, via a creator app'] }
+  CR: { k: 'Creator & content', h: 'The host who makes the thing himself.', p: 'A video podcast I concept, write, film on Osmo and animate; two to three short videos a week; brand content delivered for Celsius in France.', l: ['Your Private Little Spot · 9 episodes', 'Short video · 2–3 a week', 'Celsius France, via a creator app'] }
 };
 const vu = $('#vu'); vu.innerHTML = '<i></i>'.repeat(18); const vus = [...vu.children];
 function mix() {

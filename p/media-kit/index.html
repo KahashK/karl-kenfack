@@ -61,6 +61,16 @@ a.pill:hover,button.pill:hover{background:var(--paper);color:var(--ink);border-c
 .wd b{display:block;font:400 clamp(28px,2.7vw,42px)/1 Anton;text-transform:uppercase}.wd button[aria-pressed=false] b{font-size:clamp(20px,2vw,30px)}.wd button[aria-pressed=false] small{opacity:0}.wd small{transition:opacity .3s;display:block;font-size:15px;line-height:1.4;margin-top:6px;width:clamp(150px,17vw,250px)}
 @media(max-width:820px){.wd{flex-direction:column;height:auto}.wd button{flex:none;height:112px;transition:height .5s cubic-bezier(.3,0,.1,1)}.wd button[aria-pressed=true]{height:104vw}.wd span{padding-top:60px}.wd small{width:auto}.wd button[aria-pressed=false] small{display:none}}
 
+/* videos */
+#videos h2{font-size:clamp(38px,4.7vw,74px)}.vs{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(26px,3.4vw,60px);align-items:start;margin-top:clamp(30px,3.6vw,56px)}
+.sg{position:sticky;top:76px;aspect-ratio:16/10;max-height:calc(100svh - 110px);overflow:hidden;background:#151518}.sg>i{position:absolute;inset:-30px;background:center/cover var(--b);filter:blur(26px) brightness(.42)}
+.sg img,.sg video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.sg>button{position:absolute;inset:0;border:0;background:none;width:100%}
+.sg>button span{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px 0 20px;background:var(--red);color:var(--paper);font:400 22px/1 Anton;text-transform:uppercase;letter-spacing:.02em;transition:background-color .2s,color .2s}.sg>button:hover span{background:var(--paper);color:var(--ink)}.sg svg{width:16px;height:16px;fill:currentColor}
+.vl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;padding:13px 0;border:0;border-top:1px solid #ffffff2e;background:none;align-items:baseline}.vl li:last-child button{border-bottom:1px solid #ffffff2e}
+.vl b{font:400 clamp(21px,1.9vw,29px)/1.12 Anton;text-transform:uppercase;transition:color .2s}.vl small{grid-column:1;font-size:14px;line-height:1.4;opacity:.72}.vl i{font-style:normal;font-variant-numeric:tabular-nums;opacity:.72;font-size:15px}.vl button:hover b,.vl [aria-pressed=true] b{color:var(--red)}
+.wd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.vs{grid-template-columns:minmax(0,1fr)}.sg{top:60px;z-index:5;margin:0 calc(var(--pad)*-1);max-height:none;aspect-ratio:4/3}.vl button{padding:11px 0}}
+
 /* reels */
 .rl{display:grid;grid-template-columns:.8fr 1.4fr;padding:0}.rl>div{padding:clamp(54px,6vw,96px) var(--pad)}
 .rl .a{display:flex;flex-direction:column;justify-content:space-between;gap:60px}.rl .a b{font:400 clamp(110px,12.6vw,212px)/.9 Anton;display:block;letter-spacing:-.02em}.rl .a div p{font-size:18px;margin:14px 0 22px;max-width:22em}.rl .a q{font:italic 400 1.6em/1.1 Iser;display:block;margin-top:4px}
@@ -90,7 +100,7 @@ a.pill:hover,button.pill:hover{background:var(--paper);color:var(--ink);border-c
 @media(max-width:820px){.of,.id{grid-template-columns:1fr}.of dl>div{grid-template-columns:1fr}.id .sc{min-height:5.4em}}
 
 /* more to play with */
-.mo{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.mo a{text-decoration:none;display:block}.mo span{display:block;aspect-ratio:4/5;overflow:hidden;background:#222}.mo img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,0,.1,1)}.mo a:hover img{transform:scale(1.04)}.mo b{display:block;font:400 28px/1.1 Anton;text-transform:uppercase;margin-top:14px}.mo a:hover b{color:var(--red)}
+.mo{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}.mo a{text-decoration:none;display:block}.mo span{display:block;aspect-ratio:4/5;overflow:hidden;background:#222}.mo img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,0,.1,1)}.mo a:hover img{transform:scale(1.04)}.mo b{display:block;font:400 28px/1.1 Anton;text-transform:uppercase;margin-top:14px}.mo a:hover b{color:var(--red)}
 .mo .kt{background:#f3c94f}.mo .kt img{object-position:36% 50%}
 @media(max-width:980px){.mo{grid-template-columns:1fr 1fr}}
 
@@ -100,13 +110,15 @@ a.pill:hover,button.pill:hover{background:var(--paper);color:var(--ink);border-c
 </style>
 </head>
 <body>
-<header class="top"><b><a href="#top">KARL KENFACK</a></b><nav><a href="#numbers" data-t="n1"></a><a href="#reels">Reels</a><a href="#audience">Audience</a><a href="#offers" data-t="n2"></a><a href="#contact">Contact</a><span class="lg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></span></nav></header>
+<header class="top"><b><a href="#top">KARL KENFACK</a></b><nav><a href="#videos" data-t="n0"></a><a href="#numbers" data-t="n1"></a><a href="#reels">Reels</a><a href="#audience">Audience</a><a href="#offers" data-t="n2"></a><a href="#contact">Contact</a><span class="lg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></span></nav></header>
 <main id="top">
 <section class="hero"><div class="l"><p class="k" style="margin:0" data-t="k1"></p><div><h1>Karl<br>Kenfack</h1><p class="s" data-t="s1"></p></div><div class="pills"><span class="pill"><i class="dot"></i><span data-t="av"></span></span><span class="pill">EN · FR</span><span class="pill" data-t="th"></span></div></div><div class="r"><img src="img/cover.jpg" alt="Karl, arms crossed, in a black baseball shirt in front of a red door"></div></section>
 
 <section class="paper" id="numbers"><p class="k" data-t="k2"></p><div class="num"><div><h2 data-t="h2"></h2><p class="t" data-t="p2"></p></div><img src="img/stripes.jpg" alt="Karl in a striped sweater next to a large painting" loading="lazy"></div><ul class="fig" id="fig"></ul><p class="note" data-t="nt2"></p></section>
 
-<section id="worlds"><div class="wh"><h2 data-t="h3"></h2><p data-t="p3"></p></div><div class="wd" id="wd"></div></section>
+<section id="videos"><p class="k" data-t="kv"></p><h2 data-t="hv"></h2><div class="vs"><div class="sg" id="sg"></div><div><ul class="vl" id="vl"></ul><p class="note" data-t="ntv"></p></div></div></section>
+
+<section id="worlds" style="padding-top:0"><div class="wh"><h2 data-t="h3"></h2><p data-t="p3"></p></div><div class="wd" id="wd"></div></section>
 
 <section class="rl" id="reels"><div class="a red"><p class="k" data-t="k4"></p><div><b data-t="b4"></b><p><span data-t="p4"></span><q>Squat depth: a little questionable</q></p><a class="pill" href="https://www.instagram.com/reel/DRW_6VvCGZv/" target="_blank" rel="noopener"><span data-t="w4"></span> ↗</a></div></div><div class="b paper"><h2 data-t="h4"></h2><ul class="li" id="li"></ul><p class="note" data-t="nt4"></p></div></section>
 
@@ -127,11 +139,13 @@ a.pill:hover,button.pill:hover{background:var(--paper);color:var(--ink);border-c
 <script>
 (()=>{
 const T={en:{
- n1:'Numbers',n2:'Formats',k1:'Creator portfolio · Media kit 2026',s1:'UGC creator <i>&amp;</i> commercial model, based in Paris.',av:'Available now',th:'Gym · food · skincare · anime',
+ n0:'Videos',n1:'Numbers',kv:'Fresh from my camera roll',hv:'Press play, <em>then picture your product in it.</em>',ntv:'The gym and food videos play without sound here: I add the music on Instagram.',pl0:'Play',
+ vd:[['Post-Christmas reset','Breakfast, training, skincare, shrimp bowl'],['Cook with me','Protein plate, in the air fryer'],['Sunday reset','Skincare products, stretching, dinner'],['Placement de produit','Partnership · Celsius France'],['Leg day','Pre-workout, squats, stretching'],['Late-night cinnamon rolls','A story in chapters, from 1:20 AM'],['Post-gym routine','Shake, chicken, peppers, final bowl'],['Upper body day','Bench press, pull-ups, core'],['My brain & its 100 tabs','Podcast trailer, episode 1'],['The podcast’s opening titles','Character card, torn paper, tape rewind']],
+ n2:'Formats',k1:'Creator portfolio · Media kit 2026',s1:'UGC creator <i>&amp;</i> commercial model, based in Paris.',av:'Available now',th:'Gym · food · skincare · anime',
  k2:'In numbers',h2:'Body, food,<em>everyday life.</em>',p2:'I film my real routine in Paris, mostly in English: the gym, colourful plates, skincare, slow Sundays. I also host the podcast <b>Your Private Little Spot</b>.',nt2:'@ka_ashk · Instagram insights, 16 Nov to 15 Dec 2026',
  fig:[['86.6K','views in 30 days, 69K of them on stories'],['+43%','views compared with the previous 30 days'],['4,105','accounts reached in 30 days'],['3,925','Instagram followers, a community that reacts']],
  h3:'My worlds, <em>for real.</em>',p3:'My own photos and videos, shot in my real life.',
- wd:[['Sport','Activewear, supplements, drinks'],['Style','Fashion, streetwear, accessories'],['Skincare','Men’s skincare and beauty'],['Travel','Hotels, activities, gear'],['Talk','My podcast in English, on YouTube and Spotify']],
+ wd:[['Sport','Activewear, supplements, drinks'],['Food','Groceries, cookware, air fryers'],['Style','Fashion, streetwear, accessories'],['Skincare','Men’s skincare and beauty'],['Travel','Hotels, activities, gear'],['Talk','My podcast in English, on YouTube and Spotify']],
  k4:'My Reels',b4:'20.6K',p4:'views and 894 likes on',w4:'Watch the Reel',h4:'Tap one, <em>it opens on Instagram.</em>',nt4:'Views checked on @ka_ashk on 20 December 2026.',
  li:[['Talk · Aug 2026','5.9K'],['Talk · Nov 2026','4.7K'],['Food · May 2026','4.6K'],['Skincare · Aug 2026','4.3K'],['Sport · Apr 2026','4.3K'],['Partnership · Sept 2026','2.9K']],
  k5:'My best posts this month',h5:'Three posts,<em>three proofs.</em>',pf:[['Carousel · 6 Dec','6K','405','7.3%'],['Reel · 22 Nov','3.6K','179','6.3%'],['Reel · Dec','2.7K','152','6.6%']],pl:['views','likes','engagement'],nt5:'Engagement = likes, comments, reposts and shares, divided by views.',
@@ -139,14 +153,16 @@ const T={en:{
  k7:'Filming language',p7:'I mostly create in English, to reach as many people as possible: France, the US, South Africa.',q7:'<i>Need it in French too?</i>It’s my first language. One shoot, two markets.',
  k8:'What I make for you',h8:'Content ready to <em>post, or to test.</em>',dl:[['UGC video','15 to 45 s, vertical, in English or French, ready for your accounts or your ads.'],['3-hook pack','Same product, three openings: you keep the one that converts.'],['Post on @ka_ashk','A Reel or carousel on my account, with stories.'],['Commercial model','Product photos, try-ons, lifestyle shots. 1.84 m, clean and athletic look.']],nt8:'Rates on request, based on usage rights and timing.',
  k9:'Ideas ready to shoot',h9:'One idea <em>per world.</em>',id:[['Sports nutrition','The shaker right after training: taste, texture, <em>a real reaction,</em> no script.'],['Men’s skincare','The Sunday reset: vinyl on, a three-step face routine, <em>product close-up.</em>'],['Food','A colourful plate in 20 seconds, with your product as <em>the key ingredient.</em>'],['Sportswear','The outfit tested on leg day: <em>comfort, fit, sweat.</em>'],['Underwear','Gym, shower, try-on: comfort that <em>lasts all day.</em>'],['Pop culture','A workout inspired by an anime hero, <em>for fans who train.</em>']],
- k10:'More to play with',mo:[['Let him cook','A 3D kitchen: chop, pop and flip your way through my formats.'],['The Issue','My lookbook, flipped like a magazine.'],['The podcast','Your Private Little Spot, episodes to play here.'],['Moodboard','Drag the photos, colours and notes around.']],
+ k10:'More to play with',mo:[['24 hours with Karl','Pick an hour, see where your product fits in my day.'],['Let him cook','A 3D kitchen: chop, pop and flip your way through my formats.'],['The Issue','My lookbook, flipped like a magazine.'],['The podcast','Your Private Little Spot, episodes to play here.'],['Moodboard','Drag the photos, colours and notes around.']],
  h11:'When do<br>we shoot?',p11:'Send me your product and your goal: I’ll come back fast with a video idea and a quote.'},
 fr:{
- n1:'Chiffres',n2:'Formats',k1:'Portfolio créateur · Kit média 2026',s1:'Créateur UGC <i>&amp;</i> modèle commercial, basé à Paris.',av:'Dispo dès maintenant',th:'Gym · food · soin · anime',
+ n0:'Vidéos',n1:'Chiffres',kv:'Tout juste sorti de ma pellicule',hv:'Appuyez sur play, <em>et imaginez votre produit dedans.</em>',ntv:'Les vidéos sport et cuisine sont muettes ici : j’ajoute la musique sur Instagram.',pl0:'Lire',
+ vd:[['Post-Christmas reset','Petit-déj, séance, soin, bol crevettes'],['Cook with me','L’assiette protéinée, à l’air fryer'],['Sunday reset','Produits de soin, étirements, dîner'],['Placement de produit','Partenariat · Celsius France'],['Leg day','Pré-workout, squats, étirements'],['Late-night cinnamon rolls','Une histoire en chapitres, dès 1 h 20'],['Post-gym routine','Shake, poulet, poivrons, bol final'],['Upper body day','Développé couché, tractions, abdos'],['My brain & its 100 tabs','Trailer du podcast, épisode 1'],['Le générique du podcast','Fiche de personnage, papier déchiré, cassette']],
+ n2:'Formats',k1:'Portfolio créateur · Kit média 2026',s1:'Créateur UGC <i>&amp;</i> modèle commercial, basé à Paris.',av:'Dispo dès maintenant',th:'Gym · food · soin · anime',
  k2:'En chiffres',h2:'Le corps, la table,<em>le quotidien.</em>',p2:'Je filme ma vraie routine à Paris, surtout en anglais : la salle, les assiettes colorées, le soin, les dimanches calmes. J’anime aussi le podcast <b>Your Private Little Spot</b>.',nt2:'@ka_ashk · statistiques Instagram du 16 nov. au 15 déc. 2026',
  fig:[['86,6K','vues en 30 jours, dont 69K en stories'],['+43%','de vues par rapport aux 30 jours précédents'],['4 105','comptes touchés en 30 jours'],['3 925','abonnés Instagram, une communauté qui réagit']],
  h3:'Mes univers, <em>pour de vrai.</em>',p3:'Mes photos et mes vidéos, tournées dans ma vraie vie.',
- wd:[['Sport','Tenues, compléments, boissons'],['Style','Mode, streetwear, accessoires'],['Soin','Skincare et beauté homme'],['Voyage','Hôtels, activités, équipement'],['Talk','Mon podcast en anglais, sur YouTube et Spotify']],
+ wd:[['Sport','Tenues, compléments, boissons'],['Food','Épicerie, ustensiles, air fryers'],['Style','Mode, streetwear, accessoires'],['Soin','Skincare et beauté homme'],['Voyage','Hôtels, activités, équipement'],['Talk','Mon podcast en anglais, sur YouTube et Spotify']],
  k4:'Mes Reels',b4:'20,6K',p4:'vues et 894 likes sur',w4:'Voir le Reel',h4:'Cliquez, <em>ça s’ouvre sur Instagram.</em>',nt4:'Vues relevées sur @ka_ashk le 20 décembre 2026.',
  li:[['Talk · août 2026','5,9K'],['Talk · nov. 2026','4,7K'],['Food · mai 2026','4,6K'],['Soin · août 2026','4,3K'],['Sport · avr. 2026','4,3K'],['Partenariat · sept. 2026','2,9K']],
  k5:'Mes meilleurs contenus du mois',h5:'Trois contenus,<em>trois preuves.</em>',pf:[['Carrousel · 6 déc.','6K','405','7,3%'],['Reel · 22 nov.','3,6K','179','6,3%'],['Reel · déc.','2,7K','152','6,6%']],pl:['vues','likes','engagement'],nt5:'Engagement = likes, commentaires, reposts et partages, divisés par les vues.',
@@ -154,19 +170,28 @@ fr:{
  k7:'Langue de tournage',p7:'Je crée surtout en anglais, pour parler au plus grand nombre : France, États-Unis, Afrique du Sud.',q7:'<i>Votre campagne est en français ?</i>C’est ma langue maternelle. Une seule session, deux marchés.',
  k8:'Ce que je crée pour vous',h8:'Du contenu prêt à <em>publier, ou à tester.</em>',dl:[['Vidéo UGC','15 à 45 s, verticale, en anglais ou en français, prête pour vos comptes ou vos pubs.'],['Pack de 3 accroches','Le même produit, trois débuts de vidéo : vous gardez celui qui convertit.'],['Post sur @ka_ashk','Un Reel ou un carrousel sur mon compte, avec des stories.'],['Modèle commercial','Photos produit, try-on, mises en situation. 1,84 m, look clean et sportif.']],nt8:'Tarifs sur demande, selon les droits d’utilisation et les délais.',
  k9:'Idées prêtes à tourner',h9:'Une idée <em>par univers.</em>',id:[['Nutrition sportive','Le shaker juste après la séance : goût, texture, <em>vraie réaction,</em> sans script.'],['Soin homme','Le Sunday reset : vinyle en fond, routine visage en trois gestes, <em>produit en gros plan.</em>'],['Food','Une assiette colorée montée en 20 secondes, avec votre produit en <em>ingrédient clé.</em>'],['Sportswear','La tenue testée pendant une séance jambes : <em>confort, tombé, transpiration.</em>'],['Sous-vêtements','Gym, douche, try-on : le confort qui <em>tient toute la journée.</em>'],['Pop culture','La séance inspirée d’un héros d’anime, <em>pour les fans qui s’entraînent.</em>']],
- k10:'À explorer aussi',mo:[['Let him cook','Une cuisine en 3D : on coupe, on fait sauter, on retourne mes formats.'],['The Issue','Mon lookbook, feuilleté comme un magazine.'],['Le podcast','Your Private Little Spot, des épisodes à lancer ici.'],['Moodboard','Des photos, des couleurs et des notes à déplacer.']],
+ k10:'À explorer aussi',mo:[['24 hours with Karl','Choisissez une heure, voyez où va votre produit dans ma journée.'],['Let him cook','Une cuisine en 3D : on coupe, on fait sauter, on retourne mes formats.'],['The Issue','Mon lookbook, feuilleté comme un magazine.'],['Le podcast','Your Private Little Spot, des épisodes à lancer ici.'],['Moodboard','Des photos, des couleurs et des notes à déplacer.']],
  h11:'On tourne<br>quand ?',p11:'Envoyez-moi votre produit et votre objectif : je reviens vite avec une idée de vidéo et un devis.'}};
 const RL=[['Db0xj0wNst0','This isn’t really a podcast anymore'],['Dfh-8nZx7oQ','100 tabs open and a dream'],['DX1WZ4notIF','On a cut, but the sweet tooth is undefeated'],['DcEsAyooEBK','Reset. Recharge. Gym, skincare, good food'],['DXe6pcwCIe4','Leg day split'],['DdSBlhNovh2','Officially a Celsius Ambassador']];
 const PF=['The winter I got skinnier','Some people have a five-year…','Sunday reset'];
-const WI=[['sport','50% 34%'],['style','36% 40%'],['skincare','43% 50%'],['travel','52% 60%'],['talk','56% 50%']],MO=[['../let-him-cook/','../let-him-cook/cover.jpg','kt'],['../the-issue/','img/style.jpg',''],['../podcast/','img/talk.jpg',''],['../moodboard/','img/pv-017.jpg','']];
+const VD=[['postxmas','0:42'],['cook','0:45'],['sunday','0:55'],['celsius','0:07'],['legday','0:37'],['cinnamon','1:10'],['postgym','0:44'],['upper','0:41'],['ep1','0:30'],['opening','0:06']];
+/* photo, cadrage, puis extrait vidéo joué quand l'univers est ouvert : fichier, début, fin */
+const WI=[['sport','50% 34%','upper',12.6,23.5],['food','50% 50%','cook',33.5,45],['style','36% 40%'],['skincare','43% 50%','sunday',19.6,34],['travel','52% 60%'],['talk','56% 50%','ep1',0,8.6]],MO=[['../24-hours/','../24-hours/card.jpg',''],['../let-him-cook/','../let-him-cook/cover.jpg','kt'],['../the-issue/','img/style.jpg',''],['../podcast/','img/talk.jpg',''],['../moodboard/','img/pv-017.jpg','']];
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
-let lang=q.get('lang')||((navigator.language||'').startsWith('fr')?'fr':'en'),wi=2,ii=0;if(!T[lang])lang='en';
+let lang=q.get('lang')||((navigator.language||'').startsWith('fr')?'fr':'en'),wi=1,ii=0,vi=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!T[lang])lang='en';
 const pc=v=>lang==='fr'?String(v.toFixed(1)).replace('.',',')+' %':v.toFixed(1)+'%';
+/* le lecteur : une affiche, puis la vidéo choisie */
+function stage(play){const k=VD[vi][0],s=$('sg'),n=T[lang].vd[vi][0];s.style.setProperty('--b',`url(video/${k}.jpg)`);[...$('vl').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',i===vi));
+ if(play){const v=document.createElement('video');v.src=`video/${k}.mp4`;v.poster=`video/${k}.jpg`;v.controls=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label',n);v.onended=()=>{vi=(vi+1)%VD.length;stage()};s.replaceChildren(document.createElement('i'),v);v.play().catch(()=>{})}
+ else{s.innerHTML=`<i></i><img src="video/${k}.jpg" alt=""><button type="button" aria-label="${T[lang].pl0} : ${n}"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>${T[lang].pl0}</span></button>`;s.lastChild.onclick=()=>stage(1)}}
+/* l'univers ouvert bouge */
+let seen=false;function live(){document.querySelectorAll('#wd video').forEach(v=>v.remove());const w=WI[wi];if(!seen||calm||!w[2])return;const v=document.createElement('video');v.muted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src=`video/${w[2]}.mp4#t=${w[3]}`;v.onloadedmetadata=()=>{v.currentTime=w[3]};v.ontimeupdate=()=>{if(v.currentTime>w[4])v.currentTime=w[3]};v.style.opacity=0;v.onplaying=()=>{v.style.opacity=1};$('wd').children[wi].querySelector('img').after(v);v.play().catch(()=>{})}
 const idea=()=>{$('sc').innerHTML=T[lang].id[ii][1];[...$('tb').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ii))};
 function draw(){const t=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=lang==='fr'?t[e.dataset.t].replace(/ ([:;?!%])/g,'\u00a0$1'):t[e.dataset.t]);document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  $('fig').innerHTML=t.fig.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('');
  $('wd').innerHTML=t.wd.map((w,i)=>`<button type="button" aria-pressed="${i===wi}" style="--p:${WI[i][1]}"><img src="img/${WI[i][0]}.jpg" alt="" loading="lazy"><span><b>${w[0]}</b><small>${w[1]}</small></span></button>`).join('');
- [...$('wd').children].forEach((b,i)=>{const on=()=>{wi=i;[...$('wd').children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};b.onclick=on;b.onpointerenter=e=>e.pointerType==='mouse'&&on()});
+ [...$('wd').children].forEach((b,i)=>{const on=()=>{if(wi===i&&b.querySelector('video'))return;wi=i;[...$('wd').children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j));live()};b.onclick=on;b.onpointerenter=e=>e.pointerType==='mouse'&&on()});
+ $('vl').innerHTML=t.vd.map((v,i)=>`<li><button type="button"><b>${v[0]}</b><i>${VD[i][1]}</i><small>${v[1]}</small></button></li>`).join('');[...$('vl').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{vi=i;stage(1)});stage();live();
  $('li').innerHTML=t.li.map((r,i)=>`<li><a href="https://www.instagram.com/reel/${RL[i][0]}/" target="_blank" rel="noopener"><span><b>${RL[i][1]}</b><small>${r[0]}</small></span><i>${r[1]}</i><u aria-hidden="true">↗</u></a></li>`).join('');
  $('pf').innerHTML=t.pf.map((r,i)=>`<li><em>0${i+1}</em><span class="n"><b>${PF[i]}</b><small>${r[0]}</small></span>${[1,2,3].map(k=>`<span><i>${r[k]}</i><small> ${t.pl[k-1]}</small></span>`).join('')}</li>`).join('');
  $('ba').innerHTML=[[t.ag,t.age],[t.co,t.cty]].map(g=>`<div><h3>${g[0]}</h3>${g[1].map(r=>`<p><span>${r[0]}</span><s style="--w:${(r[1]/g[1][0][1]*100).toFixed(1)}%"></s><b>${pc(r[1])}</b></p>`).join('')}</div>`).join('');
@@ -175,6 +200,7 @@ function draw(){const t=T[lang];document.documentElement.lang=lang;document.quer
  $('mo').innerHTML=t.mo.map((m,i)=>`<a href="${MO[i][0]}"><span class="${MO[i][2]}"><img src="${MO[i][1]}" alt="" loading="lazy"></span><b>${m[0]}</b>${m[1]}</a>`).join('')}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;draw();history.replaceState(null,'','?lang='+lang+location.hash)});
 draw();
+new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting!==seen){seen=x.isIntersecting;live()}}),{threshold:.2}).observe($('wd'));
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');o.disconnect()}}),{threshold:.25}).observe($('audience'));
 })();
 </script>

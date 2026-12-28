@@ -65,6 +65,12 @@ footer h2{margin-bottom:20px}footer .btns{justify-content:center}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
 @media (max-width:860px){.hero,.studio,.anat{grid-template-columns:1fr}.role{grid-template-columns:repeat(2,1fr)}.mic{max-width:320px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.sh figure,.men figure{margin:0}.vf{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0d0906;border:1px solid var(--line)}.vf.w{aspect-ratio:16/9}.vf img,.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;color:#2A1A0C}.vf button span{position:absolute;left:14px;bottom:14px;background:var(--amber);border-radius:999px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font:700 15px Inter;transition:transform .16s}.vf button:hover span{transform:scale(1.05)}
+.sh figcaption,.men figcaption{margin-top:12px;color:var(--mute);line-height:1.45}.sh figcaption b,.men figcaption b{display:block;color:var(--cream);font:600 21px/1.2 Fraunces}
+.op{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:center;margin-top:34px}.op p{margin:0;color:var(--mute);font-size:17px}.op p b{display:block;color:var(--cream);font:600 26px/1.15 Fraunces;margin-bottom:8px}
+.men{display:grid;grid-template-columns:minmax(210px,300px) 1fr;gap:clamp(24px,5vw,64px);align-items:center}.men .anat{grid-template-columns:1fr!important}
+@media(max-width:760px){.sh{grid-template-columns:repeat(3,68vw);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 8px}.sh figure{scroll-snap-align:center}.op,.men{grid-template-columns:minmax(0,1fr)}.men figure{max-width:270px}}
 </style>
 </head>
 <body>
@@ -86,9 +92,17 @@ footer h2{margin-bottom:20px}footer .btns{justify-content:center}
 <h2 class="rv">Pick an episode, <em>press play.</em></h2>
 <p class="sub rv">Filmed on my sofa with an Osmo. Real conversations, no script read out loud.</p>
 <div class="studio rv">
-<div class="screen" id="screen"><img id="poster" src="../../media/ypls-05-Dse9sMrk.jpg" alt=""><button id="play" aria-label="Play episode">▶</button></div>
+<div class="screen" id="screen"><img id="poster" src="../../media/ypls-U9ZSbSZG7b0.jpg" alt=""><button id="play" aria-label="Play episode">▶</button></div>
 <div class="eps" id="eps"></div>
 </div>
+</div></section>
+
+<section id="shorts"><div class="wrap">
+<p class="k rv">// short on time</p>
+<h2 class="rv">Same voice, <em>under a minute or so.</em></h2>
+<p class="sub rv">Trailers and stories from the show, cut vertical, with captions. Sound on.</p>
+<div class="sh rv"><figure><div class="vf"><img src="../media-kit/video/ep1.jpg" alt="" loading="lazy"><button type="button" data-mp="ep1" aria-label="Play My Brain & Its 100 Tabs"><span>▶ 0:30</span></button></div><figcaption><b>My Brain & Its 100 Tabs</b>The trailer for the episode. It ends on a joke about KPIs.</figcaption></figure><figure><div class="vf"><img src="../media-kit/video/cinnamon.jpg" alt="" loading="lazy"><button type="button" data-mp="cinnamon" aria-label="Play Late-night cinnamon rolls"><span>▶ 1:10</span></button></div><figcaption><b>Late-night cinnamon rolls</b>A story in chapters. It starts at 1:20 AM and goes exactly as planned. No.</figcaption></figure><figure><div class="vf"><img src="../media-kit/video/celsius.jpg" alt="" loading="lazy"><button type="button" data-mp="celsius" aria-label="Play “Placement de produit”"><span>▶ 0:07</span></button></div><figcaption><b>“Placement de produit”</b>Partnership with Celsius France, announced out loud.</figcaption></figure></div>
+<div class="op rv"><div class="vf w"><img src="../media-kit/video/opening.jpg" alt="" loading="lazy"><button type="button" data-mp="opening" aria-label="Play the opening titles"><span>▶ 0:06</span></button></div><p><b>The opening titles</b>A character card, torn paper, a tape rewind. Six seconds, and you know where you are.</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -131,11 +145,12 @@ footer h2{margin-bottom:20px}footer .btns{justify-content:center}
 <script>
 (function(){
 var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var EP=[['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']],cur=0;
+var EP=[['U9ZSbSZG7b0','The Weight of Society’s Expectations'],['sP6BwCT5iNI','My Brain & Its 100 Tabs'],['05-Dse9sMrk','What If Losing Your Spark Is The Point?'],['c9xmSR-78gQ','Life Fatigue: Overstimulated, Bored & Lowkey Over It'],['80jbUTUrZl0','What If You Loved Yourself More?'],['agwMKAcca2I','Not Knowing The Answer Is Completely Okay'],['8wGVkqUk44I','The Dating Life and the Ghosting'],['jjfkGCbmPu0','This Isn’t Really a Podcast Anymore'],['3PvwvOUFJMk','Storytime']],cur=0;
 var eps=document.getElementById('eps'),scr=document.getElementById('screen');
 EP.forEach(function(e,i){var b=document.createElement('button');b.className='ep'+(i?'':' on');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span><b>'+e[1]+'</b>';b.onclick=function(){cur=i;[].forEach.call(eps.children,function(c,j){c.classList.toggle('on',i===j)});play()};eps.appendChild(b)});
 function play(){var f=scr.querySelector('iframe');if(f)f.remove();f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+EP[cur][0]+'?autoplay=1&rel=0';f.title=EP[cur][1];f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;scr.appendChild(f);document.getElementById('play').style.display='none'}
 document.getElementById('play').onclick=play;
+document.querySelectorAll('[data-mp]').forEach(function(b){b.onclick=function(){document.querySelectorAll('.vf video').forEach(function(v){v.pause()});var k=b.dataset.mp,v=document.createElement('video');v.src='../media-kit/video/'+k+'.mp4';v.poster='../media-kit/video/'+k+'.jpg';v.controls=v.playsInline=true;v.setAttribute('playsinline','');b.parentNode.replaceChildren(v);v.play().catch(function(){})}});
 document.querySelectorAll('.hk').forEach(function(h){h.onclick=function(){h.classList.toggle('on')}});
 var wv=document.getElementById('wave');for(var i=0;i<40;i++)wv.appendChild(document.createElement('b'));
 if(!R)setInterval(function(){[].forEach.call(wv.children,function(b,i){b.style.height=(15+Math.abs(Math.sin(Date.now()/300+i*.5))*60*Math.random()+10)+'%'})},140);

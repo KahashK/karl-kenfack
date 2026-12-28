@@ -216,6 +216,7 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
   .ad1 .glow,.ad2 .miss::before{animation:none}
   .ep img{transition:none}
 }
+.wts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -256,7 +257,7 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
   <div class="clines">
     <button class="cl big" data-go="3" type="button"><b>One piece, one day</b><span>Style, worn for real in Paris</span></button>
     <button class="cl" data-go="5" type="button"><b>The Sunday reset</b><span>Men’s skincare without the lecture</span></button>
-    <button class="cl" data-go="10" type="button"><b>7 episodes, one spot</b><span>Inside the video podcast →</span></button>
+    <button class="cl" data-go="10" type="button"><b>9 episodes, one spot</b><span>Inside the video podcast →</span></button>
   </div>
   <div class="barcode" aria-hidden="true"></div>
 </section>
@@ -269,7 +270,7 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
     <li><button type="button" data-go="3"><span class="n">03</span><span><b>One piece, one day</b><small>Fashion, streetwear, accessories</small></span></button></li>
     <li><button type="button" data-go="5"><span class="n">05</span><span><b>The Sunday reset</b><small>Skincare and beauty for men</small></span></button></li>
     <li><button type="button" data-go="7"><span class="n">07</span><span><b>Tested on leg day</b><small>Activewear, supplements, drinks</small></span></button></li>
-    <li><button type="button" data-go="9"><span class="n">09</span><span><b>Your Private Little Spot</b><small>The podcast + 7 playable episodes</small></span></button></li>
+    <li><button type="button" data-go="9"><span class="n">09</span><span><b>Your Private Little Spot</b><small>The podcast, with seven episodes to play</small></span></button></li>
     <li><button type="button" data-go="11"><span class="n">11</span><span><b>The ad pages</b><small>Spec ideas, with the brief behind each</small></span></button></li>
     <li><button type="button" data-go="13"><span class="n">13</span><span><b>Quiz: what do we shoot?</b><small>Three questions, one format</small></span></button></li>
     <li><button type="button" data-go="17"><span class="n">17</span><span><b>Back cover</b><small>Contact</small></span></button></li>
@@ -336,14 +337,15 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
     <li>First impressions, then two weeks later</li>
   </ul>
   <p style="margin-top:10px">“Reset. Recharge. Gym, skincare, good food”, posted in August 2026: 4.3K views.</p>
+  <p class="wts"><button class="btn red" type="button" data-mp="sunday" data-t="Sunday reset · 0:55">▶ Watch a Sunday reset</button></p>
   <div class="folio"><span>Skincare</span><span>06</span></div>
 </section>
 <!-- 7 sport images -->
 <section class="pg" data-title="Tested on leg day">
   <span class="kick">Feature · Sport</span>
   <h2>Tested on <i>leg day.</i></h2>
-  <img class="img" src="../media-kit/img/sport.jpg" alt="Karl doing pull-ups in a red-lit gym" style="aspect-ratio:1.5;object-position:50% 36%" loading="lazy">
-  <p class="cap">If the outfit holds here, it holds anywhere.</p>
+  <button class="ep wide" type="button" data-mp="upper" data-t="Upper body day · 0:41"><img src="../media-kit/video/upper.jpg" alt="Karl on a bench at the gym, catching his breath" style="aspect-ratio:1.55;object-fit:cover" loading="lazy"><span class="pl"></span></button>
+  <p class="cap">▶ Tap to watch. If the outfit holds here, it holds anywhere.</p>
   <img class="img" src="../media-kit/img/travel.jpg" alt="Karl standing on a jet ski, one arm up" style="aspect-ratio:1.9;object-position:52% 60%;margin-top:12px" loading="lazy">
   <p class="cap">Rest day, technically.</p>
   <div class="folio"><span>Sport</span><span>07</span></div>
@@ -359,6 +361,7 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
     <li>Anime-inspired workouts</li>
   </ul>
   <p style="margin-top:14px"><b>Already done:</b> Celsius, in France. “Officially a Celsius Ambassador”: 2.9K views.</p>
+  <p class="wts"><button class="btn red" type="button" data-mp="celsius" data-t="Partnership with Celsius France · 0:07">▶ The Celsius clip</button><button class="btn" type="button" data-mp="legday" data-t="Leg day · 0:37">▶ Leg day</button></p>
   <div class="stat">
     <div><b>20.6K</b><span>views on “Squat depth: a little questionable”</span></div>
     <div><b>894</b><span>likes on the same Reel</span></div>
@@ -374,7 +377,7 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
     <div><b>3,925</b><span>Instagram followers, @ka_ashk (Dec 2026)</span></div>
     <div><b>86.6K</b><span>views in 30 days</span></div>
   </div>
-  <button class="ep wide" type="button" data-yt="05-Dse9sMrk" data-t="What If Losing Your Spark Is The Point?" style="margin-top:12px"><img src="../../media/ypls-05-Dse9sMrk.jpg" alt="" loading="lazy"><span class="pl"></span><b>▶ What If Losing Your Spark Is The Point?</b></button>
+  <button class="ep wide" type="button" data-yt="U9ZSbSZG7b0" data-t="The Weight of Society’s Expectations" style="margin-top:12px"><img src="../../media/ypls-U9ZSbSZG7b0.jpg" alt="" loading="lazy"><span class="pl"></span><b>▶ The Weight of Society’s Expectations</b></button>
   <div class="folio"><span>Podcast</span><span>09</span></div>
 </section>
 <!-- 10 episodes -->
@@ -385,9 +388,9 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
     <button class="ep" type="button" data-yt="c9xmSR-78gQ" data-t="Life Fatigue: Overstimulated, Bored & Lowkey Over It"><img src="../../media/ypls-c9xmSR-78gQ.jpg" alt="" loading="lazy"><span class="pl"></span><b>Life Fatigue</b></button>
     <button class="ep" type="button" data-yt="80jbUTUrZl0" data-t="What If You Loved Yourself More?"><img src="../../media/ypls-80jbUTUrZl0.jpg" alt="" loading="lazy"><span class="pl"></span><b>What If You Loved Yourself More?</b></button>
     <button class="ep" type="button" data-yt="agwMKAcca2I" data-t="Not Knowing The Answer Is Completely Okay"><img src="../../media/ypls-agwMKAcca2I.jpg" alt="" loading="lazy"><span class="pl"></span><b>Not Knowing Is Okay</b></button>
-    <button class="ep" type="button" data-yt="8wGVkqUk44I" data-t="The Dating Life and the Ghosting"><img src="../../media/ypls-8wGVkqUk44I.jpg" alt="" loading="lazy"><span class="pl"></span><b>The Dating Life and the Ghosting</b></button>
+    <button class="ep" type="button" data-yt="05-Dse9sMrk" data-t="What If Losing Your Spark Is The Point?"><img src="../../media/ypls-05-Dse9sMrk.jpg" alt="" loading="lazy"><span class="pl"></span><b>Losing Your Spark</b></button>
     <button class="ep" type="button" data-yt="jjfkGCbmPu0" data-t="This Isn't Really a Podcast Anymore"><img src="../../media/ypls-jjfkGCbmPu0.jpg" alt="" loading="lazy"><span class="pl"></span><b>This Isn’t Really a Podcast Anymore</b></button>
-    <button class="ep" type="button" data-yt="3PvwvOUFJMk" data-t="Storytime"><img src="../../media/ypls-3PvwvOUFJMk.jpg" alt="" loading="lazy"><span class="pl"></span><b>Storytime</b></button>
+    <button class="ep" type="button" data-yt="sP6BwCT5iNI" data-t="My Brain & Its 100 Tabs"><img src="../../media/ypls-sP6BwCT5iNI.jpg" alt="" loading="lazy"><span class="pl"></span><b>My Brain & Its 100 Tabs</b></button>
   </div>
   <div class="folio"><span>Podcast</span><span>10</span></div>
 </section>
@@ -618,6 +621,7 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
   function wire(root) {
     root.querySelectorAll('[data-brief]').forEach(b => b.onclick = () => { const ad = b.closest('.ad'); ad.classList.toggle('show'); const fb = ad.querySelector(ad.classList.contains('show') ? '.brief [data-brief]' : '.front [data-brief]'); fb && fb.focus({ preventScroll: true }); });
     root.querySelectorAll('[data-yt]').forEach(b => b.onclick = () => openV(b.dataset.yt, b.dataset.t));
+    root.querySelectorAll('[data-mp]').forEach(b => b.onclick = () => openV(b.dataset.mp, b.dataset.t, 1));
     const q = root.querySelector('#quiz'); if (q) quiz(q, 0, []);
   }
   document.querySelectorAll('.bar [data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
@@ -654,8 +658,9 @@ ul.tick li::before{content:"";position:absolute;left:0;top:14px;width:8px;height
   // video modal
   const modal = document.getElementById('modal'), mv = document.getElementById('mv'), mt = document.getElementById('mt');
   let lastFocus = null;
-  function openV(id, t) {
+  function openV(id, t, own) {
     lastFocus = document.activeElement;
+    if (own) { mv.innerHTML = `<video src="../media-kit/video/${id}.mp4" poster="../media-kit/video/${id}.jpg" controls playsinline style="display:block;width:100%;max-height:76vh;background:#000"></video>`; mt.textContent = t; modal.classList.add('open'); mv.firstChild.play().catch(() => {}); document.getElementById('mx').focus(); return; }
     mv.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${t.replace(/"/g, '')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     mt.textContent = 'Your Private Little Spot · ' + t; modal.classList.add('open'); document.getElementById('mx').focus();
   }

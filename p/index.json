@@ -70,13 +70,6 @@
   "space": "pro"
  },
  {
-  "slug": "let-him-cook",
-  "title": "LET HIM COOK — The Open Kitchen",
-  "concept": "A 3D open kitchen where every project is a dish the visitor helps make, under a title of iced cookies. Lift the dome to find Karl on the plate, chop a carrot through three years of SaaS (Ringover/AXA, OnOff), raise the flame until the popcorn overflows (Offstages), stack a layer cake (Everhome, KIRA), pour one of seven spice jars to play a podcast episode, flip crêpes that carry a spec-ad hook on one side and the reason on the other, draw with sauce around a photo plate, then ring the bell: the order slip writes itself and becomes the email.",
-  "date": "2026-12-15",
-  "space": "creator"
- },
- {
   "slug": "one-seat-left",
   "title": "ONE SEAT LEFT — A Film by Karl",
   "concept": "A 3D cinema you sit in: the house is full and one seat is lit. Take it, the curtain opens, and every project is a film in a different genre. Pull focus on the opening titles, press six piano keys to light a musical (Offstages), search a dark office by torchlight for six clues (Ringover/AXA, OnOff), throttle through a sci-fi (Everhome, KIRA), screen the podcast as a documentary, hand-crank a silent film, swap product and genre to rewrite 15 spec ads, speed up the rolling credits, then turn round to face the audience and seat Karl on your team, which writes the email.",
@@ -189,13 +182,6 @@
   "space": "pro"
  },
  {
-  "slug": "the-issue",
-  "title": "KARL — The Issue",
-  "concept": "A fashion magazine you flip page by page: cover lines, features, spec ad pages and a hiring quiz.",
-  "date": "2026-12-14",
-  "space": "creator"
- },
- {
   "slug": "universe",
   "title": "Karl's Universe",
   "concept": "Explore my work as a small solar system: every planet is a project.",
@@ -208,26 +194,5 @@
   "concept": "Product marketing portfolio: launch board, feature → message translator, onboarding journey.",
   "date": "2026-12-14",
   "space": "pro"
- },
- {
-  "slug": "podcast",
-  "title": "Your Private Little Spot",
-  "concept": "My video podcast: episodes, my role, and the anatomy of my hooks.",
-  "date": "2026-12-14",
-  "space": "creator"
- },
- {
-  "slug": "media-kit",
-  "title": "Media Kit 2026",
-  "concept": "Creator kit for brands: pillars, formats, collaborations.",
-  "date": "2026-12-14",
-  "space": "creator"
- },
- {
-  "slug": "moodboard",
-  "title": "Moodboard",
-  "concept": "A cork board you can rearrange: photos, palette, type, principles.",
-  "date": "2026-12-14",
-  "space": "creator"
  }
 ]
