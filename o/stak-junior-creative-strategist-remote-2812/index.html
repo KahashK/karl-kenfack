@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack · Junior Creative Strategist · Stak</title>
+<meta name="description" content="Karl Kenfack's application page for the Junior Creative Strategist cohort at Stak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--mute:#6b6b6b;--line:#e8e8e8;--soft:#f6f6f4;--dot:#ff5a1f;--w:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.o{color:var(--dot)}
+header.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.logo{font-weight:900;letter-spacing:-.02em;font-size:17px;text-decoration:none;white-space:nowrap}
+nav.links{display:flex;gap:20px;font-size:14px}
+nav.links a{text-decoration:none;color:var(--mute)}
+nav.links a:hover{color:var(--ink)}
+.hero{padding:88px 0 64px}
+.kicker{font-size:13px;color:var(--mute);margin-bottom:22px;letter-spacing:.01em}
+h1{font-size:clamp(44px,8vw,96px);font-weight:900;letter-spacing:-.045em;line-height:.98}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
+.lede{font-size:18px;color:#3b3b3b;max-width:560px;margin-top:26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:13px 18px;border-radius:7px;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.portrait{border-radius:12px;overflow:hidden;background:var(--soft);aspect-ratio:648/760;max-width:330px;justify-self:end;width:100%}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.note{font-size:12.5px;color:var(--mute);margin-top:18px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute)}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.05}
+.intro{color:#444;max-width:700px;margin-bottom:34px;font-size:16px}
+/* teardown */
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.script{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--soft)}
+.script .tag{font-size:12px;color:var(--mute);margin-bottom:14px}
+.ln{display:flex;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 14px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.ln:hover{border-color:#bbb}
+.ln.on{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.ln .t{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mute);min-width:44px;padding-top:2px}
+.ln .s{font-size:15px}
+.panel{border:1px solid var(--ink);border-radius:12px;padding:24px;min-height:100%}
+.panel .lab{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--dot);text-transform:uppercase;letter-spacing:.06em}
+.panel h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:6px 0 14px}
+.panel p{color:#333;margin-bottom:14px}
+.panel .alt{border-top:1px dashed #ccc;padding-top:14px;margin-top:6px}
+.panel .alt b{display:block;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--mute);font-weight:400;margin-bottom:6px}
+.prog{display:flex;gap:6px;margin-top:18px}
+.prog i{flex:1;height:4px;background:var(--line);border-radius:2px}
+.prog i.on{background:var(--ink)}
+/* brief builder */
+.builder{display:grid;grid-template-columns:320px 1fr;gap:22px}
+.ctrl h4{font-size:13px;font-weight:600;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.brief{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.brief .bh{background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.brief .bb{padding:20px 18px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:15px}
+.row span:first-child{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mute);padding-top:3px}
+/* weeks */
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.wk{border:1px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.wk.on{border-color:var(--ink);background:var(--soft)}
+.wk .mono{font-size:12px;color:var(--mute)}
+.wk h4{font-size:17px;font-weight:800;margin:6px 0 0;letter-spacing:-.01em}
+.wkd{margin-top:16px;border-left:3px solid var(--dot);padding:4px 0 4px 16px;color:#333;max-width:760px}
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fc{border:1px solid var(--line);border-radius:12px;padding:20px}
+.fc .q{font-size:13px;color:var(--mute);margin-bottom:6px}
+.fc h4{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.fc p{color:#3a3a3a;font-size:15px}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.idea{border:1px solid var(--line);border-radius:12px;padding:22px;position:relative}
+.idea .ex{display:inline-block;font-size:11px;font-family:"JetBrains Mono",monospace;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:3px 7px;margin-bottom:12px}
+.idea h4{font-size:19px;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.idea p{font-size:15px;color:#3a3a3a}
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.card .im{aspect-ratio:16/9;background:var(--soft);overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.card .im.icon{display:flex;align-items:center;justify-content:center}
+.card .im.icon img{width:96px;height:96px;border-radius:22px;object-fit:cover}
+.card .bd{padding:16px 18px}
+.card h4{font-size:16px;font-weight:800;margin-bottom:5px}
+.card p{font-size:14px;color:#4a4a4a}
+/* cv */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.cv{border-top:1px solid var(--line)}
+.it{border-bottom:1px solid var(--line)}
+.it button{width:100%;display:grid;grid-template-columns:150px 1fr 24px;gap:14px;align-items:baseline;background:none;border:0;padding:18px 0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.it .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--mute)}
+.it .what b{font-weight:800}
+.it .what span{color:var(--mute)}
+.it .pl{font-size:20px;text-align:right;transition:transform .2s}
+.it.open .pl{transform:rotate(45deg)}
+.it .more{display:none;padding:0 0 18px 164px;color:#333}
+.it.open .more{display:block}
+.it .more li{margin:0 0 6px 18px}
+.it.hide{display:none}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.facts div{background:var(--soft);border-radius:10px;padding:16px;font-size:14px}
+.facts b{display:block;font-size:12px;font-family:"JetBrains Mono",monospace;color:var(--mute);font-weight:400;margin-bottom:6px}
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.cl a{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:15px 0;text-decoration:none;font-size:17px}
+.cl a span:first-child{color:var(--mute);font-size:14px}
+footer{padding:28px 0 40px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line)}
+@media (max-width:900px){
+ nav.links{display:none}
+ .hero{padding:54px 0 44px}
+ .hero-grid,.desk,.builder,.contact{grid-template-columns:1fr}
+ .portrait{justify-self:start;max-width:240px}
+ .weeks{grid-template-columns:repeat(2,1fr)}
+ .fit,.ideas,.work,.facts{grid-template-columns:1fr}
+ .it button{grid-template-columns:1fr 24px}
+ .it .when{grid-column:1/-1}
+ .it .more{padding-left:0}
+ .row{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#top">KARL KENFACK<span class="o">.</span></a>
+ <nav class="links"><a href="#teardown">Teardown</a><a href="#brief">Brief builder</a><a href="#weeks">Cohort</a><a href="#ideas">Ideas</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+ <a class="btn" href="cv.pdf" download>CV (PDF)</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+ <div class="hero-grid">
+  <div>
+   <p class="kicker mono">Application · Junior Creative Strategist · Stak cohort, 11 January · Remote from France (CET)</p>
+   <h1>Ads that win start before line one<span class="o">.</span></h1>
+   <p class="lede">I'm Karl. I spent two years listening to customers, then moved into content and campaigns for a Paris live-music brand. I generate a lot of ideas, and I want to learn exactly why some ads make people buy, then write briefs that editors can cut without a single question.</p>
+   <div class="cta"><a class="btn" href="#teardown">Open the teardown</a><a class="btn ghost" href="cv.pdf" download>Download my CV</a></div>
+   <p class="note">Karl Hermann Kenfack · French native, English bilingual · Digital &amp; Content Manager at Offstages. Personal application page, not an official Stak page.</p>
+  </div>
+  <div class="portrait"><img src="media/karl.jpg" alt="Portrait of Karl Kenfack" width="648" height="760"></div>
+ </div>
+</div>
+
+<section id="teardown"><div class="wrap">
+ <div class="sec-h"><span class="num">01</span><h2>The five-line teardown</h2></div>
+ <p class="intro">Your application asks for a five-line breakdown of a real ad. Here is how I think, on an ad I wrote for this page. Click a line: the panel says what it does, why it might work and the variant I would test next. The product is an invented, generic oat bar. It is not one of your brands, and the script makes no health claim.</p>
+ <div class="desk">
+  <div class="script">
+   <p class="tag mono">EXAMPLE SCRIPT · 20 s · UGC talking head · invented product</p>
+   <div id="lines"></div>
+  </div>
+  <div class="panel" aria-live="polite">
+   <p class="lab" id="pLab"></p>
+   <h3 id="pTitle"></h3>
+   <p id="pWhy"></p>
+   <div class="alt"><b>NEXT VARIANT TO TEST</b><span id="pAlt"></span></div>
+   <div class="prog" id="prog"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="brief"><div class="wrap">
+ <div class="sec-h"><span class="num">02</span><h2>Brief builder</h2></div>
+ <p class="intro">Your editors turn briefs into ads, so a brief has to answer every question before it is asked. Pick an angle and a format: the card assembles the brief I would hand over. Same invented oat bar, example copy only.</p>
+ <div class="builder">
+  <div class="ctrl">
+   <h4>Angle</h4><div class="chips" id="angles"></div>
+   <h4>Format</h4><div class="chips" id="formats"></div>
+   <h4>Awareness</h4><div class="chips" id="aware"></div>
+  </div>
+  <div class="brief">
+   <div class="bh mono"><span id="bId">BRIEF</span><span>Draft · for review</span></div>
+   <div class="bb" id="bBody"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="weeks"><div class="wrap">
+ <div class="sec-h"><span class="num">03</span><h2>How I'd use the cohort</h2></div>
+ <p class="intro">Four weeks of training, then live briefs. Click a week to see what I would aim to bring to it.</p>
+ <div class="weeks" id="wk"></div>
+ <p class="wkd" id="wkd"></p>
+</div></section>
+
+<section id="fit"><div class="wrap">
+ <div class="sec-h"><span class="num">04</span><h2>What you ask, what I bring</h2></div>
+ <div class="fit">
+  <div class="fc"><p class="q">“You write clearly and simply”</p><h4>I write every day for a live audience</h4><p>Campaign copy, social posts and Mailchimp emails for Offstages, including the full communication of the Nostalgia.16 event. I script and host my own podcast, Your Private Little Spot, in English.</p></div>
+  <div class="fc"><p class="q">“Research what customers actually say”</p><h4>Two years on customer calls</h4><p>At Ringover (key accounts, including AXA) and OnOff, I listened to customers every day and wrote up what they asked for so the product team could act on it. I still hear the exact sentence a customer uses.</p></div>
+  <div class="fc"><p class="q">“You notice ads”</p><h4>Ideas first, polish with the team</h4><p>I generate a lot of angles and I enjoy throwing them out early. I like it when someone sharper cuts them down: that is the daily feedback you describe.</p></div>
+  <div class="fc"><p class="q">“Take feedback without ego”</p><h4>Built with feedback loops</h4><p>I built Everhome (my personal site with a job-search world) and KIRA (an AI assistant app) with Claude, by testing, reading what broke and fixing it. Paid Meta testing is what I want to learn from you.</p></div>
+ </div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+ <div class="sec-h"><span class="num">05</span><h2>Three ideas for Stak</h2></div>
+ <p class="intro">Written from the outside, with no access to your library or data. They show how I think, not what would work.</p>
+ <div class="ideas">
+  <div class="idea"><span class="ex">EXAMPLE IDEA · I</span><h4>The reverse brief</h4><p>Pick a winning ad from the library and write the brief that would have produced it, then compare it with the real one. The gaps show the trainee exactly what a good brief leaves out, and what it never forgets.</p></div>
+  <div class="idea"><span class="ex">EXAMPLE IDEA · II</span><h4>Review-line bank</h4><p>Each week, every strategist adds the five customer phrases that stopped them while reading reviews and forums, tagged by angle. In a month the cohort shares a searchable bank of hooks written by customers.</p></div>
+  <div class="idea"><span class="ex">EXAMPLE IDEA · III</span><h4>One hook, five openers</h4><p>For every brief, add five alternative first two seconds (a question, a number, an object, a confession, a text overlay). The editor cuts them all on the same body, and the test tells you which opener type each brand's audience prefers.</p></div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="sec-h"><span class="num">06</span><h2>Work I can show</h2></div>
+ <div class="work">
+  <div class="card"><div class="im"><img src="media/offstages-site.jpg" alt="Offstages website" loading="lazy"></div><div class="bd"><h4>Offstages website</h4><p>Squarespace site for a Paris live-music brand: pages, user journeys to Shotgun tickets, SEO.</p></div></div>
+  <div class="card"><div class="im"><img src="media/nostalgia.jpg" alt="Nostalgia.16 event page" loading="lazy"></div><div class="bd"><h4>Nostalgia.16</h4><p>Communication for the event: angles, posts, emails and briefs for vendors and press.</p></div></div>
+  <div class="card"><div class="im"><img src="media/ypls-1.jpg" alt="Your Private Little Spot podcast" loading="lazy"></div><div class="bd"><h4>Your Private Little Spot</h4><p>My podcast on YouTube and Spotify: concepts, hooks, Reels and a UGC strategy.</p></div></div>
+  <div class="card"><div class="im"><img src="media/everhome.jpg" alt="Everhome personal site" loading="lazy"></div><div class="bd"><h4>Everhome</h4><p>My personal online space with a job-search Career World. Built with Claude.</p></div></div>
+  <div class="card"><div class="im icon"><img src="media/kira.jpg" alt="KIRA app icon" loading="lazy"></div><div class="bd"><h4>KIRA</h4><p>An AI assistant app, taken from a concept to a working product with Claude.</p></div></div>
+  <div class="card"><div class="bd" style="padding:22px"><h4>Your two tasks</h4><p>The short piece of writing and the five-line breakdown in your application are the portfolio that counts here. This page is only the warm-up.</p></div></div>
+ </div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+ <div class="sec-h"><span class="num">07</span><h2>Interactive CV</h2></div>
+ <p class="intro">Filter, then open a line.</p>
+ <div class="filters" id="cvf"></div>
+ <div class="cv" id="cvl"></div>
+ <div class="facts">
+  <div><b>LANGUAGES</b>French: native<br>English: bilingual<br>Spanish: intermediate (A2)</div>
+  <div><b>TOOLS</b>Canva, CapCut, Mailchimp, Squarespace, Shotgun, HubSpot, Salesforce, Claude, ChatGPT</div>
+  <div><b>WHERE</b>Based in France (Paris, CET). Fully remote, 9 to 5 in my time zone. Available for the 11 January start.</div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+ <div><div class="sec-h"><span class="num">08</span><h2>Send me the hard feedback<span class="o">.</span></h2></div><p class="intro">Applications go through apply.stakads.com with the two tasks. This page is here if you want more context.</p></div>
+ <div class="cl">
+  <a href="mailto:kenfackkarl@gmail.com"><span>Email</span><span>kenfackkarl@gmail.com</span></a>
+  <a href="tel:+33760734716"><span>Phone</span><span>+33 7 60 73 47 16</span></a>
+  <a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><span>LinkedIn</span><span>LinkedIn profile ↗</span></a>
+  <a href="cv.pdf" download><span>CV</span><span>Download (PDF)</span></a>
+  <a href="https://kahashk.github.io/karl-kenfack/"><span>Main portfolio</span><span>Open ↗</span></a>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap">Karl Kenfack's personal application page. Not affiliated with Stak; the name is used only to describe the role. Example scripts, briefs and ideas are invented for this page.</div></footer>
+
+<script>
+const L=[
+ {t:'0–2s',s:'“I used to skip breakfast and blame my 11 a.m. mood on my job.”',lab:'Line 1 · Hook',h:'A confession she recognises',w:'It opens on a feeling, not a product. “Blame my mood on my job” is a sentence people actually say, so the viewer sees herself before she sees a bar.',a:'Text-overlay opener: “11:04. Third coffee. Still starving.” Same body, a visual hook for sound-off viewers.'},
+ {t:'2–6s',s:'“I tried cereal bars. Sugar crash by ten. Tried protein shakes. Gross at 7 a.m.”',lab:'Line 2 · What she tried',h:'Name her history',w:'Listing what she already tried shows we understand why she gave up. Each attempt is a short beat that can be cut on screen with a quick product swap.',a:'Swap the order and end on the most common answer from reviews, so the failure the most people share lands last.'},
+ {t:'6–11s',s:'“This one is oats, nuts and a bit of honey. I eat it on the bus and I’m fine till lunch.”',lab:'Line 3 · Mechanism',h:'A reason to believe, in her words',w:'Ingredients she can picture, plus a concrete moment (“on the bus”). It stays a personal experience, never a promise or a health claim.',a:'Show, don’t tell: the bus, the wrapper, a clock at 12:30. Test it with no voice-over on this line.'},
+ {t:'11–16s',s:'“My sister stole half the box, so now I hide them.”',lab:'Line 4 · Proof',h:'Social proof without a statistic',w:'A small, funny story does the job of a review count. It’s also a natural cut point for a second creator to deliver.',a:'Replace it with a real review line pulled from the brand’s comments, read aloud.'},
+ {t:'16–20s',s:'“Link’s below. Get the mixed box first, you’ll find your flavour.”',lab:'Line 5 · Call to action',h:'Lower the risk of the first order',w:'The CTA answers the last objection (“what if I don’t like it?”) by pointing to the variety box instead of shouting a discount.',a:'Test a scarcity-free CTA against an offer CTA to see whether this audience buys on reassurance or on price.'}
+];
+let cur=0;const lines=document.getElementById('lines'),prog=document.getElementById('prog');
+L.forEach((l,i)=>{const b=document.createElement('button');b.className='ln';b.innerHTML='<span class="t">'+l.t+'</span><span class="s">'+l.s+'</span>';b.onclick=()=>show(i);lines.appendChild(b);prog.appendChild(document.createElement('i'))});
+function show(i){cur=i;[...lines.children].forEach((b,j)=>b.classList.toggle('on',j===i));[...prog.children].forEach((p,j)=>p.classList.toggle('on',j<=i));const l=L[i];pLab.textContent=l.lab;pTitle.textContent=l.h;pWhy.textContent=l.w;pAlt.textContent=l.a}
+show(0);
+
+const A={Pain:{hook:'“Starving at 11 a.m. again?”',insight:'She skips breakfast because nothing fits a rushed morning, then pays for it at work.'},Identity:{hook:'“For people who eat breakfast on the bus.”',insight:'She sees herself as busy, not lazy. The ad respects that.'},Proof:{hook:'“My sister keeps stealing these.”',insight:'She trusts people like her more than the brand.'},Curiosity:{hook:'“Three ingredients I didn’t expect in a snack bar.”',insight:'She has seen every bar ad. A small surprise buys two more seconds.'}};
+const F={'Talking head':{shots:'Selfie framing, natural light, one creator. Cut every 2–3 s on the beat of each line.',len:'20–25 s'},'Text on screen':{shots:'No voice. Bold captions over hands-only B-roll of the bar, bag and bus stop.',len:'12–15 s'},'Founder story':{shots:'Founder in the kitchen where the first batch was made. Archive photo for the origin line.',len:'30–40 s'}};
+const W={Unaware:'Start with the problem only. No product before second 5.',Problem:'Name the problem in the hook and show two failed fixes.',Solution:'Compare against what she already uses. Product by second 3.'};
+const st={a:'Pain',f:'Talking head',w:'Unaware'};
+function chips(id,obj,key){const el=document.getElementById(id);Object.keys(obj).forEach(k=>{const c=document.createElement('button');c.className='chip';c.textContent=k;c.onclick=()=>{st[key]=k;render()};el.appendChild(c)})}
+chips('angles',A,'a');chips('formats',F,'f');chips('aware',W,'w');
+function render(){[['angles','a'],['formats','f'],['aware','w']].forEach(([id,k])=>[...document.getElementById(id).children].forEach(c=>c.classList.toggle('on',c.textContent===st[k])));
+ const a=A[st.a],f=F[st.f];bId.textContent='BRIEF · '+st.a.toUpperCase()+' × '+st.f.toUpperCase();
+ const rows=[['Insight',a.insight],['Hook (0–2s)',a.hook],['Awareness',st.w+' · '+W[st.w]],['Format',st.f+' · '+f.len],['Shots',f.shots],['Must show','The bar unwrapped, the bag, one real moment of the day.'],['Avoid','Health claims, before/after, anything the brand cannot prove.'],['Variants','3 hooks on the same body, 1 sound-off cut.']];
+ bBody.innerHTML=rows.map(r=>'<div class="row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('')}
+render();
+
+const WK=[['Week 1','Study','Break down ten winning ads a day from your library in five lines each, and keep a log of the patterns I see repeat.'],['Week 2','Research','Read reviews, comments and forums for one brand and build my first bank of customer phrases, sorted by angle and objection.'],['Week 3','First briefs','Write briefs editors can cut without asking a question, and rewrite each one the same day after feedback.'],['Week 4','Pass','Hand in briefs for the programme review, with three hook variants each and a note on what I expect to win and why.'],['After','Live brands','Write for real brands, read the spend data every morning and turn each loser into a lesson for the next brief.']];
+const wk=document.getElementById('wk');WK.forEach((w,i)=>{const b=document.createElement('button');b.className='wk';b.innerHTML='<span class="mono">'+w[0]+'</span><h4>'+w[1]+'</h4>';b.onclick=()=>sw(i);wk.appendChild(b)});
+function sw(i){[...wk.children].forEach((b,j)=>b.classList.toggle('on',j===i));wkd.textContent=WK[i][2]}sw(0);
+
+const CV=[
+ {c:'content',when:'Feb 2026 – now',r:'Digital & Content Manager',o:'Offstages · music and live events, Paris',p:['Website on Squarespace: pages, SEO and user journeys to Shotgun ticketing.','Campaigns and social media with Mailchimp, Canva and CapCut.','Full communication of the Nostalgia.16 event; coordination of vendors, media and press.']},
+ {c:'content',when:'Ongoing',r:'Creator · Your Private Little Spot',o:'Podcast on YouTube and Spotify',p:['Concepts, hooks and episode scripts; Reels and a UGC strategy.']},
+ {c:'customer',when:'2025',r:'Customer Success · Key Accounts (B2B SaaS)',o:'OnOff Business',p:['Daily customer conversations; feedback passed on to the product team.']},
+ {c:'customer',when:'2023 – 2025',r:'Customer Success · Key Accounts (B2B SaaS)',o:'Ringover',p:['Key accounts including AXA.','HubSpot, Salesforce and API integrations; feature requests written up for product.']},
+ {c:'ai',when:'Personal projects',r:'Everhome and KIRA',o:'Built with Claude',p:['Everhome: personal online space with a job-search Career World.','KIRA: an AI assistant app, from concept to working product.']},
+ {c:'edu',when:'2022',r:'MSc Business Development',o:'INSEEC',p:[]},
+ {c:'edu',when:'2021',r:'M1 International Management',o:'IAE Caen · Erasmus at the University of Oulu, Finland',p:[]},
+ {c:'edu',when:'2020',r:'Bachelor in Business Administration',o:'ESLSCA',p:[]}
+];
+const CF={all:'Everything',content:'Content & campaigns',customer:'Customer insight',ai:'Built with AI',edu:'Education'};
+const cvf=document.getElementById('cvf'),cvl=document.getElementById('cvl');
+Object.entries(CF).forEach(([k,v])=>{const c=document.createElement('button');c.className='chip'+(k==='all'?' on':'');c.textContent=v;c.onclick=()=>{[...cvf.children].forEach(x=>x.classList.toggle('on',x===c));[...cvl.children].forEach(it=>it.classList.toggle('hide',k!=='all'&&it.dataset.c!==k))};cvf.appendChild(c)});
+CV.forEach(e=>{const d=document.createElement('div');d.className='it';d.dataset.c=e.c;d.innerHTML='<button><span class="when">'+e.when+'</span><span class="what"><b>'+e.r+'</b> <span>· '+e.o+'</span></span><span class="pl">+</span></button>'+(e.p.length?'<div class="more"><ul>'+e.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'');if(e.p.length)d.querySelector('button').onclick=()=>d.classList.toggle('open');else d.querySelector('.pl').textContent='';cvl.appendChild(d)});
+</script>
+</body>
+</html>
