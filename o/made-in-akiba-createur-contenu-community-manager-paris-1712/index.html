@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:light;--red:#e60033;--ink:#111;--paper:#fff;--yel:#ffd400;--mute:#5b5b66;--soft:#f4f2f0}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 'Zen Kaku Gothic New','Noto Sans JP',system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -73,24 +74,32 @@ button{font:inherit;cursor:pointer;color:inherit}
 .card{width:100%;height:100%;border-radius:10px;background:#fff;color:var(--ink);border:3px solid var(--c,#111);display:flex;flex-direction:column;overflow:hidden;text-align:left;font-size:clamp(9px,.85vw,12px);line-height:1.3}
 .card .hd{background:var(--c);color:#fff;padding:4px 6px;display:flex;justify-content:space-between;gap:4px;font-weight:700}
 .card .nm{font-family:'Dela Gothic One',sans-serif;font-size:clamp(10px,1vw,14px);line-height:1.05;padding:5px 6px 3px}
-.card .pic{margin:0 6px;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--soft);position:relative}
-.card .pic img{width:100%;height:100%;object-fit:cover}
+.card .pic{margin:0 6px;flex:1 1 0;min-height:0;border-radius:6px;overflow:hidden;background:var(--soft);position:relative}
+.card .pic img,.card .pic svg{width:100%;height:100%;object-fit:cover;display:block}
 .card .pic.holo:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 30%,rgba(255,255,255,.5) 45%,rgba(255,212,0,.25) 52%,transparent 65%)}
-.card dl{margin:4px 6px 6px;display:grid;gap:2px}
+.card dl{margin:5px 6px 6px;display:grid;gap:2px}
 .card dt{font-weight:700;color:var(--c)}
 .card dd{margin:0}
-.card .rar{margin-top:auto;padding:3px 6px;background:var(--soft);font-weight:700;display:flex;justify-content:space-between}
-.hand .card dl div:nth-child(n+2){display:none}
+.card .rar{padding:3px 6px;background:var(--soft);font-weight:700;display:flex;justify-content:space-between}
+.hand .card dl div:nth-child(n+2),.pocket .card dl div:nth-child(n+2){display:none}
 .hint{font-size:14px;color:#c9c9d6;margin:0}
 /* binder */
 .binder{background:var(--soft)}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:14px;margin-top:22px}
-.pocket{aspect-ratio:5/7;border-radius:12px;border:2px dashed #c9c4bd;background:#fff;display:grid;place-items:center;padding:0}
-.pocket.has{border:0;background:none}
-.pocket .q{font-family:'Dela Gothic One',sans-serif;font-size:34px;color:#d6d0c8}
-.pocket .card{box-shadow:0 6px 0 rgba(0,0,0,.12)}
-.pocket .card dl{display:none}
-.detail{margin-top:22px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start;background:#fff;border-radius:20px;padding:18px;border:3px solid var(--ink)}
+.bhead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+/* 12 cartes : 6, 4, 3 ou 2 colonnes, donc jamais de trou en bas */
+.bgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
+.pocket{aspect-ratio:5/7;border:0;background:none;padding:0;perspective:900px;border-radius:12px}
+.pocket .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s ease}
+.pocket.up .in{transform:rotateY(180deg)}
+.pocket:not(.up):hover .in{transform:translateY(-5px) rotate(-1.5deg)}
+.pocket.up:hover .in{transform:rotateY(180deg) translateY(-5px)}
+.pocket .back{background-color:var(--c);box-shadow:0 6px 0 rgba(0,0,0,.14);border-width:4px}
+.pocket .back span{font-size:clamp(22px,2.3vw,32px)}
+.pocket .back i,.pocket .back em{position:absolute;font-style:normal;color:var(--ink);background:#fff;border-radius:6px;padding:3px 8px;font-weight:700;font-size:13px;line-height:1.2}
+.pocket .back i{top:9px;right:11px}.pocket .back em{bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pocket .card{box-shadow:0 6px 0 rgba(0,0,0,.12);font-size:13px}.pocket .card .nm{font-size:14.5px;min-height:2.6em;display:flex;align-items:center}
+.pocket[aria-current=true]{outline:4px solid var(--yel);outline-offset:3px}
+.detail{margin-top:26px;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:26px;align-items:center;scroll-margin:80px 0 20px;background:#fff;border-radius:20px;padding:18px;border:3px solid var(--ink)}
 .detail .big{aspect-ratio:5/7}
 .detail .big .card{font-size:12.5px}.detail .big .card .nm{font-size:16px}
 .detail .big .card dl{display:none}
@@ -130,7 +139,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .cl{display:grid;gap:10px}.cl a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:12px 16px;text-decoration:none;font-weight:700;min-height:44px}.cl em{font-style:normal;font-weight:400;color:var(--mute)}
 footer{background:var(--ink);color:#bbb;text-align:center;padding:18px max(5vw,16px);font-size:14px}
 @media(max-width:900px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hand{grid-template-columns:repeat(3,minmax(0,1fr))}.mr{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr)}.detail .big{max-width:220px}.top nav{display:none}.card{font-size:10px}.card .nm{font-size:12px}}
+@media(max-width:1200px){.bgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hand{grid-template-columns:repeat(6,minmax(0,1fr))}.hand .card dl{display:none}.hand .slot{grid-column:span 2}.hand .slot:nth-child(4){grid-column:2/span 2}.mr{grid-template-columns:minmax(0,1fr)}.detail{grid-template-columns:minmax(0,1fr)}.detail .big{max-width:220px}.top nav{display:none}.card{font-size:10px}.card .nm{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -160,8 +171,9 @@ footer{background:var(--ink);color:#bbb;text-align:center;padding:18px max(5vw,1
 </div></section>
 
 <section class="band binder" id="classeur"><div class="wrap">
- <h2>Le classeur</h2>
- <p style="max-width:62ch;margin:10px 0 0;color:var(--mute)">Chaque carte tirée se range ici. Cliquez sur une carte pour la lire en grand. Il faut trois boosters pour compléter la série.</p>
+ <div class="bhead"><div><h2>Le classeur</h2>
+ <p style="max-width:62ch;margin:10px 0 0;color:var(--mute)">Mes 12 cartes sont là. Celles que vous tirez se retournent toutes seules, les autres se retournent d’un clic.</p></div>
+ <button class="btn" id="ball">Retourner les 12 cartes</button></div>
  <div class="bgrid" id="bgrid"></div>
  <div class="detail" id="detail"></div>
 </div></section>
@@ -210,25 +222,25 @@ footer{background:var(--ink);color:#bbb;text-align:center;padding:18px max(5vw,1
 <script>
 {
 const C=[
- {id:0,n:'Karl, le créateur',t:'Héros',c:'#e60033',r:'Holo',img:'karl.jpg',s:[['Rôle','Créateur de contenu et community manager'],['Langues','Français, anglais, espagnol A2'],['Univers','Anime, manga, jeux, musique']],x:'La carte de base : fan de My Hero Academia, de musique et de pop culture, je lance beaucoup d’idées et j’aime les voir vivre.'},
- {id:1,n:'Your Private Little Spot',t:'Contenu',c:'#111',r:'Holo',img:'ypls-2.jpg',s:[['Format','Podcast talk en anglais, face caméra'],['Plateformes','YouTube et Spotify'],['Mon rôle','Idée, tournage, montage, publication']],x:'Mon podcast : la preuve que je sais tenir un format dans la durée et parler face caméra.'},
+ {id:0,n:'Karl, le créateur',t:'Héros',c:'#e60033',r:'Holo',img:'karl.jpg',pos:'50% 20%',s:[['Rôle','Créateur de contenu et community manager'],['Langues','Français, anglais, espagnol A2'],['Univers','Anime, manga, jeux, musique']],x:'La carte de base : fan de My Hero Academia, de musique et de pop culture, je lance beaucoup d’idées et j’aime les voir vivre.'},
+ {id:1,n:'Your Private Little Spot',t:'Contenu',c:'#111',r:'Holo',img:'ypls-2.jpg',pos:'0 50%',s:[['Format','Podcast talk en anglais, face caméra'],['Plateformes','YouTube et Spotify'],['Mon rôle','Idée, tournage, montage, publication']],x:'Mon podcast : la preuve que je sais tenir un format dans la durée et parler face caméra.'},
  {id:2,n:'Reels @ka_ashk',t:'Contenu',c:'#111',r:'Rare',draw:'reel',s:[['Audience','Environ 3 900 abonnés'],['Format','Reels, stratégie UGC'],['Méthode','Tendances et retours de la communauté']],x:'Mon compte Instagram, où je teste les formats verticaux et les tendances.'},
  {id:3,n:'Club créateurs Celsius',t:'Communauté',c:'#0a7cff',r:'Rare',draw:'club',s:[['Rôle','Créateur pour Celsius en France'],['Canal','App créateurs de la marque (Club)'],['Acquis','Comprendre les créateurs']],x:'Je connais le travail avec une marque côté créateur : utile pour animer les créateurs TCG.'},
  {id:4,n:'Réseaux Offstages',t:'Contenu',c:'#111',r:'Commune',img:'offstages-site.jpg',s:[['Depuis','Février 2026'],['Outils','CapCut, Canva'],['Mon rôle','Contenus et publication']],x:'Les réseaux d’Offstages (événements musicaux, Paris) : vidéos courtes, visuels et coulisses.'},
- {id:5,n:'Nostalgia.16',t:'Communauté',c:'#0a7cff',r:'Holo',img:'nostalgia.jpg',s:[['Projet','Événement autour d’un film d’archives'],['Mon rôle','Communication de bout en bout'],['Avec','Presse, médias, prestataires']],x:'Mon étude de cas : le calendrier, les contenus, la newsletter, la billetterie.'},
+ {id:5,n:'Nostalgia.16',t:'Communauté',c:'#0a7cff',r:'Holo',img:'nostalgia.jpg',pos:'0 50%',s:[['Projet','Événement autour d’un film d’archives'],['Mon rôle','Communication de bout en bout'],['Avec','Presse, médias, prestataires']],x:'Mon étude de cas : le calendrier, les contenus, la newsletter, la billetterie.'},
  {id:6,n:'La newsletter',t:'Contenu',c:'#111',r:'Commune',draw:'mail',s:[['Outil','Mailchimp'],['Mon rôle','Écrire, construire, envoyer'],['Pour','Faire venir le public']],x:'Les newsletters d’Offstages : un canal direct avec la communauté, comme celle des collectionneurs.'},
  {id:7,n:'Site et billetterie',t:'Organisation',c:'#6b6b78',r:'Commune',draw:'site',s:[['Outils','Squarespace, Shotgun'],['Mon rôle','Pages, SEO, parcours'],['Lien','Du contenu à la vente']],x:'Le site offstages.org et ses parcours vers la billetterie.'},
  {id:8,n:'Karl no Sekai',t:'IA',c:'#ff8a00',r:'Holo',img:'karl-no-sekai.jpg',s:[['Format','Série animée'],['Sujet','Mon propre parcours'],['Outil','IA générative, avec Claude']],x:'カールの世界 : raconter une histoire en épisodes, avec une esthétique anime.'},
- {id:9,n:'Everhome',t:'IA',c:'#ff8a00',r:'Rare',img:'everhome.jpg',s:[['Type','Île 3D flottante en ligne'],['Inspiration','Animes et jeux vidéo'],['Construit avec','Claude']],x:'Mon espace en ligne, avec un monde dédié à ma recherche d’emploi.'},
+ {id:9,n:'Everhome',t:'IA',c:'#ff8a00',r:'Rare',img:'everhome.jpg',pos:'0 50%',s:[['Type','Île 3D flottante en ligne'],['Inspiration','Animes et jeux vidéo'],['Construit avec','Claude']],x:'Mon espace en ligne, avec un monde dédié à ma recherche d’emploi.'},
  {id:10,n:'KIRA',t:'IA',c:'#ff8a00',r:'Rare',img:'kira.jpg',s:[['Type','Application d’assistant IA'],['Étape','Du concept au produit'],['Construit avec','Claude']],x:'Une idée menée jusqu’à un produit qui fonctionne.'},
  {id:11,n:'L’écoute',t:'Organisation',c:'#6b6b78',r:'Commune',draw:'ear',s:[['Où','Ringover et OnOff, SaaS B2B'],['Quand','2023 – 2025'],['Acquis','Écouter et organiser les retours']],x:'Grand compte AXA, intégrations HubSpot et Salesforce : j’en garde le réflexe d’écouter une communauté.'}
 ];
-const draws={reel:'<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#ffd400"/><rect x="42" y="8" width="36" height="74" rx="6" fill="#111"/><path d="M55 34l16 11-16 11z" fill="#fff"/></svg>',
- club:'<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#dff0ff"/><circle cx="40" cy="45" r="16" fill="#0a7cff"/><circle cx="64" cy="38" r="12" fill="#111"/><circle cx="84" cy="50" r="14" fill="#e60033"/></svg>',
- mail:'<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#f4f2f0"/><rect x="22" y="22" width="76" height="48" rx="4" fill="#fff" stroke="#111" stroke-width="4"/><path d="M24 24l36 26 36-26" fill="none" stroke="#e60033" stroke-width="4"/></svg>',
- site:'<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#eee"/><rect x="16" y="14" width="88" height="62" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><rect x="16" y="14" width="88" height="10" fill="#111"/><rect x="24" y="32" width="40" height="8" fill="#e60033"/><rect x="24" y="46" width="70" height="5" fill="#ccc"/><rect x="24" y="56" width="56" height="5" fill="#ccc"/></svg>',
- ear:'<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#e9e9ef"/><path d="M30 30h44a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H50l-12 10V62h-8a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#6b6b78"/><circle cx="42" cy="46" r="4" fill="#fff"/><circle cx="54" cy="46" r="4" fill="#fff"/><circle cx="66" cy="46" r="4" fill="#fff"/></svg>'};
-function card(c,full){return '<div class="card" style="--c:'+c.c+'"><div class="hd"><span>'+c.t+'</span><span>'+String(c.id+1).padStart(2,'0')+'</span></div><div class="nm">'+c.n+'</div><div class="pic'+(c.r==='Holo'?' holo':'')+'">'+(c.img?'<img src="media/'+c.img+'" alt=""'+(c.img==='kira.jpg'?' style="object-fit:contain;background:#0d0d14"':'')+(c.img==='karl.jpg'?' style="object-position:50% 20%"':'')+'>':draws[c.draw])+'</div><dl>'+c.s.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl><div class="rar"><span>'+c.r+'</span><span>Série 01</span></div></div>'}
+const draws={reel:'<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="#ffd400"/><rect x="42" y="8" width="36" height="74" rx="6" fill="#111"/><path d="M55 34l16 11-16 11z" fill="#fff"/></svg>',
+ club:'<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="#dff0ff"/><circle cx="40" cy="45" r="16" fill="#0a7cff"/><circle cx="64" cy="38" r="12" fill="#111"/><circle cx="84" cy="50" r="14" fill="#e60033"/></svg>',
+ mail:'<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="#f4f2f0"/><rect x="22" y="22" width="76" height="48" rx="4" fill="#fff" stroke="#111" stroke-width="4"/><path d="M24 24l36 26 36-26" fill="none" stroke="#e60033" stroke-width="4"/></svg>',
+ site:'<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="#eee"/><rect x="16" y="14" width="88" height="62" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><rect x="16" y="14" width="88" height="10" fill="#111"/><rect x="24" y="32" width="40" height="8" fill="#e60033"/><rect x="24" y="46" width="70" height="5" fill="#ccc"/><rect x="24" y="56" width="56" height="5" fill="#ccc"/></svg>',
+ ear:'<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="90" fill="#e9e9ef"/><path d="M30 30h44a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H50l-12 10V62h-8a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#6b6b78"/><circle cx="42" cy="46" r="4" fill="#fff"/><circle cx="54" cy="46" r="4" fill="#fff"/><circle cx="66" cy="46" r="4" fill="#fff"/></svg>'};
+function card(c,full){return '<div class="card" style="--c:'+c.c+'"><div class="hd"><span>'+c.t+'</span><span>'+String(c.id+1).padStart(2,'0')+'</span></div><div class="nm">'+c.n+'</div><div class="pic'+(c.r==='Holo'?' holo':'')+'">'+(c.img?'<img src="media/'+c.img+'" alt=""'+(c.img==='kira.jpg'?' style="object-fit:contain;background:#0d0d14"':'')+(c.pos?' style="object-position:'+c.pos+'"':'')+'>':draws[c.draw])+'</div><dl>'+c.s.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl><div class="rar"><span>'+c.r+'</span><span>Série 01</span></div></div>'}
 const got=new Set();
 const pack=document.getElementById('pack'),hand=document.getElementById('hand'),openB=document.getElementById('open'),allB=document.getElementById('all'),cnt=document.getElementById('cnt'),bgrid=document.getElementById('bgrid'),detail=document.getElementById('detail');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -245,10 +257,14 @@ function deal(){const d=draw5();hand.classList.add('on');allB.hidden=false;openB
 function reveal(b){const id=+b.dataset.id;if(!b.classList.contains('up')){b.classList.add('up');b.setAttribute('aria-label',C[id].n+', carte retournée. Cliquer pour la voir dans le classeur.');got.add(id);renderBinder();}else{show(id);detail.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}}
 openB.addEventListener('click',openPack);pack.addEventListener('click',openPack);
 allB.addEventListener('click',()=>hand.querySelectorAll('.flip:not(.up)').forEach(reveal));
-function renderBinder(){cnt.textContent='Collection : '+got.size+' / 12'+(got.size===12?' · série complète':'');
- bgrid.innerHTML=C.map(c=>got.has(c.id)?'<button class="pocket has" data-id="'+c.id+'" aria-label="'+c.n+'">'+card(c)+'</button>':'<div class="pocket" aria-label="Emplacement vide"><span class="q">?</span></div>').join('');
- bgrid.querySelectorAll('button.pocket').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.id)));}
-function show(id){const c=C[id];detail.innerHTML='<div class="big">'+card(c)+'</div><div><span style="font-weight:700;color:'+c.c+'">'+c.t+' · '+c.r+'</span><h3>'+c.n+'</h3><p style="margin:0">'+c.x+'</p><dl>'+c.s.map(s=>'<dt>'+s[0]+'</dt><dd>'+s[1]+'</dd>').join('')+'</dl></div>'}
+const ball=document.getElementById('ball');
+bgrid.innerHTML=C.map(c=>'<button class="pocket" data-id="'+c.id+'"><span class="in"><span class="face back" style="--c:'+c.c+'"><i>'+String(c.id+1).padStart(2,'0')+'</i><span>カール</span><em>'+c.t+'</em></span><div class="face front">'+card(c)+'</div></span></button>').join('');
+const pockets=[...bgrid.children];
+function renderBinder(){cnt.textContent='Collection : '+got.size+' / 12'+(got.size===12?' · série complète':'');ball.hidden=got.size===12;
+ pockets.forEach((b,i)=>{const up=got.has(i);b.classList.toggle('up',up);b.setAttribute('aria-label',up?C[i].n+', lire la carte en grand':'Carte '+(i+1)+' face cachée, '+C[i].t+'. Cliquer pour la retourner')})}
+pockets.forEach((b,i)=>b.addEventListener('click',()=>{const seen=got.has(i);got.add(i);renderBinder();show(i);if(seen)detail.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}));
+ball.addEventListener('click',()=>{const m=C.filter(c=>!got.has(c.id));m.forEach((c,k)=>setTimeout(()=>{got.add(c.id);renderBinder()},reduce?0:k*70));pockets[0].focus({preventScroll:true})});
+function show(id){const c=C[id];pockets.forEach((b,i)=>b.setAttribute('aria-current',i===id&&got.has(id)));detail.innerHTML='<div class="big">'+card(c)+'</div><div><span style="font-weight:700;color:'+c.c+'">'+c.t+' · '+c.r+'</span><h3>'+c.n+'</h3><p style="margin:0">'+c.x+'</p><dl>'+c.s.map(s=>'<dt>'+s[0]+'</dt><dd>'+s[1]+'</dd>').join('')+'</dl></div>'}
 renderBinder();show(0);
 
 const map=[['Définir la ligne éditoriale sur TikTok, Instagram, YouTube Shorts et la newsletter','Je tiens les réseaux et les newsletters d’Offstages et ma propre ligne sur Instagram et YouTube.','TikTok et Shorts : mêmes formats verticaux que mes Reels, à lancer sur un compte de marque.'],
