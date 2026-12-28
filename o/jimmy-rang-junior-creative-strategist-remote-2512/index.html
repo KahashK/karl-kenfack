@@ -250,4 +250,5 @@ function led(){const v=+s.value,b=v*0.05;document.getElementById('bonus').textCo
 s.oninput=led;led();
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#jobs details').forEach(d=>{d.style.display=(f==='all'||d.dataset.t.split(' ').includes(f))?'':'none'})});
 </script>
+<script src="../../lib/clips.js"></script>
 </body></html>

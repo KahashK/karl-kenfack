@@ -215,4 +215,5 @@ tl.innerHTML=C.map(t=>`<li data-k="${t.k}"><details><summary><b>${esc(t.role)}</
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));tl.querySelectorAll(':scope>li').forEach(li=>li.hidden=!(b.dataset.k==='all'||li.dataset.k===b.dataset.k));});
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body></html>

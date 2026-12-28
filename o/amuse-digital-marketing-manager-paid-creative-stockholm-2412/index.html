@@ -309,5 +309,6 @@ const B=[
 function tracks(id,list,start){const el=document.getElementById(id);list.forEach((x,i)=>{const d=document.createElement('div');d.className='track'+(i===0&&start===1?' open':'');d.innerHTML='<button type="button" aria-expanded="'+(i===0&&start===1)+'"><span class="no">'+String(start+i).padStart(2,'0')+'</span><span class="t">'+x.t+'<small>'+x.c+'</small></span><span class="d">'+x.d+'</span></button><div class="body"><ul>'+x.b.map(y=>'<li>'+y+'</li>').join('')+'</ul></div>';d.querySelector('button').addEventListener('click',e=>{const o=d.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});el.appendChild(d)})}
 tracks('sideA',A,1);tracks('sideB',B,A.length+1);
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

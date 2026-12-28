@@ -68,4 +68,5 @@ var F=['Scripts and copy','Research','Data and iteration','Project management','
 $('xps').innerHTML=X.map(function(x){return '<div class="xp"><h3>'+x[0]+'</h3><span>'+x[2]+'</span><span>'+x[1]+'</span><ul>'+x[3].map(function(l){return '<li data-f="'+l[1].join(' ')+'">'+l[0]+'</li>'}).join('')+'</ul></div>'}).join('');
 btns($('flt'),F,function(i){$('xps').className='on';[].forEach.call(document.querySelectorAll('#xps li'),function(l){l.className=(' '+l.dataset.f+' ').indexOf(' '+i+' ')>-1?'hit':''})},-1);
 })();
-</script></body></html>
+</script><script src="../../lib/clips.js"></script>
+</body></html>

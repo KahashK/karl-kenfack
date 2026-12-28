@@ -168,4 +168,5 @@ deck.innerHTML=CARDS.map((c,i)=>`<button type="button" class="cc" aria-expanded=
 deck.onclick=ev=>{const b=ev.target.closest('.cc');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);
   b.querySelector('.back').hidden=!on;b.querySelector('.hint').textContent=on?'Turn back':'Turn over';};
 }
-</script></body></html>
+</script><script src="../../lib/clips.js"></script>
+</body></html>

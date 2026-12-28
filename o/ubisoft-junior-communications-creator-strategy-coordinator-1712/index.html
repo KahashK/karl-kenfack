@@ -249,5 +249,6 @@ function sel(i){tbs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabI
 tbs.forEach((b,i)=>{b.addEventListener('click',()=>sel(i));b.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight')n=(i+1)%tbs.length;if(e.key==='ArrowLeft')n=(i-1+tbs.length)%tbs.length;if(n!==null){sel(n);tbs[n].focus()}})});
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

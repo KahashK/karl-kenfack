@@ -66,4 +66,5 @@ function place(){if(k<0)return;var e=document.querySelector(Q[k][0]),b=e.getBoun
 function step(i){k=i;if(i>=Q.length||i<0){k=-1;$('veil').className='';$('tour').className='';$('go').focus({preventScroll:true});return}var q=Q[i],e=document.querySelector(q[0]);$('tt').textContent=q[1];$('tp').textContent=q[2];$('tn').textContent=(i+1)+' of '+Q.length;$('tb').textContent=i==Q.length-1?'Done':'Next';e.scrollIntoView({block:'center'});$('veil').className='on';$('tour').className='on';place();$('tb').focus({preventScroll:true})}
 $('go').onclick=function(){step(0)};$('tb').onclick=function(){step(k+1)};$('tx').onclick=function(){step(-1)};addEventListener('scroll',place,{passive:true});addEventListener('resize',place);addEventListener('keydown',function(e){if(e.key=='Escape'&&k>=0)step(-1)});
 })();
-</script></body></html>
+</script><script src="../../lib/clips.js"></script>
+</body></html>

@@ -258,5 +258,6 @@ xe.innerHTML=xs.map((x,i)=>'<div class="xr"'+(i===0?' open':'')+'><button aria-e
 xe.querySelectorAll('.xr>button').forEach(b=>b.addEventListener('click',()=>{const r=b.parentElement,o=!r.hasAttribute('open');r.toggleAttribute('open',o);b.setAttribute('aria-expanded',o);b.querySelector('.pm').textContent=o?'−':'+'}));
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

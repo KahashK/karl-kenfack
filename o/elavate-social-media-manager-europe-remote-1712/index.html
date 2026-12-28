@@ -187,4 +187,5 @@ document.getElementById('tabs').addEventListener('click',ev=>{const t=ev.target.
 document.getElementById('tabs').addEventListener('keydown',ev=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;
   if(ev.key==='ArrowRight'){ev.preventDefault();sel(tabs[(i+1)%tabs.length]);}if(ev.key==='ArrowLeft'){ev.preventDefault();sel(tabs[(i-1+tabs.length)%tabs.length]);}});
 }
-</script></body></html>
+</script><script src="../../lib/clips.js"></script>
+</body></html>

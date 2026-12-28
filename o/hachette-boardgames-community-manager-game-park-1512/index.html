@@ -256,5 +256,6 @@ fl.innerHTML=Object.entries(cats).map(([k,v])=>'<button class="chip" data-k="'+k
 fl.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{fl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));const k=c.dataset.k;tl.querySelectorAll('.it').forEach(it=>{it.hidden=!(k==='all'||it.dataset.c.split(' ').includes(k))})}));
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

@@ -251,5 +251,6 @@ $('reel').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.ke
 addEventListener('claude:export',e=>e.detail.setRows('#roles',ROLES.map(r=>({Role:r.t,Company:r.co,Dates:r.d,Plays:r.p.map(p=>p[1]).join(' | ')}))));
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

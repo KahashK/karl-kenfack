@@ -69,4 +69,5 @@ var L=[["Offstages","Feb 2026 – now","Digital & Content Manager","Immersive li
 function lv(i){var l=L[i];$('lvl').innerHTML='<h3>'+l[2].replace('&','&amp;')+'</h3><p>'+l[3]+'</p><ul>'+l[4].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'}
 L.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.innerHTML='<i>'+(5-i)+'</i><span>'+l[0]+'<small>'+l[1]+'</small></span>';b.setAttribute('aria-pressed',!i);b.onclick=function(){[].forEach.call($('map').children,function(q,j){q.setAttribute('aria-pressed',j==i)});lv(i)};$('map').appendChild(b)});lv(0);
 })();
-</script></body></html>
+</script><script src="../../lib/clips.js"></script>
+</body></html>

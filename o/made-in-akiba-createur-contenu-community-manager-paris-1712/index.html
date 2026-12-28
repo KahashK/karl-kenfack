@@ -296,5 +296,6 @@ cvl.innerHTML=ex.map(e=>'<article class="ce" data-k="'+e.k.join(' ')+'"><h3>'+e.
 tg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));cvl.querySelectorAll('.ce').forEach(c=>{const ks=c.dataset.k.split(' ');c.classList.toggle('dim',on.size>0&&![...on].some(x=>ks.includes(x)))})}));
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

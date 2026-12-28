@@ -427,5 +427,6 @@ addEventListener('scroll',function(){var h=document.documentElement;document.get
 navs.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(!s)return;var r=s.getBoundingClientRect();a.classList.toggle('on',!a.classList.contains('cta')&&r.top<innerHeight*.35&&r.bottom>innerHeight*.35)})},{passive:true});
 })();
 </script>
+<script src="../../lib/clips.js" data-after="#watch"></script>
 </body>
 </html>

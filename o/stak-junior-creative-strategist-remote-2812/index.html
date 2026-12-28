@@ -296,5 +296,6 @@ const cvf=document.getElementById('cvf'),cvl=document.getElementById('cvl');
 Object.entries(CF).forEach(([k,v])=>{const c=document.createElement('button');c.className='chip'+(k==='all'?' on':'');c.textContent=v;c.onclick=()=>{[...cvf.children].forEach(x=>x.classList.toggle('on',x===c));[...cvl.children].forEach(it=>it.classList.toggle('hide',k!=='all'&&it.dataset.c!==k))};cvf.appendChild(c)});
 CV.forEach(e=>{const d=document.createElement('div');d.className='it';d.dataset.c=e.c;d.innerHTML='<button><span class="when">'+e.when+'</span><span class="what"><b>'+e.r+'</b> <span>· '+e.o+'</span></span><span class="pl">+</span></button>'+(e.p.length?'<div class="more"><ul>'+e.p.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':'');if(e.p.length)d.querySelector('button').onclick=()=>d.classList.toggle('open');else d.querySelector('.pl').textContent='';cvl.appendChild(d)});
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

@@ -253,5 +253,6 @@ setLang(location.hash==='#fr'?'fr':'en');
 addEventListener('claude:export',ev=>{ev.detail.setRows('#tabs',cards.map(c=>({Card:c.n,Title:c.en.t,Titre:c.fr.t,Details:c.en.b.join('; ')})));ev.detail.setRows('#tl',cv.map(x=>({When:x.y,Entry:x.en[0],Details:x.en[1].join('; ')})))});
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

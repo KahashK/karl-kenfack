@@ -279,5 +279,6 @@ tb.innerHTML=Object.entries(tabs).map(([k,v])=>'<button data-k="'+k+'" aria-pres
 tb.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{tb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));se.querySelectorAll('.s').forEach(s=>s.hidden=!(b.dataset.k==='all'||s.dataset.k===b.dataset.k))}));
 }
 </script>
+<script src="../../lib/clips.js"></script>
 </body>
 </html>

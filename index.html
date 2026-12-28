@@ -180,5 +180,6 @@ $('tk').innerHTML=[...ROLES.map(r=>r.id),'all'].map(id=>`<li><b>${esc(id==='all'
 const h=location.hash.slice(1);pick(R[h]?h:'strat');if(R[h]){const l=lks.find(x=>x.dataset.id===h);l.classList.add('flip');name(l);box.scrollIntoView({behavior:'auto'});if(phone())rail.scrollLeft=l.offsetLeft-(rail.clientWidth-l.offsetWidth)/2}
 })();
 </script>
+<script src="lib/clips.js" data-after="#podcast"></script>
 </body>
 </html>

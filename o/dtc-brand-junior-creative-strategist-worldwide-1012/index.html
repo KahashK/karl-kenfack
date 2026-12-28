@@ -199,4 +199,5 @@ document.getElementById('filters').onclick=ev=>{const b=ev.target.closest('butto
   document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   tl.querySelectorAll(':scope>li').forEach(li=>li.hidden=!(b.dataset.k==='all'||li.dataset.k===b.dataset.k));};
 }
-</script></body></html>
+</script><script src="../../lib/clips.js"></script>
+</body></html>
