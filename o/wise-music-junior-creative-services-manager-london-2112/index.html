@@ -18,7 +18,7 @@ nav .amp{width:30px;height:30px;border-radius:50%;background:var(--red);display:
 nav a{text-decoration:none;font-size:14px;opacity:.85;padding:8px 0}nav a:hover{opacity:1}
 header{background:radial-gradient(circle at 80% 20%,#6d0d13,transparent 55%),linear-gradient(160deg,var(--deep),#140405);color:#fff;position:relative;overflow:hidden}
 header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px);background-size:14px 14px;pointer-events:none}
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;padding:70px 0 80px;position:relative}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;padding:70px max(4vw,16px) 80px;position:relative}
 .kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.8}
 h1{font-weight:300;font-size:clamp(38px,5.6vw,66px);line-height:1.05;margin:14px 0 18px}
 h1 b{font-weight:800}
@@ -84,7 +84,7 @@ footer{background:var(--ink);color:#fff;padding:64px 0 30px}
 .cg a{font-weight:600;overflow-wrap:anywhere}
 .fine{font-size:13px;opacity:.65}
 @media(max-width:900px){.hero,.planner,.cvw{grid-template-columns:minmax(0,1fr)}.ideas,.work{grid-template-columns:repeat(2,minmax(0,1fr))}.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait{order:-1}}
-@media(max-width:620px){nav a{display:none}nav a.k{display:inline}.fit,.ideas,.work,.cg{grid-template-columns:minmax(0,1fr)}.hero{padding:44px 0 54px}section{padding:54px 0}.bar{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:620px){nav a{display:none}nav a.k{display:inline}.fit,.ideas,.work,.cg{grid-template-columns:minmax(0,1fr)}.hero{padding:44px max(4vw,16px) 54px}section{padding:54px 0}.bar{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
 <nav><div class="w"><span class="brand"><span class="amp">&amp;</span>Karl Kenfack</span><a href="#planner">Milestone planner</a><a href="#ideas">Ideas</a><a class="k" href="#cv">CV</a><a href="#contact">Contact</a></div></nav>
