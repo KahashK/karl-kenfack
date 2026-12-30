@@ -47,6 +47,22 @@ a.pill:hover,button.pill:hover{background:var(--paper);color:var(--ink);border-c
 .dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:b 1.6s infinite}@keyframes b{50%{opacity:.3}}
 @media(max-width:820px){.top nav a{display:none}.hero{grid-template-columns:1fr}.hero .r{min-height:112vw;order:-1}.hero .l{padding-top:26px}.hero h1{font-size:27.6vw}}
 
+/* modeling, black and white */
+.hero .r .bw{object-position:50% 12%}
+#modeling{padding-top:clamp(56px,6vw,96px)}.mh{display:grid;grid-template-columns:1.4fr 1fr;gap:20px clamp(30px,6vw,110px);align-items:end}.mh p{font-size:18px;max-width:40ch}
+.st{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;max-width:1360px;margin-top:clamp(40px,5vw,76px)}
+.st button{display:block;border:0;padding:0;background:#151518;overflow:hidden;position:relative;cursor:zoom-in}.st img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,0,.1,1)}.st button:hover img{transform:scale(1.025)}
+.st .g{grid-row:1/3;aspect-ratio:3/4}.st .q{position:relative;grid-column:2}.st .q button{position:absolute;inset:0;width:100%;height:100%}
+.st .c{grid-row:1/3;grid-column:3;align-self:end;padding-left:14px}.st .c b{display:block;font:italic 400 clamp(30px,2.9vw,46px)/1.02 Iser;margin-bottom:12px}.st .c span{display:block;font-size:15px;line-height:1.5;opacity:.8}.st .c a{display:inline-flex;min-height:44px;align-items:center;font-size:15px;text-underline-offset:5px}
+.st.flip{grid-template-columns:1fr 1fr 2fr;margin-left:auto}.st.flip .c{grid-column:1;padding:0 14px 0 0}.st.flip .q{grid-column:2}.st.flip .g{grid-column:3}
+.st.duo{grid-template-columns:1.5fr 1.5fr 1fr;grid-template-rows:auto}.st.duo .g,.st.duo .c{grid-row:1}
+@media(max-width:820px){.mh{grid-template-columns:1fr}.st,.st.flip,.st.duo{grid-template-columns:repeat(3,72vw);grid-template-rows:auto auto;gap:14px 8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);margin:38px calc(var(--pad)*-1) 0;padding:0 var(--pad);scrollbar-width:none;max-width:none}.st.duo{grid-template-columns:repeat(2,72vw)}.st::-webkit-scrollbar{display:none}.st .g,.st .q,.st.flip .g,.st.flip .q{grid-row:1;grid-column:auto;aspect-ratio:3/4;scroll-snap-align:start}.st .g{order:-1}.st .c,.st.flip .c,.st.duo .c{grid-row:2;grid-column:1/-1;justify-self:start;position:sticky;left:0;padding:0}.st .c b{margin-bottom:4px}}
+#lb{border:0;padding:0;margin:auto;background:none;max-width:none;max-height:none;width:100vw;height:100dvh;color:var(--paper)}#lb::backdrop{background:#0b0b0df5}#lb img{position:absolute;inset:0;margin:auto;max-width:100vw;max-height:100dvh;width:auto;height:auto}#lb button{position:absolute;border:0;min-width:52px;min-height:52px;background:#0b0b0db8;font:400 26px/1 Inter;z-index:2}#lb .x{top:12px;right:12px}#lb .pr{left:0;top:calc(50% - 26px)}#lb .nx{right:0;top:calc(50% - 26px)}#lb button:hover{background:var(--red)}
+
+/* the creator kit starts here */
+.op{padding:0;display:grid;grid-template-columns:1fr 1.12fr;min-height:min(78svh,720px);border-top:1px solid #ffffff2e}.op .r{position:relative;min-height:420px;overflow:hidden}.op .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 66%}.op .l{padding:clamp(40px,5vw,76px) var(--pad);display:flex;flex-direction:column;justify-content:center}.op .l>p:not(.k){font-size:19px;max-width:42ch;margin:24px 0 30px}
+@media(max-width:820px){.op{grid-template-columns:1fr}.op .r{min-height:96vw}}
+
 /* numbers */
 .num{display:grid;grid-template-columns:1.1fr 1fr;gap:40px clamp(30px,6vw,110px);align-items:end}.num p.t{font-size:19px;max-width:44ch;margin-top:24px}.num img{width:100%;aspect-ratio:1.45;object-fit:cover;object-position:50% 46%}
 .fig{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 30px;margin-top:clamp(40px,5vw,76px)}.fig b{display:block;font:400 clamp(58px,8vw,132px)/1 Anton;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fig li:nth-child(2) b{color:var(--red)}.fig span{display:block;max-width:24ch;margin-top:8px}
@@ -110,9 +126,16 @@ a.pill:hover,button.pill:hover{background:var(--paper);color:var(--ink);border-c
 </style>
 </head>
 <body>
-<header class="top"><b><a href="#top">KARL KENFACK</a></b><nav><a href="#videos" data-t="n0"></a><a href="#numbers" data-t="n1"></a><a href="#reels">Reels</a><a href="#audience">Audience</a><a href="#offers" data-t="n2"></a><a href="#contact">Contact</a><span class="lg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></span></nav></header>
+<header class="top"><b><a href="#top">KARL KENFACK</a></b><nav><a href="#modeling" data-t="nm"></a><a href="#videos" data-t="n0"></a><a href="#numbers" data-t="n1"></a><a href="#reels">Reels</a><a href="#audience">Audience</a><a href="#offers" data-t="n2"></a><a href="#contact">Contact</a><span class="lg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></span></nav></header>
 <main id="top">
-<section class="hero"><div class="l"><p class="k" style="margin:0" data-t="k1"></p><div><h1>Karl<br>Kenfack</h1><p class="s" data-t="s1"></p></div><div class="pills"><span class="pill"><i class="dot"></i><span data-t="av"></span></span><span class="pill">EN · FR</span><span class="pill" data-t="th"></span></div></div><div class="r"><img src="img/cover.jpg" alt="Karl, arms crossed, in a black baseball shirt in front of a red door"></div></section>
+<section class="hero"><div class="l"><p class="k" style="margin:0" data-t="k1"></p><div><h1>Karl<br>Kenfack</h1><p class="s" data-t="s1"></p></div><div class="pills"><a class="pill full" href="#modeling" data-t="g1"></a><a class="pill" href="#kit" data-t="g2"></a><span class="pill"><i class="dot"></i><span data-t="av"></span></span><span class="pill">EN · FR</span><span class="pill" data-t="th"></span></div></div><div class="r"><img class="bw" src="img/bw/studio-1.jpg" alt="Karl, seated and shirtless, eyes closed, black and white studio photo" fetchpriority="high"></div></section>
+
+<section id="modeling"><p class="k" data-t="km"></p><div class="mh"><h2 data-t="hm"></h2><p data-t="pm"></p></div>
+<div class="st"><button type="button" class="g" data-bw="studio-gaze"><img src="img/bw/studio-gaze.jpg" alt="Karl looking straight at the camera from the shadow, white backdrop" loading="lazy"></button><div class="q"><button type="button" data-bw="studio-profile"><img src="img/bw/studio-profile.jpg" alt="Karl in profile, chin up, eyes closed" loading="lazy"></button></div><div class="c"><b data-t="s1t"></b><span data-t="s1d"></span><a href="https://www.instagram.com/yannilenflure/" target="_blank" rel="noopener"><span style="display:inline;opacity:1" data-t="s1c"></span>&nbsp;@yannilenflure</a></div><div class="q"><button type="button" data-bw="studio-back"><img src="img/bw/studio-back.jpg" alt="Karl from behind, seated on a white cube, back tattoos visible" loading="lazy"></button></div></div>
+<div class="st flip"><div class="c"><b>Soft look</b><span data-t="s2d"></span></div><div class="q"><button type="button" data-bw="soft-light"><img src="img/bw/soft-light.jpg" alt="Karl standing next to a studio light and a stool, wide black trousers" loading="lazy"></button></div><button type="button" class="g" data-bw="soft-back"><img src="img/bw/soft-back.jpg" alt="Karl from behind, arms raised, low light on his back" loading="lazy"></button><div class="q"><button type="button" data-bw="soft-stool"><img src="img/bw/soft-stool.jpg" alt="Karl seated on a stool, looking down" loading="lazy"></button></div></div>
+<div class="st duo"><button type="button" class="g" data-bw="hat-profile"><img src="img/bw/hat-profile.jpg" alt="Karl seated on the floor in profile, white cowboy hat and denim shorts" loading="lazy"></button><button type="button" class="g" data-bw="hat-front"><img src="img/bw/hat-front.jpg" alt="Karl standing, face hidden by a white cowboy hat" loading="lazy"></button><div class="c"><b data-t="s3t"></b><span data-t="s3d"></span><a href="https://www.instagram.com/messaoudzerouali/" target="_blank" rel="noopener"><span style="display:inline;opacity:1" data-t="s3c"></span>&nbsp;@messaoudzerouali</a></div></div></section>
+
+<section class="op" id="kit"><div class="r"><img src="img/cover.jpg" alt="Karl, arms crossed, in a black baseball shirt in front of a red door" loading="lazy"></div><div class="l"><p class="k" data-t="ko"></p><h2 data-t="ho"></h2><p data-t="po"></p><div class="pills"><a class="pill" href="#numbers" data-t="n1"></a><a class="pill" href="#videos" data-t="n0"></a><a class="pill" href="#offers" data-t="n2"></a></div></div></section>
 
 <section class="paper" id="numbers"><p class="k" data-t="k2"></p><div class="num"><div><h2 data-t="h2"></h2><p class="t" data-t="p2"></p></div><img src="img/stripes.jpg" alt="Karl in a striped sweater next to a large painting" loading="lazy"></div><ul class="fig" id="fig"></ul><p class="note" data-t="nt2"></p></section>
 
@@ -136,12 +159,16 @@ a.pill:hover,button.pill:hover{background:var(--paper);color:var(--ink);border-c
 
 <section class="red ct" id="contact"><p class="k">Contact</p><h2 data-t="h11"></h2><p class="t" data-t="p11"></p><div class="pills"><a class="pill full" href="mailto:kenfackkarl@gmail.com?subject=Collaboration">kenfackkarl@gmail.com</a><a class="pill" href="https://www.instagram.com/ka_ashk/" target="_blank" rel="noopener">Instagram ↗</a><a class="pill" href="tel:+33760734716">+33 7 60 73 47 16</a></div></section>
 </main>
+<dialog id="lb"><button type="button" class="x">✕</button><button type="button" class="pr">‹</button><img alt=""><button type="button" class="nx">›</button></dialog>
 <script>
 (()=>{
 const T={en:{
+ nm:'Modeling',g1:'See the shoots ↓',g2:'Creator kit ↓',km:'Modeling',hm:'In front of the lens, <em>in black and white.</em>',pm:'Three shoots around Paris, late 2025. 1.84 m, athletic build, tattoos on the arms, chest and back. Tap a photo to open it.',
+ s1t:'White backdrop',s1d:'Paris, 18 November 2025',s1c:'Production:',s2d:'Paris, November 2025',s3t:'The hat',s3d:'Montreuil, 4 December 2025',s3c:'Photo:',
+ ko:'Creator kit',ho:'And in colour, <em>my everyday.</em>',po:'My videos, numbers, audience and formats, for brands and agencies.',lbx:'Close',lbp:'Previous photo',lbn:'Next photo',
  n0:'Videos',n1:'Numbers',kv:'Fresh from my camera roll',hv:'Press play, <em>then picture your product in it.</em>',ntv:'The gym and food videos play without sound here: I add the music on Instagram.',pl0:'Play',
  vd:[['Post-Christmas reset','Breakfast, training, skincare, shrimp bowl'],['Cook with me','Protein plate, in the air fryer'],['Sunday reset','Skincare products, stretching, dinner'],['Placement de produit','Partnership · Celsius France'],['Leg day','Pre-workout, squats, stretching'],['Late-night cinnamon rolls','A story in chapters, from 1:20 AM'],['Post-gym routine','Shake, chicken, peppers, final bowl'],['Upper body day','Bench press, pull-ups, core'],['My brain & its 100 tabs','Podcast trailer, episode 1'],['The podcast’s opening titles','Character card, torn paper, tape rewind']],
- n2:'Formats',k1:'Creator portfolio · Media kit 2026',s1:'UGC creator <i>&amp;</i> commercial model, based in Paris.',av:'Available now',th:'Gym · food · skincare · anime',
+ n2:'Formats',k1:'Model and creator · Portfolio 2026',s1:'UGC creator <i>&amp;</i> commercial model, based in Paris.',av:'Available now',th:'Gym · food · skincare · anime',
  k2:'In numbers',h2:'Body, food,<em>everyday life.</em>',p2:'I film my real routine in Paris, mostly in English: the gym, colourful plates, skincare, slow Sundays. I also host the podcast <b>Your Private Little Spot</b>.',nt2:'@ka_ashk · Instagram insights, 16 Nov to 15 Dec 2026',
  fig:[['86.6K','views in 30 days, 69K of them on stories'],['+43%','views compared with the previous 30 days'],['4,105','accounts reached in 30 days'],['3,925','Instagram followers, a community that reacts']],
  h3:'My worlds, <em>for real.</em>',p3:'My own photos and videos, shot in my real life.',
@@ -156,9 +183,12 @@ const T={en:{
  k10:'More to play with',mo:[['24 hours with Karl','Pick an hour, see where your product fits in my day.'],['Let him cook','A 3D kitchen: chop, pop and flip your way through my formats.'],['The Issue','My lookbook, flipped like a magazine.'],['The podcast','Your Private Little Spot, episodes to play here.'],['Moodboard','Drag the photos, colours and notes around.']],
  h11:'When do<br>we shoot?',p11:'Send me your product and your goal: I’ll come back fast with a video idea and a quote.'},
 fr:{
+ nm:'Mannequinat',g1:'Voir les shoots ↓',g2:'Kit créateur ↓',km:'Mannequinat',hm:'Devant l’objectif, <em>en noir et blanc.</em>',pm:'Trois shoots à Paris et Montreuil, fin 2025. 1,84 m, carrure athlétique, tatouages sur les bras, le torse et le dos. Touchez une photo pour l’ouvrir.',
+ s1t:'Fond blanc',s1d:'Paris, 18 novembre 2025',s1c:'Production :',s2d:'Paris, novembre 2025',s3t:'Le chapeau',s3d:'Montreuil, 4 décembre 2025',s3c:'Photo :',
+ ko:'Kit créateur',ho:'Et en couleur, <em>mon quotidien.</em>',po:'Mes vidéos, mes chiffres, mon audience et mes formats, pour les marques et les agences.',lbx:'Fermer',lbp:'Photo précédente',lbn:'Photo suivante',
  n0:'Vidéos',n1:'Chiffres',kv:'Tout juste sorti de ma pellicule',hv:'Appuyez sur play, <em>et imaginez votre produit dedans.</em>',ntv:'Les vidéos sport et cuisine sont muettes ici : j’ajoute la musique sur Instagram.',pl0:'Lire',
  vd:[['Post-Christmas reset','Petit-déj, séance, soin, bol crevettes'],['Cook with me','L’assiette protéinée, à l’air fryer'],['Sunday reset','Produits de soin, étirements, dîner'],['Placement de produit','Partenariat · Celsius France'],['Leg day','Pré-workout, squats, étirements'],['Late-night cinnamon rolls','Une histoire en chapitres, dès 1 h 20'],['Post-gym routine','Shake, poulet, poivrons, bol final'],['Upper body day','Développé couché, tractions, abdos'],['My brain & its 100 tabs','Trailer du podcast, épisode 1'],['Le générique du podcast','Fiche de personnage, papier déchiré, cassette']],
- n2:'Formats',k1:'Portfolio créateur · Kit média 2026',s1:'Créateur UGC <i>&amp;</i> modèle commercial, basé à Paris.',av:'Dispo dès maintenant',th:'Gym · food · soin · anime',
+ n2:'Formats',k1:'Modèle et créateur · Portfolio 2026',s1:'Créateur UGC <i>&amp;</i> modèle commercial, basé à Paris.',av:'Dispo dès maintenant',th:'Gym · food · soin · anime',
  k2:'En chiffres',h2:'Le corps, la table,<em>le quotidien.</em>',p2:'Je filme ma vraie routine à Paris, surtout en anglais : la salle, les assiettes colorées, le soin, les dimanches calmes. J’anime aussi le podcast <b>Your Private Little Spot</b>.',nt2:'@ka_ashk · statistiques Instagram du 16 nov. au 15 déc. 2026',
  fig:[['86,6K','vues en 30 jours, dont 69K en stories'],['+43%','de vues par rapport aux 30 jours précédents'],['4 105','comptes touchés en 30 jours'],['3 925','abonnés Instagram, une communauté qui réagit']],
  h3:'Mes univers, <em>pour de vrai.</em>',p3:'Mes photos et mes vidéos, tournées dans ma vraie vie.',
@@ -177,6 +207,7 @@ const PF=['The winter I got skinnier','Some people have a five-year…','Sunday 
 const VD=[['postxmas','0:42'],['cook','0:45'],['sunday','0:55'],['celsius','0:07'],['legday','0:37'],['cinnamon','1:10'],['postgym','0:44'],['upper','0:41'],['ep1','0:30'],['opening','0:06']];
 /* photo, cadrage, puis extrait vidéo joué quand l'univers est ouvert : fichier, début, fin */
 const WI=[['sport','50% 34%','upper',12.6,23.5],['food','50% 50%','cook',33.5,45],['style','36% 40%'],['skincare','43% 50%','sunday',19.6,34],['travel','52% 60%'],['talk','56% 50%','ep1',0,8.6]],MO=[['../24-hours/','../24-hours/card.jpg',''],['../let-him-cook/','../let-him-cook/cover.jpg','kt'],['../the-issue/','img/style.jpg',''],['../podcast/','img/talk.jpg',''],['../moodboard/','img/pv-017.jpg','']];
+const O=['studio-gaze','studio-profile','studio-back','soft-back','soft-light','soft-stool','hat-profile','hat-front'];
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 let lang=q.get('lang')||((navigator.language||'').startsWith('fr')?'fr':'en'),wi=1,ii=0,vi=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!T[lang])lang='en';
 const pc=v=>lang==='fr'?String(v.toFixed(1)).replace('.',',')+' %':v.toFixed(1)+'%';
@@ -200,6 +231,13 @@ function draw(){const t=T[lang];document.documentElement.lang=lang;document.quer
  $('mo').innerHTML=t.mo.map((m,i)=>`<a href="${MO[i][0]}"><span class="${MO[i][2]}"><img src="${MO[i][1]}" alt="" loading="lazy"></span><b>${m[0]}</b>${m[1]}</a>`).join('')}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;draw();history.replaceState(null,'','?lang='+lang+location.hash)});
 draw();
+/* photos noir et blanc en grand */
+{const lb=$('lb'),im=lb.querySelector('img'),B=[...document.querySelectorAll('[data-bw]')].sort((a,b)=>O.indexOf(a.dataset.bw)-O.indexOf(b.dataset.bw));let n=0;
+const go=i=>{n=(i+B.length)%B.length;im.src=`img/bw/${B[n].dataset.bw}.jpg`;im.alt=B[n].querySelector('img').alt};
+B.forEach((b,i)=>b.onclick=()=>{[['.x','lbx'],['.pr','lbp'],['.nx','lbn']].forEach(([q,k])=>lb.querySelector(q).setAttribute('aria-label',T[lang][k]));go(i);lb.showModal()});
+lb.querySelector('.x').onclick=()=>lb.close();lb.querySelector('.pr').onclick=()=>go(n-1);lb.querySelector('.nx').onclick=()=>go(n+1);
+lb.onclick=e=>e.target===lb&&lb.close();lb.onkeydown=e=>{if(e.key==='ArrowRight')go(n+1);if(e.key==='ArrowLeft')go(n-1)};
+let x0=0;lb.ontouchstart=e=>x0=e.touches[0].clientX;lb.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(n+(d<0?1:-1))}}
 new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting!==seen){seen=x.isIntersecting;live()}}),{threshold:.2}).observe($('wd'));
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');o.disconnect()}}),{threshold:.25}).observe($('audience'));
 })();
