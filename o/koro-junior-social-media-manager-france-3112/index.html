@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karl Kenfack, Junior Social Media Manager for KoRo France</title>
+<meta name="description" content="Karl Kenfack's application page for the Junior Social Media Manager France role at KoRo: playable Reel storyboards, comment replies and an interactive CV.">
+<link rel="preload" href="media/ys.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Young Serif";src:url(media/ys.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;src:url(media/of.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#17120d;--cream:#fbf0e2;--milk:#f9f5f0;--pink:#fcd8de;--red:#ca1d4f;--blue:#ddedff;--green:#97c274;--soft:#5c5147}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Outfit,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img,svg{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #e9e1d7}
+.top .w{display:flex;align-items:center;gap:26px;min-height:60px}
+.top b{font:400 20px/1 "Young Serif",serif;margin-right:auto}.top b a{text-decoration:none}
+.top nav{display:flex;gap:22px}.top nav a{text-decoration:none;font-size:15.5px;padding:10px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:var(--ink);color:#fff;border-radius:7px;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--red)}.btn.s{min-height:42px;padding:0 16px;font-size:15.5px}
+.btn.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.l:hover{background:var(--ink);color:#fff}
+.hero{padding:28px 0 0}
+.comic{position:relative;display:grid;grid-template-columns:1.62fr 1fr;min-height:540px}
+.comic .a{background:var(--cream);padding:58px 90px 54px 56px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,100% 0,calc(100% + 90px) 100%,0 100%);margin-right:-90px;position:relative;z-index:1;clip-path:polygon(0 0,calc(100% - 90px) 0,100% 100%,0 100%)}
+.comic .p{overflow:hidden;background:#e9e3da}.comic .p img{width:100%;height:100%;object-fit:cover;object-position:60% 20%}
+.comic>svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+h1{font-size:clamp(44px,6.4vw,82px);letter-spacing:-.015em}
+.comic p{font-size:19px;max-width:33em;margin:22px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:92px 0 0}
+h2{font-size:clamp(31px,4.1vw,50px);max-width:19em}
+.lead{max-width:41em;margin-top:14px;color:var(--soft)}
+.sb{display:grid;grid-template-columns:330px 1fr;gap:56px;margin-top:38px;align-items:start}
+.ph{position:relative;aspect-ratio:9/16;border:4px solid var(--ink);background:var(--pink);overflow:hidden;border-radius:4px}
+.ph .bars{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:5px;z-index:3}.ph .bars i{flex:1;height:5px;background:rgba(23,18,13,.22);border-radius:3px;overflow:hidden}.ph .bars i:after{content:"";display:block;height:100%;width:var(--f,0%);background:var(--ink)}
+.ph .cap{position:absolute;left:14px;right:14px;top:34px;font:400 25px/1.13 "Young Serif",serif;z-index:2;background:#fff;border:3px solid var(--ink);padding:12px 14px}
+.ph .cap:after{content:"";position:absolute;left:44px;bottom:-17px;width:26px;height:17px;background:var(--ink);clip-path:polygon(0 0,100% 0,18% 100%)}
+.ph .art{position:absolute;inset:auto 0 0 0;height:62%}.ph .art svg{width:100%;height:100%}
+.ph .sec{position:absolute;right:12px;bottom:12px;background:var(--ink);color:#fff;font-size:14px;padding:3px 9px;border-radius:4px}
+.play{width:100%;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{min-height:46px;padding:0 17px;border:2px solid var(--ink);border-radius:7px;font-weight:500}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sb h3{font-size:22px;margin:30px 0 12px}.sb h3:first-child{margin-top:0}
+.hooks{display:grid;gap:8px}.hooks button{text-align:left;padding:13px 16px;background:var(--milk);border-left:5px solid transparent;min-height:50px}.hooks button[aria-pressed=true]{border-color:var(--red);background:var(--pink)}.hooks small{display:block;font-size:14.5px;color:var(--soft)}
+.beats{list-style:none;border-top:2px solid var(--ink)}.beats button{display:grid;grid-template-columns:86px 1fr;gap:14px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid #d9cdbf}.beats b{font-weight:600}.beats [aria-current=true]{background:linear-gradient(90deg,var(--blue),transparent)}.beats [aria-current=true] b{color:var(--red)}.beats em{font-style:normal;color:var(--soft);display:block;font-size:15.5px}
+.num{margin-top:34px;border:3px solid var(--ink)}.num div{display:grid;grid-template-columns:1fr 1.5fr}.num div+div{border-top:3px solid var(--ink)}.num p{padding:22px 26px}.num p:first-child{font:400 22px/1.2 "Young Serif",serif;background:var(--blue)}.num div:nth-child(2) p:first-child{background:var(--pink)}.num div:nth-child(3) p:first-child{background:#dcecd0}
+.cm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;align-items:start}
+.cm article{border:3px solid var(--ink);background:#fff}.cm .q{padding:20px 20px 16px;background:var(--milk)}.cm .q b{display:block;font-weight:600;font-size:15.5px}.cm .q p{margin-top:5px}.cm button{width:100%;min-height:50px;border-top:3px solid var(--ink);font-weight:600}.cm button:hover{background:var(--ink);color:#fff}
+.cm .r{padding:18px 20px 20px;border-top:3px solid var(--ink);background:var(--pink)}.cm .r small{display:block;margin-top:12px;font-size:14.5px;color:#4b3b3e}
+.lbl{display:grid;grid-template-columns:300px 1fr;gap:44px;margin-top:36px;align-items:start}
+.jars{display:grid;gap:10px}.jars button{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;text-align:left;padding:10px 14px 10px 10px;border:2px solid transparent;background:var(--milk);min-height:68px}.jars button[aria-selected=true]{border-color:var(--ink);background:#fff}.jars b{display:block;font-weight:600;line-height:1.25}.jars span{font-size:14.5px;color:var(--soft)}.jars svg{width:44px;height:48px}
+.pack{border:4px solid var(--ink);padding:28px 32px 30px;background:#fff}.pack h3{font-size:clamp(26px,3.2vw,36px)}.pack .o{color:var(--soft);margin:6px 0 18px}
+.pack .in{border-top:12px solid var(--ink);padding-top:14px}.pack .in>b{font-weight:600}.pack ul{list-style:none;margin:8px 0 22px}.pack li{padding:9px 0;border-bottom:1px solid #d9cdbf}
+.pack table{width:100%;border-collapse:collapse}.pack caption{text-align:left;font-weight:600;border-top:5px solid var(--ink);padding:12px 0 6px}.pack td{padding:8px 0;border-top:1px solid var(--ink)}.pack td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.pack .may{margin-top:16px;font-size:15.5px;color:var(--soft)}
+.wk{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:36px}.wk figure{border:3px solid var(--ink)}.wk img{width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:top}.wk figure:first-child{grid-row:span 2}.wk{align-items:start}.wk figure:first-child img{aspect-ratio:16/9}.wk figcaption{padding:16px 20px 18px;border-top:3px solid var(--ink)}.wk figcaption b{font:400 21px/1.2 "Young Serif",serif;display:block;margin-bottom:4px}
+.fin{margin-top:100px;background:var(--red);color:#fff;padding:74px 0 70px}.fin .w{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}.fin p{margin-top:14px;max-width:34em;font-size:18px}.fin ul{list-style:none;border-top:2px solid #fff}.fin li a{display:flex;justify-content:space-between;gap:16px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.5);text-decoration:none;min-height:54px}.fin li a:hover{background:var(--ink)}.fin li b{font-weight:600}
+footer{padding:22px 0 30px;font-size:14.5px;color:var(--soft)}
+@media(max-width:900px){.top nav{display:none}.sb{grid-template-columns:1fr;gap:30px}.sb>div:first-child{width:min(330px,100%);margin-inline:auto}.cm{grid-template-columns:1fr}.lbl{grid-template-columns:1fr;gap:22px}.fin .w{grid-template-columns:1fr;gap:34px}section{padding-top:70px}}
+@media(max-width:700px){body{font-size:16.5px}.comic{grid-template-columns:1fr;min-height:0;border:4px solid var(--ink)}.comic>svg{display:none}.comic .a{clip-path:none;margin:0;padding:34px 22px 32px}.comic .p{border-top:4px solid var(--ink);height:330px}.comic .p img{object-position:50% 12%}.comic p{font-size:17.5px}.num div{grid-template-columns:1fr}.num p{padding:16px 20px}.wk{grid-template-columns:1fr}.pack{padding:22px 18px}.beats button{grid-template-columns:72px 1fr}.jars{grid-template-columns:1fr 1fr}.jars button{grid-template-columns:1fr;gap:6px;padding:12px}.jars svg{width:34px;height:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><b><a href="#top">Karl Kenfack</a></b><nav aria-label="Sections"><a href="#reels">Reels</a><a href="#comments">Comments</a><a href="#cv">CV</a><a href="#work">Work</a><a href="#contact">Contact</a></nav><a class="btn s" href="cv.pdf" download="CV Karl Kenfack - KoRo - Junior Social Media Manager.pdf">Download CV</a></div></header>
+<main id="top">
+<div class="hero"><div class="w"><div class="comic">
+<div class="a"><h1>Fluent in French, English and snack.</h1><p>Hi, I’m Karl. I host my own video podcast, I film Reels and UGC, and I run content for Offstages in Paris. I’d love to run Instagram for KoRo France, so I storyboarded four Reels. Press play on one.</p><div class="row"><a class="btn" href="#reels">Play a Reel idea</a><a class="btn l" href="#cv">Read my label</a></div></div>
+<div class="p"><img src="media/karl.webp" alt="Karl Kenfack, arms crossed, in a striped knit jumper" width="620" height="775"></div>
+<svg viewBox="0 0 1120 540" preserveAspectRatio="none" fill="none" stroke="#17120d" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="1116" height="536" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M692 2L782 538" stroke-width="9" vector-effect="non-scaling-stroke"/><g stroke-width="3" vector-effect="non-scaling-stroke"><path d="M18 18H190M214 18H300M322 18H664M18 30V170M18 196V250M18 340V520M22 522H240M264 522H330M470 522H752M678 40L700 170M704 196L714 252M728 330L756 500M30 28H96"/></g></svg>
+</div></div></div>
+
+<section id="reels"><div class="w"><h2>Four French food moments, four Reels of 20 seconds</h2><p class="lead">Pick a moment, swap the hook, watch the storyboard. The lines are in French because your audience is; my notes are in English. The first one is where I’d start.</p>
+<div class="sb"><div><div class="ph" id="ph"><div class="bars" id="bars"></div><div class="cap" id="cap" lang="fr" aria-live="polite"></div><div class="art" id="art"></div><div class="sec" id="sec"></div></div><button class="btn play" id="play" type="button">Play the 20 seconds</button></div>
+<div><h3>The moment</h3><div class="chips" id="mo" role="group" aria-label="Moment"></div><h3>The hook, in three versions</h3><div class="hooks" id="hk" role="group" aria-label="Hook"></div><h3>Shot by shot</h3><ol class="beats" id="bt"></ol></div></div></div></section>
+
+<section><div class="w"><h2>Then the numbers get a vote</h2><p class="lead">Every week I’d look at three things and change one thing at a time, so we know what worked.</p>
+<div class="num"><div><p>People leave before second three</p><p>The hook is late. I cut the intro, open on the bite or the line, and repost the same idea with version B of the hook.</p></div><div><p>Lots of reach, very few comments</p><p>We entertained, we didn’t ask. I end on a question people have a strong opinion about, and I answer the first twenty comments myself.</p></div><div><p>Saved and shared more than usual</p><p>That’s a series. Same frame, same first second, new product, same day each week.</p></div></div></div></section>
+
+<section id="comments"><div class="w"><h2>How I’d answer in the comments</h2><p class="lead">Two years in customer success taught me to reply fast, clearly, and like a person. These comments are made up; the replies are how I’d write them.</p>
+<div class="cm" id="cm" lang="fr"></div></div></section>
+
+<section id="cv"><div class="w"><h2>My CV, with a short ingredient list</h2><p class="lead">Pick a jar and read the label. The PDF version is at the top of the page.</p>
+<div class="lbl"><div class="jars" id="jars" role="tablist" aria-label="Experience"></div><div class="pack" id="pack" role="tabpanel" aria-live="polite"></div></div></div></section>
+
+<section id="work"><div class="w"><h2>Things I’ve made</h2>
+<div class="wk"><figure><img src="media/podcast.webp" alt="Thumbnail of a Your Private Little Spot episode: My brain and its 100 tabs" width="960" height="540" loading="lazy"><figcaption><b>Your Private Little Spot</b>My video podcast, in English. I find the topic, write the hook, sit in front of the camera, edit, and design the thumbnail.</figcaption></figure>
+<figure><img src="media/offstages.webp" alt="Pages of the Offstages website" width="1200" height="585" loading="lazy"><figcaption><b>Offstages</b>Website, newsletters, visuals and short videos for immersive listening sessions in Paris.</figcaption></figure>
+<figure><img src="media/nostalgia.webp" alt="Page of the Nostalgia.16 event" width="1200" height="585" loading="lazy"><figcaption><b>Nostalgia.16</b>Communication for an archive film event: angle, content, press and partners.</figcaption></figure></div></div></section>
+
+<section class="fin" id="contact"><div class="w"><div><h2>Hungry?</h2><p>I’m in Paris, a metro ride from Boulogne-Billancourt. I’ll bring the ideas and something for the 4 pm break.</p></div><ul><li><a href="mailto:kenfackkarl@gmail.com"><b>Email</b><span>kenfackkarl@gmail.com</span></a></li><li><a href="tel:+33760734716"><b>Phone</b><span>+33 7 60 73 47 16</span></a></li><li><a href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener"><b>LinkedIn</b><span>Karl Hermann Kenfack</span></a></li><li><a href="cv.pdf" download="CV Karl Kenfack - KoRo - Junior Social Media Manager.pdf"><b>CV</b><span>Download the PDF</span></a></li></ul></div></section>
+</main>
+<footer><div class="w">Karl Hermann Kenfack’s personal application page. Not affiliated with KoRo; the name is used only to describe the role. Storyboards, comments and situations are examples made for this page.</div></footer>
+<script>
+(function(){
+var S='fill="none" stroke="#17120d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+function face(m,x){return '<g '+S+'><path d="M40 300c6-58 44-78 85-80h50c41 2 79 22 85 80" fill="#8fbbe8"/><path d="M96 262h108M80 284h140" stroke="#fff" stroke-width="7"/><path d="M128 190v34c0 14 44 14 44 0v-34" fill="#7a4a2b"/><path d="M96 118c0-48 22-70 54-70s54 22 54 70c0 52-22 88-54 88s-54-36-54-88z" fill="#8a5633"/><path d="M94 104c-6-52 24-74 56-74s62 22 56 74c-8-26-26-34-56-34s-48 8-56 34z" fill="#17120d"/><rect x="104" y="108" width="38" height="28" rx="10" fill="#fff"/><rect x="158" y="108" width="38" height="28" rx="10" fill="#fff"/><path d="M142 118h16"/><circle cx="124" cy="123" r="3.5" fill="#17120d"/><circle cx="178" cy="123" r="3.5" fill="#17120d"/>'+m+'</g>'+(x||'')}
+var smile='<path d="M130 166c10 12 30 12 40 0" fill="#fff"/>',flat='<path d="M134 170h32"/><path d="M106 98l32 4M194 98l-32 4"/>',open='<ellipse cx="150" cy="172" rx="15" ry="12" fill="#ca1d4f"/>';
+var toast='<g '+S+'><path d="M196 214c-14-30 8-46 26-42 8-16 40-14 44 4 20 0 28 24 12 36l-8 46-58 6z" fill="#e8b877"/><path d="M210 206c10-12 44-14 54-2l-6 40-40 4z" fill="#a8672f"/></g>';
+var A={
+face:face(open),serious:face(flat),bite:face(open,toast),happy:face(smile),
+clock:'<g '+S+'><circle cx="150" cy="150" r="104" fill="#fff"/><path d="M150 60v14M150 226v14M60 150h14M226 150h14M150 150V84M150 150l44 26" stroke-width="8"/><circle cx="150" cy="150" r="6" fill="#17120d"/></g>',
+jar:'<g '+S+'><path d="M88 96h124v26c12 8 16 18 16 30v96c0 14-8 22-22 22H94c-14 0-22-8-22-22v-96c0-12 4-22 16-30z" fill="#fff"/><path d="M75 170h150v76c0 14-8 22-20 22H95c-12 0-20-8-20-22z" fill="#b9763a"/><rect x="82" y="62" width="136" height="34" rx="6" fill="#ca1d4f"/><rect x="100" y="184" width="100" height="50" fill="#fff"/><path d="M116 202h68M116 218h40"/></g>',
+door:'<g '+S+'><path d="M70 290V40h160v250" fill="#97c274"/><circle cx="204" cy="172" r="7" fill="#17120d"/><path d="M96 66h108v70H96zM96 160h80v90H96z"/><path d="M34 290h232"/></g>',
+cup:'<g '+S+'><rect x="50" y="50" width="200" height="220" fill="#e8b877"/><path d="M50 160h200"/><rect x="72" y="104" width="34" height="56" fill="#ca1d4f"/><rect x="118" y="90" width="44" height="70" fill="#fff"/><rect x="176" y="112" width="50" height="48" fill="#97c274"/><rect x="74" y="206" width="60" height="64" fill="#ddedff"/><path d="M168 270v-50c0-14 44-14 44 0v50z" fill="#fff"/></g>',
+bowls:'<g '+S+'><path d="M20 236h260" stroke-width="8"/><path d="M36 176h84c0 38-18 58-42 58s-42-20-42-58z" fill="#fff"/><path d="M112 190h84c0 34-18 46-42 46s-42-12-42-46z" fill="#ca1d4f"/><path d="M192 170h76c0 42-16 64-38 64s-38-22-38-64z" fill="#ddedff"/><path d="M44 174c6-16 22-10 24-2 8-16 28-12 28 2M122 188c4-16 22-14 26-4 8-14 30-10 30 4M202 168c4-18 20-14 24-4 8-14 26-10 26 4" fill="#e8b877"/><path d="M70 110V60h28v50l10 14v32H60v-32z" fill="#97c274"/></g>',
+bread:'<g '+S+'><path d="M30 210c40-90 150-150 226-138 18 4 22 22 10 34C206 170 120 226 58 240c-24 4-36-10-28-30z" fill="#e8b877"/><path d="M92 172l22 26M134 138l24 28M178 108l24 28"/></g>',
+moon:'<g '+S+'><rect x="0" y="0" width="300" height="300" fill="#22304f" stroke="none"/><path d="M196 58a62 62 0 1 0 46 102 74 74 0 0 1-46-102z" fill="#fff"/><path d="M30 260h170c0-34-22-50-56-50H76c-28 0-46 14-46 50z" fill="#fcd8de"/><circle cx="66" cy="196" r="22" fill="#8a5633"/></g>'
+};
+var M=[
+{n:'Le goûter, 16 h',bg:'#fcd8de',h:[['Tu as 26 ans et tu prends encore un goûter ?','The accusation. Works because half the country feels seen.'],['Il est 16 h. Personne ne bouge.','The rule. Dry, said like an announcement.'],['Le goûter, c’est à partir de quel âge qu’on arrête ?','The question. Made for the comments.']],b:[['0–2 s','face',null,'Very close, mouth already full. The hook is on screen and spoken.'],['2–4 s','serious','Oui. Question suivante.','Silence, dead serious look. The laugh is here.'],['4–11 s','jar','16 h, c’est pas une pause. C’est une institution.','Fast shots: clock, spoon in the peanut butter, toast. Real sound, no music.'],['11–20 s','bite','On a arrêté l’école, jamais le goûter. Et toi, c’est quoi le tien ?','Back to me, one loud bite, then the question.']]},
+{n:'L’apéro improvisé',bg:'#ddedff',h:[['« On passe 5 minutes. » Ils sont cinq.','The situation. Everyone has lived it.'],['Rien dans le frigo. Tout dans le placard.','The promise. Sets up the product on its own.'],['Combien de bols font un apéro ?','The debate. Three, obviously.']],b:[['0–2 s','door',null,'The doorbell, my face, the door. Handheld, a bit of panic.'],['2–7 s','cup','Placard. Vite.','One hand sweeps the cupboard: nuts, crackers, dried fruit.'],['7–15 s','bowls','Trois bols. C’est un apéro.','Top shot, three bowls land on the beat.'],['15–20 s','happy','Ils sont restés jusqu’à minuit.','Quiet line to camera. No call to action needed.']]},
+{n:'Le p’tit dej',bg:'#dcecd0',h:[['J’ai mis du beurre de cacahuète sur une baguette. Pardon.','The confession. Expect fights in the comments.'],['Mon pote le plus français goûte ça.','The test. The reaction carries the video.'],['Beurre doux, demi-sel, ou… ça ?','The vote. Ready for a Story poll.']],b:[['0–2 s','bread',null,'The baguette, cut open. You can hear the crust.'],['2–6 s','jar','Il a dit : « Jamais. »','My friend, arms crossed, behind the jar.'],['6–14 s','serious','Il mâche. Il réfléchit.','Long, silent reaction shot. I don’t cut it.'],['14–20 s','happy','« Bon. Tu m’en refais une ? »','His line, not mine. End.']]},
+{n:'La fringale, 23 h',bg:'#e6e2f3',h:[['23 h. Personne ne me regarde.','The secret. Whispered.'],['Je vais juste prendre une datte.','The lie. We all know where this goes.'],['Ton snack de 23 h, sans mentir ?','The confession box. For the comments.']],b:[['0–2 s','moon',null,'Dark room, phone light, whispered hook.'],['2–8 s','cup','Une seule. Promis.','The cupboard opens too loudly. Freeze.'],['8–15 s','bowls','C’était pas une seule.','Same framing, time jump, empty bowl.'],['15–20 s','happy','On en parle demain.','Lights off. The bite is heard in the dark.']]}];
+var m=0,h=0,b=0,t=0,run=null,$=function(i){return document.getElementById(i)};
+function nb(s){return s.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}
+function el(tag,txt,at){var e=document.createElement(tag);if(txt)e.textContent=nb(txt);for(var k in at||{})e.setAttribute(k,at[k]);return e}
+function frame(){var x=M[m],s=x.b[b];$('ph').style.background=x.bg;$('cap').textContent=nb(s[2]||x.h[h][0]);$('art').innerHTML='<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+A[s[1]]+'</svg>';$('sec').textContent=s[0];
+[].forEach.call($('bars').children,function(i,n){i.style.setProperty('--f',n<b?'100%':n===b?(run?t*100+'%':'100%'):'0%')});
+[].forEach.call($('bt').querySelectorAll('button'),function(q,n){q.setAttribute('aria-current',n===b)})}
+function stop(){if(run){cancelAnimationFrame(run);run=null}$('play').textContent='Play the 20 seconds'}
+function draw(){stop();var x=M[m];$('mo').innerHTML='';M.forEach(function(y,i){var q=el('button',y.n,{type:'button','aria-pressed':i===m,lang:'fr'});q.onclick=function(){m=i;h=0;b=0;draw()};$('mo').append(q)});
+$('hk').innerHTML='';x.h.forEach(function(y,i){var q=el('button','',{type:'button','aria-pressed':i===h});q.append(el('span',y[0],{lang:'fr'}),el('small',y[1]));q.onclick=function(){h=i;b=0;draw()};$('hk').append(q)});
+$('bt').innerHTML='';x.b.forEach(function(y,i){var l=el('li'),q=el('button','',{type:'button'}),d=el('span');d.append(el('span',y[2]||x.h[h][0],{lang:'fr'}),el('em',y[3]));q.append(el('b',y[0]),d);q.onclick=function(){stop();b=i;frame()};l.append(q);$('bt').append(l)});
+$('bars').innerHTML='<i></i><i></i><i></i><i></i>';frame()}
+$('play').onclick=function(){if(run){stop();frame();return}b=0;t=0;var last=performance.now(),D=[2.4,3,4,3.6];$('play').textContent='Stop';(function k(n){t+=(n-last)/1000/D[b];last=n;if(t>=1){t=0;b++;if(b>3){b=3;run=null;$('play').textContent='Play it again';frame();return}run=1;frame()}else{var c=$('bars').children[b];c&&c.style.setProperty('--f',t*100+'%')}run=requestAnimationFrame(k)})(last);frame()};
+draw();
+var C=[['lea.goute','C’est normal que mes amandes aient disparu en deux jours ?','Tout à fait normal, Léa. On appelle ça « juste une poignée ». Tu les manges nature ou tu les grilles un peu avant ?','Warm, a joke that includes her, and a question to keep her talking.'],['tomtom_cuisine','Le format 1 kg, c’est pas un peu abusé ?','Question légitime ! Si tu es seul et que tu en prends une fois par mois, vise plus petit. Si tu fais ton granola, le kilo se vide plus vite que prévu. Tu es de quelle équipe ?','I answer honestly first. Trust sells better than a slogan.'],['sarahh.b','Ma commande est arrivée avec un sachet ouvert, déçue…','Oh non, Sarah, c’est vraiment pas le goûter prévu. Tu peux m’envoyer ton numéro de commande et une photo en message privé ? Je transmets tout de suite à l’équipe et je reviens vers toi aujourd’hui.','Sorry first, one clear step, then private messages. And I do come back.']];
+C.forEach(function(c){var a=el('article'),q=el('div','',{class:'q'}),r=el('div','',{class:'r',hidden:''}),g=el('button','Show my reply',{type:'button','aria-expanded':'false',lang:'en'});q.append(el('b','@'+c[0]),el('p',c[1]));r.append(el('p',c[2]),el('small',c[3],{lang:'en'}));g.onclick=function(){var o=r.hidden;r.hidden=!o;g.textContent=o?'Hide my reply':'Show my reply';g.setAttribute('aria-expanded',o)};a.append(q,g,r);$('cm').append(a)});
+$('cm').querySelector('button').click();
+var J=[['#ca1d4f','Podcast & content','Ongoing','Podcast Host & Content Creator','Your Private Little Spot, YouTube and Spotify',['On camera in every episode: I write the hooks, shoot, edit and publish','Short-form videos, Reels and UGC, including for Celsius France','Every thumbnail designed by me'],[['On-camera presence','90%'],['Shooting and editing','85%'],['Fear of the record button','0%']],'May contain: unscripted laughs.'],
+['#97c274','Offstages','Since Feb 2026','Digital & Content Manager','Offstages, immersive listening sessions, Paris',['Editorial calendar, publishing schedule and captions','Canva visuals, short videos in CapCut, content around our events','Campaign and website metrics, then the next post adjusted'],[['Hooks and captions','90%'],['Content planning','85%'],['Reach, watch-through, engagement','65% and growing']],'Best consumed: with headphones.'],
+['#8fbbe8','OnOff Business','2025','Customer Success Manager','OnOff Business, B2B software, Paris',['Daily answers to users, in writing and on calls','New users welcomed and guided step by step','Their feedback passed on to the product team'],[['Community replies','85%'],['Patience','95%'],['Copy-paste answers','0%']],'Contains: real answers.'],
+['#e8b877','Ringover','May 2023 – Mar 2025','Key Account & Customer Success Manager','Ringover, B2B SaaS, Paris',['Key accounts looked after for the long run, including AXA','Demos and training sessions, from small teams to large ones','Client comments turned into weekly feedback for product'],[['Listening','90%'],['Explaining things simply','90%'],['Jargon','traces']],'Store: close to the customer.'],
+['#fcd8de','Studies & languages','2019 – 2022','MSc Business Development','INSEEC, Paris',['M1 International Management, IAE Caen, with an Erasmus in Oulu, Finland','Bachelor of Business Administration, ESLSCA, Paris','A winter in Finland, which explains the love of snacks'],[['French','native, C2'],['English','bilingual'],['Spanish','intermediate, A2']],'Suitable for: international teams.']],j=0;
+function pack(){var x=J[j],p=$('pack');p.innerHTML='';p.append(el('h3',x[3]),el('p',x[4]+', '+x[2].charAt(0).toLowerCase()+x[2].slice(1),{class:'o'}));var i=el('div','',{class:'in'}),u=el('ul');i.append(el('b','Ingredients'));x[5].forEach(function(l){u.append(el('li',l))});i.append(u);var t=el('table');t.append(el('caption','Average values, per Karl'));x[6].forEach(function(r){var q=el('tr');q.append(el('td',r[0]),el('td',r[1]));t.append(q)});i.append(t,el('p',x[7],{class:'may'}));p.append(i)}
+function jars(){$('jars').innerHTML='';J.forEach(function(x,i){var q=el('button','',{type:'button',role:'tab','aria-selected':i===j});q.innerHTML='<svg viewBox="0 0 44 48" fill="none" stroke="#17120d" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="26" height="8" rx="2" fill="#17120d"/><path d="M10 11h24c0 4 5 5 5 10v20c0 3-2 5-5 5H10c-3 0-5-2-5-5V21c0-5 5-6 5-10z" fill="#fff"/><path d="M5 24h34v17c0 3-2 5-5 5H10c-3 0-5-2-5-5z" fill="'+x[0]+'"/></svg>';var d=el('span');d.append(el('b',x[1]),el('span',x[2]));q.append(d);q.onclick=function(){j=i;jars();pack()};$('jars').append(q)})}
+jars();pack();
+})();
+</script>
+</body>
+</html>
