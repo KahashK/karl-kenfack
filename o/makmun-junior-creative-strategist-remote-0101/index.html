@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karl Kenfack · Junior Creative Strategist · The one thing I made</title>
+<meta name="description" content="Karl Kenfack's application for the fully remote Junior Creative Strategist role posted on X: a script room where you study a winning ad, pick an angle and get a script, three example ideas and an interactive CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eee2;--paper2:#ebe4d3;--ink:#1c1b18;--mute:#6d675b;--line:#cfc6b2;--red:#d2372b;--blue:#1d5fd6;--hi:#ffe36e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.tw{font-family:'Courier Prime',ui-monospace,monospace}
+.lab{font:700 12px 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+nav{position:sticky;top:0;z-index:10;background:rgba(243,238,226,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:56px}
+nav .logo{font:700 17px 'Courier Prime',monospace;margin-right:auto;white-space:nowrap}
+nav .logo b{color:var(--red)}
+nav a.l{text-decoration:none;font-size:14px;color:var(--mute)}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;font:700 15px 'Archivo',sans-serif;cursor:pointer;border-radius:4px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{padding:60px 0 56px;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:46px;align-items:center}
+h1{font-size:clamp(38px,6vw,74px);line-height:.98;letter-spacing:-.03em;margin:10px 0 18px;font-weight:900}
+h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--hi) 62%)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:58ch;margin:0 0 24px;color:#35322c}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.card{background:#fffdf7;border:1px solid var(--line);box-shadow:6px 6px 0 var(--paper2);padding:20px}
+.me img{width:100%;height:auto;aspect-ratio:648/760;object-fit:cover;border:1px solid var(--line)}
+.me .cap{font:14px 'Courier Prime',monospace;margin-top:10px;color:var(--mute)}
+.post{margin-top:18px;font:15px/1.5 'Courier Prime',monospace;border-left:4px solid var(--red);padding:6px 0 6px 14px;color:#3a362f}
+section{padding:70px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.025em;line-height:1.05;margin:8px 0 12px;font-weight:900}
+.sub{color:var(--mute);max-width:64ch;margin:0 0 28px}
+/* script room */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.tab{background:none;border:2px solid transparent;border-bottom:none;padding:12px 20px;font:700 15px 'Courier Prime',monospace;cursor:pointer;color:var(--mute);min-height:44px}
+.tab[aria-selected=true]{border-color:var(--ink);background:#fffdf7;color:var(--ink);margin-bottom:-2px}
+.tab span{color:var(--red)}
+.pane{background:#fffdf7;border:2px solid var(--ink);border-top:none;padding:24px}
+.pane[hidden]{display:none}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 18px}
+.beat{border:1px solid var(--line);background:var(--paper);padding:12px 10px;text-align:left;cursor:pointer;font:14px 'Courier Prime',monospace;min-height:84px;display:flex;flex-direction:column;gap:4px}
+.beat b{font-size:12px;color:var(--mute)}
+.beat.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.beat.on b{color:var(--hi)}
+.note2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.note2 h3{margin:0 0 6px;font-size:20px}
+.pencil{font:16px 'Courier Prime',monospace;color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:6px 14px;min-height:38px;font:600 14px 'Archivo',sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--paper)}
+.objs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.obj{border:1px dashed var(--mute);padding:14px;background:var(--paper)}
+.obj .q{font:16px 'Courier Prime',monospace}
+.obj .h{font-weight:900;font-size:19px;margin-top:8px}
+.script{font:16px/1.6 'Courier Prime',monospace;background:#fffef9;border:1px solid var(--line);padding:22px 26px;min-height:300px;white-space:pre-wrap;overflow-wrap:anywhere}
+.script .sl{font-weight:700;text-transform:uppercase}
+.script .vo{display:block;margin-left:12%;max-width:72%}
+.script .par{display:block;margin-left:22%;color:var(--mute)}
+.script .sup{color:var(--red);font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.small{font-size:13px;color:var(--mute)}
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.idea .n{font:700 40px 'Courier Prime',monospace;color:var(--red);line-height:1}
+.idea h3{margin:8px 0 8px;font-size:21px;line-height:1.15}
+.idea p{margin:0 0 10px;font-size:15.5px}
+.tag{display:inline-block;font:700 11px 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);padding:2px 8px;margin-bottom:10px}
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.work .card img{width:100%;height:auto;aspect-ratio:16/8.5;object-fit:cover;border:1px solid var(--line);margin-bottom:12px}
+.work .card.sq img{aspect-ratio:auto;width:96px;height:96px;object-fit:cover;border-radius:18px}
+.work h3{margin:0 0 6px;font-size:20px}.work p{margin:0;font-size:15.5px}
+/* cv */
+.cvf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.job{border-top:1px solid var(--line);padding:14px 0}
+.job summary{cursor:pointer;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;list-style:none;min-height:44px;align-items:center}
+.job summary::-webkit-details-marker{display:none}
+.job summary b{font-size:18px}
+.job summary span{font:14px 'Courier Prime',monospace;color:var(--mute)}
+.job ul{margin:8px 0 4px;padding-left:20px}.job li{margin:4px 0}
+.job li.dim{opacity:.35}
+.job li.hit{background:linear-gradient(transparent 60%,var(--hi) 60%)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.facts ul{margin:6px 0 0;padding-left:18px}
+footer{padding:56px 0 70px}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:start}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font:16px 'Courier Prime',monospace}
+.contact dt{color:var(--mute)}
+@media (max-width:860px){
+ .hero,.note2,.contact{grid-template-columns:1fr}
+ .me{max-width:340px}
+ .ideas,.work,.facts,.objs{grid-template-columns:1fr}
+ .tl{grid-template-columns:1fr 1fr}
+ nav a.l{display:none}
+ .script .vo{margin-left:0;max-width:100%}.script .par{margin-left:8%}
+}
+</style></head><body>
+<nav><div class="wrap"><span class="logo">KARL<b>.</b>KENFACK <span class="small">/ script room</span></span><a class="l" href="#room">The thing</a><a class="l" href="#ideas">Ideas</a><a class="l" href="#work">Work</a><a class="l" href="#cv">CV</a><a class="btn" href="#contact">Contact</a></div></nav>
+
+<header><div class="wrap hero">
+ <div>
+  <div class="lab">Application · Junior Creative Strategist · fully remote</div>
+  <h1>You asked for <u>one thing</u> I've made. This page is it.</h1>
+  <p class="lead">The job, as you wrote it: study ads that are winning, come up with new ad ideas, write the scripts. So I built a small script room that does exactly those three steps, in order. Click through it, then judge how I think.</p>
+  <div class="cta"><a class="btn red" href="#room">Open the script room</a><a class="btn ghost" href="cv.pdf" download>Download my CV (PDF)</a></div>
+  <p class="post">“study ads that are winning, come up with new ad ideas, and write the scripts.”<br><span class="small">From the hiring post on X, 30 Dec 2026.</span></p>
+ </div>
+ <div class="me card"><img src="media/karl.jpg" alt="Portrait of Karl Hermann Kenfack" width="648" height="760"><div class="cap">Karl Hermann Kenfack · based in France (Paris, CET) · French &amp; English</div></div>
+</div></header>
+
+<section id="room"><div class="wrap">
+ <div class="lab">01 · The one thing</div>
+ <h2>Study. Idea. Script.</h2>
+ <p class="sub">Everything here is a worked example on a made-up product (a travel pillow), so no real client or result is implied. The method is what I want you to see.</p>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1"><span>1.</span> Study the winner</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2"><span>2.</span> Find the angle</button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3"><span>3.</span> Write the script</button>
+ </div>
+ <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1">
+  <p class="small">A typical winning UGC ad, broken into its five beats. Click each beat to read my margin notes.</p>
+  <div class="tl" id="beats"></div>
+  <div class="note2">
+   <div><div class="lab" id="bLab"></div><h3 id="bTitle"></h3><p id="bWhy"></p></div>
+   <div class="card"><div class="lab">Red pencil · what I'd test next</div><p class="pencil" id="bTest"></p></div>
+  </div>
+ </div>
+ <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+  <p class="small">I spent two years in customer success hearing why people hesitate before they buy. I start every idea from an objection, then turn it into a hook. Pick one:</p>
+  <div class="objs" id="objs"></div>
+  <p class="small" style="margin-top:14px">The objection you pick is carried into step 3.</p>
+ </div>
+ <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+  <div class="lab">Format</div><div class="chips" id="fmts"></div>
+  <div class="lab">Length</div><div class="chips" id="lens"></div>
+  <div class="script" id="script" aria-live="polite"></div>
+  <div class="row"><button class="btn" id="copy">Copy the script</button><span class="small" id="copied"></span></div>
+ </div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+ <div class="lab">02 · Three ideas</div>
+ <h2>What I'd bring in week one.</h2>
+ <p class="sub">Examples only: I don't know your clients yet, so these are ways of working I'd propose, not claims about past results.</p>
+ <div class="ideas">
+  <div class="card idea"><div class="n">01</div><span class="tag">Example</span><h3>An objection bank per client</h3><p>Pull the ten most repeated hesitations from reviews, comments and support tickets, in the customer's own words. Every brief then starts from a real sentence, not a guess.</p><p class="small">Why me: reading customer feedback and passing it to product was part of my job at Ringover and OnOff.</p></div>
+  <div class="card idea"><div class="n">02</div><span class="tag">Example</span><h3>One winner, five new hooks</h3><p>When an ad wins, keep the body and rewrite only the first three seconds: a confession, a question, a number, a “POV”, a reply to a comment. It's the cheapest test there is.</p><p class="small">Why me: I write the hooks for my own podcast clips and Reels.</p></div>
+  <div class="card idea"><div class="n">03</div><span class="tag">Example</span><h3>A swipe file that answers back</h3><p>A shared library of winning ads where every entry is tagged by angle, format and objection, so anyone on the team can ask “what worked for price fears?” and get three scripts to start from.</p><p class="small">Why me: I build tools like this for myself with AI (Everhome, KIRA).</p></div>
+ </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="lab">03 · Things I've actually made</div>
+ <h2>Proof of work.</h2>
+ <div class="work">
+  <div class="card"><img src="media/offstages-site.jpg" alt="Offstages website on Squarespace" width="1400" height="683" loading="lazy"><h3>Offstages · website and campaigns</h3><p>Digital &amp; Content Manager since February 2026 for a music and events company: Squarespace site, SEO, user journeys, Shotgun ticketing, email and social campaigns made with Mailchimp, Canva and CapCut.</p></div>
+  <div class="card"><img src="media/nostalgia.jpg" alt="Nostalgia.16 event visual" width="1400" height="682" loading="lazy"><h3>Nostalgia.16 · event communication</h3><p>Ran the communication for the event: campaign, social content, and coordination with vendors, media and press.</p></div>
+  <div class="card"><img src="media/ypls-1.jpg" alt="Your Private Little Spot podcast cover" width="800" height="450" loading="lazy"><h3>Your Private Little Spot · podcast</h3><p>My own podcast on YouTube and Spotify. I write the hooks, cut the clips into Reels and run a UGC-style content strategy around it.</p></div>
+  <div class="card"><img src="media/everhome.jpg" alt="Everhome, Karl's personal workspace" width="1200" height="585" loading="lazy"><h3>Everhome · built with AI</h3><p>My personal workspace, built with AI tools, including the system that tracks my applications. I also built KIRA, an AI assistant app.</p></div>
+ </div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+ <div class="lab">04 · Interactive CV</div>
+ <h2>Filter, then open a line.</h2>
+ <div class="cvf" id="cvf"></div>
+ <details class="job" open><summary><b>Digital &amp; Content Manager · Offstages</b><span>Feb 2026 – present · music &amp; events</span></summary><ul>
+  <li data-k="ideas content">Plan and create social campaigns and content for events (Canva, CapCut, Reels).</li>
+  <li data-k="content">Write and send email campaigns with Mailchimp.</li>
+  <li data-k="web">Run the Squarespace website: SEO, user journeys, Shotgun ticketing.</li>
+  <li data-k="ideas content">Led the communication of the Nostalgia.16 event.</li>
+  <li data-k="insight">Coordinate vendors, media and press.</li></ul></details>
+ <details class="job"><summary><b>Customer Success · OnOff Business</b><span>2025 · B2B telecom SaaS</span></summary><ul>
+  <li data-k="insight">Supported business customers and collected their feedback.</li>
+  <li data-k="insight">Passed recurring feature requests to the product team.</li></ul></details>
+ <details class="job"><summary><b>Customer Success &amp; Key Account · Ringover</b><span>2023 – 2025 · B2B SaaS</span></summary><ul>
+  <li data-k="insight">Managed key accounts, including AXA.</li>
+  <li data-k="web">Handled HubSpot, Salesforce and API integrations.</li>
+  <li data-k="insight">Turned customer feedback into feature requests for product.</li></ul></details>
+ <details class="job"><summary><b>Creator · Your Private Little Spot</b><span>ongoing · YouTube &amp; Spotify</span></summary><ul>
+  <li data-k="ideas content">Podcast concept, hooks and short clips for Reels.</li>
+  <li data-k="content">UGC-style content strategy.</li>
+  <li data-k="ai web">Built Everhome and the KIRA assistant app with AI.</li></ul></details>
+ <details class="job"><summary><b>Education</b><span>2020 – 2022</span></summary><ul>
+  <li>MSc Business Development · INSEEC (2022)</li>
+  <li>M1 International Management · IAE Caen, Erasmus in Oulu, Finland (2021)</li>
+  <li>Bachelor in Business Administration · ESLSCA (2020)</li></ul></details>
+ <div class="facts">
+  <div><div class="lab">Languages</div><ul><li>French: native</li><li>English: bilingual</li><li>Spanish: intermediate (A2)</li></ul></div>
+  <div><div class="lab">Tools</div><p>Canva, CapCut, Mailchimp, Squarespace, Shotgun, HubSpot, Salesforce, Claude, ChatGPT</p></div>
+  <div><div class="lab">Where</div><p>Based in France (Paris, CET). Fully remote, happy to overlap with US or Asian hours.</p></div>
+ </div>
+</div></section>
+
+<footer id="contact"><div class="wrap contact">
+ <div><div class="lab">05 · Contact</div><h2>If the room worked, let's talk.</h2><p class="sub">I'll send this link by DM as my “one thing”. The CV is attached below in PDF.</p><div class="cta"><a class="btn red" href="mailto:kenfackkarl@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/karl-hermann-kenfack-a7a0a6167/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="cv.pdf" download>CV (PDF)</a></div></div>
+ <dl class="card"><dt>Name</dt><dd>Karl Hermann Kenfack</dd><dt>Email</dt><dd>kenfackkarl@gmail.com</dd><dt>Phone</dt><dd>+33 7 60 73 47 16</dd><dt>Time zone</dt><dd>Paris, CET</dd></dl>
+</div></footer>
+
+<script>
+const B=[
+ {t:'0–2s',k:'Hook',h:'A sentence people already say',w:'It opens on a complaint the viewer has said out loud (“I can’t sleep on planes”), so she sees herself before she sees a pillow.',x:'Same line as on-screen text over a shaky seat-view shot, for sound-off viewers.'},
+ {t:'2–6s',k:'What failed',h:'Name what she already tried',w:'The neck cushion from the airport, the rolled-up hoodie. Listing failures shows we understand why she gave up.',x:'End the list on the failure the most reviews mention.'},
+ {t:'6–11s',k:'Mechanism',h:'One reason to believe, shown',w:'A single visible detail (the chin support) explains why this one is different. No claim, just a demonstration.',x:'Cut the voice-over on this beat and let the demo carry it.'},
+ {t:'11–16s',k:'Proof',h:'A small story instead of a statistic',w:'“My husband woke me up for the landing.” A funny moment does the job of a review count.',x:'Swap in a real review sentence read aloud by a second creator.'},
+ {t:'16–20s',k:'CTA',h:'Answer the last doubt',w:'The call to action removes the final fear (“what if it doesn’t fit?”) rather than shouting a discount.',x:'Test reassurance CTA vs. offer CTA to see which one this audience buys on.'}];
+const O=[
+ {q:'“It looks bulky, I travel carry-on only.”',h:'“It fits in the pocket of my jacket.”',a:'Size'},
+ {q:'“I’ve bought three of these. None worked.”',h:'“Fourth travel pillow. First one I didn’t return.”',a:'Past failure'},
+ {q:'“Too expensive for a pillow.”',h:'“Cheaper than the upgrade I didn’t buy.”',a:'Price'},
+ {q:'“I’ll look ridiculous wearing it.”',h:'“Nobody on this flight noticed. I slept.”',a:'Image'}];
+const FM={'Talking head':'selfie','Text on screen':'text','Reply to a comment':'reply'};
+const LN={'15 s':15,'25 s':25};
+let oi=0,fm='Talking head',ln='15 s';
+const bEl=document.getElementById('beats');
+B.forEach((b,i)=>{const e=document.createElement('button');e.className='beat';e.innerHTML='<b>'+b.t+'</b>'+b.k;e.onclick=()=>beat(i);bEl.appendChild(e)});
+function beat(i){[...bEl.children].forEach((e,j)=>e.classList.toggle('on',i===j));const b=B[i];bLab.textContent=b.t+' · '+b.k;bTitle.textContent=b.h;bWhy.textContent=b.w;bTest.textContent=b.x}
+beat(0);
+const oEl=document.getElementById('objs');
+O.forEach((o,i)=>{const e=document.createElement('button');e.className='obj';e.style.cursor='pointer';e.style.textAlign='left';e.style.font='inherit';e.innerHTML='<div class="lab">Objection · '+o.a+'</div><div class="q">'+o.q+'</div><div class="h">→ '+o.h+'</div>';e.onclick=()=>{oi=i;paintO();render()};oEl.appendChild(e)});
+function paintO(){[...oEl.children].forEach((e,j)=>{e.style.outline=j===oi?'3px solid #d2372b':'none';e.setAttribute('aria-pressed',j===oi)})}
+paintO();
+function chips(id,obj,get,set){const el=document.getElementById(id);Object.keys(obj).forEach(k=>{const c=document.createElement('button');c.className='chip';c.textContent=k;c.onclick=()=>{set(k);[...el.children].forEach(x=>x.classList.toggle('on',x.textContent===k));render()};if(k===get())c.classList.add('on');el.appendChild(c)})}
+chips('fmts',FM,()=>fm,k=>fm=k);chips('lens',LN,()=>ln,k=>ln=k);
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function build(){const o=O[oi],f=FM[fm],L=LN[ln];const r=[];
+ r.push(['sl','TRAVEL PILLOW · '+fm.toUpperCase()+' · '+ln+' · ANGLE: '+o.a.toUpperCase()]);
+ if(f==='reply')r.push(['sup','SUPER: Comment on screen: '+o.q]);
+ r.push(['sl','0–2s · EXT. AIRPLANE SEAT, NIGHT']);
+ if(f==='text')r.push(['sup','SUPER: '+o.h.replace(/[“”]/g,'')]);else{r.push(['par','(to camera, half asleep)']);r.push(['vo',o.h])}
+ r.push(['sl','2–'+(L>15?8:6)+'s · CLOSE ON HANDS']);
+ const fail={'Size':'I used to leave mine at home. Too big for the bag.','Past failure':'The airport one. The inflatable one. The hoodie trick.','Price':'I kept telling myself a pillow can’t cost that much.','Image':'I refused to be the person with the giant horseshoe.'}[o.a];
+ f==='text'?r.push(['sup','SUPER: '+fail]):r.push(['vo',fail]);
+ r.push(['sl',(L>15?'8–16s':'6–11s')+' · DEMO']);
+ r.push(['par','(folds it, clips it, chin rests on the support)']);
+ f==='text'?r.push(['sup','SUPER: Chin support. That’s the whole trick.']):r.push(['vo','It holds your chin, not just your neck. That’s the trick.']);
+ if(L>15){r.push(['sl','16–21s · PROOF']);f==='text'?r.push(['sup','SUPER: Woke up at landing. Seatbelt sign on.']):r.push(['vo','My husband had to wake me up for the landing.'])}
+ r.push(['sl',(L>15?'21–25s':'11–15s')+' · CTA']);
+ const cta={'Size':'Link below. Pick the colour of your jacket.','Past failure':'Link below. Try it on your next flight, send it back if not.','Price':'Link below. Cheaper than one bad night.','Image':'Link below. Nobody is looking, promise.'}[o.a];
+ f==='text'?r.push(['sup','SUPER: '+cta]):r.push(['vo',cta]);
+ return r}
+let timer;function render(){const r=build();const el=document.getElementById('script');clearInterval(timer);el.innerHTML='';
+ const html=r.map(([c,t])=>'<span class="'+c+'">'+esc(t)+'</span>').join('\n\n');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){el.innerHTML=html;return}
+ let n=0;const plain=r.length;let idx=0;
+ timer=setInterval(()=>{idx++;el.innerHTML=r.slice(0,idx).map(([c,t])=>'<span class="'+c+'">'+esc(t)+'</span>').join('\n\n');if(idx>=plain)clearInterval(timer)},120)}
+render();
+document.getElementById('copy').onclick=()=>{const t=build().map(x=>x[1]).join('\n\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>copied.textContent='Copied.').catch(()=>copied.textContent='Select the text to copy it.')};
+const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(t.id==='t3')render()});
+const K={'All':'','Ideas':'ideas','Content':'content','Customer insight':'insight','Web & tools':'web','AI':'ai'};
+const cf=document.getElementById('cvf');Object.keys(K).forEach(k=>{const c=document.createElement('button');c.className='chip'+(k==='All'?' on':'');c.textContent=k;c.onclick=()=>{[...cf.children].forEach(x=>x.classList.toggle('on',x===c));document.querySelectorAll('.job li').forEach(li=>{const ks=li.dataset.k||'';li.classList.remove('dim','hit');if(K[k]){if(ks.split(' ').includes(K[k])){li.classList.add('hit');li.closest('details').open=true}else li.classList.add('dim')}})};cf.appendChild(c)});
+</script>
+</body></html>
